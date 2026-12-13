@@ -1,0 +1,24 @@
+{
+  "name": "bjt-learn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web tĩnh học và ôn luyện BJT (ビジネス日本語能力テスト) theo level J4–J1+",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "review:export": "node scripts/review-export.mjs",
+    "review:apply": "node scripts/review-apply.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "art:gen": "node scripts/gen-art.mjs"
+  },
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taitran12310/bjt-learn.git"
+  },
+  "homepage": "https://taitran12310.github.io/bjt-learn/"
+}

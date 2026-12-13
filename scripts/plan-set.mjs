@@ -1,0 +1,39 @@
+// Phiếu giao việc cho một bộ đề mới (SPEC-7 mục 1): 80 ô (dạng × level theo khung SPEC-5) × tình huống.
+//   node scripts/plan-set.mjs --set de-4             in phiếu (markdown) ra màn hình
+//   node scripts/plan-set.mjs --set de-4 --write     ghi bảng assign của bộ vào _topics.json (thay dòng cũ của bộ đó)
+//   node scripts/plan-set.mjs --set de-4 --out f.md  ghi phiếu ra file
+// Mỗi tình huống ≤ 1 lần trong bộ, mỗi chủ đề ≤ 3 câu, ưu tiên tình huống ít dùng nhất trên toàn ngân hàng.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { QUESTION_TYPES, SET_FRAME, SET_BANDS, setQuestionPrefix } from '../src/lib/schema.mjs';
+import { planSet } from '../src/lib/scale.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const at = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined);
+const id = at('--set');
+if (!/^de-\d+$/.test(id ?? '')) { console.error('Cần --set de-<số>'); process.exit(1); }
+const file = join(root, 'src/content/mock-sets/_topics.json');
+const topics = JSON.parse(readFileSync(file, 'utf8'));
+const prefix = setQuestionPrefix(id);
+const BAND_LEVEL = { 'J5–J4': 'J4' };
+const slots = Object.keys(QUESTION_TYPES).flatMap((type) => SET_BANDS.flatMap((band, j) => Array(SET_FRAME[type][j]).fill({ type, part: QUESTION_TYPES[type], level: BAND_LEVEL[band] || band })))
+  .map((s, i) => ({ ...s, id: `${prefix}${String(i + 1).padStart(2, '0')}` }));
+const own = slots.map((s) => s.id);
+const plan = planSet(slots, topics, { exclude: own });
+const missing = plan.filter((p) => !p.situation);
+if (missing.length) { console.error(`Không đủ tình huống cho ${missing.length} ô: thêm tình huống vào _topics.json`); process.exit(1); }
+const topicName = Object.fromEntries((topics.topics || []).map((t) => [t.id, t.name]));
+const lines = [`# Phiếu giao việc ${id}`, '', `Sinh bởi scripts/plan-set.mjs từ _topics.json. Mỗi câu viết đúng tình huống được giao; không lặp tình huống/câu của bộ khác.`, '',
+  '| Câu | Phần | Dạng | Level | Chủ đề | Tình huống | Lĩnh vực | Việc | Vai |', '|---|---|---|---|---|---|---|---|---|',
+  ...plan.map((p) => `| ${p.id} | ${p.part} | ${p.type} | ${p.level} | ${topicName[p.situation.topic] ?? p.situation.topic} | ${p.situation.name} (\`${p.situation.id}\`) | ${p.situation.field} | ${p.situation.task} | ${p.situation.role} |`)];
+const out = at('--out');
+if (out) writeFileSync(out, `${lines.join('\n')}\n`);
+else console.log(lines.join('\n'));
+if (args.includes('--write')) {
+  const assign = Object.fromEntries(Object.entries(topics.assign || {}).filter(([k]) => !own.includes(k)));
+  for (const p of plan) assign[p.id] = p.situation.id;
+  writeFileSync(file, `${JSON.stringify({ ...topics, assign }, null, 2)}\n`);
+  console.error(`Đã ghi ${plan.length} dòng assign của ${id} vào _topics.json`);
+}

@@ -1,0 +1,802 @@
+{
+  "id": "j1-plus",
+  "name": "J1+",
+  "factLevel": "J1+",
+  "color": "#8d5300",
+  "title": "BJT J1+: xử lý khiếu nại, văn bản dài, từ vựng nâng cao",
+  "metaDescription": "Học BJT J1+ (600–800 điểm): xử lý khiếu nại, hiểu cách nói gián tiếp, đọc báo cáo dài, từ vựng 決裁・稟議・是正 và câu luyện đủ 9 dạng, giải thích tiếng Việt.",
+  "intro": "J1+ (600–800 điểm) là mức giao tiếp đầy đủ bằng tiếng Nhật trong mọi tình huống công việc. Ở mức này bạn cần học cách xử lý khiếu nại, hiểu ý ngầm của người nói, đọc văn bản dài và dùng thuật ngữ kinh doanh, văn phong trang trọng.",
+  "cardLine": "Xử lý khiếu nại, đoán ý gián tiếp, văn bản dài trang trọng.",
+  "focus": [
+    "Xin lỗi và xử lý khiếu nại đúng cách: お詫び, 再発防止, 善処いたします",
+    "Hiểu cách nói gián tiếp, đoán ý thật của khách hàng và cấp trên",
+    "Đọc văn bản dài: báo cáo công tác, bài báo về công ty, thông báo chính sách",
+    "Từ vựng kinh doanh nâng cao: 決裁, 稟議, 前倒し, 見直し, 懸念, 是正",
+    "Văn phong viết trang trọng: 〜につきましては, 〜の折には",
+    "Chọn câu trả lời chu đáo nhất, đúng chiều kính ngữ"
+  ],
+  "vocab": [
+    {
+      "id": "j1p-v01",
+      "word": "決裁",
+      "reading": "けっさい",
+      "meaning": "phê duyệt (của người có thẩm quyền)",
+      "example": {
+        "ja": "{部長|ぶちょう}の{決裁|けっさい}が{下|お}り{次第|しだい}、{発注|はっちゅう}いたします。",
+        "vi": "Ngay khi trưởng phòng phê duyệt, chúng tôi sẽ đặt hàng."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "dc8058cd54bf4c859506c63dd99e811a002f3f378f3db22a1ff4b2ec7ee32255"
+      }
+    },
+    {
+      "id": "j1p-v02",
+      "word": "稟議",
+      "reading": "りんぎ",
+      "meaning": "trình duyệt bằng văn bản (xin cấp trên duyệt lần lượt)",
+      "example": {
+        "ja": "{新|あたら}しいシステムの{導入|どうにゅう}について、{稟議書|りんぎしょ}を{提出|ていしゅつ}しました。",
+        "vi": "Tôi đã nộp tờ trình duyệt về việc đưa hệ thống mới vào sử dụng."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "14a771f678646e068905b6e518dd627c77eb370718c49fef7690ceb3435cf233"
+      }
+    },
+    {
+      "id": "j1p-v03",
+      "word": "前倒し",
+      "reading": "まえだおし",
+      "meaning": "đẩy sớm lên, làm sớm hơn kế hoạch",
+      "example": {
+        "ja": "{納期|のうき}が{前倒|まえだお}しになったため、{作業|さぎょう}を{急|いそ}いでいます。",
+        "vi": "Vì hạn giao hàng bị đẩy sớm lên nên chúng tôi đang làm gấp."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "098b4de262d6972d8d8d9e84c5fc8ea51a44cb388785a902c16d1511890c520f"
+      }
+    },
+    {
+      "id": "j1p-v04",
+      "word": "見直し",
+      "reading": "みなおし",
+      "meaning": "xem xét lại, điều chỉnh lại",
+      "example": {
+        "ja": "{来期|らいき}に{向|む}けて、{予算|よさん}の{見直|みなお}しを{行|おこな}います。",
+        "vi": "Chúng tôi sẽ xem xét lại ngân sách để chuẩn bị cho kỳ tới."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "a6740d1b02e3495d72260c662426b57879fdb8b69fca01e57c0fce355711d7ba"
+      }
+    },
+    {
+      "id": "j1p-v05",
+      "word": "懸念",
+      "reading": "けねん",
+      "meaning": "mối lo ngại",
+      "example": {
+        "ja": "{原材料|げんざいりょう}の{値上|ねあ}がりによる{利益|りえき}の{減少|げんしょう}が{懸念|けねん}されています。",
+        "vi": "Người ta lo ngại lợi nhuận giảm do giá nguyên liệu tăng."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "6d1da1bff8771f09be4538712f03cd6fbb2cc3831f655f87e2cb8c86de5353b8"
+      }
+    },
+    {
+      "id": "j1p-v06",
+      "word": "是正",
+      "reading": "ぜせい",
+      "meaning": "sửa cho đúng, khắc phục (sai sót, vi phạm)",
+      "example": {
+        "ja": "{監査|かんさ}で{指摘|してき}された{点|てん}は、{今月中|こんげつちゅう}に{是正|ぜせい}いたします。",
+        "vi": "Những điểm bị chỉ ra khi kiểm toán, chúng tôi sẽ khắc phục trong tháng này."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "c531a994ff6349882e863b0e47ad050e723fa5f0ea89d9b90c965ee595f86e2a"
+      }
+    },
+    {
+      "id": "j1p-v07",
+      "word": "再発防止",
+      "reading": "さいはつぼうし",
+      "meaning": "ngăn tái diễn (sự cố)",
+      "example": {
+        "ja": "{再発防止|さいはつぼうし}のため、{確認|かくにん}の{手順|てじゅん}を{見直|みなお}しました。",
+        "vi": "Để ngăn sự cố tái diễn, chúng tôi đã xem lại quy trình kiểm tra."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "3968dbe590d34773365988a826823f52a76e3538edb2cb78b893709c34ce739a"
+      }
+    },
+    {
+      "id": "j1p-v08",
+      "word": "善処",
+      "reading": "ぜんしょ",
+      "meaning": "xử lý thích đáng (善処いたします: sẽ cố gắng xử lý, thường không hứa chắc)",
+      "example": {
+        "ja": "ご{要望|ようぼう}につきましては、{善処|ぜんしょ}いたします。",
+        "vi": "Về yêu cầu của quý khách, chúng tôi sẽ cố gắng xử lý thích đáng."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "5e314464200cad3db613c904ad1fcac161b0b573782e502af29829a69beb8fd5"
+      }
+    },
+    {
+      "id": "j1p-v09",
+      "word": "不手際",
+      "reading": "ふてぎわ",
+      "meaning": "sơ suất, xử lý vụng về",
+      "example": {
+        "ja": "{弊社|へいしゃ}の{不手際|ふてぎわ}でご{迷惑|めいわく}をおかけし、{申|もう}し{訳|わけ}ございません。",
+        "vi": "Do sơ suất của công ty chúng tôi đã gây phiền hà cho quý khách, chúng tôi thành thật xin lỗi."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "a189285b8296347acb3ed930ec044dc97c5cf681c5e106ef9157de5f60d1e5e8"
+      }
+    },
+    {
+      "id": "j1p-v10",
+      "word": "根回し",
+      "reading": "ねまわし",
+      "meaning": "bàn trước, vận động trước để mọi người đồng thuận",
+      "example": {
+        "ja": "{会議|かいぎ}の{前|まえ}に、{関係部署|かんけいぶしょ}への{根回|ねまわ}しを{済|す}ませておきました。",
+        "vi": "Trước cuộc họp, tôi đã bàn trước xong với các bộ phận liên quan."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "985ea8fbd644c66aa08a1bad54f56b23802c9a67cddff88bcc530864ce4e9ef0"
+      }
+    },
+    {
+      "id": "j1p-v11",
+      "word": "早急",
+      "reading": "さっきゅう",
+      "meaning": "khẩn trương, gấp",
+      "example": {
+        "ja": "{原因|げんいん}を{早急|さっきゅう}に{調査|ちょうさ}いたします。",
+        "vi": "Chúng tôi sẽ khẩn trương điều tra nguyên nhân."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "7ec6e3d9bddac82126e1882a45031591d3802a927718196141c06115ead88d1b"
+      }
+    },
+    {
+      "id": "j1p-v12",
+      "word": "〜につきましては",
+      "reading": "〜につきましては",
+      "meaning": "về việc… (cách nói trang trọng của 〜については)",
+      "example": {
+        "ja": "{送料|そうりょう}につきましては、{弊社|へいしゃ}で{負担|ふたん}いたします。",
+        "vi": "Về phí vận chuyển, công ty chúng tôi sẽ chịu."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "fe7992a7608e220d2980bc95bbf9597d8f94912416407e4c4a43d3e027f2fc70"
+      }
+    },
+    {
+      "id": "j1p-v13",
+      "word": "進捗",
+      "reading": "しんちょく",
+      "meaning": "tiến độ",
+      "example": {
+        "ja": "{毎週|まいしゅう}{月曜日|げつようび}に{進捗|しんちょく}を{報告|ほうこく}してください。",
+        "vi": "Hãy báo cáo tiến độ vào thứ Hai hằng tuần."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "bc5ec0665cbedf29d91d18ae5ce01daeb37bf111383530461ef95806f1b64105"
+      }
+    },
+    {
+      "id": "j1p-v14",
+      "word": "〜の折には",
+      "reading": "〜のおりには",
+      "meaning": "khi…, nhân dịp… (văn trang trọng)",
+      "example": {
+        "ja": "お{近|ちか}くにお{越|こ}しの{折|おり}には、ぜひお{立|た}ち{寄|よ}りください。",
+        "vi": "Khi có dịp đến gần đây, mời quý vị ghé thăm chúng tôi."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "bfa2dec725baa0e1c057e98a7081838e25eed750a3a595b566f1a319731f244a"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "j1p-q01",
+      "part": 1,
+      "type": "場面把握",
+      "scene": {
+        "art": "apology",
+        "vi": "Trong phòng họp của khách hàng, hai vị khách (một nữ, một nam) ngồi ở bàn. Một nhân viên nam đứng trước họ, hai tay để thẳng, cúi đầu thật sâu để xin lỗi. Trên bàn có một sản phẩm bị hỏng."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{写真|しゃしん}を{見|み}てください。{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。"
+        }
+      ],
+      "stem": "{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。",
+      "options": [
+        "{男性|だんせい}が{客|きゃく}に{深|ふか}く{頭|あたま}を{下|さ}げて、{謝罪|しゃざい}しています。",
+        "{男性|だんせい}が{客|きゃく}と{握手|あくしゅ}を{交|か}わしています。",
+        "{客|きゃく}が{立|た}ち{上|あ}がって、{帰|かえ}ろうとしています。",
+        "{男性|だんせい}が{客|きゃく}に{名刺|めいし}を{渡|わた}しています。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Người đàn ông đang cúi đầu thật sâu xin lỗi khách, đúng với cảnh mô tả.",
+        "options": [
+          "Đúng: 深く頭を下げて謝罪する = cúi đầu thật sâu để xin lỗi.",
+          "Sai: không có ai bắt tay.",
+          "Sai: khách vẫn đang ngồi, không đứng dậy ra về.",
+          "Sai: người đàn ông không đưa danh thiếp."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "098a651960cf9beb0b5e43490e25450838eacd3913c014babdabfb142d74e012"
+      }
+    },
+    {
+      "id": "j1p-q02",
+      "part": 1,
+      "type": "発言聴解",
+      "scene": {
+        "art": "phone",
+        "vi": "Bạn là nhân viên bộ phận chăm sóc khách hàng. Một khách hàng gọi điện đến phàn nàn."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{先日|せんじつ}{注文|ちゅうもん}した{商品|しょうひん}と{違|ちが}うものが{届|とど}いたんですが、どうなっているんですか。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{担当者|たんとうしゃ}として、{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "stem": "{担当者|たんとうしゃ}として、{何|なん}と{言|い}いますか。",
+      "options": [
+        "それは{配送業者|はいそうぎょうしゃ}のミスだと{思|おも}いますので、そちらにお{問|と}い{合|あ}わせください。",
+        "{大変|たいへん}{申|もう}し{訳|わけ}ございません。すぐにお{調|しら}べいたしますので、ご{注文番号|ちゅうもんばんごう}をお{教|おし}えいただけますでしょうか。",
+        "そうですか。では、ご{注文番号|ちゅうもんばんごう}をお{調|しら}べになってください。",
+        "{大変|たいへん}{失礼|しつれい}いたしました。{注文番号|ちゅうもんばんごう}を{申|もう}し{上|あ}げていただけますか。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Khi khách phàn nàn, trước hết phải xin lỗi, rồi hứa kiểm tra ngay và lịch sự hỏi số đơn hàng.",
+        "options": [
+          "Sai: đổ lỗi cho bên giao hàng và đẩy khách đi hỏi chỗ khác.",
+          "Đúng: xin lỗi trước, hứa kiểm tra ngay, hỏi thông tin bằng お教えいただけますでしょうか rất lịch sự.",
+          "Sai: không xin lỗi, lại bắt khách tự đi tra cứu.",
+          "Sai: 申し上げる là khiêm nhường ngữ, không dùng cho hành động của khách."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "j1p-q03",
+      "part": 1,
+      "type": "発言聴解",
+      "scene": {
+        "art": "client-meeting",
+        "vi": "Bạn là nhân viên kinh doanh, vừa trình bày đề xuất tại văn phòng khách hàng. Người phụ trách bên khách nói với bạn."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{御社|おんしゃ}のご{提案|ていあん}は{大変|たいへん}{魅力的|みりょくてき}なのですが、この{金額|きんがく}ですと、{社内|しゃない}の{決裁|けっさい}を{通|とお}すのは{少|すこ}し{難|むずか}しいかもしれません。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{営業|えいぎょう}{担当者|たんとうしゃ}として、{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "stem": "{営業|えいぎょう}{担当者|たんとうしゃ}として、{何|なん}と{言|い}いますか。",
+      "options": [
+        "さようでございますか。では、{今回|こんかい}のお{話|はなし}はなかったことにいたしましょう。",
+        "ご{安心|あんしん}ください。{決裁|けっさい}は{必|かなら}ず{通|とお}りますので、ぜひご{契約|けいやく}ください。",
+        "{金額|きんがく}は{変|か}えられませんので、{御社|おんしゃ}の{社内|しゃない}で{何|なん}とかしていただくしかございません。",
+        "{率直|そっちょく}なご{意見|いけん}をありがとうございます。{金額|きんがく}につきましては{社内|しゃない}で{再度|さいど}{検討|けんとう}し、{改|あらた}めてご{提案|ていあん}させていただきます。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Khách nói gián tiếp rằng giá quá cao. Câu trả lời chu đáo là cảm ơn ý kiến và hứa xem lại giá rồi đề xuất lại.",
+        "options": [
+          "Sai: khách chưa từ chối, bỏ cuộc ngay là không phù hợp.",
+          "Sai: phớt lờ ý ngầm của khách và hứa điều mình không quyết định được.",
+          "Sai: đẩy vấn đề sang khách, thiếu chu đáo.",
+          "Đúng: hiểu ý ngầm (muốn giảm giá), hứa xem lại và đề xuất lại một cách lịch sự."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "53d4ffd805176349a4314e38de3ed9555dfe6b9c41a821975f93a992c6efe380"
+      }
+    },
+    {
+      "id": "j1p-q04",
+      "part": 1,
+      "type": "総合聴解",
+      "scene": {
+        "art": "boss-talk",
+        "vi": "Trong văn phòng, nữ trưởng ban (課長) đang nói chuyện với nhân viên nam tên Yamamoto về sự cố hàng giao cho khách."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{山本|やまもと}さん、{先週|せんしゅう}のみなと{電機|でんき}さんの{件|けん}、その{後|ご}どうなりましたか。"
+        },
+        {
+          "speaker": "男",
+          "text": "はい。{納品|のうひん}した{部品|ぶひん}の{一部|いちぶ}に{傷|きず}があった{件|けん}は、{昨日|きのう}{先方|せんぽう}に{伺|うかが}って、{直接|ちょくせつ}お{詫|わ}びしてまいりました。{交換品|こうかんひん}も{明日|あした}{発送|はっそう}します。"
+        },
+        {
+          "speaker": "女",
+          "text": "そう。{先方|せんぽう}は{何|なに}かおっしゃっていましたか。"
+        },
+        {
+          "speaker": "男",
+          "text": "{交換|こうかん}はそれで{構|かま}わないとのことでしたが、{同|おな}じことが{二度|にど}と{起|お}きないように、{原因|げんいん}と{対策|たいさく}を{書面|しょめん}で{出|だ}してほしいと{言|い}われました。"
+        },
+        {
+          "speaker": "女",
+          "text": "それはそうですね。では、{検査|けんさ}の{担当|たんとう}と{相談|そうだん}して、{今週中|こんしゅうちゅう}にまとめてください。{先方|せんぽう}に{出|だ}す{前|まえ}に、{私|わたし}も{目|め}を{通|とお}します。"
+        },
+        {
+          "speaker": "男",
+          "text": "かしこまりました。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}はこれから{何|なに}をしなければなりませんか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}はこれから{何|なに}をしなければなりませんか。",
+      "options": [
+        "{先方|せんぽう}に{伺|うかが}って、{直接|ちょくせつ}お{詫|わ}びする。",
+        "{交換品|こうかんひん}を{今日|きょう}{発送|はっそう}する。",
+        "{原因|げんいん}と{対策|たいさく}を{書面|しょめん}にまとめ、{課長|かちょう}に{確認|かくにん}してもらう。",
+        "{対策|たいさく}の{書面|しょめん}を、すぐに{先方|せんぽう}に{送|おく}る。"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Trưởng ban bảo anh Yamamoto viết nguyên nhân và biện pháp trong tuần này, và chị sẽ xem trước khi gửi khách.",
+        "options": [
+          "Sai: anh ấy đã đến xin lỗi trực tiếp hôm qua rồi.",
+          "Sai: hàng thay thế gửi vào ngày mai, không phải hôm nay.",
+          "Đúng: viết văn bản nguyên nhân và biện pháp, rồi đưa trưởng ban xem.",
+          "Sai: phải để trưởng ban xem trước, không gửi khách ngay."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "e89a8686c37b4440e05fed14e24bce44f3ba764d405fd99de8e61b055be9ceac"
+      }
+    },
+    {
+      "id": "j1p-q05",
+      "part": 2,
+      "type": "状況把握",
+      "scene": {
+        "art": "presentation-man",
+        "vi": "Trong phòng họp, một nhân viên nam đứng trước màn chiếu trình bày; các đồng nghiệp ngồi quanh bàn, vài người đứng nghe ở hai bên."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{今回|こんかい}の{不具合|ふぐあい}は、{出荷前|しゅっかまえ}の{検査|けんさ}が{一部|いちぶ}{省略|しょうりゃく}されていたことが{原因|げんいん}でした。{今後|こんご}は、{検査|けんさ}の{結果|けっか}を{二人|ふたり}で{確認|かくにん}し、{必|かなら}ず{記録|きろく}を{残|のこ}すことを{徹底|てってい}いたします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は{何|なに}について{話|はな}していますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}は{何|なに}について{話|はな}していますか。",
+      "options": [
+        "{再発防止|さいはつぼうし}のための{対策|たいさく}",
+        "{新製品|しんせいひん}の{販売計画|はんばいけいかく}",
+        "{検査部門|けんさぶもん}の{人員削減|じんいんさくげん}",
+        "{出荷日程|しゅっかにってい}の{前倒|まえだお}し"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Anh ấy nói nguyên nhân lỗi và cách làm từ nay để lỗi không lặp lại, tức là biện pháp ngăn tái diễn.",
+        "options": [
+          "Đúng: nêu nguyên nhân và cách kiểm tra mới = 再発防止の対策.",
+          "Sai: không nói gì về bán sản phẩm mới.",
+          "Sai: không nói về cắt giảm nhân sự; ngược lại còn kiểm tra bằng hai người.",
+          "Sai: không nói về việc đẩy sớm lịch xuất hàng."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "02e56f6255b8d783bd4f2b453ab88373a95e9a82f74675ce7050b09f27fdceab"
+      }
+    },
+    {
+      "id": "j1p-q06",
+      "part": 2,
+      "type": "資料聴読解",
+      "document": {
+        "kind": "bar",
+        "title": "お客様からの苦情件数（上期）",
+        "unit": "件",
+        "labels": [
+          "配送の遅れ",
+          "商品の破損",
+          "請求の誤り",
+          "対応への不満"
+        ],
+        "values": [
+          42,
+          18,
+          9,
+          27
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{上期|かみき}に{寄|よ}せられた{苦情|くじょう}のうち、{最|もっと}も{多|おお}かったのは{配送|はいそう}の{遅|おく}れでした。{配送|はいそう}については{物流|ぶつりゅう}{会社|がいしゃ}と{協議|きょうぎ}を{進|すす}めています。{下期|しもき}は、{二番目|にばんめ}に{多|おお}かった{項目|こうもく}を{改善|かいぜん}するため、{社員研修|しゃいんけんしゅう}を{前倒|まえだお}しで{実施|じっし}します。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{研修|けんしゅう}で{改善|かいぜん}を{目指|めざ}すのはどの{項目|こうもく}ですか。"
+        }
+      ],
+      "stem": "{研修|けんしゅう}で{改善|かいぜん}を{目指|めざ}すのはどの{項目|こうもく}ですか。",
+      "options": [
+        "{配送|はいそう}の{遅|おく}れ",
+        "{商品|しょうひん}の{破損|はそん}",
+        "{請求|せいきゅう}の{誤|あやま}り",
+        "{対応|たいおう}への{不満|ふまん}"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Mục nhiều thứ hai trong biểu đồ là 対応への不満 (27 vụ), nên đào tạo nhân viên nhằm cải thiện mục này.",
+        "options": [
+          "Sai: đây là mục nhiều nhất (42 vụ), đang được bàn với công ty vận chuyển.",
+          "Sai: 18 vụ, chỉ đứng thứ ba.",
+          "Sai: 9 vụ, ít nhất.",
+          "Đúng: 27 vụ, nhiều thứ hai."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "a929d11d57e9eeaab15fe67026d5204763ce29dc6a4f94b1c050c00a7aa297f9"
+      }
+    },
+    {
+      "id": "j1p-q07",
+      "part": 2,
+      "type": "総合聴読解",
+      "document": {
+        "kind": "table",
+        "title": "稟議の決裁者（1件あたりの金額）",
+        "headers": [
+          "金額",
+          "決裁者"
+        ],
+        "rows": [
+          [
+            "50万円未満",
+            "課長"
+          ],
+          [
+            "50万円以上300万円未満",
+            "部長"
+          ],
+          [
+            "300万円以上",
+            "役員会"
+          ]
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{来月|らいげつ}の{展示会|てんじかい}の{件|けん}ですが、ブースの{費用|ひよう}が{当初|とうしょ}の{見積|みつ}もりより{上|あ}がって、280{万円|まんえん}になりました。それに{運送費|うんそうひ}が30{万円|まんえん}かかります。{全部|ぜんぶ}まとめて{一件|いっけん}で{稟議|りんぎ}を{上|あ}げてください。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "この{稟議|りんぎ}は{誰|だれ}の{決裁|けっさい}が{必要|ひつよう}ですか。"
+        }
+      ],
+      "stem": "この{稟議|りんぎ}は{誰|だれ}の{決裁|けっさい}が{必要|ひつよう}ですか。",
+      "options": [
+        "{課長|かちょう}",
+        "{役員会|やくいんかい}",
+        "{部長|ぶちょう}",
+        "{決裁|けっさい}は{必要|ひつよう}ない"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Tổng chi phí là 280 + 30 = 310 vạn yên, thuộc mức \"300万円以上\" nên cần 役員会 phê duyệt.",
+        "options": [
+          "Sai: trưởng ban chỉ duyệt dưới 50 vạn yên.",
+          "Đúng: 310 vạn yên ≥ 300 vạn yên → 役員会.",
+          "Sai: chỉ tính 280 vạn yên mới thuộc trưởng phòng; phải cộng cả phí vận chuyển.",
+          "Sai: theo bảng, mọi tờ trình đều cần người duyệt."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "976bef380b4e0baab747f149321e583aae2caacbb4ff4a84acc30e4c8e2fd219"
+      }
+    },
+    {
+      "id": "j1p-q08",
+      "part": 3,
+      "type": "語彙・文法",
+      "stem": "{新工場|しんこうじょう}の{稼働|かどう}が{予定|よてい}より{早|はや}まったため、{出荷開始日|しゅっかかいしび}を{二週間|にしゅうかん}（　　）することになった。",
+      "options": [
+        "{見直|みなお}し",
+        "{先送|さきおく}り",
+        "{前倒|まえだお}し",
+        "{是正|ぜせい}"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Nhà máy chạy sớm hơn dự kiến nên ngày bắt đầu xuất hàng được đẩy sớm lên hai tuần: 前倒しする.",
+        "options": [
+          "Sai: 見直し là xem xét lại, không đi với \"hai tuần\".",
+          "Sai: 先送り là hoãn lại, ngược nghĩa với \"sớm hơn\".",
+          "Đúng: 前倒し = làm sớm hơn kế hoạch.",
+          "Sai: 是正 là sửa sai sót, không hợp nghĩa."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "c2596f8f3d202f8d465005a7b0e0a80e5f8d7554f922eba09372232af68a6f73"
+      }
+    },
+    {
+      "id": "j1p-q09",
+      "part": 3,
+      "type": "表現読解",
+      "stem": "{弊社|へいしゃ}{創立|そうりつ}{記念式典|きねんしきてん}の{日程|にってい}（　　）、{別紙|べっし}にてご{案内|あんない}{申|もう}し{上|あ}げます。",
+      "options": [
+        "につきましては",
+        "をもちまして",
+        "にもかかわらず",
+        "にあたりまして"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Câu nói \"về lịch trình buổi lễ, chúng tôi xin thông báo trong tờ đính kèm\", nên dùng 〜につきましては (về việc…).",
+        "options": [
+          "Đúng: 〜につきましては = về việc…, văn phong trang trọng.",
+          "Sai: 〜をもちまして nghĩa là \"vào lúc/bằng…\" (vd 本日をもちまして), không hợp.",
+          "Sai: 〜にもかかわらず nghĩa là \"mặc dù\", không hợp nghĩa.",
+          "Sai: 〜にあたりまして nghĩa là \"nhân dịp/khi tiến hành…\", không nói \"về lịch trình\"."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "b5d9aee0c40537fb4863042f87e76b271a4bf550c8064d8be7df8b3bc979bd02"
+      }
+    },
+    {
+      "id": "j1p-q10",
+      "part": 3,
+      "type": "表現読解",
+      "stem": "このたびは、{弊社|へいしゃ}の{不手際|ふてぎわ}により{多大|ただい}なご{迷惑|めいわく}をおかけし、（　　）。",
+      "options": [
+        "{心|こころ}よりお{礼|れい}{申|もう}し{上|あ}げます",
+        "ご{了承|りょうしょう}ください",
+        "お{詫|わ}びいただきたく{存|ぞん}じます",
+        "{深|ふか}くお{詫|わ}び{申|もう}し{上|あ}げます"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Công ty mình gây phiền hà cho khách, nên phải xin lỗi bằng khiêm nhường ngữ: 深くお詫び申し上げます.",
+        "options": [
+          "Sai: đây là lời cảm ơn, không phải lời xin lỗi.",
+          "Sai: bắt khách phải chấp nhận, thiếu thành ý.",
+          "Sai: ngược chiều, câu này yêu cầu khách xin lỗi mình.",
+          "Đúng: xin lỗi sâu sắc, đúng kính ngữ."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "bcc2c3adbd0a196618d7c9fb5a3d48e46203d0df99c8d701524c70c115b57d1c"
+      }
+    },
+    {
+      "id": "j1p-q11",
+      "part": 3,
+      "type": "総合読解",
+      "passage": {
+        "title": "{出張報告書|しゅっちょうほうこくしょ}",
+        "lines": [
+          "{件名|けんめい}：ホーチミン{市|し}{出張|しゅっちょう}のご{報告|ほうこく}",
+          "{出張者|しゅっちょうしゃ}：{営業部|えいぎょうぶ}　{中村|なかむら}",
+          "{期間|きかん}：11/10〜11/13（{4日間|よっかかん}）",
+          "1．{目的|もくてき}：{現地代理店|げんちだいりてん}の{訪問|ほうもん}と、{新製品|しんせいひん}に{対|たい}する{評価|ひょうか}の{聞|き}き{取|と}り",
+          "2．{結果|けっか}：{代理店|だいりてん}3{社|しゃ}とも、{新製品|しんせいひん}の{性能|せいのう}を{高|たか}く{評価|ひょうか}していた。{一方|いっぽう}、{現地|げんち}の{競合品|きょうごうひん}に{比|くら}べて{価格|かかく}が{高|たか}いことを{懸念|けねん}する{声|こえ}が{多|おお}かった。",
+          "3．{要望|ようぼう}：{取扱説明書|とりあつかいせつめいしょ}のベトナム{語版|ごばん}を{早急|さっきゅう}に{用意|ようい}してほしいとの{要望|ようぼう}があった。",
+          "4．{今後|こんご}の{対応|たいおう}：{価格|かかく}については、{本社|ほんしゃ}で{見直|みなお}しを{検討|けんとう}する。{説明書|せつめいしょ}は、{来月末|らいげつまつ}までに{翻訳|ほんやく}を{完了|かんりょう}させる{予定|よてい}である。"
+        ]
+      },
+      "stem": "この{報告書|ほうこくしょ}の{内容|ないよう}と{合|あ}っているものはどれですか。",
+      "options": [
+        "{代理店|だいりてん}は{新製品|しんせいひん}の{性能|せいのう}に{不満|ふまん}を{持|も}っている。",
+        "{代理店|だいりてん}からは、{価格|かかく}の{高|たか}さを{心配|しんぱい}する{意見|いけん}が{多|おお}く{出|で}た。",
+        "{価格|かかく}の{見直|みなお}しは、すでに{本社|ほんしゃ}で{決定|けってい}した。",
+        "{説明書|せつめいしょ}のベトナム{語版|ごばん}は、すでに{完成|かんせい}している。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Mục 2 viết nhiều đại lý lo ngại giá cao hơn hàng cạnh tranh (価格が高いことを懸念する声が多かった).",
+        "options": [
+          "Sai: đại lý đánh giá cao tính năng, không bất mãn.",
+          "Đúng: khớp với mục 2 (懸念 = lo ngại).",
+          "Sai: mục 4 chỉ nói trụ sở \"sẽ cân nhắc\" xem lại giá, chưa quyết định.",
+          "Sai: bản dịch dự kiến xong vào cuối tháng sau, chưa hoàn thành."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "b09d6f57f160e6cd3d9dc09c6ee9f34566bcb7e5936d45cea79abf82b8da90a7"
+      }
+    }
+  ]
+}

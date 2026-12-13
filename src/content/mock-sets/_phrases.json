@@ -1,0 +1,167 @@
+[
+  {
+    "text": "写真の様子を最もよく表しているものはどれですか",
+    "reviewer": "reviewer-c",
+    "note": "Câu hỏi mẫu chuẩn của dạng 場面把握 (hỏi theo hình)."
+  },
+  {
+    "text": "二人は何について話していますか",
+    "reviewer": "reviewer-c",
+    "note": "Câu hỏi mẫu của phần nghe."
+  },
+  {
+    "text": "男の人は何について話していますか",
+    "reviewer": "reviewer-c",
+    "note": "Câu hỏi mẫu của phần nghe."
+  },
+  {
+    "text": "女の人は何について話していますか",
+    "reviewer": "reviewer-c",
+    "note": "Câu hỏi mẫu của phần nghe."
+  },
+  {
+    "text": "女の人は何をしていますか",
+    "reviewer": "reviewer-c",
+    "note": "Câu hỏi mẫu của phần nghe."
+  },
+  {
+    "text": "男の人は何をしていますか",
+    "reviewer": "reviewer-c",
+    "note": "Câu hỏi mẫu của phần nghe."
+  },
+  {
+    "text": "このお知らせの内容と合っているものはどれですか",
+    "reviewer": "reviewer-c",
+    "note": "Câu hỏi mẫu của phần đọc."
+  },
+  {
+    "text": "このメールの内容と合っているものはどれですか",
+    "reviewer": "reviewer-c",
+    "note": "Câu hỏi mẫu của phần đọc."
+  },
+  {
+    "text": "お先に失礼します",
+    "reviewer": "reviewer-c",
+    "note": "Câu chào cố định khi về trước."
+  },
+  {
+    "text": "いってらっしゃい",
+    "reviewer": "reviewer-c",
+    "note": "Câu chào cố định khi đồng nghiệp đi ra ngoài."
+  },
+  {
+    "text": "ごちそうさまでした",
+    "reviewer": "reviewer-c",
+    "note": "Câu chào cố định."
+  },
+  {
+    "text": "おはようございます",
+    "reviewer": "reviewer-c",
+    "note": "Câu chào cố định."
+  },
+  {
+    "text": "ありがとうございます",
+    "reviewer": "reviewer-c",
+    "note": "Câu cảm ơn cố định."
+  },
+  {
+    "text": "ありがとうございました",
+    "reviewer": "reviewer-c",
+    "note": "Câu cảm ơn cố định."
+  },
+  {
+    "text": "お電話ありがとうございます",
+    "reviewer": "reviewer-c",
+    "note": "Câu mở đầu điện thoại cố định."
+  },
+  {
+    "text": "さようでございますか",
+    "reviewer": "reviewer-c",
+    "note": "Kính ngữ cố định, dạng lịch sự của そうですか."
+  },
+  {
+    "text": "大変申し訳ございません",
+    "reviewer": "reviewer-c",
+    "note": "Câu xin lỗi cố định."
+  },
+  {
+    "text": "申し訳ございません",
+    "reviewer": "reviewer-c",
+    "note": "Câu xin lỗi cố định."
+  },
+  {
+    "text": "よろしくお願いします",
+    "reviewer": "reviewer-c",
+    "note": "Câu nhờ cậy cố định."
+  },
+  {
+    "text": "よろしくお願いいたします",
+    "reviewer": "reviewer-c",
+    "note": "Câu nhờ cậy cố định."
+  },
+  {
+    "text": "どうぞよろしくお願いいたします",
+    "reviewer": "reviewer-c",
+    "note": "Câu nhờ cậy cố định."
+  },
+  {
+    "text": "お世話になっております",
+    "reviewer": "reviewer-c",
+    "note": "Câu mở đầu thư/điện thoại cố định."
+  },
+  {
+    "text": "いつもお世話になっております",
+    "reviewer": "reviewer-c",
+    "note": "Câu mở đầu thư/điện thoại cố định."
+  },
+  {
+    "text": "いつも大変お世話になっております",
+    "reviewer": "reviewer-c",
+    "note": "Câu mở đầu thư/điện thoại cố định."
+  },
+  {
+    "text": "かしこまりました",
+    "reviewer": "reviewer-c",
+    "note": "Câu đáp cố định."
+  },
+  {
+    "text": "承知いたしました",
+    "reviewer": "reviewer-c",
+    "note": "Câu đáp cố định."
+  },
+  {
+    "text": "お疲れさまでした",
+    "reviewer": "reviewer-c",
+    "note": "Câu chào cố định."
+  },
+  {
+    "text": "申し訳ありません",
+    "reviewer": "reviewer-d",
+    "note": "Câu xin lỗi cố định; j3-q04, d1-q07, d1-q20, d2-q28 là bốn tình huống khác nhau. (SPEC-7 v10: cụm nằm trong câu dài hơn)"
+  },
+  {
+    "text": "少々お待ちください",
+    "reviewer": "reviewer-d",
+    "note": "Câu cố định khi tiếp khách hoặc nối máy; j4-q05 (lễ tân) và d3-q43 (chuyển cuộc gọi) khác tình huống. (SPEC-7 v10: cụm nằm trong câu dài hơn)"
+  },
+  {
+    "text": "おっしゃるとおりです",
+    "reviewer": "reviewer-d",
+    "note": "Câu đồng ý kính ngữ cố định; d1-q25 và d3-q25 bàn hai việc khác nhau. (SPEC-7 v10: cụm nằm trong câu dài hơn)"
+  },
+  {
+    "text": "納期（注文から）",
+    "reviewer": "reviewer-d",
+    "note": "Tiêu đề cột bảng chuẩn; d1-q37 (báo giá in) và d2-q35 (tồn kho theo mã) khác bảng, khác số liệu. (SPEC-7 v10: cụm nằm trong câu dài hơn)"
+  },
+  {
+    "text": "お聞きになってもよろしいでしょうか",
+    "reviewer": "reviewer-d",
+    "note": "Mẫu kính ngữ dùng sai cố định làm phương án nhiễu (d1-q12, d1-q64); tình huống khác nhau. (SPEC-7 v10: cụm nằm trong câu dài hơn)"
+  },
+  {
+    "text": "伺ってもよろしいでしょうか",
+    "reviewer": "reviewer-d",
+    "note": "Mẫu khiêm nhường ngữ cố định; d1-q64 (= 聞く) và d3-q12 (= 訪問) khác nghĩa, khác tình huống. (SPEC-7 v10: cụm nằm trong câu dài hơn)"
+  }
+]

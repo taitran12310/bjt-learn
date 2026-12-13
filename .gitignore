@@ -1,0 +1,32 @@
+# Kết quả build (CI tự build lại)
+/dist/
+
+# Phụ thuộc và cache (dự án không dùng gói ngoài, phòng khi có)
+node_modules/
+.npm/
+*.log
+npm-debug.log*
+
+# Hàng đợi kiểm định sinh bởi `npm run review:export` (tạo lại được)
+/docs/content-review/_queue.json
+/docs/content-review/_parts/
+
+# Biến môi trường, khoá bí mật
+.env
+.env.*
+!.env.example
+# Ảnh nháp sinh bằng AI chưa duyệt (chỉ ảnh đã chọn mới chép vào src/assets/img)
+/tools/art/out/
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Cấu hình cục bộ của Claude Code
+.claude/
+
+# Bản build để xem thử ở máy
+/.preview/

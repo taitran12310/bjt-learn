@@ -1,0 +1,834 @@
+{
+  "id": "j2",
+  "name": "J2",
+  "factLevel": "J2",
+  "color": "#6a1b9a",
+  "title": "BJT J2: kính ngữ, ウチ/ソト và email công việc",
+  "metaDescription": "Ôn BJT J2 (420–529 điểm): phân biệt 尊敬語 và 謙譲語, nói về sếp với khách theo ウチ/ソト, email công việc, báo cáo–liên lạc–bàn bạc, đọc bảng số liệu.",
+  "intro": "J2 (420–529 điểm) là mức giao tiếp phù hợp bằng tiếng Nhật trong một số tình huống công việc nhất định. Để đạt J2, bạn cần dùng đúng 尊敬語/謙譲語 và ウチ/ソト, viết email công việc, báo cáo–liên lạc–bàn bạc, và đọc được bảng, biểu đồ.",
+  "cardLine": "Phân biệt kính ngữ, ウチ/ソト, email công việc, bảng biểu.",
+  "focus": [
+    "Phân biệt 尊敬語 (nâng người khác) và 謙譲語 (hạ mình, người công ty mình).",
+    "ウチ/ソト: nói về sếp mình với khách thì bỏ kính ngữ và chức danh, vd 部長の田中は….",
+    "Câu cố định trong email công việc: いつもお世話になっております, ご確認のほどよろしくお願いいたします.",
+    "Báo cáo – liên lạc – bàn bạc (報告・連絡・相談) với cấp trên, đọc thông báo nội bộ.",
+    "Đọc bảng, biểu đồ: so với năm trước (前年比), tăng/giảm, tỷ lệ.",
+    "Từ vựng kinh doanh: 見積もり, 納期, 取引先, 売上, 前年比."
+  ],
+  "vocab": [
+    {
+      "id": "j2-v01",
+      "word": "見積もり",
+      "reading": "みつもり",
+      "meaning": "báo giá, bản dự toán chi phí",
+      "example": {
+        "ja": "{取引先|とりひきさき}に{見積|みつ}もりを{送|おく}りました。",
+        "vi": "Tôi đã gửi báo giá cho đối tác."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "f287eb22a0b4df16543a32b8668f3c9fcd5aa64cc7723b86bc77ce989eca35f4"
+      }
+    },
+    {
+      "id": "j2-v02",
+      "word": "納期",
+      "reading": "のうき",
+      "meaning": "thời hạn giao hàng",
+      "example": {
+        "ja": "この{商品|しょうひん}の{納期|のうき}は{来月末|らいげつまつ}です。",
+        "vi": "Hạn giao sản phẩm này là cuối tháng sau."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "ec98e6dafb77565a78212f882d3717f8712f7a2fc233b4f55946f6f91839a1f0"
+      }
+    },
+    {
+      "id": "j2-v03",
+      "word": "取引先",
+      "reading": "とりひきさき",
+      "meaning": "đối tác, khách hàng có giao dịch",
+      "example": {
+        "ja": "{午後|ごご}２{時|じ}から{取引先|とりひきさき}と{打|う}ち{合|あ}わせがあります。",
+        "vi": "Từ 2 giờ chiều có buổi trao đổi với đối tác."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "6fa70df50f86a36c5ee6fe051b157592bdac5e34d5fe53267cbb379deb87e4c7"
+      }
+    },
+    {
+      "id": "j2-v04",
+      "word": "売上",
+      "reading": "うりあげ",
+      "meaning": "doanh thu",
+      "example": {
+        "ja": "{今月|こんげつ}の{売上|うりあげ}は{目標|もくひょう}を{上回|うわまわ}りました。",
+        "vi": "Doanh thu tháng này đã vượt mục tiêu."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "654b15890bb02fece696d9b931328bb1332ca3bbbf2fcf878ec4faa5982e7aec"
+      }
+    },
+    {
+      "id": "j2-v05",
+      "word": "前年比",
+      "reading": "ぜんねんひ",
+      "meaning": "so với năm trước",
+      "example": {
+        "ja": "{今年|ことし}の{売上|うりあげ}は{前年比|ぜんねんひ}１１０％でした。",
+        "vi": "Doanh thu năm nay bằng 110% so với năm trước."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "28c4d7c5f23e0dee975c59a1b46525936c6e3cb6d1aab9ed5d5892290a61dd24"
+      }
+    },
+    {
+      "id": "j2-v06",
+      "word": "報告",
+      "reading": "ほうこく",
+      "meaning": "báo cáo",
+      "example": {
+        "ja": "{会議|かいぎ}の{結果|けっか}を{部長|ぶちょう}に{報告|ほうこく}します。",
+        "vi": "Tôi báo cáo kết quả cuộc họp cho trưởng phòng."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "40c4a71bfd6ba76b09b6d28a444f3d021937ceda6bd7fd5840a9f96b08788aa5"
+      }
+    },
+    {
+      "id": "j2-v07",
+      "word": "連絡",
+      "reading": "れんらく",
+      "meaning": "liên lạc, thông báo",
+      "example": {
+        "ja": "{予定|よてい}が{変|か}わったら、すぐに{連絡|れんらく}してください。",
+        "vi": "Nếu lịch thay đổi, hãy liên lạc ngay."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "b6f68f02edc5e8534f91ebc1cde8fcad6284d2373097f68853d6680532e10f31"
+      }
+    },
+    {
+      "id": "j2-v08",
+      "word": "相談",
+      "reading": "そうだん",
+      "meaning": "bàn bạc, xin ý kiến",
+      "example": {
+        "ja": "{判断|はんだん}に{迷|まよ}ったら、{上司|じょうし}に{相談|そうだん}しましょう。",
+        "vi": "Khi phân vân không biết quyết định thế nào, hãy hỏi ý kiến cấp trên."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "0d24553345c83c7d89b30d5c0a6be7a26b64fa3a11ea244546877c3af75df0ea"
+      }
+    },
+    {
+      "id": "j2-v09",
+      "word": "議事録",
+      "reading": "ぎじろく",
+      "meaning": "biên bản cuộc họp",
+      "example": {
+        "ja": "{昨日|きのう}の{会議|かいぎ}の{議事録|ぎじろく}を{作成|さくせい}しました。",
+        "vi": "Tôi đã soạn biên bản cuộc họp hôm qua."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "93075b00fcd58b10c35f3f7ade492c2ccb5c6693e5371d3fd3618f15cc9190be"
+      }
+    },
+    {
+      "id": "j2-v10",
+      "word": "資料",
+      "reading": "しりょう",
+      "meaning": "tài liệu",
+      "example": {
+        "ja": "{明日|あした}の{会議|かいぎ}の{資料|しりょう}を{準備|じゅんび}してください。",
+        "vi": "Hãy chuẩn bị tài liệu cho cuộc họp ngày mai."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "9434af85ece39c98c2e5b3a15f610e25241fa4d50f93833d1888c130f6df3832"
+      }
+    },
+    {
+      "id": "j2-v11",
+      "word": "割合",
+      "reading": "わりあい",
+      "meaning": "tỷ lệ, phần trăm",
+      "example": {
+        "ja": "{全体|ぜんたい}の{売上|うりあげ}に{占|し}める{海外|かいがい}の{割合|わりあい}が{増|ふ}えています。",
+        "vi": "Tỷ lệ của nước ngoài trong tổng doanh thu đang tăng."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "822d9ba56eda51d2cd2a66ea3e8cf84e361495e8a99f48be4e12362881e0d799"
+      }
+    },
+    {
+      "id": "j2-v12",
+      "word": "担当者",
+      "reading": "たんとうしゃ",
+      "meaning": "người phụ trách",
+      "example": {
+        "ja": "{担当者|たんとうしゃ}から{折|お}り{返|かえ}しご{連絡|れんらく}いたします。",
+        "vi": "Người phụ trách sẽ liên lạc lại với quý khách."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "3dd7254ea146dcd4acab88f8039a193b201d498dc8d91bd77611aab1c598df23"
+      }
+    },
+    {
+      "id": "j2-v13",
+      "word": "周知",
+      "reading": "しゅうち",
+      "meaning": "thông báo cho mọi người cùng biết",
+      "example": {
+        "ja": "{新|あたら}しいルールを{全社員|ぜんしゃいん}に{周知|しゅうち}します。",
+        "vi": "Thông báo quy định mới cho toàn bộ nhân viên."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "5bf1944cc05e003835e6a7a8b8bd37e058a2b21e223141fdb9b1fea25302f35b"
+      }
+    },
+    {
+      "id": "j2-v14",
+      "word": "お世話になっております",
+      "reading": "おせわになっております",
+      "meaning": "cảm ơn quý vị đã luôn giúp đỡ (câu chào đầu email, điện thoại với khách)",
+      "example": {
+        "ja": "いつもお{世話|せわ}になっております。さくら{商事|しょうじ}の{佐藤|さとう}です。",
+        "vi": "Cảm ơn anh/chị đã luôn giúp đỡ. Tôi là Sato của công ty Sakura."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "accca462d2561d480b81432728154769b431f807ea03779b047016aaf2000939"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "j2-q01",
+      "part": 1,
+      "type": "場面把握",
+      "scene": {
+        "art": "chart-bar",
+        "vi": "Trong phòng họp, một người phụ nữ đứng cạnh màn hình có biểu đồ cột và chỉ tay vào biểu đồ. Bốn người ngồi quanh bàn, nhìn màn hình và ghi chép."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{場面|ばめん}に{合|あ}う{説明|せつめい}はどれですか。"
+        }
+      ],
+      "stem": "{場面|ばめん}に{合|あ}う{説明|せつめい}はどれですか。",
+      "options": [
+        "{女|おんな}の{人|ひと}がグラフを{見|み}せながら{説明|せつめい}しています。",
+        "{女|おんな}の{人|ひと}が{座|すわ}って{資料|しりょう}を{読|よ}んでいます。",
+        "{全員|ぜんいん}が{立|た}ったまま{話|はな}し{合|あ}っています。",
+        "{会議|かいぎ}が{終|お}わって、みんなが{部屋|へや}を{出|で}ていきます。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Người phụ nữ đứng chỉ vào biểu đồ trên màn hình, tức là đang vừa cho xem biểu đồ vừa giải thích.",
+        "options": [
+          "Đúng: グラフを見せながら説明する = vừa cho xem biểu đồ vừa giải thích.",
+          "Sai: người phụ nữ đang đứng, không ngồi đọc tài liệu.",
+          "Sai: bốn người đang ngồi, không phải tất cả đều đứng.",
+          "Sai: cuộc họp đang diễn ra, không ai rời phòng."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "bca115f4b723d3b333aa21b299662e385f3496fcd72eef49ab7c6f6295587f4f"
+      }
+    },
+    {
+      "id": "j2-q02",
+      "part": 1,
+      "type": "発言聴解",
+      "scene": {
+        "art": "phone",
+        "vi": "Bạn là nhân viên công ty さくら商事. Khách của công ty khác gọi điện tìm trưởng phòng Tanaka (sếp của bạn). Trưởng phòng Tanaka đang ra ngoài."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "みどり{物産|ぶっさん}の{木村|きむら}と{申|もう}しますが、{田中|たなか}{部長|ぶちょう}はいらっしゃいますか。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{田中|たなか}{部長|ぶちょう}は{外出中|がいしゅつちゅう}です。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "stem": "{田中|たなか}{部長|ぶちょう}は{外出中|がいしゅつちゅう}です。{何|なん}と{言|い}いますか。",
+      "options": [
+        "{申|もう}し{訳|わけ}ございません。{田中|たなか}{部長|ぶちょう}はただいま{外出|がいしゅつ}していらっしゃいます。",
+        "{申|もう}し{訳|わけ}ございません。{田中|たなか}はただいま{外出|がいしゅつ}しております。",
+        "{申|もう}し{訳|わけ}ございません。{田中|たなか}さんはただいま{外出|がいしゅつ}されています。",
+        "すみません。{田中|たなか}{部長|ぶちょう}は{今|いま}、{出|で}かけてるんですよ。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Nói với người ngoài công ty (ソト) về sếp mình (ウチ): gọi tên không kèm chức danh, không さん, và dùng 謙譲語 ております.",
+        "options": [
+          "Sai: dùng chức danh 部長 và 尊敬語 いらっしゃいます cho sếp mình khi nói với khách.",
+          "Đúng: 田中は + 外出しております là cách nói khiêm nhường đúng với khách.",
+          "Sai: không gọi người công ty mình là さん và không dùng 尊敬語 されています với khách.",
+          "Sai: vẫn gọi 部長, lại dùng thể thân mật (出かけてる), không lịch sự với khách."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "j2-q03",
+      "part": 1,
+      "type": "発言聴解",
+      "scene": {
+        "art": "client-meeting",
+        "vi": "Bạn đang trao đổi với khách hàng tại công ty của khách. Khách hỏi khi nào bạn gửi bản báo giá. Bạn định gửi vào ngày mai."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{見積書|みつもりしょ}は、いつごろいただけますか。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{明日|あした}{見積書|みつもりしょ}を{送|おく}ることを{伝|つた}えます。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "stem": "{明日|あした}{見積書|みつもりしょ}を{送|おく}ることを{伝|つた}えます。{何|なん}と{言|い}いますか。",
+      "options": [
+        "{明日|あした}、{見積書|みつもりしょ}をお{送|おく}りになります。",
+        "{明日|あした}、{見積書|みつもりしょ}を{送|おく}ってくださいます。",
+        "{明日|あした}、{見積書|みつもりしょ}をお{送|おく}りいたします。",
+        "{明日|あした}、{見積書|みつもりしょ}を{送|おく}られます。"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Người gửi là chính mình nên dùng 謙譲語: お＋V(ます bỏ ます)＋いたします → お送りいたします.",
+        "options": [
+          "Sai: お送りになります là 尊敬語, dùng cho hành động của người khác, không dùng cho mình.",
+          "Sai: てくださいます nghĩa là người khác làm cho mình; ở đây chính mình gửi.",
+          "Đúng: お送りいたします là 謙譲語, hạ hành động của mình.",
+          "Sai: 送られます là 尊敬語 (thể bị động dùng làm kính ngữ), không dùng cho mình."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "c296fb66bba024fcb7e279912560bbc2d2e6dd95310884a9a8bf2d78b09f22df"
+      }
+    },
+    {
+      "id": "j2-q04",
+      "part": 1,
+      "type": "総合聴解",
+      "scene": {
+        "art": "boss-talk",
+        "vi": "Trong văn phòng, nữ trưởng ban (課長) nói chuyện với nhân viên nam tên Sato về buổi họp với đối tác."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{佐藤|さとう}さん、{来週|らいしゅう}の{取引先|とりひきさき}との{打|う}ち{合|あ}わせなんだけど、{先方|せんぽう}の{都合|つごう}で{水曜日|すいようび}から{木曜日|もくようび}に{変|か}わったの。"
+        },
+        {
+          "speaker": "男",
+          "text": "わかりました。{会議室|かいぎしつ}の{予約|よやく}も{変更|へんこう}しておきましょうか。"
+        },
+        {
+          "speaker": "女",
+          "text": "それは{私|わたし}がもうやっておいたから{大丈夫|だいじょうぶ}。それより、{資料|しりょう}の{数字|すうじ}を{最新|さいしん}のものに{直|なお}してくれる？{先週|せんしゅう}の{売上|うりあげ}がまだ{入|はい}っていないから。"
+        },
+        {
+          "speaker": "男",
+          "text": "はい、すぐやります。{直|なお}したら、{課長|かちょう}に{確認|かくにん}していただいてもいいですか。"
+        },
+        {
+          "speaker": "女",
+          "text": "ええ。{私|わたし}が{確認|かくにん}したあとで、{先方|せんぽう}に{送|おく}ってね。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+      "options": [
+        "{会議室|かいぎしつ}の{予約|よやく}を{変更|へんこう}します。",
+        "{資料|しりょう}の{数字|すうじ}を{直|なお}します。",
+        "{資料|しりょう}を{先方|せんぽう}に{送|おく}ります。",
+        "{先方|せんぽう}に{日程|にってい}の{変更|へんこう}を{連絡|れんらく}します。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Trưởng ban nhờ sửa số liệu trong tài liệu cho mới nhất; anh Sato nói sẽ làm ngay. Việc gửi cho đối tác là sau khi trưởng ban kiểm tra.",
+        "options": [
+          "Sai: trưởng ban đã tự đổi lịch phòng họp rồi (私がもうやっておいた).",
+          "Đúng: việc đầu tiên là sửa số liệu (数字を直す).",
+          "Sai: chỉ gửi cho đối tác sau khi trưởng ban kiểm tra xong.",
+          "Sai: chính đối tác đổi lịch (先方の都合), không cần báo cho họ."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "ee5934592fa231a127a4808412c68198d6dd4db4d78287e021555879a82abc4a"
+      }
+    },
+    {
+      "id": "j2-q05",
+      "part": 2,
+      "type": "状況把握",
+      "scene": {
+        "art": "boss-talk",
+        "vi": "Trong văn phòng, một nhân viên nam đến bàn của cấp trên và nói chuyện với vẻ băn khoăn."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{課長|かちょう}、{今|いま}よろしいでしょうか。{山田|やまだ}{電機|でんき}さんから、{部品|ぶひん}の{納期|のうき}を{一週間|いっしゅうかん}{早|はや}められないかと{言|い}われまして。{工場|こうじょう}に{確認|かくにん}したところ、{三日|みっか}なら{早|はや}められるそうなんですが、どのようにお{返事|へんじ}すればよろしいでしょうか。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は{何|なに}をしていますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}は{何|なに}をしていますか。",
+      "options": [
+        "{上司|じょうし}に{納期|のうき}のことを{相談|そうだん}しています。",
+        "{取引先|とりひきさき}に{納期|のうき}の{遅|おく}れを{謝|あやま}っています。",
+        "{工場|こうじょう}に{部品|ぶひん}を{注文|ちゅうもん}しています。",
+        "{上司|じょうし}に{会議|かいぎ}の{結果|けっか}を{報告|ほうこく}しています。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Anh ấy nói với trưởng ban về yêu cầu giao hàng sớm của khách và hỏi nên trả lời thế nào → đang xin ý kiến (相談).",
+        "options": [
+          "Đúng: hỏi cấp trên どのようにお返事すれば… là bàn bạc, xin ý kiến về hạn giao hàng.",
+          "Sai: người nghe là cấp trên (課長), không phải đối tác; và không có chuyện giao trễ.",
+          "Sai: anh ấy đã hỏi nhà máy trước đó, bây giờ không đặt hàng.",
+          "Sai: không nói gì về kết quả cuộc họp."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "3d9458f6fe92dbbb5bb72ba99be705c31707219dbddbff8ce3fa1285da17d861"
+      }
+    },
+    {
+      "id": "j2-q06",
+      "part": 2,
+      "type": "資料聴読解",
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{今年度|こんねんど}の{地域別|ちいきべつ}の{売上|うりあげ}についてご{報告|ほうこく}します。{前年|ぜんねん}を{下回|したまわ}った{地域|ちいき}が{二|ふた}つありますが、そのうち{売上|うりあげ}の{金額|きんがく}が{大|おお}きいほうについて、{来月|らいげつ}の{会議|かいぎ}で{対策|たいさく}を{話|はな}し{合|あ}いたいと{思|おも}います。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{来月|らいげつ}の{会議|かいぎ}で{話|はな}し{合|あ}うのは、どの{地域|ちいき}ですか。"
+        }
+      ],
+      "document": {
+        "kind": "table",
+        "title": "地域別売上（今年度）",
+        "headers": [
+          "地域",
+          "売上（百万円）",
+          "前年比"
+        ],
+        "rows": [
+          [
+            "東京",
+            "300",
+            "105%"
+          ],
+          [
+            "大阪",
+            "200",
+            "92%"
+          ],
+          [
+            "名古屋",
+            "150",
+            "120%"
+          ],
+          [
+            "福岡",
+            "100",
+            "98%"
+          ]
+        ]
+      },
+      "stem": "{来月|らいげつ}の{会議|かいぎ}で{話|はな}し{合|あ}うのは、どの{地域|ちいき}ですか。",
+      "options": [
+        "{東京|とうきょう}",
+        "{大阪|おおさか}",
+        "{名古屋|なごや}",
+        "{福岡|ふくおか}"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "下回る = thấp hơn. Hai vùng có 前年比 dưới 100% là Osaka (92%) và Fukuoka (98%); doanh thu Osaka (200) lớn hơn Fukuoka (100).",
+        "options": [
+          "Sai: Tokyo 105%, cao hơn năm trước.",
+          "Đúng: Osaka 92% (giảm) và doanh thu 200, lớn hơn Fukuoka.",
+          "Sai: Nagoya 120%, tăng mạnh nhất chứ không giảm.",
+          "Sai: Fukuoka cũng giảm (98%) nhưng doanh thu 100, nhỏ hơn Osaka."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "1bb7d7451db7c147ddfc05577004929381d5199670b96c98a7096917a561ded5"
+      }
+    },
+    {
+      "id": "j2-q07",
+      "part": 2,
+      "type": "総合聴読解",
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{明日|あした}の{午後|ごご}、{取引先|とりひきさき}の{方|かた}も{入|い}れて８{人|にん}で{打|う}ち{合|あ}わせをするから、{会議室|かいぎしつ}を{予約|よやく}しておいてもらえる？{時間|じかん}は１{時|じ}から３{時|じ}まで。"
+        },
+        {
+          "speaker": "女",
+          "text": "はい、{承知|しょうち}しました。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}は、どの{会議室|かいぎしつ}を{予約|よやく}しますか。"
+        }
+      ],
+      "document": {
+        "kind": "table",
+        "title": "会議室の予約状況（明日）",
+        "headers": [
+          "会議室",
+          "定員",
+          "10:00〜12:00",
+          "13:00〜15:00",
+          "15:00〜17:00"
+        ],
+        "rows": [
+          [
+            "A",
+            "6名",
+            "予約済み",
+            "空き",
+            "空き"
+          ],
+          [
+            "B",
+            "10名",
+            "空き",
+            "空き",
+            "予約済み"
+          ],
+          [
+            "C",
+            "10名",
+            "空き",
+            "予約済み",
+            "空き"
+          ],
+          [
+            "D",
+            "20名",
+            "予約済み",
+            "予約済み",
+            "空き"
+          ]
+        ]
+      },
+      "stem": "{女|おんな}の{人|ひと}は、どの{会議室|かいぎしつ}を{予約|よやく}しますか。",
+      "options": [
+        "{会議室|かいぎしつ}A",
+        "{会議室|かいぎしつ}B",
+        "{会議室|かいぎしつ}C",
+        "{会議室|かいぎしつ}D"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Cần phòng cho 8 người, từ 13:00 đến 15:00. Chỉ phòng B vừa đủ chỗ (10 người) vừa còn trống (空き) giờ đó.",
+        "options": [
+          "Sai: phòng A trống lúc 13:00 nhưng chỉ chứa 6 người.",
+          "Đúng: phòng B chứa 10 người và trống 13:00〜15:00.",
+          "Sai: phòng C đã có người đặt (予約済み) lúc 13:00〜15:00.",
+          "Sai: phòng D đã có người đặt lúc 13:00〜15:00."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "4a0ea45fab7107b704786a5a8d2de3a66cd6ca69a7ec6aa14942c47d288c7552"
+      }
+    },
+    {
+      "id": "j2-q08",
+      "part": 3,
+      "type": "語彙・文法",
+      "stem": "（{取引先|とりひきさき}への{電話|でんわ}で）{田中|たなか}が{戻|もど}り（　　）、こちらからお{電話|でんわ}いたします。",
+      "options": [
+        "ながら",
+        "{次第|しだい}",
+        "たびに",
+        "{以来|いらい}"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "V(ます bỏ ます)＋次第 = ngay sau khi… Câu nghĩa: Ngay khi Tanaka về, chúng tôi sẽ gọi lại cho anh/chị.",
+        "options": [
+          "Sai: ながら = vừa… vừa…, không hợp nghĩa \"ngay sau khi về\".",
+          "Đúng: 戻り次第 = ngay khi quay về.",
+          "Sai: たびに đi với thể từ điển (戻るたびに) và nghĩa là \"mỗi lần\".",
+          "Sai: 以来 đi với thể て (戻って以来) và nghĩa là \"kể từ khi\"."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "db4fa38d3ffce24b249ef84707bcc0b9f473351fcc4497faacbab7753eca2cd2"
+      }
+    },
+    {
+      "id": "j2-q09",
+      "part": 3,
+      "type": "表現読解",
+      "stem": "（メール）{山田|やまだ}{様|さま}　いつもお{世話|せわ}になっております。さくら{商事|しょうじ}の{佐藤|さとう}です。{先日|せんじつ}ご{依頼|いらい}いただいた{見積書|みつもりしょ}を{添付|てんぷ}いたしましたので、ご{確認|かくにん}の（　　）よろしくお{願|ねが}いいたします。",
+      "options": [
+        "ため",
+        "ばかり",
+        "ほど",
+        "ほか"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "ご確認のほどよろしくお願いいたします là câu cố định trong email: Mong anh/chị kiểm tra giúp. ほど làm lời nhờ mềm hơn.",
+        "options": [
+          "Sai: ご確認のため = để kiểm tra, không nối được với よろしくお願いいたします.",
+          "Sai: ばかり = chỉ toàn, không dùng trong câu nhờ này.",
+          "Đúng: ご確認のほど là cách nói lịch sự cố định.",
+          "Sai: ほか = ngoài ra, không hợp nghĩa."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "78f2f86aa182c767d5bfdc370db196e02041b315f5b7dc89c8123421185cf97a"
+      }
+    },
+    {
+      "id": "j2-q10",
+      "part": 3,
+      "type": "表現読解",
+      "stem": "（{取引先|とりひきさき}へのメール）{来週|らいしゅう}の{説明会|せつめいかい}には、{弊社|へいしゃ}{社長|しゃちょう}の{鈴木|すずき}も（　　）。",
+      "options": [
+        "いらっしゃいます",
+        "お{越|こ}しになります",
+        "{参|まい}ります",
+        "{参|まい}られます"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Giám đốc Suzuki là người công ty mình (ウチ), nói với đối tác (ソト) nên dùng 謙譲語 参ります.",
+        "options": [
+          "Sai: いらっしゃいます là 尊敬語, không dùng cho người công ty mình khi nói với khách.",
+          "Sai: お越しになります là 尊敬語, chỉ dùng cho khách đến.",
+          "Đúng: 参ります là 謙譲語 của 行く/来る.",
+          "Sai: 参られます ghép 謙譲語 với đuôi tôn kính, là kính ngữ sai."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "24de5256676bde489032848d182f5a15de9ccdfc38639953c99dd993cb915203"
+      }
+    },
+    {
+      "id": "j2-q11",
+      "part": 3,
+      "type": "総合読解",
+      "passage": {
+        "title": "【{社内|しゃない}のお{知|し}らせ】{経費|けいひ}{精算|せいさん}の{方法|ほうほう}の{変更|へんこう}について",
+        "lines": [
+          "{社員|しゃいん}の{皆|みな}さん",
+          "お{疲|つか}れ{様|さま}です。{総務部|そうむぶ}の{中村|なかむら}です。",
+          "１１{月|がつ}１{日|ついたち}から、{経費|けいひ}{精算|せいさん}は{紙|かみ}の{申請書|しんせいしょ}ではなく、{社内|しゃない}システムで{行|おこな}うことになりました。",
+          "レシートは、スマートフォンなどで{撮影|さつえい}して、システムに{登録|とうろく}してください。",
+          "なお、１０{月|がつ}{分|ぶん}の{経費|けいひ}は、これまでどおり{紙|かみ}の{申請書|しんせいしょ}で、１０{月|がつ}３１{日|にち}までに{提出|ていしゅつ}してください。",
+          "ご{不明|ふめい}な{点|てん}は、{総務部|そうむぶ}{中村|なかむら}（{内線|ないせん}２１５）までお{問|と}い{合|あ}わせください。"
+        ]
+      },
+      "stem": "このお{知|し}らせの{内容|ないよう}と{合|あ}っているものはどれですか。",
+      "options": [
+        "１０{月|がつ}{分|ぶん}の{経費|けいひ}は、{社内|しゃない}システムで{申請|しんせい}する。",
+        "１１{月|がつ}１{日|ついたち}からは、{紙|かみ}の{申請書|しんせいしょ}は{使|つか}わない。",
+        "レシートは、{総務部|そうむぶ}に{直接|ちょくせつ}{持|も}っていく。",
+        "わからないことは、{各部署|かくぶしょ}の{上司|じょうし}に{聞|き}く。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Từ ngày 1/11, thanh toán chi phí làm trên hệ thống nội bộ, không dùng đơn giấy nữa. Đơn giấy chỉ dùng cho chi phí tháng 10, nộp trước 31/10.",
+        "options": [
+          "Sai: chi phí tháng 10 vẫn nộp bằng đơn giấy như trước.",
+          "Đúng: 紙の申請書ではなく、社内システムで行う.",
+          "Sai: hoá đơn thì chụp ảnh rồi đăng lên hệ thống.",
+          "Sai: thắc mắc thì hỏi anh Nakamura ở phòng Tổng vụ (総務部)."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "4e672b256d26c8183c32b720b2527b47b2ca8d0687bc2d61cec76d751c36b4c5"
+      }
+    }
+  ]
+}

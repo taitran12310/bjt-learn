@@ -1,0 +1,338 @@
+{
+  "hero-home": {
+    "file": "src/assets/img/hero/home.jpg",
+    "sha256": "cf1a7b0d89de24c3d615d037b84e21bc6e05364430b081488817dad4cd9e5672",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Wide landscape banner illustration, original design, flat vector style with smooth gradients, purple and violet monochrome palette with soft pink highlights. Japanese scenery at dusk: a large pale glowing moon behind a softly drawn Mount Fuji, layered misty mountain ridges fading into the distance, a tall five-storey pagoda on the RIGHT third of the image framed by dark pine and cherry tree silhouettes, a few small birds flying, soft clouds. The LEFT half is calm open sky and gentle hills with plenty of empty space for a headline. Dark violet foreground at the bottom. No text, no letters, no logo, no watermark, no people, no user interface.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-arrowLeft": {
+    "file": "src/assets/img/icon/arrowLeft.png",
+    "sha256": "6143f0a2874fcaad59bf46029ad7d4a6a67035db1aeefa8ed6438e3fd7f8dbe5",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a bold arrow pointing left.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-arrowRight": {
+    "file": "src/assets/img/icon/arrowRight.png",
+    "sha256": "4aa24c955d312da712328d20c22e4cfdb8c3b3a0774aaf2a908e37b7128f4748",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a bold arrow pointing right.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-bug": {
+    "file": "src/assets/img/icon/bug.png",
+    "sha256": "134b8543b760772cd2d233af50f8439487b09a7981d9e7b80dd121ff3e561264",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a small friendly ladybug.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-check": {
+    "file": "src/assets/img/icon/check.png",
+    "sha256": "93bc5e4b3e428f4d158f5f841a0be981a3a585cb6fd68dc0b5083d73c5c1c7d1",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a bold green check mark.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-clock": {
+    "file": "src/assets/img/icon/clock.png",
+    "sha256": "ef6ee1fe4c1d3be4ec02c9c4a85975c39729a0b9c06af2d227323806486f06af",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a round alarm clock.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-cross": {
+    "file": "src/assets/img/icon/cross.png",
+    "sha256": "1ebb1ab81938eb1a0920a1839dd535c7149e49c5fa8e5949526def48ae4a5b13",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a bold red X mark.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-doc": {
+    "file": "src/assets/img/icon/doc.png",
+    "sha256": "55a2e2090c3e0e7cce0dcac4951334009b7ec211712789c997359f7d7e4afa12",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a sheet of paper document with a folded corner and lines.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-flame": {
+    "file": "src/assets/img/icon/flame.png",
+    "sha256": "42be0a5424e8455807feae9865cd891b2b213f02233552214777d2933f0b579a",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a small warm orange flame.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-history": {
+    "file": "src/assets/img/icon/history.png",
+    "sha256": "c2c90f958df9f9026ecfe813cf10b61af67b0c9c9ae00145e62076481f953149",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a clock face with a circular counter-clockwise arrow around it.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-listen": {
+    "file": "src/assets/img/icon/listen.png",
+    "sha256": "fb30ad0aaf9d4cde1b8a9ef66b32b3eaf14a403f3d484c2449a8725d1d8e4a47",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a speaker with sound waves.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-lock": {
+    "file": "src/assets/img/icon/lock.png",
+    "sha256": "62d21eccab3bde362e4d584a09f8fac0e313fae2848ad6a4e94f71c5c07f4b22",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a closed padlock.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-play": {
+    "file": "src/assets/img/icon/play.png",
+    "sha256": "0d9a4be6652575faa33fcdcb746add7480908c2789d27ad620adb26a8ac7a986",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a round play button with a triangle.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-send": {
+    "file": "src/assets/img/icon/send.png",
+    "sha256": "c29c0222f9e52b5cdd3500075f511c4367fd35cb16fa4954b03900ba9c8b2309",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a paper plane.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-skip": {
+    "file": "src/assets/img/icon/skip.png",
+    "sha256": "113822c64e48e73b4797dbe1b3acbfef972ba98cf2a7021f8a7cfe6f6fd8700c",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a fast-forward double triangle symbol.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-sparkle": {
+    "file": "src/assets/img/icon/sparkle.png",
+    "sha256": "84a39789fb2fb0d273292098ab6dcd10af407138000f940c54372844eac0f267",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a four-pointed sparkle twinkle.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-star": {
+    "file": "src/assets/img/icon/star.png",
+    "sha256": "c46dde83daef65081403c5910c5e8be6f286f06aac1817e85a525452954b4d31",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a shiny golden star.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-starEmpty": {
+    "file": "src/assets/img/icon/starEmpty.png",
+    "sha256": "fd2db3f172af3c399ef89a31fe706847de2d36c61e8a8d45bd78a5c60a3bd326",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a pale grey star outline, empty, unfilled.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-trash": {
+    "file": "src/assets/img/icon/trash.png",
+    "sha256": "07083d8dd8504661c35a27eeb708c079207383003a0a765a05155cc1ec775e9c",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a trash bin with a lid.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-trophy": {
+    "file": "src/assets/img/icon/trophy.png",
+    "sha256": "f1abd595d5f01ec47c90514c6e8b8fb24a07f08966f76d000d35ddb25951171c",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a golden trophy cup.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "icon-warning": {
+    "file": "src/assets/img/icon/warning.png",
+    "sha256": "751470fa424d521600d382c43207c9b243439d97f22aa33c10ffc9890cea971e",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Single cute icon for a friendly language-learning website for children and adults. Original design. Soft rounded shapes, flat vector illustration with gentle gradient shading, thick clean outline, cheerful saturated colors, centered with generous padding, isolated on a plain pure white background, no shadow on the background, no text, no letters, no numbers, no frame. Subject: a yellow warning triangle with an exclamation mark shape.",
+    "reference": [],
+    "date": "2026-12-13"
+  },
+  "scene-apology": {
+    "file": "src/assets/img/scene/apology.jpg",
+    "sha256": "85fc5f87f488123a390706fa7d8040be6ba9ed7afe92dbefc6fdfef0d626dcee",
+    "model": "@cf/black-forest-labs/flux-2-dev",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, red tie, short red half-cape; keep the same face, hair and outfit. Image 2 is the character design of Ouka: young woman, very long white hair, two small golden horns, bronze-brown formal suit with gold trim; keep the same face, hair and outfit. Scene: Small client meeting room with exactly THREE people and nobody else (the room is otherwise empty, no people standing in the background). Behind the table, exactly two clients sit side by side: Ouka on the left and one ordinary client on the right. In front of the table, Kaito STANDS alone, bowing deeply from the waist about 45 degrees, head lowered, arms straight down at his sides: a formal Japanese apology bow, seen from the side. A broken product (cracked device) lies on the table. Other people are generic Japanese office workers in plain dark suits, drawn simply, clearly not the main characters.",
+    "reference": [
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/ouka.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-boss-talk": {
+    "file": "src/assets/img/scene/boss-talk.jpg",
+    "sha256": "7a8b3ddc1eb4d8c901701d1f108224ce4ee1750bca0c75c662912a1d724db614",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Ouka: young woman, very long white hair, two small golden horns, bronze-brown formal suit with gold trim; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, red tie, short red half-cape; keep the same face, hair and outfit. Scene: Office: Ouka (female section chief, the boss) sits at her desk; Kaito (male employee) stands in front of the desk talking to her with a slightly troubled, unsure expression.",
+    "reference": [
+      "tools/art/ref/ouka.png",
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-chart-line": {
+    "file": "src/assets/img/scene/chart-line.jpg",
+    "sha256": "fa8ecbce6ecb0fdd298d34db69c9dce77869f10be1ac77a8ef1bea64638878bc",
+    "model": "@cf/black-forest-labs/flux-2-dev",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Scene: Meeting room with exactly FOUR people. Rin STANDS beside a projector screen showing a line chart and points at it. Around the table sit exactly THREE listeners, all three clearly visible and countable: a woman, a man, and another man; the man in the middle is writing notes. No other people. Other people are generic Japanese office workers in plain dark suits, drawn simply, clearly not the main characters.",
+    "reference": [
+      "tools/art/ref/rin.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-chart-bar": {
+    "file": "src/assets/img/scene/chart-bar.jpg",
+    "sha256": "89cfc8cd4c9e2946d674799f7ac94e0e44eb922126d1b2b2ec4157a96d8c2a13",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Scene: Meeting room. Exactly FIVE people in total. Rin is STANDING beside a screen showing a bar chart and points at it. Exactly four people SIT around the table taking notes. Nobody else stands; no people in the background. Other people are generic Japanese office workers in plain dark suits, drawn simply, clearly not the main characters.",
+    "reference": [
+      "tools/art/ref/rin.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-client-meeting": {
+    "file": "src/assets/img/scene/client-meeting.jpg",
+    "sha256": "79eb348eeb7ac286f765956395b84ebff76b9dd7f3636a22440c50a162491174",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, red tie, short red half-cape; keep the same face, hair and outfit. Image 2 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Scene: Meeting room at a client company: Kaito (salesperson) and Rin (the client's person in charge) sit at the same meeting table discussing, documents on the table.",
+    "reference": [
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/rin.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-desk-pen": {
+    "file": "src/assets/img/scene/desk-pen.jpg",
+    "sha256": "2025b95f34754adedf229910b582bfec3ca33b385c25b283b9325d2d53cc4d88",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of Sora: young woman, long dark-navy twin tails, blue blazer, yellow tie, dark skirt; keep the same face, hair and outfit. Scene: Two neighbouring office desks side by side. Hina sits at the left desk, which has only papers and NO pen; she looks over at the next desk. Sora sits at the right desk; on Sora's desk lies ONE large, clearly visible yellow pen, drawn big and easy to see. Sora is not wearing a headset.",
+    "reference": [
+      "tools/art/ref/hina.png",
+      "tools/art/ref/sora.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-leaving": {
+    "file": "src/assets/img/scene/leaving.jpg",
+    "sha256": "e11ca2557a0760eddd2f86c1cc62837267ddee1983570c195f8877426ca676a8",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Scene: Office in the evening, orange sunset through the window. ONLY THREE PEOPLE in the whole picture, nobody else: Hina stands on the left holding her bag, about to go home; exactly two colleagues sit at their desks on the right still working on laptops. No other people, no one standing in the background. Other people are generic Japanese office workers in plain dark suits, drawn simply, clearly not the main characters.",
+    "reference": [
+      "tools/art/ref/hina.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-meishi": {
+    "file": "src/assets/img/scene/meishi.jpg",
+    "sha256": "6a8e00429e1ee1fb56c1209dcab1f63e8ab06f21f0b9deee4903fbc570979502",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, red tie, short red half-cape; keep the same face, hair and outfit. Image 2 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Scene: Business card exchange: Kaito holds out a business card with both hands toward Hina; Hina reaches out with both hands to receive it, slight polite bow. Standing, facing each other, side view.",
+    "reference": [
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/hina.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-mentor-talk": {
+    "file": "src/assets/img/scene/mentor-talk.jpg",
+    "sha256": "5a2a35e5fbc454bed3af13efb74847ce739a393b73a7700226223e14f7a399ed",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, red tie, short red half-cape; keep the same face, hair and outfit. Image 2 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Scene: Office: Kaito (the boss) stands talking kindly to Hina (a new employee) who hugs a small notebook and listens.",
+    "reference": [
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/hina.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-phone": {
+    "file": "src/assets/img/scene/phone.jpg",
+    "sha256": "48738ab45ac3d22cee9895f016ad3b38d8bdd8dde697c503782e52b467953505",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Sora: young woman, long dark-navy twin tails, blue blazer, yellow tie, dark skirt; keep the same face, hair and outfit. Scene: Sora sits at her office desk holding a desk telephone handset to her ear, talking politely. No headset.",
+    "reference": [
+      "tools/art/ref/sora.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-phone-calendar": {
+    "file": "src/assets/img/scene/phone-calendar.jpg",
+    "sha256": "a914a0b8f7a688076f5049949c7fbe1e657babd1a2c60c62b7404e0ecf365aaa",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Sora: young woman, long dark-navy twin tails, blue blazer, yellow tie, dark skirt; keep the same face, hair and outfit. Scene: Sora sits at her desk talking on a desk telephone handset; a desk calendar stands on the desk right in front of her. No headset.",
+    "reference": [
+      "tools/art/ref/sora.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-phone-man": {
+    "file": "src/assets/img/scene/phone-man.jpg",
+    "sha256": "5bcd6ea8c706403237576721fd2f5bee0fc0c1e51fbcc1c0873faeab1b55aaf8",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, red tie, short red half-cape; keep the same face, hair and outfit. Scene: Kaito sits at his desk making a phone call with a desk telephone handset; a thick proposal document folder lies open on the desk in front of him.",
+    "reference": [
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-phone-memo": {
+    "file": "src/assets/img/scene/phone-memo.jpg",
+    "sha256": "4f4ee40db0ab9c3644ae66ff2798a27de6e0ba8e3984bb2a3b4798627e243e51",
+    "model": "@cf/black-forest-labs/flux-2-dev",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Sora: young woman, long dark-navy twin tails, blue blazer, yellow tie, dark skirt, NO headset; keep the same face, hair and outfit. Scene: Sora sits at her desk. She wears NO headset and NO headphones. Her LEFT hand holds a corded desk telephone handset to her ear; her RIGHT hand holds a pen and writes on a small memo paper on the desk. The desk has exactly ONE laptop computer and it is CLOSED (lid shut, lying flat). There is no other computer, no monitor and no open laptop anywhere.",
+    "reference": [
+      "tools/art/ref/sora-plain.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-presentation-man": {
+    "file": "src/assets/img/scene/presentation-man.jpg",
+    "sha256": "e15a33f40d8a9341abc118262b59ccc0f9f8a1fbbb5e4b7daa0222119c5fd9ff",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, red tie, short red half-cape; keep the same face, hair and outfit. Scene: Meeting room: Kaito stands in front of a projector screen giving a presentation; several colleagues sit at a table listening, seen from behind. Other people are generic Japanese office workers in plain dark suits, drawn simply, clearly not the main characters.",
+    "reference": [
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-reception": {
+    "file": "src/assets/img/scene/reception.jpg",
+    "sha256": "9762036fb51b6e9863396efd1ae1e3285941f89980a69c8bbdb029f12b426b00",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, red tie, short red half-cape; keep the same face, hair and outfit. Image 2 is the character design of Sora: young woman, long dark-navy twin tails, blue blazer, yellow tie, dark skirt; keep the same face, hair and outfit. Scene: Ground-floor reception desk of a company: Kaito in a suit stands in front of the counter talking; Sora is the receptionist standing behind the counter.",
+    "reference": [
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/sora.png"
+    ],
+    "date": "2026-12-13"
+  },
+  "scene-whiteboard-talk": {
+    "file": "src/assets/img/scene/whiteboard-talk.jpg",
+    "sha256": "09f57d46a6a53e538e34622dab98452dedd1a753d77efd08f6a56567a7aa3ace",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, red tie, short red half-cape; keep the same face, hair and outfit. Image 2 is the character design of Sora: young woman, long dark-navy twin tails, blue blazer, yellow tie, dark skirt, NO headset; keep the same face, hair and outfit. Scene: Kaito and Sora stand talking next to a whiteboard. The whiteboard shows only an empty calendar grid of plain boxes with absolutely no writing anywhere: no title, no characters, no numbers. Only Kaito wears a red cape; Sora wears NO cape and NO headset, just her blue blazer and dark skirt.",
+    "reference": [
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/sora-plain.png"
+    ],
+    "date": "2026-12-13"
+  }
+}

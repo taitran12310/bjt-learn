@@ -1,0 +1,137 @@
+// Danh mục hình của BJT-Learn (AC-1-24, AC-1-25). Thuần, không I/O.
+// Ảnh thật do AI tạo (scripts/gen-art.mjs) nằm ở src/assets/img/; file này chỉ mô tả: nhân vật, cảnh, đường dẫn.
+// 5 nhân vật là thiết kế GỐC của BJT-Learn và CHỈ xuất hiện trong hình cảnh hội thoại của câu hỏi.
+
+/** Thiết kế 5 nhân vật (nguồn cho prompt tạo ảnh và mô tả alt); outfit = màu chủ đạo của trang phục. */
+export const CHARACTERS = Object.freeze({
+  hina: { name: 'Hina', gender: 'nữ', role: 'thực tập sinh mới', look: 'tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá', outfit: '#2e7d32' },
+  sora: { name: 'Sora', gender: 'nữ', role: 'lễ tân', look: 'tóc xanh đậm buộc hai bên, băng đô xanh nhạt, áo xanh dương', outfit: '#1565c0' },
+  rin: { name: 'Rin', gender: 'nữ', role: 'thư ký pháp sư', look: 'tóc tím dài, kính tròn, áo tím', outfit: '#6a1b9a' },
+  kaito: { name: 'Kaito', gender: 'nam', role: 'trưởng nhóm kiểu hiệp sĩ', look: 'tóc đen dựng, vest xám than, cà vạt đỏ', outfit: '#37323a' },
+  ouka: { name: 'Ouka', gender: 'nữ', role: 'nữ hiền giả cố vấn', look: 'tóc trắng dài, hai sừng vàng nhỏ, áo nâu đồng viền vàng', outfit: '#8d5300' },
+});
+export const CHARACTER_IDS = Object.freeze(Object.keys(CHARACTERS));
+
+/**
+ * Người phụ không tên (SPEC-6): vẽ cùng phong cách nhân vật chính, có ảnh mẫu tools/art/ref/<id>.png để giữ cùng mặt giữa các hình.
+ * Không phải nhân vật chủ đạo (AC-1-25 vẫn là 5 người); cảnh đông người vẽ thêm người cùng phong cách không có ảnh mẫu.
+ */
+export const EXTRAS = Object.freeze({
+  'extra-man': { gender: 'nam', role: 'nhân viên văn phòng trẻ', look: 'tóc nâu ngắn gọn, vest xanh navy, cà vạt xám' },
+  'extra-senior': { gender: 'nam', role: 'nhân viên/khách trung niên', look: 'tóc muối tiêu, kính chữ nhật, vest xám' },
+  'extra-woman': { gender: 'nữ', role: 'nhân viên văn phòng', look: 'tóc đen buộc đuôi ngựa thấp, vest màu be' },
+});
+
+/**
+ * Hình cảnh câu hỏi: nhân vật có trong cảnh (cast) và mô tả alt tả đúng ảnh thật (ai, làm gì, số người).
+ * Đổi ảnh thì phải xem lại alt và scene.vi của mọi câu dùng cảnh đó.
+ */
+export const SCENES = Object.freeze({
+  meishi: {
+    cast: ['kaito', 'hina'],
+    alt: 'Văn phòng: Kaito (nam) cầm danh thiếp bằng hai tay trao cho Hina (nữ), Hina đưa hai tay ra nhận.',
+  },
+  reception: {
+    cast: ['kaito', 'sora'],
+    alt: 'Quầy lễ tân: Kaito (nam, mặc vest) đứng trước quầy nói chuyện với Sora (nữ, lễ tân) ở sau quầy.',
+  },
+  leaving: {
+    cast: ['hina'],
+    alt: 'Văn phòng lúc hoàng hôn: Hina cầm cặp đứng chuẩn bị về; ba đồng nghiệp nam vẫn ngồi làm việc ở máy tính.',
+  },
+  'desk-pen': {
+    cast: ['hina', 'sora'],
+    alt: 'Hai bàn làm việc cạnh nhau: Hina ngồi bàn bên trái không có bút; trên bàn của Sora bên cạnh có một cây bút vàng.',
+  },
+  'mentor-talk': {
+    cast: ['kaito', 'hina'],
+    alt: 'Văn phòng: Kaito (cấp trên) và Hina (nhân viên mới, ôm sổ tay) đứng nói chuyện.',
+  },
+  'whiteboard-talk': {
+    cast: ['kaito', 'sora'],
+    alt: 'Kaito (nam) và Sora (nữ) đứng nói chuyện cạnh bảng trắng có dán tờ lịch.',
+  },
+  phone: {
+    cast: ['sora'],
+    alt: 'Sora ngồi ở bàn làm việc có máy tính, cầm ống nghe nói chuyện điện thoại.',
+  },
+  'phone-memo': {
+    cast: ['sora'],
+    alt: 'Sora ngồi ở bàn: tay phải cầm ống nghe áp vào tai, tay trái viết lên tờ giấy ghi lời nhắn; máy tính xách tay mở nhưng màn hình tối.',
+  },
+  'phone-calendar': {
+    cast: ['sora'],
+    alt: 'Sora ngồi ở bàn nghe điện thoại, trước mặt trên bàn là cuốn lịch để bàn.',
+  },
+  'phone-man': {
+    cast: ['kaito'],
+    alt: 'Kaito ngồi ở bàn làm việc gọi điện thoại, trước mặt là tập tài liệu đề xuất mở sẵn.',
+  },
+  'presentation-man': {
+    cast: ['kaito'],
+    alt: 'Phòng họp: Kaito đứng trước màn chiếu trình bày; các đồng nghiệp ngồi quanh bàn, vài người đứng nghe ở hai bên.',
+  },
+  'chart-line': {
+    cast: ['rin'],
+    alt: 'Phòng họp: Rin (nữ) đứng cạnh màn chiếu, chỉ tay vào biểu đồ đường; bốn người đàn ông ngồi quanh bàn, có người đang ghi chép.',
+  },
+  'chart-bar': {
+    cast: ['rin'],
+    alt: 'Phòng họp: Rin (nữ) đứng cạnh màn hình biểu đồ cột, cầm que chỉ; bốn người đàn ông ngồi quanh bàn ghi chép.',
+  },
+  'client-meeting': {
+    cast: ['kaito', 'rin'],
+    alt: 'Phòng họp công ty khách: Kaito (nhân viên bán hàng) và Rin (người phụ trách bên khách) ngồi cùng bàn, trước mặt mỗi người có tài liệu.',
+  },
+  apology: {
+    cast: ['kaito', 'ouka'],
+    alt: 'Phòng họp của khách: hai khách (Ouka và một người đàn ông) ngồi ở bàn; Kaito đứng hai tay để thẳng, cúi đầu xin lỗi; trên bàn có một sản phẩm bị vỡ.',
+  },
+  'boss-talk': {
+    cast: ['ouka', 'kaito'],
+    alt: 'Văn phòng: Ouka (nữ, cấp trên) ngồi ở bàn làm việc; Kaito (nam, nhân viên) đứng trước bàn trao đổi với vẻ băn khoăn.',
+  },
+});
+export const SCENE_KEYS = Object.freeze(Object.keys(SCENES));
+export const sceneAlt = (key) => SCENES[key].alt;
+
+/** Đường dẫn ảnh, tương đối với thư mục assets (src/assets/ và dist/assets/). */
+export const scenePath = (key) => `img/scene/${key}.jpg`;
+export const HERO_PATH = 'img/hero/home.jpg';
+
+/**
+ * sha256 ảnh cảnh theo khoá, từ bảng ảnh loader đọc ({'img/scene/x.jpg': {sha256, width, height}}).
+ * Đưa vào hash mục để thay ảnh thì mục phải được duyệt lại (AC-1-24).
+ */
+export function sceneShas(images) {
+  return Object.fromEntries(SCENE_KEYS.filter((k) => images?.[scenePath(k)]).map((k) => [k, images[scenePath(k)].sha256]));
+}
+
+/**
+ * Khoá chờ ảnh (SPEC-5): khoá đã có prompt trong scripts/art-prompts.mjs (SCENES, MOCK_SCENES) nhưng chưa có ảnh trong manifest
+ * (`scene-<khoá>`) và chưa vào SCENE_KEYS. Chỉ `--draft` chấp nhận câu trỏ khoá này (schema `pendingScenes`).
+ */
+export function pendingSceneKeys(promptKeys, manifest) {
+  return [...new Set(promptKeys)].filter((k) => !SCENE_KEYS.includes(k) && !manifest?.[`scene-${k}`]).sort();
+}
+
+/** Trang HTML 1200×630 để chụp og.png (tools/og.html): banner + chữ, không nhân vật. */
+export function ogHtml({ heroSrc, siteName }) {
+  return `<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>og</title><style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{position:relative;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:#3b1d6e}
+img{position:absolute;inset:0;width:1200px;height:630px;object-fit:cover;object-position:70% 50%}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,22,92,.86) 0%,rgba(60,32,110,.55) 45%,rgba(60,32,110,0) 75%)}
+.brand{position:absolute;left:72px;top:56px;font-size:30px;font-weight:700;letter-spacing:.5px}
+.text{position:absolute;left:72px;top:150px;width:660px}
+h1{margin:0;font:italic 400 100px/1.1 Didot,"Bodoni 72",Palatino,"Palatino Linotype",Georgia,"Noto Serif",serif;text-shadow:0 3px 12px rgba(0,0,0,.35)}
+p{margin:22px 0 0;font-size:34px;line-height:1.35;font-weight:600}
+.lv{margin-top:30px;display:flex;gap:12px}.lv span{background:rgba(255,255,255,.92);color:#4c1d95;border-radius:14px;padding:8px 16px;font-size:26px;font-weight:700}
+</style></head><body><img src="${heroSrc}" alt=""><div class="shade"></div>
+<div class="brand">${siteName}</div>
+<div class="text"><h1>Luyện thi BJT</h1><p>Ôn luyện tiếng Nhật thương mại miễn phí theo level</p>
+<div class="lv"><span>J4</span><span>J3</span><span>J2</span><span>J1</span><span>J1+</span></div></div>
+</body></html>
+`;
+}

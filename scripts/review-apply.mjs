@@ -1,0 +1,59 @@
+// Ghi trường `review` vào mục được đúng 2 reviewer khác người soạn cùng "pass" với hash hiện tại.
+// Mục không đạt thì xoá `review` (build sẽ từ chối) và in lý do. Áp dụng cho câu luyện (levels/) và bộ đề (mock-sets/, SPEC-5);
+// câu trỏ khoá chờ ảnh chưa có hash nên bỏ qua (giữ nguyên, chưa được verified).
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { loadContent } from './lib/load.mjs';
+import { itemHash, pendingScene } from '../src/lib/canonical.mjs';
+import { sceneShas } from '../src/lib/art.mjs';
+import { latestRow } from '../src/lib/schema.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const { reports, images } = loadContent(root);
+const shas = sceneShas(images);
+const reviewers = Object.keys(reports).sort();
+const levelDir = join(root, 'src', 'content', 'levels');
+const setDir = join(root, 'src', 'content', 'mock-sets');
+const files = [
+  ...readdirSync(levelDir).filter((f) => f.endsWith('.json')).map((f) => join(levelDir, f)),
+  ...(existsSync(setDir) ? readdirSync(setDir).filter((f) => f.endsWith('.json')).map((f) => join(setDir, f)) : []),
+];
+
+let verified = 0;
+let pending = 0;
+const blocked = [];
+for (const path of files) {
+  const level = JSON.parse(readFileSync(path, 'utf8'));
+  for (const item of [...(level.vocab || []), ...level.questions]) {
+    if (pendingScene(item, shas)) { pending += 1; delete item.review; continue; }
+    const hash = itemHash(item, shas);
+    const rows = reviewers
+      .filter((r) => r !== item.author)
+      .map((r) => latestRow(reports[r], item.id))
+      .filter(Boolean);
+    const passes = rows.filter((row) => row.result === 'pass' && row.hash === hash);
+    if (passes.length >= 2) {
+      const chosen = passes.slice(0, 2);
+      item.review = {
+        status: 'verified',
+        by: chosen.map((row) => row.reviewer),
+        date: chosen.map((row) => row.date).sort().at(-1),
+        hash,
+      };
+      verified += 1;
+    } else {
+      delete item.review;
+      const why = rows.length === 0
+        ? 'chưa có kết quả'
+        : rows.map((row) => `${row.reviewer}: ${row.hash !== hash ? 'duyệt bản cũ' : row.result}${row.notes ? ` — ${row.notes}` : ''}`).join(' | ');
+      blocked.push(`${item.id}: ${why}`);
+    }
+  }
+  writeFileSync(path, `${JSON.stringify(level, null, 2)}\n`);
+}
+console.log(`✓ ${verified} mục đã kiểm định.${pending ? ` ${pending} câu chờ ảnh chưa đưa đi kiểm định.` : ''}`);
+if (blocked.length) {
+  console.log(`✗ ${blocked.length} mục chưa được xuất bản:\n${blocked.map((b) => `  - ${b}`).join('\n')}`);
+  process.exitCode = 1;
+}

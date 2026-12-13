@@ -1,0 +1,815 @@
+{
+  "id": "j4",
+  "name": "J4",
+  "factLevel": "J4",
+  "color": "#2e7d32",
+  "title": "BJT J4: Tiếng Nhật công sở cơ bản cho người mới",
+  "metaDescription": "Luyện BJT J4 (200–319 điểm): chào hỏi nơi làm việc, giới thiệu bản thân, danh thiếp, giờ giấc, đồ dùng văn phòng, kèm từ vựng và câu luyện đủ 9 dạng.",
+  "intro": "J4 là mức 200–319 điểm BJT: bạn giao tiếp được ở mức tối thiểu trong vài tình huống công việc quen thuộc. Ở mức này, hãy học câu chào hỏi, giới thiệu bản thân, giờ giấc, đồ dùng văn phòng và cách nhờ vả, xin phép đơn giản bằng thể です/ます.",
+  "cardLine": "Chào hỏi, danh thiếp, giờ giấc và câu nhờ vả ngắn.",
+  "focus": [
+    "Câu chào cố định nơi làm việc: おはようございます, お疲れ様です, 失礼します, お先に失礼します",
+    "Giới thiệu bản thân và trao, nhận danh thiếp (はじめまして, よろしくお願いします)",
+    "Nói và nghe giờ, ngày, thứ trong tuần; đọc lịch làm việc đơn giản",
+    "Nhờ vả và xin phép lịch sự: 〜てください, 〜てもいいですか",
+    "Hỏi chỗ: phòng họp, quầy lễ tân, máy photo ở tầng mấy",
+    "Trợ từ cơ bản に, で, を trong câu ngắn"
+  ],
+  "vocab": [
+    {
+      "id": "j4-v01",
+      "word": "お疲れ様です",
+      "reading": "おつかれさまです",
+      "meaning": "Anh/chị vất vả rồi (câu chào đồng nghiệp trong công ty)",
+      "example": {
+        "ja": "{田中|たなか}さん、お{疲|つか}れ{様|さま}です。",
+        "vi": "Chào anh Tanaka (anh vất vả rồi)."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "316250a728b5ea1630ef876412b3f2bcb209e430f51df6b33f8bec6ecc0aa338"
+      }
+    },
+    {
+      "id": "j4-v02",
+      "word": "失礼します",
+      "reading": "しつれいします",
+      "meaning": "Xin phép (nói khi vào hoặc ra khỏi phòng)",
+      "example": {
+        "ja": "{失礼|しつれい}します。{山本|やまもと}です。",
+        "vi": "Xin phép ạ. Tôi là Yamamoto."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "e0d71cfe39c790848104af98cd62de58783fd886d26018fd1da1b44ab6ada438"
+      }
+    },
+    {
+      "id": "j4-v03",
+      "word": "よろしくお願いします",
+      "reading": "よろしくおねがいします",
+      "meaning": "Rất mong được giúp đỡ (nói khi làm quen hoặc nhờ việc)",
+      "example": {
+        "ja": "はじめまして。グエンです。よろしくお{願|ねが}いします。",
+        "vi": "Rất vui được gặp. Tôi là Nguyễn. Rất mong được giúp đỡ."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "54406910e3f63a45e463cabd66c09ee9a4845b25c2ac808383370eb3f95433a8"
+      }
+    },
+    {
+      "id": "j4-v04",
+      "word": "名刺",
+      "reading": "めいし",
+      "meaning": "danh thiếp",
+      "example": {
+        "ja": "これは{私|わたし}の{名刺|めいし}です。",
+        "vi": "Đây là danh thiếp của tôi."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "7730d15836581888c680afc61390431c27b71bec03281de7ce7f7fc38ed5ad6c"
+      }
+    },
+    {
+      "id": "j4-v05",
+      "word": "会社",
+      "reading": "かいしゃ",
+      "meaning": "công ty",
+      "example": {
+        "ja": "{毎朝|まいあさ}８{時|じ}に{会社|かいしゃ}に{来|き}ます。",
+        "vi": "Mỗi sáng tôi đến công ty lúc 8 giờ."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "2236fcae4a153eeffa88886ef42ed4ee05fee78c226c22c27e238f87877ed5ae"
+      }
+    },
+    {
+      "id": "j4-v06",
+      "word": "社員",
+      "reading": "しゃいん",
+      "meaning": "nhân viên công ty",
+      "example": {
+        "ja": "{林|はやし}さんはさくら{商事|しょうじ}の{社員|しゃいん}です。",
+        "vi": "Anh Hayashi là nhân viên công ty Sakura Shoji."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "38ff38a4d69b8cd85beda192bcdf7cfeacab42e7885d532f6613c073603274df"
+      }
+    },
+    {
+      "id": "j4-v07",
+      "word": "会議",
+      "reading": "かいぎ",
+      "meaning": "cuộc họp",
+      "example": {
+        "ja": "{午後|ごご}２{時|じ}から{会議|かいぎ}があります。",
+        "vi": "Từ 2 giờ chiều có cuộc họp."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "776e72ebe23a4391e6d5f27d903dd8f691e326bed9ac3951059e9d9d9d26ab3d"
+      }
+    },
+    {
+      "id": "j4-v08",
+      "word": "会議室",
+      "reading": "かいぎしつ",
+      "meaning": "phòng họp",
+      "example": {
+        "ja": "{会議室|かいぎしつ}は３{階|がい}です。",
+        "vi": "Phòng họp ở tầng 3."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "1264ef62892f3062c31e4054373426f71253bf4e0120ac429be2e1e1475785ae"
+      }
+    },
+    {
+      "id": "j4-v09",
+      "word": "受付",
+      "reading": "うけつけ",
+      "meaning": "quầy lễ tân, quầy tiếp đón",
+      "example": {
+        "ja": "{受付|うけつけ}は１{階|かい}にあります。",
+        "vi": "Quầy lễ tân ở tầng 1."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "9d07cab794cd5ccb164f8895f81fabe1252c76c23fbfe4eff6a66206c034abe4"
+      }
+    },
+    {
+      "id": "j4-v10",
+      "word": "資料",
+      "reading": "しりょう",
+      "meaning": "tài liệu",
+      "example": {
+        "ja": "この{資料|しりょう}を{読|よ}んでください。",
+        "vi": "Hãy đọc tài liệu này."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "4100de21ad8594cb5c268c27a139a315e07de9cda5cad5ab36ad6da91cf7587c"
+      }
+    },
+    {
+      "id": "j4-v11",
+      "word": "コピー機",
+      "reading": "コピーき",
+      "meaning": "máy photo",
+      "example": {
+        "ja": "すみません、コピー{機|き}はどこですか。",
+        "vi": "Xin lỗi, máy photo ở đâu ạ?"
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "b77317ec2c6e96753a77641a7524488c3c9d8a03062275d057fdc43b45aca805"
+      }
+    },
+    {
+      "id": "j4-v12",
+      "word": "予定",
+      "reading": "よてい",
+      "meaning": "lịch, kế hoạch (việc sẽ làm)",
+      "example": {
+        "ja": "{明日|あした}の{予定|よてい}を{教|おし}えてください。",
+        "vi": "Hãy cho tôi biết lịch ngày mai."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "7f941f8ba6936e677262e80faf8aab1c7d7d39e235300f6c07fb0663bccf7abe"
+      }
+    },
+    {
+      "id": "j4-v13",
+      "word": "休み",
+      "reading": "やすみ",
+      "meaning": "ngày nghỉ, giờ nghỉ",
+      "example": {
+        "ja": "{土曜日|どようび}と{日曜日|にちようび}は{休|やす}みです。",
+        "vi": "Thứ bảy và chủ nhật là ngày nghỉ."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "1a95228c80bac9e75c1371c18b4bf9c7b359dc95de76a404ad055085781cb61d"
+      }
+    },
+    {
+      "id": "j4-v14",
+      "word": "打ち合わせ",
+      "reading": "うちあわせ",
+      "meaning": "buổi trao đổi công việc, họp ngắn",
+      "example": {
+        "ja": "１０{時|じ}から{打|う}ち{合|あ}わせがあります。",
+        "vi": "Từ 10 giờ có buổi trao đổi công việc."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "dc01c1696676eea5e2f47dc2c66beb888b825be75c60ffe9bb46090ed9a2bed0"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "j4-q01",
+      "part": 1,
+      "type": "場面把握",
+      "scene": {
+        "art": "meishi",
+        "vi": "Trong văn phòng, một người đàn ông cầm danh thiếp bằng hai tay và đưa cho một người phụ nữ. Người phụ nữ đang đưa hai tay ra nhận."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "はじめまして。さくら{商事|しょうじ}の{木村|きむら}と{申|もう}します。どうぞよろしくお{願|ねが}いいたします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は{何|なに}をしていますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}は{何|なに}をしていますか。",
+      "options": [
+        "{名刺|めいし}をもらっています。",
+        "{名刺|めいし}を{渡|わた}しています。",
+        "{電話|でんわ}をかけています。",
+        "コピーをとっています。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Người đàn ông tự giới thiệu (〜と申します) và đưa danh thiếp bằng hai tay cho người phụ nữ, nên đáp án là 名刺を渡しています (đang trao danh thiếp).",
+        "options": [
+          "Sai: người nhận (もらう) danh thiếp là người phụ nữ, không phải người đàn ông.",
+          "Đúng: 渡しています = đang đưa, trao.",
+          "Sai: trong cảnh không có điện thoại.",
+          "Sai: người đàn ông không đứng ở máy photo."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "j4-q02",
+      "part": 1,
+      "type": "発言聴解",
+      "scene": {
+        "art": "leaving",
+        "vi": "Buổi chiều tối ở văn phòng. Bạn đã làm xong việc và cầm túi chuẩn bị về. Ba đồng nghiệp vẫn đang ngồi làm việc ở máy tính."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{仕事|しごと}が{終|お}わりました。みんなより{先|さき}に{帰|かえ}ります。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "stem": "{先|さき}に{帰|かえ}るとき、{何|なん}と{言|い}いますか。",
+      "options": [
+        "おはようございます。",
+        "いただきます。",
+        "お{先|さき}に{失礼|しつれい}します。",
+        "はじめまして。"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Khi về trước đồng nghiệp, người Nhật nói お先に失礼します (xin phép về trước).",
+        "options": [
+          "Sai: おはようございます là câu chào buổi sáng.",
+          "Sai: いただきます nói trước khi ăn.",
+          "Đúng: お先に失礼します = xin phép về trước.",
+          "Sai: はじめまして nói khi gặp ai đó lần đầu."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "4aa4d2cfe970be974077a0f7436007aaa2b6077ea19e0377afac93cca176c769"
+      }
+    },
+    {
+      "id": "j4-q03",
+      "part": 1,
+      "type": "発言聴解",
+      "scene": {
+        "art": "desk-pen",
+        "vi": "Bạn đang ở văn phòng và cần viết nhưng không có bút. Trên bàn của chị Suzuki (đồng nghiệp ngồi cạnh) có một cây bút."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{鈴木|すずき}さんのペンを{借|か}りたいです。{鈴木|すずき}さんに{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "stem": "{鈴木|すずき}さんに{何|なん}と{言|い}いますか。",
+      "options": [
+        "すみません、そのペンを{使|つか}ってもいいですか。",
+        "すみません、そのペンを{使|つか}ってください。",
+        "すみません、そのペンを{使|つか}いました。",
+        "すみません、そのペンはいくらですか。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Muốn xin phép dùng đồ của người khác thì nói 〜てもいいですか (tôi … có được không). Bút nằm trên bàn của chị Suzuki (phía người nghe) nên gọi là そのペン, không phải このペン.",
+        "options": [
+          "Đúng: 使ってもいいですか = tôi dùng có được không.",
+          "Sai: 使ってください là bảo chị Suzuki dùng bút, không phải xin phép.",
+          "Sai: 使いました là đã dùng rồi, không hỏi trước.",
+          "Sai: hỏi giá là câu ở cửa hàng, không hợp tình huống."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "j4-q04",
+      "part": 1,
+      "type": "総合聴解",
+      "scene": {
+        "art": "mentor-talk",
+        "vi": "Trong văn phòng, anh Kimura (cấp trên) nói chuyện với chị Nguyễn (nhân viên mới) về cuộc họp ngày mai."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "グエンさん、{明日|あした}の{会議|かいぎ}ですが、{時間|じかん}が{変|か}わりました。１０{時|じ}じゃなくて、１１{時|じ}からです。"
+        },
+        {
+          "speaker": "女",
+          "text": "はい、１１{時|じ}からですね。{場所|ばしょ}は{同|おな}じですか。"
+        },
+        {
+          "speaker": "男",
+          "text": "はい、３{階|がい}の{会議室|かいぎしつ}です。"
+        },
+        {
+          "speaker": "女",
+          "text": "わかりました。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{明日|あした}の{会議|かいぎ}は{何時|なんじ}から、どこですか。"
+        }
+      ],
+      "stem": "{明日|あした}の{会議|かいぎ}は{何時|なんじ}から、どこですか。",
+      "options": [
+        "１０{時|じ}から、３{階|がい}の{会議室|かいぎしつ}です。",
+        "１１{時|じ}から、３{階|がい}の{会議室|かいぎしつ}です。",
+        "１１{時|じ}から、５{階|かい}の{会議室|かいぎしつ}です。",
+        "１０{時|じ}から、１{階|かい}の{受付|うけつけ}です。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Giờ họp đổi từ 10 giờ sang 11 giờ, địa điểm vẫn là phòng họp tầng 3.",
+        "options": [
+          "Sai: 10 giờ là giờ cũ, đã đổi rồi.",
+          "Đúng: 11 giờ, phòng họp tầng 3.",
+          "Sai: giờ đúng nhưng tầng sai; anh Kimura nói tầng 3.",
+          "Sai: cả giờ và địa điểm đều sai."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "f4a3f8f0de0c98da0790d19da5b486b2ec4ad6baa6a59e7b348148872e46b1c2"
+      }
+    },
+    {
+      "id": "j4-q05",
+      "part": 2,
+      "type": "状況把握",
+      "scene": {
+        "art": "reception",
+        "vi": "Ở quầy lễ tân tầng 1 của một công ty. Một người đàn ông mặc vest vừa bước vào và nói chuyện với nhân viên lễ tân nữ."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "すみません、みどり{商事|しょうじ}の{佐藤|さとう}です。３{時|じ}に{営業部|えいぎょうぶ}の{木村|きむら}さんと{約束|やくそく}があります。"
+        },
+        {
+          "speaker": "女",
+          "text": "{佐藤|さとう}{様|さま}ですね。{少々|しょうしょう}お{待|ま}ちください。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は{何|なに}をしに{来|き}ましたか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}は{何|なに}をしに{来|き}ましたか。",
+      "options": [
+        "{荷物|にもつ}を{届|とど}けに{来|き}ました。",
+        "{会議室|かいぎしつ}を{予約|よやく}しに{来|き}ました。",
+        "{昼|ひる}ごはんを{食|た}べに{来|き}ました。",
+        "{木村|きむら}さんに{会|あ}いに{来|き}ました。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Anh Sato nói có hẹn (約束) lúc 3 giờ với anh Kimura, nên anh ấy đến để gặp anh Kimura.",
+        "options": [
+          "Sai: anh Sato không nói gì về hàng hóa.",
+          "Sai: anh Sato không nói đặt phòng họp.",
+          "Sai: anh Sato không nói gì về ăn trưa; anh nói có hẹn.",
+          "Đúng: 約束があります = có hẹn, nên anh đến gặp anh Kimura."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "2e6479d67df2939c78426c032d21d3b61f6dca57f4a01c74f79595f9ecd6ca52"
+      }
+    },
+    {
+      "id": "j4-q06",
+      "part": 2,
+      "type": "資料聴読解",
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{木村|きむら}さんの{今週|こんしゅう}の{予定|よてい}です。{木村|きむら}さんは{何曜日|なんようび}に{大阪|おおさか}へ{行|い}きますか。"
+        }
+      ],
+      "document": {
+        "kind": "table",
+        "title": "木村さんの今週の予定",
+        "headers": [
+          "曜日",
+          "時間",
+          "予定"
+        ],
+        "rows": [
+          [
+            "月",
+            "10:00〜11:00",
+            "部内会議"
+          ],
+          [
+            "火",
+            "14:00〜15:00",
+            "さくら商事と打ち合わせ"
+          ],
+          [
+            "水",
+            "9:00〜18:00",
+            "出張（大阪）"
+          ],
+          [
+            "木",
+            "13:00〜14:00",
+            "新人研修"
+          ],
+          [
+            "金",
+            "15:00〜16:00",
+            "部内会議"
+          ]
+        ]
+      },
+      "stem": "{木村|きむら}さんは{何曜日|なんようび}に{大阪|おおさか}へ{行|い}きますか。",
+      "options": [
+        "{月曜日|げつようび}です。",
+        "{火曜日|かようび}です。",
+        "{水曜日|すいようび}です。",
+        "{金曜日|きんようび}です。"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Trong bảng, thứ tư (水) ghi 出張（大阪）= đi công tác Osaka.",
+        "options": [
+          "Sai: thứ hai là họp trong phòng ban (部内会議).",
+          "Sai: thứ ba là buổi trao đổi với công ty Sakura Shoji.",
+          "Đúng: thứ tư đi công tác Osaka.",
+          "Sai: thứ sáu là họp trong phòng ban."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "b3438c7e4cdc45afc42f60e1e8450b978db9201121593693fe46b356424b2f49"
+      }
+    },
+    {
+      "id": "j4-q07",
+      "part": 2,
+      "type": "総合聴読解",
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "すみません、{総務部|そうむぶ}はどこですか。"
+        },
+        {
+          "speaker": "女",
+          "text": "{食堂|しょくどう}の{一|ひと}つ{上|うえ}の{階|かい}です。"
+        },
+        {
+          "speaker": "男",
+          "text": "ありがとうございます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は{何階|なんがい}へ{行|い}きますか。"
+        }
+      ],
+      "document": {
+        "kind": "table",
+        "title": "フロア案内",
+        "headers": [
+          "階",
+          "部屋"
+        ],
+        "rows": [
+          [
+            "5階",
+            "社長室"
+          ],
+          [
+            "4階",
+            "営業部・会議室A"
+          ],
+          [
+            "3階",
+            "総務部・会議室B"
+          ],
+          [
+            "2階",
+            "食堂"
+          ],
+          [
+            "1階",
+            "受付"
+          ]
+        ]
+      },
+      "stem": "{男|おとこ}の{人|ひと}は{何階|なんがい}へ{行|い}きますか。",
+      "options": [
+        "２{階|かい}です。",
+        "３{階|がい}です。",
+        "４{階|かい}です。",
+        "５{階|かい}です。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Nhà ăn (食堂) ở tầng 2; tầng ngay trên là tầng 3, và bảng cũng ghi 総務部 ở tầng 3.",
+        "options": [
+          "Sai: tầng 2 là nhà ăn, không phải phòng Tổng vụ.",
+          "Đúng: tầng 3 có 総務部.",
+          "Sai: tầng 4 là phòng Kinh doanh (営業部).",
+          "Sai: tầng 5 là phòng giám đốc (社長室)."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "f9ef770d1b7aa2edfb58ed7634cc48aca5d2456fa096ceaacf700638140a89e9"
+      }
+    },
+    {
+      "id": "j4-q08",
+      "part": 3,
+      "type": "語彙・文法",
+      "stem": "{私|わたし}は{毎朝|まいあさ}９{時|じ}（　　）{会社|かいしゃ}に{来|き}ます。",
+      "options": [
+        "を",
+        "で",
+        "に",
+        "と"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Nói thời điểm cụ thể (giờ) thì dùng trợ từ に: ９時に = lúc 9 giờ.",
+        "options": [
+          "Sai: を dùng cho tân ngữ, không dùng sau giờ.",
+          "Sai: で chỉ nơi diễn ra hành động hoặc phương tiện, không chỉ giờ.",
+          "Đúng: ９時に来ます = đến lúc 9 giờ.",
+          "Sai: と nghĩa là \"và/cùng với\", không hợp nghĩa."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "36d4be5f33344b0f164f486e2b5f5bd4d035d2a3288307e6b48f6d768d1b0712"
+      }
+    },
+    {
+      "id": "j4-q09",
+      "part": 3,
+      "type": "表現読解",
+      "stem": "（{初|はじ}めて{会|あ}った{人|ひと}に）「はじめまして。グエンです。どうぞ（　　）。」",
+      "options": [
+        "お{疲|つか}れ{様|さま}でした",
+        "よろしくお{願|ねが}いします",
+        "いただきます",
+        "お{大事|だいじ}に"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Khi tự giới thiệu lần đầu, câu kết cố định là どうぞよろしくお願いします.",
+        "options": [
+          "Sai: お疲れ様でした nói sau khi làm xong việc, không dùng khi mới gặp.",
+          "Đúng: どうぞよろしくお願いします = rất mong được giúp đỡ.",
+          "Sai: いただきます nói trước khi ăn.",
+          "Sai: お大事に nói với người bị ốm."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "b7ebc83a33270e21e950ad42404d0295bd8364eb1491bd87368e2bfca676853a"
+      }
+    },
+    {
+      "id": "j4-q10",
+      "part": 3,
+      "type": "表現読解",
+      "stem": "{部長|ぶちょう}の{部屋|へや}に{入|はい}るときは、ドアをノックして「（　　）」と{言|い}います。",
+      "options": [
+        "いってらっしゃい",
+        "ごちそうさまでした",
+        "{失礼|しつれい}します",
+        "おやすみなさい"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Khi vào phòng của cấp trên, người Nhật gõ cửa rồi nói 失礼します (xin phép).",
+        "options": [
+          "Sai: いってらっしゃい nói với người sắp đi ra ngoài.",
+          "Sai: ごちそうさまでした nói sau khi ăn xong.",
+          "Đúng: 失礼します = xin phép (vào phòng).",
+          "Sai: おやすみなさい nói trước khi đi ngủ."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "150450640034d05fb072eec04ac44d8f6c26f17f07aa952fa90aec0930b4c780"
+      }
+    },
+    {
+      "id": "j4-q11",
+      "part": 3,
+      "type": "総合読解",
+      "passage": {
+        "title": "お{知|し}らせ",
+        "lines": [
+          "{社員|しゃいん}の{皆|みな}さんへ",
+          "{来週|らいしゅう}の{月曜日|げつようび}、３{階|がい}のコピー{機|き}が{新|あたら}しくなります。",
+          "{月曜日|げつようび}の{午前中|ごぜんちゅう}は、３{階|がい}のコピー{機|き}が{使|つか}えません。",
+          "{午前中|ごぜんちゅう}は２{階|かい}のコピー{機|き}を{使|つか}ってください。",
+          "{午後|ごご}からは３{階|がい}の{新|あたら}しいコピー{機|き}が{使|つか}えます。",
+          "{総務部|そうむぶ}　{山田|やまだ}"
+        ]
+      },
+      "stem": "このお{知|し}らせによると、{来週|らいしゅう}の{月曜日|げつようび}の{午前|ごぜん}は、どのコピー{機|き}を{使|つか}いますか。",
+      "options": [
+        "３{階|がい}のコピー{機|き}です。",
+        "２{階|かい}のコピー{機|き}です。",
+        "４{階|かい}のコピー{機|き}です。",
+        "{総務部|そうむぶ}のコピー{機|き}です。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Thông báo ghi buổi sáng thứ hai không dùng được máy tầng 3, hãy dùng máy photo tầng 2.",
+        "options": [
+          "Sai: máy tầng 3 chỉ dùng được từ buổi chiều.",
+          "Đúng: buổi sáng hãy dùng máy photo tầng 2.",
+          "Sai: thông báo không nói gì về tầng 4.",
+          "Sai: 総務部 là phòng gửi thông báo, không phải nơi đặt máy photo."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "7bd4084d4b904bfd506b6e7d905f595ccb6c43c5c7423083d05547d99e9c2a34"
+      }
+    }
+  ]
+}

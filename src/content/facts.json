@@ -1,0 +1,626 @@
+{
+  "sources": {
+    "feature": {
+      "title": "BJTの特長 — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/about/feature/",
+      "official": true
+    },
+    "levelSample": {
+      "title": "BJTのレベルと問題例 — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/about/level_sample/",
+      "official": true
+    },
+    "sample1": {
+      "title": "問題例 第1部 聴解 — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample01/",
+      "official": true
+    },
+    "sample2": {
+      "title": "問題例 第2部 聴読解 — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample02/",
+      "official": true
+    },
+    "sample3": {
+      "title": "問題例 第3部 読解 — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample03/",
+      "official": true
+    },
+    "faq": {
+      "title": "よくあるご質問 — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/contact/",
+      "official": true
+    },
+    "faqEn": {
+      "title": "FAQ (English) — Japan Kanji Aptitude Testing Foundation",
+      "url": "https://www.kanken.or.jp/bjt/english/contact/",
+      "official": true
+    },
+    "brochure": {
+      "title": "BJT学習者向けパンフレット (2026年4月)",
+      "url": "https://www.kanken.or.jp/bjt/brochure/data/2604_gakusyusya.pdf",
+      "official": true
+    },
+    "levelGuide": {
+      "title": "Level guide — BJT (English)",
+      "url": "https://kanken.or.jp/bjt/english/about/levelguide.html",
+      "official": true
+    },
+    "cbt": {
+      "title": "About CBT — BJT (English)",
+      "url": "https://www.kanken.or.jp/bjt/english/about/cbt.html",
+      "official": true
+    },
+    "applyJp": {
+      "title": "日本国内で受験する — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/apply/jp/",
+      "official": true
+    },
+    "applyIntl": {
+      "title": "海外で受験する — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/apply/international/",
+      "official": true
+    },
+    "feeList": {
+      "title": "BJT Test Fee List (2026-04-01)",
+      "url": "https://www.kanken.or.jp/bjt/english/data/20260401_BJT_TestFeelist.pdf",
+      "official": true
+    },
+    "result": {
+      "title": "受験結果について — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/apply/jp/result/",
+      "official": true
+    },
+    "group": {
+      "title": "団体の方へ — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/group/",
+      "official": true
+    },
+    "cbtDemo": {
+      "title": "CBTテスト体験 — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/cbt_demo/",
+      "official": true
+    },
+    "book": {
+      "title": "BJT公式教材 — 日本漢字能力検定協会",
+      "url": "https://www.kanken.or.jp/bjt/book/",
+      "official": true
+    },
+    "pearsonJp": {
+      "title": "BJT — Pearson VUE (日本語)",
+      "url": "https://www.pearsonvue.com/jp/ja/bjt.html",
+      "official": true
+    },
+    "pearsonUs": {
+      "title": "BJT — Pearson VUE (English)",
+      "url": "https://www.pearsonvue.com/us/en/bjt.html",
+      "official": true
+    },
+    "isaPoints": {
+      "title": "高度人材ポイント制の加点対象となる日本語能力一覧 — 出入国在留管理庁",
+      "url": "https://www.moj.go.jp/isa/content/930001656.pdf",
+      "official": true
+    },
+    "isa46": {
+      "title": "特定活動46号に関するガイドライン — 出入国在留管理庁",
+      "url": "https://www.moj.go.jp/isa/content/001413711.pdf",
+      "official": true
+    },
+    "blogJ1plus": {
+      "title": "Blog thí sinh đạt J1+ (619 điểm)",
+      "url": "https://reiyy.blogspot.com/2021/02/bjt-j1.html",
+      "official": false
+    },
+    "wanikani": {
+      "title": "Diễn đàn WaniKani — kinh nghiệm thi BJT",
+      "url": "https://community.wanikani.com/t/bjt-business-japanese-test/34182",
+      "official": false
+    },
+    "isempai": {
+      "title": "isempai.vn — Cách ôn luyện kỳ thi BJT",
+      "url": "https://isempai.vn/cach-on-luyen-ky-thi-bjt/",
+      "official": false
+    }
+  },
+  "overview": {
+    "text": "BJT (ビジネス日本語能力テスト, Business Japanese Proficiency Test) đo khả năng dùng tiếng Nhật trong công việc. Bài thi không có đậu/rớt: thí sinh nhận điểm từ 0 đến 800 và được xếp vào một trong 6 level từ J5 đến J1+.",
+    "src": [
+      "feature",
+      "levelSample"
+    ],
+    "checked": "2026-12-13"
+  },
+  "organizer": {
+    "text": "Đơn vị tổ chức hiện nay là 日本漢字能力検定協会 (Japan Kanji Aptitude Testing Foundation), từ năm 2009. Kỳ thi do JETRO khởi xướng năm 1996.",
+    "src": [
+      "faq"
+    ],
+    "checked": "2026-12-13"
+  },
+  "structure": {
+    "total": 80,
+    "duration": "Khoảng 2 giờ, đã gồm phần hướng dẫn và phiếu khảo sát; không có giờ nghỉ.",
+    "choices": "Mọi câu đều trắc nghiệm 4 lựa chọn.",
+    "parts": [
+      {
+        "part": 1,
+        "ja": "第1部 聴解",
+        "vi": "Nghe hiểu",
+        "time": "khoảng 45 phút",
+        "count": 25,
+        "types": [
+          {
+            "ja": "場面把握",
+            "vi": "Nắm bắt tình huống",
+            "count": 5,
+            "desc": "Nhìn ảnh, nghe 4 câu mô tả, chọn câu đúng với ảnh."
+          },
+          {
+            "ja": "発言聴解",
+            "vi": "Nghe chọn câu nói phù hợp",
+            "count": 10,
+            "desc": "Nhìn ảnh và vai của mình, chọn cách nói phù hợp nhất; trọng tâm kính ngữ."
+          },
+          {
+            "ja": "総合聴解",
+            "vi": "Nghe hiểu tổng hợp",
+            "count": 10,
+            "desc": "Nghe hội thoại hoặc phỏng vấn dài hơn rồi trả lời câu hỏi."
+          }
+        ],
+        "minutes": 45,
+        "canReturn": false,
+        "returnNote": "Câu hỏi chạy theo âm thanh, nghe xong là sang câu tiếp; không xem lại hay sửa câu đã qua."
+      },
+      {
+        "part": 2,
+        "ja": "第2部 聴読解",
+        "vi": "Nghe kết hợp đọc",
+        "time": "khoảng 30 phút",
+        "count": 25,
+        "types": [
+          {
+            "ja": "状況把握",
+            "vi": "Nắm bắt hoàn cảnh",
+            "count": 5,
+            "desc": "Vừa nhìn ảnh vừa nghe, suy ra chủ đề hoặc bối cảnh cuộc nói chuyện."
+          },
+          {
+            "ja": "資料聴読解",
+            "vi": "Nghe và đọc tài liệu",
+            "count": 10,
+            "desc": "Vừa nghe vừa xem biểu đồ, bảng hoặc quảng cáo."
+          },
+          {
+            "ja": "総合聴読解",
+            "vi": "Nghe đọc tổng hợp",
+            "count": 10,
+            "desc": "Vừa nghe vừa xem văn bản (chương trình, bảng kết quả, màn hình máy tính), chọn vị trí hoặc dòng đúng."
+          }
+        ],
+        "minutes": 30,
+        "canReturn": false,
+        "returnNote": "Âm thanh kèm tài liệu chạy liên tục; hết câu là khoá đáp án, không quay lại được."
+      },
+      {
+        "part": 3,
+        "ja": "第3部 読解",
+        "vi": "Đọc hiểu",
+        "time": "30 phút",
+        "count": 30,
+        "types": [
+          {
+            "ja": "語彙・文法",
+            "vi": "Từ vựng, ngữ pháp",
+            "count": 10,
+            "desc": "Điền vào chỗ trống trong câu ngắn."
+          },
+          {
+            "ja": "表現読解",
+            "vi": "Đọc hiểu cách diễn đạt",
+            "count": 10,
+            "desc": "Điền chỗ trống, trọng tâm cách nói trong công việc và kính ngữ."
+          },
+          {
+            "ja": "総合読解",
+            "vi": "Đọc hiểu tổng hợp",
+            "count": 10,
+            "desc": "Đọc văn bản dài hơn (bài báo, email, báo cáo công tác) rồi trả lời."
+          }
+        ],
+        "minutes": 30,
+        "canReturn": true,
+        "returnNote": "Không có âm thanh: được chuyển qua lại giữa các câu và sửa đáp án bất cứ lúc nào trong 30 phút."
+      }
+    ],
+    "src": [
+      "feature",
+      "brochure",
+      "sample1",
+      "sample2",
+      "sample3"
+    ],
+    "checked": "2026-12-13"
+  },
+  "levels": {
+    "note": "Điểm được tính theo lý thuyết ứng đáp câu hỏi (IRT) nên không phải số câu đúng. Bài thi không có đậu/rớt; mọi thí sinh làm cùng một đề rồi được xếp level theo điểm.",
+    "items": [
+      {
+        "id": "J1+",
+        "min": 600,
+        "max": 800,
+        "ability": "Giao tiếp đầy đủ bằng tiếng Nhật trong mọi tình huống công việc."
+      },
+      {
+        "id": "J1",
+        "min": 530,
+        "max": 599,
+        "ability": "Giao tiếp phù hợp bằng tiếng Nhật trong nhiều tình huống công việc."
+      },
+      {
+        "id": "J2",
+        "min": 420,
+        "max": 529,
+        "ability": "Giao tiếp phù hợp bằng tiếng Nhật trong một số tình huống công việc nhất định."
+      },
+      {
+        "id": "J3",
+        "min": 320,
+        "max": 419,
+        "ability": "Giao tiếp được ở mức nhất định trong một số tình huống công việc nhất định."
+      },
+      {
+        "id": "J4",
+        "min": 200,
+        "max": 319,
+        "ability": "Giao tiếp ở mức tối thiểu trong một số tình huống công việc nhất định."
+      },
+      {
+        "id": "J5",
+        "min": 0,
+        "max": 199,
+        "ability": "Gần như chưa giao tiếp được bằng tiếng Nhật trong công việc."
+      }
+    ],
+    "src": [
+      "levelSample",
+      "levelGuide",
+      "feature"
+    ],
+    "checked": "2026-12-13"
+  },
+  "rules": [
+    {
+      "text": "Thi trên máy tính (CBT) tại trung tâm Pearson VUE từ tháng 4/2017; tự chọn ngày, đăng ký tới hôm trước ngày thi; không thi bằng điện thoại hay máy tính bảng.",
+      "src": [
+        "cbt"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "text": "Phần 1 và phần 2 chạy theo âm thanh nên không quay lại xem hay sửa câu trước được. Phần 3 được quay lại sửa bất cứ lúc nào trong 30 phút.",
+      "src": [
+        "faq",
+        "faqEn"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "text": "Không mang giấy bút riêng; trung tâm cho mượn bảng ghi (ホワイトノート) và bút, thu lại sau khi thi.",
+      "src": [
+        "pearsonJp"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "text": "Cần 2 giấy tờ tuỳ thân; tên trên giấy tờ phải khớp đúng tên đăng ký.",
+      "src": [
+        "pearsonUs"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "text": "Được thi lại không giới hạn số lần nhưng phải cách lần trước 3 tháng tính theo tháng (thi ngày 1/4 thì lần sau từ ngày 1/7).",
+      "src": [
+        "faq",
+        "feature"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "text": "Có phiếu điểm ngay sau khi thi; chứng chỉ (ảnh, điểm, level, hạng từng phần) tự in trên trang đăng ký sau khoảng 3 ngày. Chứng chỉ không ghi hạn hiệu lực.",
+      "src": [
+        "result",
+        "faq"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "text": "Mỗi phần còn có hạng 1–7 theo phân vị so với các thí sinh khác (hạng 7 là nhóm 5% cao nhất).",
+      "src": [
+        "levelSample"
+      ],
+      "checked": "2026-12-13"
+    }
+  ],
+  "fees": [
+    {
+      "text": "Thi tại Nhật: 8.000 yên (đã gồm thuế); đổi hoặc huỷ lịch tới 24 giờ trước giờ thi.",
+      "src": [
+        "applyJp"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "text": "Thi tại Việt Nam: 33 USD theo bảng phí áp dụng từ 1/4/2026. Tại TP.HCM đăng ký qua DEOW Vietnam.",
+      "src": [
+        "feeList",
+        "applyIntl"
+      ],
+      "checked": "2026-12-13"
+    }
+  ],
+  "immigration": {
+    "note": "Quy định có thể thay đổi. Hãy kiểm tra yêu cầu mới nhất trên trang của Cục Quản lý Xuất nhập cảnh và Lưu trú Nhật Bản (出入国在留管理庁) trước khi nộp hồ sơ.",
+    "items": [
+      {
+        "score": "480 điểm trở lên",
+        "use": "Được cộng 15 điểm trong chế độ điểm nhân lực trình độ cao (高度人材ポイント制), ngang JLPT N1.",
+        "src": [
+          "isaPoints",
+          "feature"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "score": "480 điểm trở lên",
+        "use": "Đáp ứng yêu cầu tiếng Nhật của tư cách 特定活動46号 (người tốt nghiệp đại học Nhật), ngang JLPT N1.",
+        "src": [
+          "isa46",
+          "feature"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "score": "400 điểm trở lên",
+        "use": "Được cộng 10 điểm trong 高度人材ポイント制, ngang JLPT N2.",
+        "src": [
+          "isaPoints",
+          "feature"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "score": "400 điểm trở lên",
+        "use": "Kanken ghi là dùng được làm chứng minh tiếng Nhật (ngang N2) cho 技術・人文知識・国際業務, 経営・管理 và cho du học khi vào đại học.",
+        "src": [
+          "feature"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "score": "300 điểm trở lên",
+        "use": "Kanken ghi là dùng được làm chứng minh tiếng Nhật ngang N5 trở lên khi xin 在留資格認定証明書, và khi vào trường Nhật ngữ.",
+        "src": [
+          "feature"
+        ],
+        "checked": "2026-12-13"
+      }
+    ],
+    "src": [
+      "feature",
+      "isaPoints",
+      "isa46"
+    ],
+    "checked": "2026-12-13"
+  },
+  "jlpt": {
+    "text": "BJT và JLPT có tương quan nhất định nhưng không có bảng quy đổi chính thức. Theo khảo sát của kanken, người đã đậu N1 vẫn đạt BJT trong khoảng rất rộng, từ 300 đến 700 điểm.",
+    "src": [
+      "group",
+      "faq",
+      "feature"
+    ],
+    "checked": "2026-12-13"
+  },
+  "materials": {
+    "text": "Tài liệu chính thức: trang đề mẫu cho từng phần, bản trải nghiệm thi trên máy (CBT) và sách 『BJTビジネス日本語能力テスト 公式模擬テスト&ガイド』 của 日本漢字能力検定協会.",
+    "src": [
+      "levelSample",
+      "cbtDemo",
+      "book"
+    ],
+    "checked": "2026-12-13"
+  },
+  "faq": [
+    {
+      "q": "BJT là gì?",
+      "a": "BJT (ビジネス日本語能力テスト) là bài thi đo khả năng dùng tiếng Nhật trong công việc do 日本漢字能力検定協会 tổ chức. Không có đậu/rớt; điểm từ 0 đến 800, chia 6 level J5–J1+.",
+      "src": [
+        "feature",
+        "faq"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "q": "Đề BJT có bao nhiêu câu và làm trong bao lâu?",
+      "a": "80 câu trắc nghiệm 4 lựa chọn, chia 3 phần: nghe hiểu 25 câu (khoảng 45 phút), nghe kết hợp đọc 25 câu (khoảng 30 phút), đọc hiểu 30 câu (30 phút). Cả buổi khoảng 2 giờ, không có giờ nghỉ.",
+      "src": [
+        "feature",
+        "brochure",
+        "faq"
+      ],
+      "checked": "2026-12-13",
+      "chart": "structure"
+    },
+    {
+      "q": "Bao nhiêu điểm thì đạt J1 hay J2?",
+      "a": "J1+ từ 600 đến 800, J1 từ 530 đến 599, J2 từ 420 đến 529, J3 từ 320 đến 419, J4 từ 200 đến 319, J5 từ 0 đến 199.",
+      "src": [
+        "levelSample"
+      ],
+      "checked": "2026-12-13",
+      "chart": "levels"
+    },
+    {
+      "q": "Có được quay lại sửa đáp án không?",
+      "a": "Phần 1 (nghe) và phần 2 (nghe kết hợp đọc) chạy theo âm thanh nên không quay lại được. Phần 3 (đọc) được quay lại sửa trong 30 phút.",
+      "src": [
+        "faq",
+        "faqEn"
+      ],
+      "checked": "2026-12-13",
+      "chart": "review"
+    },
+    {
+      "q": "Thi BJT ở Việt Nam bao nhiêu tiền?",
+      "a": "Theo bảng phí áp dụng từ 1/4/2026, phí thi tại Việt Nam là 33 USD; tại Nhật là 8.000 yên. Phí có thể thay đổi, hãy xem trang chính thức trước khi đăng ký.",
+      "src": [
+        "feeList",
+        "applyJp"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "q": "Bao lâu thì được thi lại?",
+      "a": "Không giới hạn số lần, nhưng phải cách lần trước 3 tháng tính theo tháng (ví dụ thi ngày 1/4 thì lần sau từ ngày 1/7).",
+      "src": [
+        "faq"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "q": "BJT bao nhiêu điểm thì tương đương JLPT N1?",
+      "a": "Không có bảng quy đổi chung. Riêng trong các quy định xuất nhập cảnh Nhật Bản, BJT 480 điểm trở lên được coi ngang N1 và 400 điểm trở lên ngang N2.",
+      "src": [
+        "isaPoints",
+        "feature"
+      ],
+      "checked": "2026-12-13"
+    }
+  ],
+  "strategy": {
+    "official": [
+      {
+        "title": "Phần 1 — nghe hiểu",
+        "text": "Nghe kỹ câu hỏi trước. Xác định bối cảnh, ai đang nói, người cùng công ty hay khách bên ngoài, cấp trên–cấp dưới hay ngang hàng.",
+        "src": [
+          "sample1"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Phần 2 — nghe kết hợp đọc",
+        "text": "Tranh thủ khoảng trống trước khi âm thanh câu tiếp theo bắt đầu để đọc tiêu đề biểu đồ hoặc bảng, nhận ra đặc điểm và đoán câu sẽ hỏi; sau đó nghe xem ai đang xem tài liệu, trong tình huống nào.",
+        "src": [
+          "sample2"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Phần 3 — đọc hiểu tổng hợp",
+        "text": "Đọc câu hỏi trước, khoanh vùng thông tin cần tìm rồi mới đọc văn bản.",
+        "src": [
+          "sample3"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Quản lý thời gian phần 3",
+        "text": "Phần 3 có 30 câu trong 30 phút và được quay lại sửa, nên 30 phút là quỹ thời gian chung. Chia đều thì khoảng 1 phút mỗi câu (đây là phép chia, không phải quy định).",
+        "src": [
+          "faq",
+          "brochure"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Làm quen màn hình thi",
+        "text": "Thử bản trải nghiệm CBT chính thức: có đồng hồ thời gian còn lại, bộ đếm câu, nút 次へ và chỉnh âm lượng; có câu tự phát âm thanh.",
+        "src": [
+          "cbtDemo"
+        ],
+        "checked": "2026-12-13"
+      }
+    ],
+    "inference": {
+      "text": "Không nên bỏ trống câu nào. Đây là suy luận của BJT-Learn: chưa thấy nguồn chính thức nói có hay không trừ điểm câu sai, nhưng điểm tính theo IRT và mỗi câu có 4 lựa chọn.",
+      "src": [
+        "feature",
+        "faq"
+      ],
+      "checked": "2026-12-13"
+    },
+    "experience": [
+      {
+        "title": "Đánh dấu rồi quay lại",
+        "text": "Một thí sinh đạt 619 điểm (J1+) làm lượt đầu phần đọc trong khoảng 16 phút, đánh dấu câu chưa chắc rồi quay lại kiểm tra.",
+        "src": [
+          "blogJ1plus"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Ghi chú thật ngắn khi nghe",
+        "text": "Cùng thí sinh đó ghi chú cực ngắn trên bảng ghi khi nghe và dành phần lớn thời gian luyện cho kỹ năng nghe.",
+        "src": [
+          "blogJ1plus"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Đọc nhanh email công việc",
+        "text": "Một thí sinh tăng từ 431 lên 509 điểm cho rằng phần đọc là nút thắt: nên đọc nhanh hơn và lướt qua câu chào hỏi đầu email.",
+        "src": [
+          "wanikani"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Luyện như thi thật",
+        "text": "Luyện đề không tra từ điển, không dừng âm thanh; khi nghe ghi lại ai, cái gì, khi nào, ở đâu.",
+        "src": [
+          "isempai"
+        ],
+        "checked": "2026-12-13"
+      }
+    ],
+    "mistakes": [
+      {
+        "text": "Hết giờ phần đọc nên phải đoán các câu cuối.",
+        "src": [
+          "wanikani"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "text": "Không biết thuật ngữ kinh doanh (ví dụ 純利益 – lợi nhuận ròng) rồi đoán nghĩa theo chữ Hán.",
+        "src": [
+          "wanikani"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "text": "Chờ âm thanh bắt đầu mới nhìn tài liệu ở phần nghe kết hợp đọc.",
+        "src": [
+          "wanikani"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "text": "Chủ quan ở phần tưởng dễ nên mắc bẫy.",
+        "src": [
+          "blogJ1plus"
+        ],
+        "checked": "2026-12-13"
+      },
+      {
+        "text": "Tên trên giấy tờ tuỳ thân không khớp tên đăng ký nên không được vào thi.",
+        "src": [
+          "blogJ1plus",
+          "pearsonUs"
+        ],
+        "checked": "2026-12-13"
+      }
+    ]
+  }
+}

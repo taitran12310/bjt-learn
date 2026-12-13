@@ -1,0 +1,257 @@
+// Thành phần dùng lại: thẻ câu hỏi, tài liệu, biểu đồ, từ vựng, FAQ, thẻ level.
+import { esc, ruby, plain, reading, join } from '../html.mjs';
+import { icon } from '../../assets/js/icons.mjs';
+import { sceneAlt, scenePath, SCENE_KEYS } from '../art.mjs';
+import { levelArt } from '../level-art.mjs';
+
+/** Thẻ <img> cho ảnh trong assets, có width/height thật (không nhảy bố cục, AC-1-24). */
+export function assetImg(ctx, path, { alt = '', cls = '', lazy = true, priority = false, sizes = '' } = {}) {
+  const meta = ctx.images?.[path];
+  if (!meta) throw new Error(`Thiếu ảnh ${path}`);
+  const a11y = alt ? `alt="${esc(alt)}"` : 'alt="" aria-hidden="true"';
+  return `<img${cls ? ` class="${cls}"` : ''} src="${ctx.urls.path(`assets/${path}`)}" width="${meta.width}" height="${meta.height}" ${a11y}`
+    + `${lazy ? ' loading="lazy"' : ''}${priority ? ' fetchpriority="high"' : ''}${sizes ? ` sizes="${sizes}"` : ''} decoding="async">`;
+}
+
+/** Icon level SVG (v16, trang trí; tên level luôn có chữ bên cạnh). */
+export const levelIcon = (id, size = 112, cls = 'level-icon') => levelArt(id, size, cls);
+
+const PART_LABEL = { 1: '第1部 聴解', 2: '第2部 聴読解', 3: '第3部 読解' };
+const NUM = ['①', '②', '③', '④'];
+
+/** Bảng tên tiếng Việt của 9 dạng câu lấy từ facts.structure. */
+export function typeNames(facts) {
+  return Object.fromEntries(facts.structure.parts.flatMap((p) => p.types.map((t) => [t.ja, t.vi])));
+}
+
+export function barChart(doc) {
+  const w = 560;
+  const h = 260;
+  const pad = { l: 48, r: 16, t: 28, b: 44 };
+  const max = Math.max(...doc.values) || 1;
+  const n = doc.values.length;
+  const slot = (w - pad.l - pad.r) / n;
+  const bw = Math.min(64, slot * 0.6);
+  const bars = doc.values.map((v, i) => {
+    const bh = ((h - pad.t - pad.b) * v) / max;
+    const x = pad.l + slot * i + (slot - bw) / 2;
+    const y = h - pad.b - bh;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" class="bar"/>`
+      + `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" class="bar-val">${esc(v)}</text>`
+      + `<text x="${(x + bw / 2).toFixed(1)}" y="${h - pad.b + 22}" text-anchor="middle" class="bar-lbl">${esc(doc.labels[i])}</text>`;
+  }).join('');
+  const label = `${doc.title}: ${doc.labels.map((l, i) => `${l} ${doc.values[i]}${doc.unit}`).join(', ')}`;
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" lang="ja">`
+    + `<line x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${h - pad.b}" class="axis"/>`
+    + `<text x="${pad.l}" y="16" class="bar-unit">（${esc(doc.unit)}）</text>${bars}</svg>`;
+}
+
+export function documentBlock(doc) {
+  let inner;
+  if (doc.kind === 'table') {
+    inner = `<div class="table-scroll"><table><thead><tr>${doc.headers.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>`
+      + `<tbody>${doc.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  } else if (doc.kind === 'bar') {
+    inner = barChart(doc);
+  } else {
+    inner = `<div class="doc-text">${doc.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>`;
+  }
+  return `<figure class="document" lang="ja"><figcaption>${icon('doc')} ${esc(doc.title)}</figcaption>${inner}</figure>`;
+}
+
+export function questionCard(ctx, q, { index, names, mode = 'practice' }) {
+  // Giọng máy đọc theo furigana đã duyệt (kana) để tránh đọc sai chữ Hán.
+  const speak = q.audio ? q.audio.map((a) => reading(a.text)) : [];
+  if (q.part === 1) q.options.forEach((o, i) => speak.push(`${i + 1}。${reading(o)}`));
+  const audio = q.audio ? `
+    <div class="listen-row">
+      <button type="button" class="btn listen" data-speak="${esc(JSON.stringify(speak))}">${icon('listen')} Nghe</button>
+      <span class="tts-msg" role="status"></span>
+    </div>
+    <details class="transcript">
+      <summary>Xem lời thoại</summary>
+      <ol lang="ja">${q.audio.map((a) => `<li><b>${esc(a.speaker || '')}</b> ${ruby(a.text)}</li>`).join('')}</ol>
+    </details>` : '';
+  // Khoá chờ ảnh (SPEC-5) chỉ lọt qua schema ở bản nháp: hiện ô giữ chỗ thay ảnh.
+  const art = q.scene && SCENE_KEYS.includes(q.scene.art)
+    ? assetImg(ctx, scenePath(q.scene.art), { alt: sceneAlt(q.scene.art), cls: 'scene-img' })
+    : '<p class="scene-ph">Hình đang chờ tạo (bản nháp)</p>';
+  const scene = q.scene ? `<figure class="scene">${art}<figcaption><b>Hình minh hoạ (mô phỏng):</b> ${esc(q.scene.vi)}</figcaption></figure>` : '';
+  const level = q.level ? `<p class="q-level">Độ khó ước lượng: <b>${esc(q.level)}</b> (BJT-Learn gán, không phải dữ liệu của kỳ thi)</p>` : '';
+  const passage = q.passage
+    ? `<div class="passage" lang="ja">${q.passage.title ? `<p class="passage-title">${ruby(q.passage.title)}</p>` : ''}${q.passage.lines.map((l) => `<p>${ruby(l)}</p>`).join('')}</div>`
+    : '';
+  const options = q.options.map((o, i) => `<li><button type="button" class="opt" data-i="${i}"><span class="num">${NUM[i]}</span> <span lang="ja">${ruby(o)}</span></button></li>`).join('');
+  const explain = q.explanation.options.map((e, i) => `<li class="${i === q.answer ? 'is-right' : ''}"><b>${NUM[i]}</b> ${esc(e)}</li>`).join('');
+
+  return `<article class="q-card" id="${esc(q.id)}" data-id="${esc(q.id)}" data-answer="${q.answer}" data-part="${q.part}" data-type="${esc(q.type)}" data-mode="${mode}">
+  <header class="q-head"><span class="q-no">Câu ${index}</span> <span class="badge">${esc(PART_LABEL[q.part])}</span> <span class="badge soft">${esc(q.type)} · ${esc(names[q.type] || '')}</span></header>
+  ${scene}${join([audio, q.document ? documentBlock(q.document) : '', passage])}
+  <p class="stem" lang="ja">${ruby(q.stem)}</p>
+  <ol class="options">${options}</ol>
+  <p class="feedback" role="status" aria-live="polite"></p>
+  <details class="answer">
+    <summary>Đáp án &amp; giải thích</summary>
+    <p><b>Đáp án đúng: ${NUM[q.answer]}</b> <span lang="ja">${ruby(q.options[q.answer])}</span></p>
+    <p>${esc(q.explanation.correct)}</p>
+    <ul class="explain">${explain}</ul>${level}
+  </details>
+</article>`;
+}
+
+export function vocabList(vocab) {
+  return `<div class="vocab-grid">${vocab.map((v) => `<div class="vocab" id="${esc(v.id)}">
+    <p class="vocab-word" lang="ja"><ruby>${esc(v.word)}<rt>${esc(v.reading)}</rt></ruby></p>
+    <p class="vocab-reading" lang="ja">${esc(v.reading)}</p>
+    <p class="vocab-meaning">${esc(v.meaning)}</p>
+    <p class="vocab-ex"><span lang="ja">${ruby(v.example.ja)}</span><br><span class="vi">${esc(v.example.vi)}</span></p>
+  </div>`).join('')}</div>`;
+}
+
+/** FAQ; câu có `chart: "levels"` kèm biểu đồ thang điểm (chữ trả lời giữ nguyên để khớp JSON-LD). */
+export function faqSection(items, { heading = 'Câu hỏi thường gặp', ctx, collapsible = false, cls = '', more = '', intro = '' } = {}) {
+  const charts = { levels: scoreScale, structure: structureDonuts, review: reviewCards };
+  const extra = (f) => (ctx && charts[f.chart] ? charts[f.chart](ctx) : '');
+  // collapsible (trang chủ, v16): câu hỏi thu gọn, mở ra thấy câu trả lời + biểu đồ; chữ giữ nguyên để khớp JSON-LD FAQPage.
+  const item = (f, i) => (collapsible
+    ? `<details class="faq-item"${i === 0 ? ' open' : ''}><summary><h3>${esc(f.q)}</h3></summary><p>${esc(f.a)}</p>${extra(f)}</details>`
+    : `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>${extra(f)}</div>`);
+  return `<section id="faq" class="faq${cls ? ` ${cls}` : ''}" aria-labelledby="faq-h">${intro ? `<div class="faq-wrap faq-cols"><div class="faq-intro">${intro}<h2 id="faq-h">${esc(heading)}</h2>${more}</div><div class="faq-list">${items.map(item).join('')}</div></div>` : `<div class="faq-wrap"><h2 id="faq-h">${esc(heading)}</h2>${items.map(item).join('')}${more}</div>`}</section>`;
+}
+
+const J5_COLOR = '#6b7280';
+
+/** Màu 3 phần thi (tím, hồng anh đào, vàng hổ phách) — dùng chung cho biểu đồ tròn. */
+export const PART_COLORS = Object.freeze({ 1: '#6d28d9', 2: '#db2777', 3: '#d97706' });
+
+/** Một biểu đồ tròn (donut) bằng conic-gradient: values [{part, value}], nhãn giữa. */
+function donut(values, center, unit, title) {
+  const total = values.reduce((n, v) => n + v.value, 0);
+  let acc = 0;
+  const stops = values.map((v) => {
+    const from = acc / total * 100;
+    acc += v.value;
+    return `${PART_COLORS[v.part]} ${+from.toFixed(3)}% ${+(acc / total * 100).toFixed(3)}%`;
+  }).join(', ');
+  const label = `${title}: ${values.map((v) => `phần ${v.part} ${v.value} ${unit} (${Math.round(v.value / total * 100)}%)`).join(', ')}.`;
+  return `<figure class="donut" role="img" aria-label="${esc(label)}"><span class="donut-ring" style="background:conic-gradient(${stops})" aria-hidden="true">`
+    + `<span class="donut-hole"><b>${esc(center)}</b><span>${esc(unit === 'câu' ? 'câu hỏi' : 'phút làm bài')}</span></span></span>`
+    + `<figcaption>${esc(title)}</figcaption></figure>`;
+}
+
+/** Cấu trúc đề bằng 2 biểu đồ tròn: số câu và thời gian từng phần (số liệu facts.structure). */
+export function structureDonuts(ctx) {
+  const { parts, total } = ctx.facts.structure;
+  const minutes = parts.reduce((n, p) => n + p.minutes, 0);
+  const legend = parts.map((p) => `<li style="--c:${PART_COLORS[p.part]}"><span class="dot" aria-hidden="true"></span><b>Phần ${p.part}</b> ${esc(p.vi)}`
+    + ` <span class="legend-num">${p.count} câu · ${esc(p.time)}</span></li>`).join('');
+  return `<div class="structure-chart">${donut(parts.map((p) => ({ part: p.part, value: p.count })), String(total), 'câu', 'Số câu mỗi phần')}`
+    + `${donut(parts.map((p) => ({ part: p.part, value: p.minutes })), `~${minutes}`, 'phút', 'Thời gian mỗi phần')}`
+    + `<ul class="chart-legend">${legend}</ul></div>`;
+}
+
+/** Thẻ con mỗi phần thi: được / không được quay lại sửa đáp án (màu + icon + chữ, không chỉ dựa vào màu). */
+export function reviewCards(ctx) {
+  const cards = ctx.facts.structure.parts.map((p) => {
+    const ok = p.canReturn;
+    return `<li class="review-card ${ok ? 'can' : 'cannot'}">`
+      + `<span class="review-head"><b>Phần ${p.part}</b><span lang="ja">${esc(p.ja.replace(/^第\d部\s*/, ''))}</span></span>`
+      + `<span class="review-title">${esc(p.vi)}</span>`
+      + `<span class="review-badge">${icon(ok ? 'check' : 'lock')}${ok ? 'Quay lại được' : 'Không quay lại được'}</span>`
+      + `<span class="review-note">${esc(p.returnNote)}</span></li>`;
+  }).join('');
+  return `<ul class="review-cards">${cards}</ul>`
+    + `<p class="review-legend"><span class="can">Xanh</span>: được xem lại và sửa đáp án trong thời gian của phần. <span class="cannot">Đỏ</span>: làm lần lượt theo âm thanh, đã qua là không sửa được.</p>`;
+}
+
+/**
+ * "BJT trong 30 giây" (v16, AC-1-33): 4 thẻ số liệu HTML/CSS thay infographic canvas; mọi số lấy từ facts.json.
+ * Thanh màu chỉ trang trí (aria-hidden); chữ trong thẻ mang đủ thông tin.
+ */
+/**
+ * Lưới khối "BJT trong 30 giây" (v17, AC-1-35): 80 câu (3 phần + 3 dạng câu), quay lại sửa, ~2 giờ (dòng thời gian), 0–800 (thanh 6 ô + mốc).
+ * Mọi số lấy từ facts.json; chữ thật trong HTML (bot, trình đọc màn hình, bản in đọc được).
+ */
+export function quickGrid(ctx) {
+  const { facts, levels } = ctx;
+  const parts = facts.structure.parts;
+  const short = { 1: 'Nghe', 2: 'Nghe + đọc', 3: 'Đọc' };
+  const no = parts.filter((p) => !p.canReturn).map((p) => p.part);
+  const yes = parts.filter((p) => p.canReturn).map((p) => p.part);
+  const hours = /Khoảng (\d+) giờ/.exec(facts.structure.duration);
+  if (!hours) throw new Error('facts.structure.duration phải có dạng "Khoảng N giờ"');
+  const noBreak = /không có giờ nghỉ/i.test(facts.structure.duration);
+  return `<div class="q-grid">
+  <article class="q-box q-80"><p class="q-big"><b>${facts.structure.total}</b> câu · ${parts.length} phần · trắc nghiệm 4 lựa chọn</p>
+    <ul class="q-parts" style="grid-template-columns:${parts.map((p) => `${p.count}fr`).join(' ')}">${parts.map((p) => `<li style="--c:${PART_COLORS[p.part]}"><b>Phần ${p.part} · ${short[p.part]} · ${p.count} câu</b><span lang="ja">${p.types.map((t) => esc(t.ja)).join(' · ')}</span></li>`).join('')}</ul>
+    <p class="q-note">${parts.reduce((n, p) => n + p.types.length, 0)} dạng câu, mỗi phần ${parts[0].types.length} dạng, xếp theo đúng thứ tự trên.</p></article>
+  <article class="q-box q-back"><p class="q-title">Quay lại sửa?</p><p class="q-note">Chỉ phần ${yes.join(', ')} được quay lại</p>
+    <ul class="q-rows"><li class="no"><span>Phần ${no.join(', ')}</span><b>Không</b></li><li class="yes"><span>Phần ${yes.join(', ')}</span><b>Được</b></li></ul></article>
+  <article class="q-box q-time"><p class="q-big"><b>~${hours[1]}</b> giờ, ${noBreak ? 'không có giờ nghỉ' : 'có giờ nghỉ'}</p>
+    <ul class="q-line" style="grid-template-columns:${parts.map((p) => `${p.minutes}fr`).join(' ')}">${parts.map((p) => `<li style="--c:${PART_COLORS[p.part]}">Phần ${p.part} · ${p.minutes} phút</li>`).join('')}</ul>
+    <p class="q-note">Phần 1–2 chạy theo âm thanh; thời gian là khoảng.</p></article>
+  <article class="q-box q-score"><p class="q-big"><b>0–${SCORE_MAX}</b> điểm IRT, ${facts.levels.items.length} level</p>${scaleBar(facts, levels, { ticks: true })}</article>
+</div>`;
+}
+
+/** Thanh 6 ô thang điểm theo đúng khoảng facts.json (J5 đến J1+), có nhãn level trong ô; ticks: mốc số đặt đúng min/800 dưới ranh giới ô. */
+export function scaleBar(facts, levels, { ticks = false } = {}) {
+  const color = Object.fromEntries(levels.map((l) => [l.factLevel, l.color]));
+  const scale = [...facts.levels.items].sort((a, b) => a.min - b.min);
+  const pct = (n) => `${+(n / SCORE_MAX * 100).toFixed(3)}%`;
+  const end = (l) => (l.max >= SCORE_MAX ? SCORE_MAX : l.max + 1);
+  const cells = scale.map((l) => `<span style="width:${pct(end(l) - l.min)};--c:${esc(color[l.id] || J5_COLOR)}">${esc(l.id)}</span>`).join('');
+  const marks = ticks ? `<p class="q-ticks" aria-hidden="true">${[...scale.map((l) => l.min), SCORE_MAX].map((t) => `<span style="left:${pct(t)}">${t}</span>`).join('')}</p>` : '';
+  return `<p class="q-scale" aria-label="${esc(`Thang điểm 0–${SCORE_MAX}: ${scale.map((l) => `${l.id} ${l.min}–${l.max}`).join(', ')}`)}">${cells}</p>${marks}`;
+}
+
+export const SCORE_MAX = 800;
+
+/**
+ * Biểu đồ thang điểm BJT 0–800: mỗi level một hàng, thanh đặt đúng khoảng điểm (HTML/CSS, không JS).
+ * Hàng trên cùng là level cao nhất; màu theo level của trang, J5 màu xám.
+ */
+export function scoreScale(ctx) {
+  const { facts, levels } = ctx;
+  const color = Object.fromEntries(levels.map((l) => [l.factLevel, l.color]));
+  const pct = (n) => `${+(n / SCORE_MAX * 100).toFixed(3)}%`;
+  const rows = facts.levels.items.map((l) => {
+    const end = l.max >= SCORE_MAX ? SCORE_MAX : l.max + 1;
+    return `<li class="scale-row" style="--c:${esc(color[l.id] || J5_COLOR)}">`
+      + `<span class="scale-label"><b>${esc(l.id)}</b> <span>${l.min}–${l.max}</span></span>`
+      + `<span class="scale-track"><span class="scale-bar" style="left:${pct(l.min)};width:${pct(end - l.min)}" data-min="${l.min}" data-max="${l.max}"></span></span></li>`;
+  }).join('');
+  const ticks = [0, 200, 400, 600, 800].map((t) => `<span style="left:${pct(t)}">${t}</span>`).join('');
+  const label = `Thang điểm BJT 0–800: ${facts.levels.items.map((l) => `${l.id} từ ${l.min} đến ${l.max}`).join(', ')}.`;
+  return `<figure class="score-scale" role="img" aria-label="${esc(label)}"><ol class="scale-rows" aria-hidden="true">${rows}</ol>`
+    + `<div class="scale-axis" aria-hidden="true"><span class="scale-label"></span><span class="scale-ticks">${ticks}</span></div></figure>`;
+}
+
+/** Nhãn chặng học của BJT-Learn (v16; không phải tên chính thức của kỳ thi). */
+export const LEVEL_STAGE = Object.freeze({ j4: 'Nhập môn', j3: 'Cơ bản', j2: 'Trung cấp', j1: 'Nâng cao', 'j1-plus': 'Tinh thông' });
+
+/** Mũi tên chevron vẽ bằng CSS (không ảnh, không ký tự biểu tượng). */
+export const chev = (dir = 'right') => `<span class="chev chev-${dir}" aria-hidden="true"></span>`;
+
+export function levelCards(ctx) {
+  const { levels, facts, urls } = ctx;
+  const byId = Object.fromEntries(facts.levels.items.map((l) => [l.id, l]));
+  const strip = `<ol class="stage-strip" style="--g:linear-gradient(90deg, ${levels.map((l) => esc(l.color)).join(', ')})" aria-hidden="true">${levels.map((l, i) => `<li style="--c:${esc(l.color)}">Chặng ${i + 1}</li>`).join('')}</ol>`;
+  return `${strip}<div class="level-grid">${levels.map((l) => {
+    const f = byId[l.factLevel];
+    return `<a class="level-card" style="--c:${esc(l.color)}" href="${urls.path(`${l.id}/`)}" data-level="${esc(l.id)}">
+      <span class="level-art">${levelIcon(l.id, 64)}</span>
+      <span class="level-stage">${esc(LEVEL_STAGE[l.id])}</span>
+      <span class="level-name">${esc(l.name)}</span>
+      <span class="level-score">${f.min}–${f.max} điểm</span>
+      <span class="level-line">${esc(l.cardLine)}</span>
+      <span class="level-tags"><span>${l.questions.length} câu hỏi</span> <span>${l.vocab.length} từ vựng</span></span>
+      <span class="level-bar" aria-hidden="true"><span data-bar-level="${esc(l.id)}"></span></span>
+      <span class="level-foot"><span class="level-progress" data-progress-level="${esc(l.id)}">Chưa làm bài</span><span class="level-go"><span class="go-t">Luyện ngay</span> ${chev()}</span></span>
+    </a>`;
+  }).join('')}</div>`;
+}
+
+export function scoreTable(facts) {
+  return `<div class="table-scroll"><table class="score-table"><caption>Bảng điểm và level BJT</caption><thead><tr><th scope="col">Level</th><th scope="col">Điểm</th><th scope="col">Năng lực (diễn giải)</th></tr></thead><tbody>${facts.levels.items.map((l) => `<tr><th scope="row">${esc(l.id)}</th><td>${l.min}–${l.max}</td><td>${esc(l.ability)}</td></tr>`).join('')}</tbody></table></div>`;
+}

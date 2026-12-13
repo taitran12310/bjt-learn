@@ -1,0 +1,62 @@
+BJT-Learn uses two licenses:
+
+  * Source code (build.mjs, src/lib/, src/assets/, scripts/, tests/, .github/): MIT License
+  * Learning content written for this project (src/content/, docs/): CC BY 4.0
+  * Images in src/assets/img/ and src/assets/og.png: CC BY 4.0 (see "Images" below)
+
+"BJT" and "ビジネス日本語能力テスト" are names used by the Japan Kanji Aptitude Testing
+Foundation (日本漢字能力検定協会). This project is not affiliated with it and does not
+reproduce its official test materials.
+
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 taitran12310
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+Nội dung học tập — CC BY 4.0
+
+Copyright (c) 2026 taitran12310
+
+The learning content in src/content/ and docs/ is licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0). You may share and
+adapt it for any purpose, including commercially, as long as you give
+appropriate credit ("BJT-Learn", with a link to
+https://github.com/taitran12310/bjt-learn), provide a link to the license and
+indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+-------------------------------------------------------------------------------
+
+Images
+
+The icons, level icons, question scene illustrations, home banner and share
+image (src/assets/img/, src/assets/og.png) were generated for this project with
+Cloudflare Workers AI (FLUX.2 models by Black Forest Labs) from prompts written
+for BJT-Learn, then selected and resized by the project. The five characters
+(Hina, Sora, Rin, Kaito, Ouka) are original designs of BJT-Learn and do not
+depict characters from any existing work. To the extent the project holds
+rights in these images, they are licensed under CC BY 4.0 on the same terms as
+the learning content above. The prompt, model and date of every image are
+recorded in tools/art/manifest.json.

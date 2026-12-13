@@ -1,0 +1,794 @@
+{
+  "id": "j1",
+  "name": "J1",
+  "factLevel": "J1",
+  "color": "#c62828",
+  "title": "BJT J1: nói mềm, đàm phán, biên bản họp",
+  "metaDescription": "Học BJT J1 (530–599 điểm): nhờ vả và từ chối khéo, đàm phán giá và thời hạn, biên bản họp, bảng báo giá. Có từ vựng và câu luyện tập giải thích tiếng Việt.",
+  "intro": "J1 (530–599 điểm) là mức giao tiếp phù hợp bằng tiếng Nhật trong nhiều tình huống công việc. Bạn cần học cách nói mềm khi nhờ vả và từ chối, đàm phán giá và thời hạn, hiểu ý thật của người nói, và đọc biên bản họp, bảng so sánh, email dài.",
+  "cardLine": "Nhờ vả mềm, từ chối khéo, đàm phán giá và thời hạn.",
+  "focus": [
+    "Từ đệm và nhờ vả mềm: 恐れ入りますが, 差し支えなければ, 〜いただけますでしょうか",
+    "Từ chối khéo: あいにく, 〜いたしかねます, 見送らせていただきます",
+    "Đàm phán giá và thời hạn giao hàng (値引き, 納期, 条件)",
+    "Hiểu ý thật của người nói qua cách nói gián tiếp",
+    "Đọc bảng nhiều dòng (báo giá, so sánh gói dịch vụ), biên bản họp và email dài"
+  ],
+  "vocab": [
+    {
+      "id": "j1-v01",
+      "word": "恐れ入りますが",
+      "reading": "おそれいりますが",
+      "meaning": "xin lỗi đã làm phiền, nhưng… (từ đệm trước lời nhờ vả)",
+      "example": {
+        "ja": "{恐|おそ}れ{入|い}りますが、{少々|しょうしょう}お{待|ま}ちいただけますでしょうか。",
+        "vi": "Xin lỗi đã làm phiền, anh/chị vui lòng chờ một chút được không ạ?"
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "dd80520aff8b448d3c1b7fe7d001cc9adea956805ab1d842656294d7c028c493"
+      }
+    },
+    {
+      "id": "j1-v02",
+      "word": "あいにく",
+      "reading": "あいにく",
+      "meaning": "rất tiếc, không may (từ đệm trước tin không tốt)",
+      "example": {
+        "ja": "あいにく{山本|やまもと}は{席|せき}を{外|はず}しております。",
+        "vi": "Rất tiếc, anh Yamamoto hiện không có ở chỗ ngồi."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "43a0b100b9d3e58abf881f2eab21b5564fe35e6d967fdf647b66f8bd2aad7e48"
+      }
+    },
+    {
+      "id": "j1-v03",
+      "word": "差し支えなければ",
+      "reading": "さしつかえなければ",
+      "meaning": "nếu không có gì bất tiện",
+      "example": {
+        "ja": "{差|さ}し{支|つか}えなければ、ご{連絡先|れんらくさき}を{教|おし}えていただけますか。",
+        "vi": "Nếu không có gì bất tiện, anh/chị cho tôi xin thông tin liên lạc được không?"
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "5c76b6759625a2bf13ecaacea04fbf50a0580e13e688b01c6f435aa6e984ecb5"
+      }
+    },
+    {
+      "id": "j1-v04",
+      "word": "検討",
+      "reading": "けんとう",
+      "meaning": "xem xét, cân nhắc",
+      "example": {
+        "ja": "{社内|しゃない}で{検討|けんとう}のうえ、ご{回答|かいとう}いたします。",
+        "vi": "Sau khi xem xét trong công ty, chúng tôi sẽ trả lời."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "2507ecaf4a5d9c68e9433db1c099ad7daefb53d5c5e2604f65981e2a586d1f01"
+      }
+    },
+    {
+      "id": "j1-v05",
+      "word": "見送る",
+      "reading": "みおくる",
+      "meaning": "gác lại, quyết định không thực hiện (lần này)",
+      "example": {
+        "ja": "{今回|こんかい}は{新|あたら}しいシステムの{導入|どうにゅう}を{見送|みおく}らせていただきます。",
+        "vi": "Lần này chúng tôi xin phép chưa đưa hệ thống mới vào sử dụng."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "6e05ca062ec6e89d18da5823917a3a007a98288749048f50a42f44d41e56713b"
+      }
+    },
+    {
+      "id": "j1-v06",
+      "word": "議事録",
+      "reading": "ぎじろく",
+      "meaning": "biên bản cuộc họp",
+      "example": {
+        "ja": "{会議|かいぎ}の{後|あと}、{議事録|ぎじろく}を{作成|さくせい}して{出席者|しゅっせきしゃ}に{送|おく}ります。",
+        "vi": "Sau cuộc họp, tôi soạn biên bản rồi gửi cho những người tham dự."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "92df1e540857c5e469197ebde2acd1d5ccfc3ce5ba3091705a33032e60062c68"
+      }
+    },
+    {
+      "id": "j1-v07",
+      "word": "見積書",
+      "reading": "みつもりしょ",
+      "meaning": "bảng báo giá",
+      "example": {
+        "ja": "{明日|あした}までに{見積書|みつもりしょ}をお{送|おく}りいたします。",
+        "vi": "Chúng tôi sẽ gửi bảng báo giá chậm nhất là trong ngày mai."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "a900e62ad174167391cffcd5d8d410844c716067ae9712eae309997ad7ec3032"
+      }
+    },
+    {
+      "id": "j1-v08",
+      "word": "納期",
+      "reading": "のうき",
+      "meaning": "thời hạn giao hàng",
+      "example": {
+        "ja": "{納期|のうき}を{一週間|いっしゅうかん}{延|の}ばしていただけないでしょうか。",
+        "vi": "Có thể lùi thời hạn giao hàng thêm một tuần được không ạ?"
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "8440706fdba32403c5520b57ec52869c7e8e6aa58130d21d74a5adf588ca10ac"
+      }
+    },
+    {
+      "id": "j1-v09",
+      "word": "値引き",
+      "reading": "ねびき",
+      "meaning": "giảm giá",
+      "example": {
+        "ja": "まとめて{注文|ちゅうもん}すれば、{値引|ねび}きしていただけますか。",
+        "vi": "Nếu đặt hàng số lượng lớn một lần, bên anh/chị có giảm giá không?"
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "72c7d1c3a2ec64e004507372727aaf81be44a8fd4e3a72ab73c7c981caa862bf"
+      }
+    },
+    {
+      "id": "j1-v10",
+      "word": "前向き",
+      "reading": "まえむき",
+      "meaning": "tích cực, theo hướng thuận",
+      "example": {
+        "ja": "ご{提案|ていあん}については、{前向|まえむ}きに{検討|けんとう}いたします。",
+        "vi": "Về đề xuất của quý công ty, chúng tôi sẽ xem xét theo hướng tích cực."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "d0cc6bdf50792d1eb3f8ad3924feb46235309003b693ff0211ead7c9521638b4"
+      }
+    },
+    {
+      "id": "j1-v11",
+      "word": "懸念",
+      "reading": "けねん",
+      "meaning": "mối lo ngại",
+      "example": {
+        "ja": "この{計画|けいかく}には、コストが{増|ふ}えるという{懸念|けねん}があります。",
+        "vi": "Kế hoạch này có mối lo ngại là chi phí sẽ tăng."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "6eb5e2d102c1a836e718e21e59ac4703aec06beee75f702fa742c164ba6625bf"
+      }
+    },
+    {
+      "id": "j1-v12",
+      "word": "調整",
+      "reading": "ちょうせい",
+      "meaning": "điều chỉnh, sắp xếp (lịch, điều kiện)",
+      "example": {
+        "ja": "{日程|にってい}を{調整|ちょうせい}して、{改|あらた}めてご{連絡|れんらく}いたします。",
+        "vi": "Tôi sẽ sắp xếp lịch rồi liên lạc lại sau."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "a8985297d7f05d49c513d8bbb25bac5eb35078b48049d16d8850c97b6918eb81"
+      }
+    },
+    {
+      "id": "j1-v13",
+      "word": "折り返し",
+      "reading": "おりかえし",
+      "meaning": "(liên lạc) lại ngay",
+      "example": {
+        "ja": "{確認|かくにん}して、{折|お}り{返|かえ}しご{連絡|れんらく}いたします。",
+        "vi": "Tôi sẽ kiểm tra rồi liên lạc lại ngay."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "dffc6ee3e6c5856e0e05bf52c4229a54c57d449f2f7aaf4d78e7e28321e608d3"
+      }
+    },
+    {
+      "id": "j1-v14",
+      "word": "善処",
+      "reading": "ぜんしょ",
+      "meaning": "xử lý thích đáng (thường là lời hứa chung, chưa chắc sẽ làm)",
+      "example": {
+        "ja": "ご{要望|ようぼう}につきましては、できる{限|かぎ}り{善処|ぜんしょ}いたします。",
+        "vi": "Về yêu cầu của quý khách, chúng tôi sẽ cố gắng xử lý thích đáng trong khả năng."
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "8d4925ffe53ecc7892b143c217b67ae5916d223a335462b7599df27b62f9aa25"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "j1-q01",
+      "part": 1,
+      "type": "場面把握",
+      "scene": {
+        "art": "chart-line",
+        "vi": "Phòng họp. Một người phụ nữ đứng cạnh màn chiếu, tay chỉ vào biểu đồ đường. Bốn người đàn ông ngồi quanh bàn nhìn màn chiếu; có người đang ghi chép."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{写真|しゃしん}を{見|み}て、{正|ただ}しい{説明|せつめい}を{選|えら}んでください。"
+        }
+      ],
+      "stem": "{写真|しゃしん}の{説明|せつめい}として{正|ただ}しいものはどれですか。",
+      "options": [
+        "{女|おんな}の{人|ひと}が{座|すわ}って{資料|しりょう}を{読|よ}んでいます。",
+        "{男|おとこ}の{人|ひと}が{画面|がめん}の{前|まえ}で{発表|はっぴょう}しています。",
+        "{女|おんな}の{人|ひと}が{画面|がめん}を{指|さ}しながら{説明|せつめい}しています。",
+        "{出席者|しゅっせきしゃ}は{全員|ぜんいん}{立|た}っています。"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Người phụ nữ đứng chỉ vào màn chiếu để trình bày, đúng với hình.",
+        "options": [
+          "Sai: người phụ nữ đang đứng trình bày, không ngồi đọc tài liệu.",
+          "Sai: người trình bày trước màn chiếu là phụ nữ; những người đàn ông đều đang ngồi nghe.",
+          "Đúng: 画面を指しながら説明 = vừa chỉ màn hình vừa giải thích.",
+          "Sai: chỉ một người đứng, bốn người còn lại ngồi."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "0cc4a8204293cc55225d3a4b030563912409f0ce4f5d08702c892613c73f59fb"
+      }
+    },
+    {
+      "id": "j1-q02",
+      "part": 1,
+      "type": "発言聴解",
+      "scene": {
+        "art": "phone",
+        "vi": "Bạn là nhân viên bán hàng. Khách hàng gọi điện nhờ giao hàng sớm hơn 3 ngày, nhưng công ty bạn không thể làm kịp."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{取引先|とりひきさき}から、{納期|のうき}を{三日|みっか}{早|はや}めてほしいと{頼|たの}まれました。しかし、{対応|たいおう}できません。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "stem": "{何|なん}と{言|い}いますか。",
+      "options": [
+        "その{日程|にってい}は{無理|むり}なので、{諦|あきら}めてください。",
+        "かしこまりました。{三日|みっか}{早|はや}めてお{届|とど}けします。",
+        "{恐|おそ}れ{入|い}りますが、{納期|のうき}を{早|はや}めていただけますか。",
+        "{申|もう}し{訳|わけ}ございませんが、その{日程|にってい}では{対応|たいおう}いたしかねます。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "〜いたしかねます là cách từ chối lịch sự với khách hàng, kèm lời xin lỗi.",
+        "options": [
+          "Sai: 無理なので、諦めてください quá thẳng và thô với khách hàng.",
+          "Sai: câu này nhận lời, trái với tình huống là không làm kịp.",
+          "Sai: câu này lại nhờ khách đẩy sớm thời hạn, sai nghĩa.",
+          "Đúng: 申し訳ございませんが + 対応いたしかねます = từ chối khéo, đúng kính ngữ."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "j1-q03",
+      "part": 1,
+      "type": "発言聴解",
+      "scene": {
+        "art": "phone",
+        "vi": "Bạn đang gọi điện cho người phụ trách bên công ty đối tác. Bạn muốn nhờ họ gửi tài liệu chậm nhất là thứ Sáu."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{取引先|とりひきさき}の{担当者|たんとうしゃ}に、{金曜日|きんようび}までに{資料|しりょう}を{送|おく}ってもらいたいです。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "stem": "{何|なん}と{言|い}いますか。",
+      "options": [
+        "{金曜日|きんようび}までに{資料|しりょう}をお{送|おく}りしてもよろしいでしょうか。",
+        "{恐|おそ}れ{入|い}りますが、{金曜日|きんようび}までに{資料|しりょう}をお{送|おく}りいただけますでしょうか。",
+        "{金曜日|きんようび}までに{資料|しりょう}を{送|おく}ってくれない？",
+        "{恐|おそ}れ{入|い}りますが、{金曜日|きんようび}までに{資料|しりょう}を{拝見|はいけん}してください。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "恐れ入りますが + お送りいただけますでしょうか là lời nhờ vả mềm, lịch sự với người ngoài công ty.",
+        "options": [
+          "Sai: お送りしてもよろしいでしょうか là \"tôi gửi có được không\", người gửi thành bạn.",
+          "Đúng: nhờ đối tác gửi tài liệu bằng cách nói mềm và đúng kính ngữ.",
+          "Sai: thể thông thường (くれない？) không dùng với đối tác.",
+          "Sai: 拝見する là khiêm nhường ngữ cho hành động của mình, không dùng cho đối tác; nghĩa cũng sai (xem chứ không phải gửi)."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "j1-q04",
+      "part": 1,
+      "type": "総合聴解",
+      "scene": {
+        "art": "client-meeting",
+        "vi": "Phòng họp ở công ty khách hàng. Người đàn ông là nhân viên bán hàng, người phụ nữ là người phụ trách mua hàng. Hai người đang đàm phán giá."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{先日|せんじつ}いただいたお{見積|みつ}もりですが、もう{少|すこ}しお{安|やす}くなりませんか。"
+        },
+        {
+          "speaker": "男",
+          "text": "そうですね。このままの{条件|じょうけん}で{単価|たんか}を{下|さ}げるのは{難|むずか}しいのですが、{千個|せんこ}{以上|いじょう}ご{注文|ちゅうもん}いただければ、{送料|そうりょう}を{弊社|へいしゃ}で{負担|ふたん}いたします。"
+        },
+        {
+          "speaker": "女",
+          "text": "{千個|せんこ}ですか。{今回|こんかい}は{八百個|はっぴゃっこ}の{予定|よてい}なんですが……。"
+        },
+        {
+          "speaker": "男",
+          "text": "でしたら、{納期|のうき}を{一週間|いっしゅうかん}{延|の}ばしていただければ、{単価|たんか}を{三|さん}パーセント{下|さ}げることができます。"
+        },
+        {
+          "speaker": "女",
+          "text": "{納期|のうき}は{延|の}びても{大丈夫|だいじょうぶ}です。では、その{条件|じょうけん}でお{願|ねが}いします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{二人|ふたり}は{何|なに}について{合意|ごうい}しましたか。"
+        }
+      ],
+      "stem": "{二人|ふたり}は{何|なに}について{合意|ごうい}しましたか。",
+      "options": [
+        "{納期|のうき}を{延|の}ばす{代|か}わりに、{単価|たんか}を{下|さ}げること。",
+        "{売|う}り{手|て}が{送料|そうりょう}を{負担|ふたん}すること。",
+        "{注文|ちゅうもん}を{千個|せんこ}に{増|ふ}やすこと。",
+        "{単価|たんか}を{変|か}えずに、{納期|のうき}を{早|はや}めること。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Người phụ nữ đồng ý lùi thời hạn một tuần, đổi lại đơn giá giảm 3%.",
+        "options": [
+          "Đúng: 納期を延ばす + 単価を下げる là điều kiện cuối cùng mà hai bên đồng ý.",
+          "Sai: miễn phí vận chuyển chỉ áp dụng khi đặt từ 1.000 cái, nhưng khách chỉ định đặt 800 cái.",
+          "Sai: khách nói lần này dự định đặt 800 cái, không tăng lên 1.000.",
+          "Sai: đơn giá được giảm và thời hạn được lùi, không phải đẩy sớm."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "8904722d74cc721c42f4da031b65c639973ce7eb823566f0fd25cc39f02a58a9"
+      }
+    },
+    {
+      "id": "j1-q05",
+      "part": 2,
+      "type": "状況把握",
+      "scene": {
+        "art": "phone-man",
+        "vi": "Một người đàn ông ngồi ở bàn làm việc, đang gọi điện cho công ty khác, trước mặt là tập tài liệu đề xuất."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "お{世話|せわ}になっております。さくら{商事|しょうじ}の{田中|たなか}です。{先日|せんじつ}ご{提案|ていあん}いただいた{件|けん}ですが、{社内|しゃない}で{検討|けんとう}いたしました{結果|けっか}、{誠|まこと}に{残念|ざんねん}ながら、{今回|こんかい}は{見送|みおく}らせていただくことになりました。また{機会|きかい}がございましたら、よろしくお{願|ねが}いいたします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は{何|なに}をしていますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}は{何|なに}をしていますか。",
+      "options": [
+        "{相手|あいて}の{提案|ていあん}を{受|う}け{入|い}れています。",
+        "{相手|あいて}に{新|あたら}しい{提案|ていあん}をしています。",
+        "{相手|あいて}に{返事|へんじ}を{待|ま}ってもらうように{頼|たの}んでいます。",
+        "{相手|あいて}の{提案|ていあん}を{断|ことわ}っています。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "残念ながら、今回は見送らせていただく là cách từ chối khéo đề xuất của đối tác.",
+        "options": [
+          "Sai: 見送る ở đây nghĩa là không thực hiện, tức là không nhận đề xuất.",
+          "Sai: người đàn ông trả lời về đề xuất của đối tác, không đưa ra đề xuất mới.",
+          "Sai: anh ấy đã có kết quả xem xét rồi, không nhờ đối tác chờ.",
+          "Đúng: anh ấy báo kết quả là từ chối đề xuất lần này."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "4f3c036dfa5bf6b79cda2168cb5886413bfcb54765143eaecf5630740026e45a"
+      }
+    },
+    {
+      "id": "j1-q06",
+      "part": 2,
+      "type": "資料聴読解",
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{部長|ぶちょう}、{新|あたら}しいシステムの{件|けん}ですが、{使|つか}うのは{営業部|えいぎょうぶ}の{二十五名|にじゅうごめい}です。{電話|でんわ}でのサポートもあったほうがいいと{思|おも}います。それから、{契約|けいやく}は{一年|いちねん}{単位|たんい}が{希望|きぼう}です。"
+        },
+        {
+          "speaker": "男",
+          "text": "{予算|よさん}は{月|つき}{四万円|よんまんえん}までだから、その{中|なか}で{選|えら}ぼう。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{二人|ふたり}はどのプランを{選|えら}びますか。"
+        }
+      ],
+      "document": {
+        "kind": "table",
+        "title": "クラウドサービス 料金プラン比較",
+        "headers": [
+          "プラン",
+          "月額料金",
+          "利用人数",
+          "サポート",
+          "契約期間"
+        ],
+        "rows": [
+          [
+            "ライト",
+            "15,000円",
+            "10名まで",
+            "メールのみ",
+            "1年"
+          ],
+          [
+            "スタンダード",
+            "30,000円",
+            "30名まで",
+            "メール・電話",
+            "1年"
+          ],
+          [
+            "プレミアム",
+            "50,000円",
+            "100名まで",
+            "メール・電話（24時間）",
+            "2年"
+          ]
+        ]
+      },
+      "stem": "{二人|ふたり}はどのプランを{選|えら}びますか。",
+      "options": [
+        "ライトプラン",
+        "スタンダードプラン",
+        "プレミアムプラン",
+        "どのプランも{条件|じょうけん}に{合|あ}わない"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Gói スタンダード: tối đa 30 người (đủ 25), có hỗ trợ qua điện thoại, hợp đồng 1 năm, 30.000 yên (trong ngân sách 40.000 yên).",
+        "options": [
+          "Sai: gói ライト chỉ cho tối đa 10 người và không có hỗ trợ qua điện thoại.",
+          "Đúng: gói スタンダード thoả mọi điều kiện.",
+          "Sai: gói プレミアム 50.000 yên vượt ngân sách và hợp đồng 2 năm.",
+          "Sai: gói スタンダード đáp ứng đủ điều kiện."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "7ee4c2bce4c09fa5cfb66a3b91c4538b01d97e3dec271be9e1d519d7e0c513ac"
+      }
+    },
+    {
+      "id": "j1-q07",
+      "part": 2,
+      "type": "総合聴読解",
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{田中|たなか}さん、{議事録|ぎじろく}の{案|あん}、ありがとう。{一|ひと}つだけ{直|なお}してほしいところがあるんだ。{発売日|はつばいび}は{十二月十日|じゅうにがつとおか}で{決|き}まったけど、{価格|かかく}はまだ{決|き}まっていなくて、{次回|じかい}の{会議|かいぎ}で{改|あらた}めて{検討|けんとう}することになったよね。"
+        },
+        {
+          "speaker": "女",
+          "text": "あ、そうでした。すぐ{修正|しゅうせい}します。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}は{議事録|ぎじろく}のどこを{直|なお}しますか。"
+        }
+      ],
+      "document": {
+        "kind": "text",
+        "title": "新商品発売に関する会議 議事録（案）",
+        "lines": [
+          "Ａ　日時：11月20日（水）14:00〜15:00",
+          "Ｂ　出席者：営業部 山本、田中／企画部 佐藤",
+          "Ｃ　決定事項１：新商品の発売日は12月10日とする。",
+          "Ｄ　決定事項２：販売価格は3,980円とする。"
+        ]
+      },
+      "stem": "{女|おんな}の{人|ひと}は{議事録|ぎじろく}のどこを{直|なお}しますか。",
+      "options": [
+        "Ａの{行|ぎょう}",
+        "Ｂの{行|ぎょう}",
+        "Ｃの{行|ぎょう}",
+        "Ｄの{行|ぎょう}"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Giá bán chưa được quyết định, sẽ bàn lại ở cuộc họp sau, nên dòng D ghi \"đã quyết định giá 3.980 yên\" là sai.",
+        "options": [
+          "Sai: người đàn ông không nói gì về ngày giờ họp.",
+          "Sai: người đàn ông không nói gì về người tham dự.",
+          "Sai: ngày phát hành 10/12 đã được quyết định, dòng C đúng.",
+          "Đúng: giá bán chưa quyết định nên phải sửa dòng D."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "b0bf08639b383f87e71da249c4ac04ad98ca7c02985569b77fcaa1d6783061fb"
+      }
+    },
+    {
+      "id": "j1-q08",
+      "part": 3,
+      "type": "語彙・文法",
+      "stem": "{先方|せんぽう}の{要望|ようぼう}をすべて{受|う}け{入|い}れるのは{難|むずか}しいが、{条件|じょうけん}（　　）では{検討|けんとう}の{余地|よち}がある。",
+      "options": [
+        "{次第|しだい}",
+        "ほど",
+        "だけに",
+        "ながら"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "〜次第では = tuỳ vào ~ mà; 条件次第では = tuỳ điều kiện thì vẫn có thể xem xét.",
+        "options": [
+          "Đúng: 条件次第では là cách nói tự nhiên khi đàm phán.",
+          "Sai: 条件ほどでは không thành câu có nghĩa ở đây.",
+          "Sai: だけに (chính vì) không đi với では trong câu này.",
+          "Sai: ながら không gắn trực tiếp với danh từ 条件 rồi thêm では."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "730ab092f3900377ff4a21bb0ae9f782ba20980b138d5611a89c053739eca3e3"
+      }
+    },
+    {
+      "id": "j1-q09",
+      "part": 3,
+      "type": "表現読解",
+      "stem": "（{取引先|とりひきさき}へのメール）{恐|おそ}れ{入|い}りますが、（　　）、{来週|らいしゅう}のご{都合|つごう}のよい{日時|にちじ}をお{知|し}らせいただけますでしょうか。",
+      "options": [
+        "あいにく",
+        "おかげさまで",
+        "{差|さ}し{支|つか}えなければ",
+        "せっかくですが"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "差し支えなければ (nếu không có gì bất tiện) làm lời nhờ vả mềm hơn.",
+        "options": [
+          "Sai: あいにく dùng trước tin không may, không hợp với lời nhờ vả.",
+          "Sai: おかげさまで dùng để cảm ơn khi việc tốt đẹp, sai ngữ cảnh.",
+          "Đúng: 恐れ入りますが、差し支えなければ là cụm từ đệm tự nhiên khi hỏi lịch của đối tác.",
+          "Sai: せっかくですが dùng khi từ chối lời mời, không dùng khi nhờ vả."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "8daea94bd84f0b961b079bc6e4132dcf1348b8fedef6682a2714cf9f4e23ad55"
+      }
+    },
+    {
+      "id": "j1-q10",
+      "part": 3,
+      "type": "表現読解",
+      "stem": "（{取引先|とりひきさき}へのメール）{大変|たいへん}ありがたいお{話|はなし}ですが、{社内|しゃない}で{検討|けんとう}した{結果|けっか}、{今回|こんかい}は（　　）。",
+      "options": [
+        "{見送|みおく}っていただきます",
+        "お{見送|みおく}りになります",
+        "{見送|みおく}らせていただきます",
+        "ぜひお{願|ねが}いいたします"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "見送らせていただきます = (chúng tôi) xin phép không thực hiện lần này; cách từ chối khéo, đúng khiêm nhường ngữ.",
+        "options": [
+          "Sai: 見送っていただきます là bắt đối tác gác lại, sai chủ thể.",
+          "Sai: お見送りになります là tôn kính ngữ, không dùng cho hành động của công ty mình.",
+          "Đúng: 〜させていただきます khiêm nhường cho quyết định của phía mình.",
+          "Sai: ありがたいお話ですが… 今回は báo hiệu từ chối, nên nhận lời là mâu thuẫn."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "e4e2518373c9e42e76718b80d761ffe6d6bf20ad78603822ac76c155e06cd1e0"
+      }
+    },
+    {
+      "id": "j1-q11",
+      "part": 3,
+      "type": "総合読解",
+      "passage": {
+        "title": "{件名|けんめい}：お{見積|みつ}もりの{件|けん}",
+        "lines": [
+          "さくら{商事|しょうじ}{株式会社|かぶしきがいしゃ}　{営業部|えいぎょうぶ}　{山本|やまもと}{様|さま}",
+          "いつもお{世話|せわ}になっております。みどり{物産|ぶっさん}の{佐藤|さとう}です。",
+          "{先日|せんじつ}はお{見積|みつ}もりをお{送|おく}りいただき、ありがとうございました。",
+          "ご{提案|ていあん}の{内容|ないよう}については、{社内|しゃない}でも{大変|たいへん}{高|たか}く{評価|ひょうか}しております。",
+          "ただ、{金額|きんがく}が{当初|とうしょ}の{予算|よさん}を{一割|いちわり}ほど{上回|うわまわ}っており、このままでは{上司|じょうし}の{承認|しょうにん}を{得|え}るのが{難|むずか}しい{状況|じょうきょう}です。",
+          "つきましては、{作業|さぎょう}{範囲|はんい}の{見直|みなお}しも{含|ふく}めて、{改|あらた}めてご{提案|ていあん}いただくことは{可能|かのう}でしょうか。",
+          "お{手数|てすう}をおかけしますが、{今月末|こんげつまつ}までにご{回答|かいとう}いただけますと{幸|さいわ}いです。",
+          "{何卒|なにとぞ}よろしくお{願|ねが}いいたします。"
+        ]
+      },
+      "stem": "{佐藤|さとう}さんがこのメールで{一番|いちばん}{伝|つた}えたいことは{何|なん}ですか。",
+      "options": [
+        "{提案|ていあん}の{内容|ないよう}に{満足|まんぞく}できないので、{取引|とりひき}をやめたい。",
+        "{予算|よさん}に{合|あ}うように、{金額|きんがく}を{下|さ}げた{提案|ていあん}がほしい。",
+        "{予算|よさん}が{増|ふ}えたので、このまま{契約|けいやく}したい。",
+        "{来月|らいげつ}{以降|いこう}に、{改|あらた}めて{見積|みつ}もりを{依頼|いらい}したい。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Giá vượt ngân sách khoảng 10%, nên anh Sato nhờ xem lại phạm vi công việc và đề xuất lại, tức là muốn giá thấp hơn.",
+        "options": [
+          "Sai: email nói nội dung đề xuất được đánh giá rất cao.",
+          "Đúng: ý thật là muốn một đề xuất mới có giá nằm trong ngân sách.",
+          "Sai: email nói giá vượt ngân sách, không nói ngân sách tăng.",
+          "Sai: anh Sato muốn nhận trả lời chậm nhất là cuối tháng này, không phải tháng sau."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "27e4e4cd847c2727c1822744ceb13f96b390b4d505936b1f5697e1a607bf2cdf"
+      }
+    }
+  ]
+}

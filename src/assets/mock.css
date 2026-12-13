@@ -1,0 +1,54 @@
+/* Chỉ trang thi thử tải file này (v16, AC-1-18). Màn thi thử khi đang làm bài (AC-1-34): thanh trạng thái tím đậm, vạch tiến độ, thẻ phương án, 2 cột ở màn rộng. */
+.mock-bar { --band: #1a1033; background: var(--band); color: #f3efff; border: 0; border-radius: 16px; padding: 12px 18px; flex-wrap: nowrap; gap: 12px 22px; }
+:root[data-theme="dark"] .mock-bar { --band: #2a1c4d; }
+.mock-progress { display: grid; flex: none; line-height: 1.3; }
+.mock-progress small { font-size: .82rem; font-weight: 500; color: #cbc1f0; }
+.mock-progress b { font-size: 1.05rem; }
+.mock-ticks { flex: 1; display: flex; gap: 3px; min-width: 0; }
+.mock-ticks i { flex: 1; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .18); }
+.mock-ticks i.done { background: #b9a3f5; }
+.mock-ticks i.cur { background: #fcd98a; }
+.mock-timer { min-width: 0; flex: none; padding: 6px 14px; border-radius: 999px; background: rgba(252, 217, 138, .14); color: #fcd98a; font-size: 1.05rem; }
+.mock-timer:empty { display: none; }
+.mock-bar .btn.small { flex: none; background: transparent; color: #f3efff; border-color: rgba(255, 255, 255, .45); }
+.mock-noback { flex: 1; align-self: center; font-size: .92rem; color: var(--muted); }
+.q-card[data-mode="mock"] .opt { align-items: flex-start; gap: 14px; min-height: 56px; padding: 12px 16px; border-radius: 16px; }
+.q-card[data-mode="mock"] .options { counter-reset: o; }
+.q-card[data-mode="mock"] .opt { counter-increment: o; }
+.q-card[data-mode="mock"] .opt .num { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--soft); color: var(--brand-dark); font-size: 0; }
+.q-card[data-mode="mock"] .opt .num::before { content: counter(o); font-size: 1rem; font-weight: 800; }
+.q-card[data-mode="mock"] .opt[aria-pressed="true"] .num { background: var(--accent); color: var(--on-accent); }
+@media (min-width: 1000px) {
+  /* 2 cột chỉ khi câu có hình cảnh: trái hình + nghe + lời thoại, phải câu hỏi + phương án + nhận xét. Câu có tài liệu đọc giữ 1 cột. */
+  .q-card[data-mode="mock"]:not([hidden]):has(> .scene) { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 36px; align-items: start; }
+  .q-card[data-mode="mock"]:has(> .scene) > * { grid-column: 2; }
+  .q-card[data-mode="mock"]:has(> .scene) > .q-head { grid-column: 1 / -1; grid-row: 1; }
+  .q-card[data-mode="mock"]:has(> .scene) > .scene { grid-column: 1; grid-row: 2 / 4; }
+  .q-card[data-mode="mock"]:has(> .scene) > .stem { grid-row: 2; }
+  .q-card[data-mode="mock"]:has(> .scene) > .options { grid-row: 3; }
+  .q-card[data-mode="mock"]:has(> .scene) > .listen-row { grid-column: 1; grid-row: 4; }
+  .q-card[data-mode="mock"]:has(> .scene) > .feedback { grid-row: 4; }
+  .q-card[data-mode="mock"]:has(> .scene) > .player { grid-column: 1; grid-row: 5; }
+  .q-card[data-mode="mock"]:has(> .scene) > .answer { grid-row: 5 / 7; }
+  .q-card[data-mode="mock"]:has(> .scene) > :is(.transcript, .document, .passage) { grid-column: 1; grid-row: 6; }
+}
+@media (max-width: 719px) {
+  .mock-bar { gap: 8px 10px; padding: 10px 12px; flex-wrap: wrap; }
+  .mock-ticks { order: 5; flex-basis: 100%; gap: 0; height: 6px; border-radius: 99px; background: linear-gradient(90deg, #fcd98a var(--done, 0%), rgba(255, 255, 255, .18) 0); }
+  .mock-ticks i { display: none; }
+  .mock-progress { flex: 1; }
+  .mock-progress { min-width: 5.5em; }
+  .mock-progress small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mock-timer { font-size: .95rem; padding: 4px 10px; }
+  .mock-timer .t-lbl, .mock-progress .m-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mock-bar .btn.small { padding-inline: 12px; }
+  .mock-nav:not([hidden]) { position: sticky; bottom: 0; z-index: 3; margin: 0 -12px; padding: 10px 12px; background: var(--card); border-top: 1px solid var(--line); flex-wrap: nowrap; }
+  .mock-nav [data-next] { flex: 1; justify-content: center; }
+  .mock-noback { font-size: .8rem; }
+  .q-card[data-mode="mock"] .scene { margin-inline: -10px; }
+}
+/* Bộ đề (SPEC-5): ô giữ chỗ hình chờ tạo (chỉ bản nháp), nhãn độ khó ước lượng, trạng thái bộ đề, bảng theo dạng. */
+.scene-ph { display: grid; place-items: center; max-width: 640px; aspect-ratio: 8 / 5; margin: 0 auto; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); }
+.q-level { font-size: .92rem; color: var(--muted); }
+.set-status { min-height: 1.6em; }
+.by-type small { font-weight: 400; color: var(--muted); }
