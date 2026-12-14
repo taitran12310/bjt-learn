@@ -324,3 +324,15 @@ test('3 bộ đề: 80 câu, đúng dạng/thứ tự/id, khung độ khó, khô
     const practiceShas = new Set(practiceQs.filter((q) => q.scene).map((q) => shas[q.scene.art]));
     for (const k of keys) assert.ok(!practiceShas.has(shas[k]), k);
   });
+
+test('AC-7-1: danh mục tình huống đủ cho targetSets bộ (mô phỏng plan-set từ bộ kế tiếp tới bộ mục tiêu)', async () => {
+  const { planAhead, numberedSets, setNumber } = await import('../src/lib/scale.mjs');
+  const dirM = new URL('../src/content/mock-sets/', import.meta.url);
+  const topics = JSON.parse(readFileSync(new URL('_topics.json', dirM), 'utf8'));
+  const { targetSets } = JSON.parse(readFileSync(new URL('_plan.json', dirM), 'utf8'));
+  const ids = readdirSync(dirM).filter((f) => /^de-\d+\.json$/.test(f)).map((f) => ({ id: f.slice(0, -5) }));
+  const last = Math.max(...numberedSets(ids).map((st) => setNumber(st.id)));
+  assert.deepEqual(planAhead(topics, { from: last + 1, to: targetSets }), []);
+  const sizes = Object.values(topics.situations.reduce((m, x) => ({ ...m, [x.topic]: (m[x.topic] || 0) + 1 }), {}));
+  assert.ok(Math.max(...sizes) <= 8, `chủ đề lớn nhất ${Math.max(...sizes)} tình huống`);
+});

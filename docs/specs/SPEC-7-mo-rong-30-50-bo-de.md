@@ -1,6 +1,6 @@
 # SPEC-7: Mở rộng lên 30–50 bộ đề thi thử
 
-- Trạng thái: Draft (v10 — áp dụng review #388: đợt chưa đạt lấy mẫu chặn các đợt sau (phát hành dãy liên tiếp từ Đề 1); nêu tên các chỗ phải sửa
+- Trạng thái: Draft (v11 — theo code gate #314: danh mục 34 chủ đề không đủ cho 30 bộ (4 chủ đề có 9–11 tình huống, mô phỏng gãy ở de-15) → tách thành 38 chủ đề, mỗi chủ đề ≤ 8 tình huống; `plan-set` mô phỏng tới bộ mục tiêu trước khi in/ghi phiếu; v10 — áp dụng review #388: đợt chưa đạt lấy mẫu chặn các đợt sau (phát hành dãy liên tiếp từ Đề 1); nêu tên các chỗ phải sửa
   cùng ở SPEC-5/code/test; số liệu 2 400 câu, ~900 prompt; số chủ đề ≥ 27 (hiện 34) và tình huống ≤ 1 lần mỗi bộ cho thống nhất; v9 — người dùng đổi mục tiêu thành 30 bộ, chia 6 đợt × 5 bộ (đợt 1 = Đề 1–5); phương án ngắn < 12 ký tự không tính
   trùng chéo trường; v8 — đo trùng gần trên Đề 1–3: cặp hồi quy d1-q72/d1-q17 chỉ giống 0,08 nên test hồi quy trùng gần dùng cặp diễn đạt lại;
   `_phrases.json` so khớp nguyên câu và có reviewer; định dạng `samples.json` thuộc 1a; v7 — danh sách cụm cố định được phép lặp `_phrases.json` (đo trên Đề 1–3); tách giai đoạn 1 thành 1a công cụ soạn
@@ -63,7 +63,12 @@ tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết 
   báo cáo, đàm phán, xin lỗi, nhờ vả…) và vai (cấp trên/đồng nghiệp/khách/đối tác).
 - Script `scripts/plan-set.mjs` phân tình huống cho bộ mới: mỗi tình huống ≤ 1 lần trong một bộ (như dưới); ưu tiên tình huống ít được dùng nhất
   trên toàn ngân hàng; xuất "phiếu giao việc" cho người soạn (dạng câu × level × tình huống). Người soạn chỉ viết theo phiếu.
-- Mỗi tình huống thuộc một **chủ đề** (v10: ít nhất 27 chủ đề, vì một bộ 80 câu với ≤ 3 câu mỗi chủ đề cần ≥ ⌈80/3⌉ = 27; hiện 34: công tác, tuyển dụng, chi phí, đổi trả, chất lượng, triển lãm, làm việc từ xa…).
+- Mỗi tình huống thuộc một **chủ đề** (v10: ít nhất 27 chủ đề, vì một bộ 80 câu với ≤ 3 câu mỗi chủ đề cần ≥ ⌈80/3⌉ = 27; hiện 38 (v11): công tác, tuyển dụng, chi phí, đổi trả, chất lượng, triển lãm, làm việc từ xa…).
+  (v11) Mỗi chủ đề **≤ 8 tình huống**: với ≤ 3 câu/chủ đề mỗi bộ, chủ đề k tình huống chỉ cho mỗi tình huống ≤ 3/k lần mỗi bộ, trong khi trung bình
+  là 80/(số tình huống) ≈ 0,37; k > 3·214/80 ≈ 8 thì các tình huống đó tụt lại và độ lệch toàn ngân hàng vượt 3 (danh mục v10 có chủ đề 9, 9, 10, 11
+  tình huống, mô phỏng gãy ở de-15). Tách theo nội dung: chất lượng sản phẩm / sản xuất-dây chuyền, trong cuộc họp / lịch-chuẩn bị họp,
+  quan hệ-nhờ vả / chào hỏi-phép lịch sự, khai thác khách hàng / quản lý kinh doanh-cửa hàng. Bảng `topics` không thuộc nội dung câu nên không đổi hash.
+  Trước khi in hoặc ghi phiếu, `plan-set` mô phỏng lập phiếu các bộ kế tiếp tới `targetSets` (`planAhead`); danh mục không đủ thì báo bộ gãy và dừng.
   (v6, người dùng chọn ở review #387) Gán câu → tình huống nằm trong bảng `assign` của `_topics.json` (`{"d1-q01": "<id tình huống>", …}`),
   **không** ghi vào câu: nội dung câu và hash duyệt không đổi, Đề 1–3 không phải duyệt lại vì gắn chủ đề. Trong một bộ: mỗi tình huống ≤ 1 lần, mỗi **chủ đề ≤ 3 câu** (Đề 1 vòng 1 có 7 câu
   công tác vì 3 người soạn không biết phần của nhau). Toàn ngân hàng: số lần dùng của tình huống nhiều nhất − ít nhất ≤ 3.
@@ -155,7 +160,8 @@ tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết 
 
 - **AC-7-1** `_topics.json` (danh mục tình huống → chủ đề, bảng `assign` câu → tình huống) và `scripts/plan-set.mjs` có; mỗi câu bộ đề có
   đúng một dòng trong `assign` trỏ tới tình huống có thật, không có dòng thừa cho câu không tồn tại; câu không có trường `topic`; trong một bộ mỗi tình
-  huống ≤ 1 lần, mỗi chủ đề ≤ 3 câu; toàn ngân hàng số lần dùng tình huống (nhiều nhất − ít nhất) ≤ 3. Test: schema/content.
+  huống ≤ 1 lần, mỗi chủ đề ≤ 3 câu; toàn ngân hàng số lần dùng tình huống (nhiều nhất − ít nhất) ≤ 3. (v11) Danh mục đủ cho `targetSets` bộ: mô phỏng `planAhead` từ bộ kế tiếp
+  tới bộ mục tiêu không lỗi, mỗi chủ đề ≤ 8 tình huống; `plan-set` dừng khi mô phỏng gãy. Test: schema/content.
 - **AC-7-2** Trùng gần: Jaccard 4-gram ≥ 0,45 bị báo trừ cặp trong `_similar-ok.json`; test hồi quy bắt cặp câu thật + bản diễn đạt lại (v8),
   không báo hai câu khác chủ đề mẫu, không báo cặp nào trong Đề 1–3 + câu luyện hiện tại. Test: schema + content.
 - **AC-7-3** Mọi bộ phát hành đạt SPEC-5 AC-5-1 → AC-5-6 (đọc theo SPEC-5 v5 cho N bộ). SPEC-5 được sửa v5 trỏ về SPEC-7. Test: content.

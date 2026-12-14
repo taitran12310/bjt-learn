@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { QUESTION_TYPES, SET_FRAME, SET_BANDS, setQuestionPrefix } from '../src/lib/schema.mjs';
-import { planSet } from '../src/lib/scale.mjs';
+import { planSet, planAhead } from '../src/lib/scale.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -24,6 +24,13 @@ const own = slots.map((s) => s.id);
 const plan = planSet(slots, topics, { exclude: own });
 const missing = plan.filter((p) => !p.situation);
 if (missing.length) { console.error(`Không đủ tình huống cho ${missing.length} ô: thêm tình huống vào _topics.json`); process.exit(1); }
+// Danh mục phải đủ cho tới bộ mục tiêu sau khi thêm bộ này (AC-7-1): nếu không, không in/ghi phiếu.
+const target = Number(JSON.parse(readFileSync(join(root, 'src/content/mock-sets/_plan.json'), 'utf8')).targetSets);
+const next = { ...topics, assign: { ...Object.fromEntries(Object.entries(topics.assign || {}).filter(([k]) => !own.includes(k))) } };
+for (const p of plan) next.assign[p.id] = p.situation.id;
+const n = Number(id.slice(3));
+const ahead = planAhead(next, { from: n + 1, to: Math.max(target, n) });
+if (ahead.length) { console.error(`Danh mục không đủ cho ${target} bộ:\n${ahead.slice(0, 5).join('\n')}`); process.exit(1); }
 const topicName = Object.fromEntries((topics.topics || []).map((t) => [t.id, t.name]));
 const lines = [`# Phiếu giao việc ${id}`, '', `Sinh bởi scripts/plan-set.mjs từ _topics.json. Mỗi câu viết đúng tình huống được giao; không lặp tình huống/câu của bộ khác.`, '',
   '| Câu | Phần | Dạng | Level | Chủ đề | Tình huống | Lĩnh vực | Việc | Vai |', '|---|---|---|---|---|---|---|---|---|',
@@ -32,8 +39,6 @@ const out = at('--out');
 if (out) writeFileSync(out, `${lines.join('\n')}\n`);
 else console.log(lines.join('\n'));
 if (args.includes('--write')) {
-  const assign = Object.fromEntries(Object.entries(topics.assign || {}).filter(([k]) => !own.includes(k)));
-  for (const p of plan) assign[p.id] = p.situation.id;
-  writeFileSync(file, `${JSON.stringify({ ...topics, assign }, null, 2)}\n`);
+  writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);
   console.error(`Đã ghi ${plan.length} dòng assign của ${id} vào _topics.json`);
 }

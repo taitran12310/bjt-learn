@@ -406,6 +406,36 @@ export function planSet(slots, topics, { exclude = [] } = {}) {
   });
 }
 
+const QID_RE = /^d(\d+)-q/;
+/**
+ * Danh mục có đủ cho các bộ from..to không (AC-7-1): giữ dòng assign của các bộ < from, mô phỏng lập phiếu từng bộ bằng planSet
+ * rồi chạy validateTopics sau mỗi bộ. Trả lỗi của bộ đầu tiên gãy, [] = đủ. Chủ đề nhiều tình huống (> 3·số tình huống/80)
+ * không dùng đều được nên lần dùng toàn ngân hàng lệch dần (v11: danh mục 34 chủ đề gãy ở de-15).
+ */
+export function planAhead(topics, { from, to, size = 80 } = {}) {
+  const assign = Object.fromEntries(Object.entries(topics?.assign || {}).filter(([k]) => Number(QID_RE.exec(k)?.[1]) < from));
+  const t = { ...topics, assign };
+  const byNum = new Map();
+  for (const k of Object.keys(assign)) {
+    const n = Number(QID_RE.exec(k)[1]);
+    byNum.set(n, [...(byNum.get(n) || []), { id: k }]);
+  }
+  const bank = [...byNum].map(([n, questions]) => ({ id: `de-${n}`, questions }));
+  const base = validateTopics(t, bank);
+  if (base.length) return base;
+  for (let n = from; n <= to; n++) {
+    const slots = Array.from({ length: size }, (_, i) => ({ id: `d${n}-q${String(i + 1).padStart(2, '0')}` }));
+    const plan = planSet(slots, t);
+    const short = plan.filter((p) => !p.situation).length;
+    if (short) return [`de-${n} (mô phỏng): thiếu tình huống cho ${short} ô; thêm tình huống vào _topics.json`];
+    for (const p of plan) assign[p.id] = p.situation.id;
+    bank.push({ id: `de-${n}`, questions: slots.map(({ id }) => ({ id })) });
+    const errs = validateTopics(t, bank);
+    if (errs.length) return errs.map((e) => `de-${n} (mô phỏng): ${e}`);
+  }
+  return [];
+}
+
 /* ---------------- gộp kiểm tra quy mô cho validate/build ---------------- */
 
 /**

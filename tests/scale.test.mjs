@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   validateTopics, validatePhrases, crossFieldDups, nearDupPairs, jaccard, grams, fullText, answerBalance, isUniqueLongest,
-  prepassHash, sceneKeyErrors, prepassErrors, setStatus, imageGate, waveOf, waveSets, validateSamples, planSet, scaleErrors,
+  prepassHash, sceneKeyErrors, prepassErrors, setStatus, imageGate, waveOf, waveSets, validateSamples, planSet, planAhead, scaleErrors,
+  NEAR_DUP,
 } from '../src/lib/scale.mjs';
 import { fakeSet } from './fixtures/mock-sets.mjs';
 
@@ -257,4 +258,59 @@ test('scaleErrors: thiếu tệp quy mô báo lỗi; targetSets phải là bội
   assert.match(e, /_similar-ok.json: thiếu/);
   assert.match(e, /bội của 5/);
   assert.deepEqual(scaleErrors([], undefined), []);
+});
+
+/* ---------- bổ sung sau code gate #314 ---------- */
+test('AC-7-1: planAhead — chủ đề quá nhiều tình huống làm lệch lần dùng thì báo bộ gãy; tách chủ đề thì đủ', () => {
+  // 1 chủ đề 9 tình huống + 1 chủ đề 1 tình huống, bộ 4 câu, tối đa 3 câu/chủ đề: t1 mỗi bộ chỉ dùng 3/9 nên lệch dần
+  const big = { topics: [{ id: 't1', name: 'A' }, { id: 't2', name: 'B' }],
+    situations: [...Array.from({ length: 9 }, (_, i) => ({ id: `a${i}`, topic: 't1' })), { id: 'b0', topic: 't2' }]
+      .map((x) => ({ ...x, field: 'f', task: 'k', role: 'r', name: 'n' })), assign: {} };
+  const e = planAhead(big, { from: 1, to: 10, size: 4 });
+  assert.ok(e.length, 'phải gãy');
+  assert.match(e[0], /^de-\d+ \(mô phỏng\): .*(lệch|thiếu tình huống)/);
+  const split = clone(big);
+  split.topics.push({ id: 't3', name: 'C' }, { id: 't4', name: 'D' });
+  split.situations.forEach((x, i) => { if (i >= 3 && i < 6) x.topic = 't3'; else if (i >= 6 && i < 9) x.topic = 't4'; });
+  assert.deepEqual(planAhead(split, { from: 1, to: 10, size: 4 }), []);
+  // dòng assign của bộ ≥ from bị bỏ, không tính là dòng thừa
+  split.assign = { 'd5-q01': 'a0', 'dmau-q01': 'a1' };
+  assert.deepEqual(planAhead(split, { from: 1, to: 3, size: 4 }), []);
+  // dòng assign của bộ < from được giữ và kiểm như ngân hàng
+  const bad = clone(split); bad.assign = { 'd1-q01': 'a0', 'd1-q02': 'a0' };
+  assert.match(planAhead(bad, { from: 2, to: 2, size: 4 }).join('\n'), /tình huống "a0" dùng 2 lần/);
+});
+
+test('AC-7-2: cặp Jaccard trong vùng 0,45–0,6 vẫn bị báo; dưới 0,45 thì không', () => {
+  const base = 'あいうえおかきくけこさしすせそたちつてと';
+  const q = (id, stem) => ({ id, stem, options: [] });
+  const near = base.slice(0, 15) + 'なにぬねの';
+  const score = jaccard(grams(near), grams(base));
+  assert.ok(score >= NEAR_DUP && score < 0.6, `score ${score}`);
+  assert.equal(nearDupPairs([{ id: 'de-1', questions: [q('d1-q01', base)] }, { id: 'de-2', questions: [q('d2-q01', near)] }]).length, 1);
+  const far = base.slice(0, 11) + 'なにぬねのはひふへ';
+  assert.ok(jaccard(grams(far), grams(base)) < NEAR_DUP);
+  assert.deepEqual(nearDupPairs([{ id: 'de-1', questions: [q('d1-q01', base)] }, { id: 'de-2', questions: [q('d2-q01', far)] }]), []);
+});
+
+test('AC-7-9: câu trùng trong ô bảng và câu sau xuống dòng vẫn bị báo', () => {
+  const row = '会議室の予約は総務部にお願いします';
+  const t = (id) => ({ id, stem: 'x', options: [], document: { kind: 'table', rows: [['予約', row]] } });
+  assert.equal(crossFieldDups([{ id: 'de-1', questions: [t('d1-q01')] }, { id: 'de-2', questions: [t('d2-q01')] }]).length, 1);
+  // không tách dòng thì hai câu ghép khác nhau, không câu nào chứa câu kia
+  const a = { id: 'd1-q02', stem: `${row}\nよろしくお願いいたします`, options: [] };
+  const b = { id: 'd2-q02', stem: `${row}\nありがとうございました`, options: [] };
+  assert.equal(crossFieldDups([{ id: 'de-1', questions: [a] }, { id: 'de-2', questions: [b] }]).length, 1);
+});
+
+test('AC-7-10: biên — mỗi vị trí đúng 15 hoặc 25 câu và đúng 22 câu dài nhất thì đạt; 14, 26, 23 thì lỗi', () => {
+  const make = (counts, longest = 0) => {
+    const st = fakeSet('de-1');
+    const ans = counts.flatMap((n, i) => Array(n).fill(i));
+    st.questions.forEach((q, i) => { q.answer = ans[i]; q.options = ['aa', 'aa', 'aa', 'aa']; if (i < longest) q.options[q.answer] = 'aaaaaaaa'; });
+    return answerBalance(st);
+  };
+  assert.deepEqual(make([15, 25, 20, 20], 22), []);
+  assert.match(make([14, 26, 20, 20]).join('\n'), /vị trí 1 có 14 câu[\s\S]*vị trí 2 có 26 câu/);
+  assert.match(make([20, 20, 20, 20], 23).join('\n'), /23 câu/);
 });

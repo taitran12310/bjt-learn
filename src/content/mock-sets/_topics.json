@@ -27,7 +27,11 @@
     },
     {
       "id": "quality-production",
-      "name": "Chất lượng/sản xuất"
+      "name": "Chất lượng sản phẩm"
+    },
+    {
+      "id": "production-line",
+      "name": "Sản xuất/dây chuyền"
     },
     {
       "id": "events-exhibitions",
@@ -35,7 +39,11 @@
     },
     {
       "id": "meetings",
-      "name": "Họp/lịch họp"
+      "name": "Trong cuộc họp"
+    },
+    {
+      "id": "meeting-scheduling",
+      "name": "Lịch họp/chuẩn bị họp"
     },
     {
       "id": "reception-visitors",
@@ -87,7 +95,11 @@
     },
     {
       "id": "workplace-relations",
-      "name": "Chào hỏi/quan hệ công sở"
+      "name": "Quan hệ/nhờ vả công sở"
+    },
+    {
+      "id": "greetings-etiquette",
+      "name": "Chào hỏi/phép lịch sự"
     },
     {
       "id": "office-equipment",
@@ -95,7 +107,11 @@
     },
     {
       "id": "sales",
-      "name": "Kinh doanh/khai thác khách hàng"
+      "name": "Khai thác khách hàng"
+    },
+    {
+      "id": "sales-management",
+      "name": "Quản lý kinh doanh/cửa hàng"
     },
     {
       "id": "strategy-management",
@@ -469,7 +485,7 @@
     },
     {
       "id": "line-stop-production-plan",
-      "topic": "quality-production",
+      "topic": "production-line",
       "field": "sản xuất/chất lượng",
       "task": "thông báo",
       "role": "đồng nghiệp",
@@ -493,7 +509,7 @@
     },
     {
       "id": "line-equipment-change",
-      "topic": "quality-production",
+      "topic": "production-line",
       "field": "sản xuất/chất lượng",
       "task": "thông báo",
       "role": "đồng nghiệp",
@@ -501,7 +517,7 @@
     },
     {
       "id": "production-capacity",
-      "topic": "quality-production",
+      "topic": "production-line",
       "field": "sản xuất/chất lượng",
       "task": "bàn bạc",
       "role": "cấp trên",
@@ -509,7 +525,7 @@
     },
     {
       "id": "factory-tour-guide",
-      "topic": "quality-production",
+      "topic": "production-line",
       "field": "sản xuất/chất lượng",
       "task": "giải thích",
       "role": "khách",
@@ -589,7 +605,7 @@
     },
     {
       "id": "reschedule-meeting-partner",
-      "topic": "meetings",
+      "topic": "meeting-scheduling",
       "field": "đối ngoại",
       "task": "email",
       "role": "đối tác",
@@ -597,7 +613,7 @@
     },
     {
       "id": "decline-boss-schedule",
-      "topic": "meetings",
+      "topic": "meeting-scheduling",
       "field": "văn phòng",
       "task": "từ chối",
       "role": "cấp trên",
@@ -605,7 +621,7 @@
     },
     {
       "id": "quick-meeting-time",
-      "topic": "meetings",
+      "topic": "meeting-scheduling",
       "field": "văn phòng",
       "task": "bàn bạc",
       "role": "đồng nghiệp",
@@ -629,7 +645,7 @@
     },
     {
       "id": "meeting-preparation",
-      "topic": "meetings",
+      "topic": "meeting-scheduling",
       "field": "văn phòng",
       "task": "nhờ vả",
       "role": "đồng nghiệp",
@@ -637,7 +653,7 @@
     },
     {
       "id": "meeting-room-reservation",
-      "topic": "meetings",
+      "topic": "meeting-scheduling",
       "field": "văn phòng",
       "task": "hỏi đáp",
       "role": "đồng nghiệp",
@@ -1261,7 +1277,7 @@
     },
     {
       "id": "welcome-party-internal",
-      "topic": "workplace-relations",
+      "topic": "greetings-etiquette",
       "field": "văn phòng",
       "task": "chào hỏi",
       "role": "đồng nghiệp",
@@ -1285,7 +1301,7 @@
     },
     {
       "id": "business-etiquette-greetings",
-      "topic": "workplace-relations",
+      "topic": "greetings-etiquette",
       "field": "văn phòng",
       "task": "văn bản",
       "role": "đối tác",
@@ -1293,7 +1309,7 @@
     },
     {
       "id": "office-courtesy",
-      "topic": "workplace-relations",
+      "topic": "greetings-etiquette",
       "field": "văn phòng",
       "task": "chào hỏi",
       "role": "đồng nghiệp",
@@ -1301,7 +1317,7 @@
     },
     {
       "id": "transfer-farewell",
-      "topic": "workplace-relations",
+      "topic": "greetings-etiquette",
       "field": "văn phòng",
       "task": "chào hỏi",
       "role": "đồng nghiệp",
@@ -1309,7 +1325,7 @@
     },
     {
       "id": "condolence-celebration",
-      "topic": "workplace-relations",
+      "topic": "greetings-etiquette",
       "field": "văn phòng",
       "task": "chào hỏi",
       "role": "đồng nghiệp",
@@ -1349,7 +1365,7 @@
     },
     {
       "id": "sales-meeting-minutes",
-      "topic": "sales",
+      "topic": "sales-management",
       "field": "bán hàng",
       "task": "báo cáo",
       "role": "cấp trên",
@@ -1357,7 +1373,7 @@
     },
     {
       "id": "deal-pipeline-priority",
-      "topic": "sales",
+      "topic": "sales-management",
       "field": "bán hàng",
       "task": "bàn bạc",
       "role": "cấp trên",
@@ -1365,7 +1381,7 @@
     },
     {
       "id": "business-card-customer-list",
-      "topic": "sales",
+      "topic": "sales-management",
       "field": "bán hàng",
       "task": "thông báo",
       "role": "đồng nghiệp",
@@ -1381,7 +1397,7 @@
     },
     {
       "id": "store-discount-notice",
-      "topic": "sales",
+      "topic": "sales-management",
       "field": "bán hàng",
       "task": "thông báo",
       "role": "khách",
@@ -1389,7 +1405,7 @@
     },
     {
       "id": "store-display-request",
-      "topic": "sales",
+      "topic": "sales-management",
       "field": "bán hàng",
       "task": "nhờ vả",
       "role": "đối tác",
