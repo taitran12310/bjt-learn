@@ -5542,5 +5542,477 @@
     "result": "pass",
     "notes": "受付/うけつけ đúng; nghĩa 'quầy lễ tân, quầy tiếp đón' chính xác. Ví dụ 受付は１階にあります tự nhiên. Furigana mới {１階|いっかい} đúng: 1階 đọc là いっかい (âm biến ichi+kai -> ikkai), gộp số với 階 là cách đúng vì không thể ghi かい riêng sau １ mà vẫn ra đúng âm. Mọi chữ Hán đều có furigana. Bản dịch 'Quầy lễ tân ở tầng 1.' chính xác.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q31",
+    "hash": "f37a288975df4854ec0d045600589c2a6b36e33472d6b53df39910b2f0ad74e9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Doc times vs audio: back ~14:15, joins from parking-lot extinguisher practice = 14:20; answer 3 correct, distractors map to 14:00/14:05/arrival time. Furigana OK ({2時20分|にじにじゅっぷん}). 11/5 (Thu) consistent. Different point from d4-q42. Style: 最初の避難には出られません could be 最初の避難には参加できません.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q32",
+    "hash": "5b8d41eb89e94a12e641bb5d3cb2f44d2068921b3e978c096717127724d34a50",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Only afternoon はやて run = 3便 13:30 +1.5h = 15:00; answer 1 correct; distractors are clearly wrong (wrong run/no delay/other carrier). Furigana OK. Differs from d4-q19 (different task).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q33",
+    "hash": "a4d657ea648583b9bd3468cdb7900f49612cdfcb3a10567d310fde79734af208",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nakagawa keeps 日報/来客, gets 請求書 from Kimura; 備品 stays with Kimura -> answer 1 correct. Explanations accurate. Furigana OK. Differs from d4-q21.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q34",
+    "hash": "e74b15bffe9bff491af9731c28c4f991d081ccfbda8cc1c57906ded0bcd67474",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Photo + short text = item ②: deadline 9/19, to 木下 -> answer 3. Readings {19日|じゅうくにち},{12日|じゅうににち} OK. Distinct from d2-q77.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q35",
+    "hash": "e5b786c8d8eb1c1b411b678ac51d4fbd7463fd8fa1addd90f49657876c50b3cb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "奥様のお父様 = 配偶者の父母 -> 20,000円; answer 3 correct; keigo (亡くなられた, お送りする) appropriate. Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q36",
+    "hash": "2d33865b9cc22c533024ed696fc9ce0deff753c7dc063215110a4dd5f427a729",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Order after greeting = ④ improvement report; price item explicitly excluded; answer 2 correct. Natural business Japanese. Differs from d4-q45.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q37",
+    "hash": "32ce371169788258210fb774f1834f2d4ef6f07b8bf21247ee1e3b9362dc2876",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Two new-feature rows; operation -> video, other (読み取り結果の誤り) -> dev team; answer 1 correct; table numbers consistent with explanations. Differs from d1-q32.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q38",
+    "hash": "778370183f4494719b99b8bf6be5cceb7fc1d2d990c3a4567278ed94f3fd394a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Meeting 14:00 cannot move -> rebook room; morning filming on his floor and wants face hidden -> 5F room; answer 0 correct, distractors contradicted by audio/doc. Minor style: 5{階|かい} (regular reading) could be {5階|ごかい} for consistency. Differs from d3-q63.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q39",
+    "hash": "ac016efbb9c033c9f7ac383ea20483a5a210a63c64c0ccaf10f1a7dab1d346f2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Issued April, now October > 3 months -> new 登記事項証明書; 身元保証書 not needed (先方 pays); answer 2 correct. Furigana OK ({四月|しがつ}).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q40",
+    "hash": "8b03bc7e9d5617409d26619048cdabffd9f0e4b02c9ab5ad32c6f27f20c4d531",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Request on 7/7 before 7/9 limit; max 14-day extension from 7/10 = 7/24 covers 7/18; answer 3 correct; option 1 fixed date wrong. 7/10 Fri consistent. Readings {7月7日|しちがつなのか},{24日|にじゅうよっか},{20日|はつか} OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q41",
+    "hash": "fae02eb7f55d4442216d0af958bb91a458614d9b8690b5d0dd69433408fe463f",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "FAIL (furigana): options 0 and 1 write 3{階|がい} - digit outside the ruby with the special reading がい (rendaku), which the brief counts as an error. Fix: {3階|さんがい} in options 0/1, and for consistency {5階|ごかい} in options 2/3. Content otherwise OK: room changed 第3->第4 = 5F left, answer 3 correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q42",
+    "hash": "0da2eb6e9004cc96e2d2590599737b57ef772d68dec1e7692bddeebf655a2982",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Already told 班長, report submitted, went to hospital, coming tomorrow -> step ③ remains; answer 3 correct. Furigana OK ({来|こ}られます). Differs from d4-q51.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q43",
+    "hash": "409b3d3e58a33cfe3870cca34c080a38e76090685e5ef24cda2943e1abbe95dc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Wrong room (第2->第5) and 6/18 is Thursday (true for 2026), so fix place + weekday; answer 1 correct. Natural keigo. Differs from d3-q13.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q44",
+    "hash": "b3817cf9b3c269471c46fb0a77b13888f7f498840d0679a2762117a02db52539",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Groups >100: 20代74%, 30代61%, 40代78% -> 40代; answer 1 correct; table consistent. Furigana OK. Differs from d4-q29.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q45",
+    "hash": "499f2901c41e5bf55987922664d6940312c186f7264d4bd8680b60de5d006cd7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "社外秘 -> 機密書類回収箱 without shredding; chair -> apply to 総務課, fixed collection days; answer 1 correct, distractors clearly wrong. Differs from d3-q31.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q46",
+    "hash": "6f0f44140e206ea8a91fc441f9101f297d7e446b2dc48c446a1a3fefeae6231f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Unfinished 案内状 must be done in the break before 15:00 presentation -> by 3pm; answer 0 correct. Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q47",
+    "hash": "0789469f1d8bc738ee263d67243576f34f664e860418ce0030fc07f680934597",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Monthly 3,000円 fee -> Q3: consult 経理部 before applying; answer 0 correct. Tested point (monthly service) differs from d3-q44 (≥5万 equipment pre-approval) and d4-q80.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q48",
+    "hash": "3635e9416d37b243a4221f3aff44d1e4204875dbfc4057001202cc6f8ac3a7cb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Calculations verified: 段ボール 600/200=3<5, 緩衝材 4<5, tape 9>7, labels 5>3 -> answer 0 correct; explanations correct. Differs from d1-q55/d5-q05.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q49",
+    "hash": "26a6068ceac15f9fee22831a2857f7c9183cf58b6750c77d8f5ac8e32e42bc24",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Wed stop: X->Thu, Z->Fri, Y->next Mon; all ship dates met; Friday = Z, answer 1 correct. Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q50",
+    "hash": "ee4a60262bc33830806ee23884ef77d0c163c5a6f2da08f33ce21631eca2fda8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "9,000 vs 8,200 gap 800 -> reserve-fund row added; answer 3 correct; keigo (おっしゃっていた, 存じます) correct. Differs from d1-q12/d4-q63.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q51",
+    "hash": "9036f2164c8aab5d07e60234fea69e8e88952a9ebc529def73c66122ba3d06bb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "パスワードを忘れてしまって is the only fit; distractors clearly wrong. J4 appropriate. Differs from d2-q18/d4-q66.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q52",
+    "hash": "df4d0faf874e550fac196bc56f7abb5a08d8db363bfcaac4f6a40f98abe1754a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Lights turning off at 19:00 to make staff leave -> 消える; distractors clearly wrong. {7時|しちじ} OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q53",
+    "hash": "79fd14fbbb4f02896491964087e491d7a413cc528e9c0d395958111b53ea43d0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "New contract from 4/1 -> current ends 3/31 で終了; distractors clearly wrong. Furigana OK. Differs from d2-q59/d4-q54.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q54",
+    "hash": "57c2382bdd11443751e4e7cd33af2484dbdc12dc5bf0bbbd91d95a2d0964724f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Company sends prizes -> humble お送りします; other options wrong subject/keigo. {100名様|ひゃくめいさま} OK. Differs from d2-q24/d4-q69.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q55",
+    "hash": "c12daa76472f0c78298dc94ce067a35a6dd0ef3c7e074e89c86f156cdf1c6e24",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "引き出し only possible container; others clearly wrong. Style: 棚 normally has 段, not 引き出し; consider 戸棚/キャビネットの一番下の引き出し. Differs from d1-q26/d4-q55.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q56",
+    "hash": "e1042a0e2af65c033e985d74da932524fbeb0c15163791aba229fc42b044f57d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "値上がり分を価格に転嫁する correct collocation; distractors wrong. Level J2 acceptable for business vocab. Differs from d4-q56 (grammar).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q57",
+    "hash": "500e9e58dd0ce8ec9f254a4227d63f8444e65660fea161fc52ae2a4b37c94d3d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "〜をきっかけに fits; をもとに/をはじめ/をものともせず clearly wrong. {2倍|にばい} OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q58",
+    "hash": "83840c57efa20ded763925276f7db568c968a80cfbbf5ed8d9338734d540d65c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "時間をずらす correct; others do not fit. Furigana OK ({12時|じゅうにじ},{1時|いちじ}).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q59",
+    "hash": "07f092f683fb768ce9f8a35ea4322554f0eabc566dd2ac60a1c18be7d4ab4374",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "辞令を受けて発注 fits 'wait until then'; others wrong. Differs from d1-q36/d4-q60.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q60",
+    "hash": "72e04a458847114a4ed75bcb2820837331a0ead0dc5542c5780390c1f3f6ae6e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "二十人ともなれば fits; からといって/にひきかえ/をよそに wrong. Natural J1+ grammar.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q61",
+    "hash": "5796786c1365f383f4bce7061764b683a1e6cf880f3eaddc5cf698869dee50f5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "何日間 matches 2日間 answer; 目/中/前 clearly wrong. {2日間|ふつかかん} OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q62",
+    "hash": "50c1332255b4192d777423ef0f01514cc2c55d8a311d80829f4741cfca5d91cf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "請求書を再発行 correct; 再開/再生/再会 clearly wrong. Differs from d1-q68/d2-q64.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q63",
+    "hash": "cc5629297abd1054902e90a6d721e2b8ace28abdf2800ff4c1a18bd7286d8885",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Customer checks status -> ご確認いただけます; other options wrong subject/keigo. Differs from d2-q53/d3-q35.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q64",
+    "hash": "bbec07de27fb420d585335023a85c824f97dbb0b5ab8f48910980394faf7ba38",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "〜ことが原因でした correct; others wrong. {20度|にじゅうど} OK. Differs from d1-q57/d5-q07.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q65",
+    "hash": "c83666d97332c3c71b4a3f8cd20981e2eb014ac0b280f5b7769b09d80c18f7a9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "能力を約2割上回って -> outsource; distractors wrong. {協力|きょうりょく}{会社|がいしゃ} OK. Frame (orders +20% over capacity) resembles d5-q08, but tested point and response differ (vocab vs suggestion keigo) - acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q66",
+    "hash": "e272353318ea30c29df19928761ec719686de4ede7a23ec10cbcb327e75e5d2c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "度々申し訳ございません fits 先日に続き再び; others do not collocate with apology. Differs from d4-q10/d5-q10.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q67",
+    "hash": "ee1a4a6527e24417115b9e7f97150ff494d84ea88863265d04b4bdfd6fa0784a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "私を待たずに先に始めて correct; others wrong. Note: overlaps in facts with d6-q14 (late for 10時 meeting, 資料は共有フォルダに入れてあります) though cause, addressee and tested point differ; consider changing the meeting time or the shared-folder detail to reduce overlap.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q68",
+    "hash": "862704c64227e1b9c3e4d1b09ed0a83f66bd699e4b88ed667da4ed327ba3d206",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "お急ぎのところ恐縮ですが is the only phrase fitting a call-back request; 末筆ながら/お言葉に甘えまして/お構いもしませんで clearly wrong. Keigo correct. Differs from d1-q65/d3-q07.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q69",
+    "hash": "4cf6e2da4ae2e830f7e9882a24162f138612ee58c9641d6446553c5eda9940d5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "的確なご指摘 fits thanks + found error; others negative. Differs from d1-q10/d4-q65.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q70",
+    "hash": "b4aecc11dee9340d89cf68097246e8956884c4fcd65cbaa95d6221faef988f48",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "不測の事態 fixed phrase; 未然/不振/不備 do not collocate. {生|しょう}じた OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q71",
+    "hash": "eff2108d773c09ab144d5633fcbc2f31c779832be6f86d55e4b341f8ba95ae90",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Email states 申請 after 課長's reply -> option 2; others contradicted (injury at home, Wed office, chat replies). Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q72",
+    "hash": "f3d6a855492e8c265adfc4deebd3e460c89abdb61e24ea444381c604b336bdfb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Monthly fee not cut; 1-year prepay -> 1 month free; checks unchanged free every 3 months; answer 3 correct. Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q73",
+    "hash": "5b8a0e6ad39e75635e23447cce751324cbcbc782db6d083d695f759be6b9d0ab",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cash accepted -> answer 0; 10 stations only, expansion planned 再来年度以降, single-serving size. Furigana OK. Differs from d3-q78/d5-q21.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q74",
+    "hash": "10741fb203f1ee1e9a5ea282aef307801fafe6d2a5f967887a16a659738f58de",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "FAIL (furigana): passage line 2 has 3{階|がい} - digit outside ruby with special reading がい. Fix: {3階|さんがい}. Content OK: print starts only after ID card touch, answer 1 correct; distractors contradicted.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q75",
+    "hash": "4d2279b415b34bb73de30e5c0c0eeef70776686f01a460ad4ef7d1d765a391be",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Item 2: 3 far stores' delivery cost estimated separately -> answer 1; others contradicted (通常どおり, 持参). Note: 6月12日（木） is Thursday in 2025 not 2026, while d6-q43 treats 6/18 as Thursday; harmless but could align (e.g. 6月11日（木）).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q76",
+    "hash": "eff74da396574d94352a685bd398ecf2cbf2cd9066e39d73c941e7b375cd832f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Point 2 anonymous consultation -> answer 3; points 1/3 and 9/30 contradict others. Furigana OK. Differs from d2-q80/d4-q72.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q77",
+    "hash": "31ee94c375d2d4b4ad44876121d1f98c71106742661fc9bee3e9e6cc85477657",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Proposal: split by goods type -> answer 0; others contradicted. Same frame (物流課 email comparing two vendors) as d4-q73 but different facts and tested point - acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q78",
+    "hash": "a0129954ba42fca217e44c117b29b41455b3e5474125b4e19d16318295dcbea0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "仮予約 cancelled if headcount late -> answer 1; others contradicted. Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q79",
+    "hash": "c7f505593b6f46a82638dd52afcfa5862d283774ccf522c90281f744ade867b1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Locker pickup 24h after closing -> answer 2; reason staffing, pharmacy unchanged, store till 23:00. {9時|くじ},{7時|しちじ} OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q80",
+    "hash": "f8e1d980c36ac2582cc188b3f1eb7c4f6d966433672e47d321f3aafdf80f2d3f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Takahashi stays on 第2工場 project until June -> answer 0; transfer not resignation, Murai has 5 years, routine to Murai. Letter keigo correct. Differs from d3-q30/d5-q31.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "j4-v08",
+    "hash": "cc0d1c18e76ce4affebd35facd6bfa1afca40b792c0bcca59ecdd7b60117e0b6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Example sentence natural; {会議室|かいぎしつ}, {３階|さんがい} (digit inside ruby, irregular さんがい) correct; meaning/vi correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "j4-q04",
+    "hash": "65ec50a7312be6dc1a1633eb02c1226ae83de468ae917e97837e157e693b7958",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Audio/stem natural J4; {３階|さんがい}, {１階|いっかい} inside ruby correct; ５{階|かい}, １０{時|じ}, １１{時|じ} regular readings outside ruby OK. Answer 1 (11時・3階) unique; explanations accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "j4-q07",
+    "hash": "b49f6d5c02ebdfa6d10e87371fbb01f2b55a666d04e4ca8a5223207e356532d3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Relative clue (one floor above 食堂 = 2階) -> 3階 総務部, table consistent; {３階|さんがい} correct, 2/4/5{階|かい} regular. Answer 1 correct; explanations match table. Table cells plain (no furigana), same as other document fields.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "j4-q11",
+    "hash": "7b5dbef0370eab5276c9784a8ebe107f684108fb32d213ffca6eec53726648be",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Notice natural; {３階|さんがい} correct, ２{階|かい}/４{階|かい} regular. Answer 1 (2階 in the morning) unique; distractors clearly wrong; vi accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q50",
+    "hash": "836d4c797c13386ef94239ff29893e15c735f8b02f8a03db0b33ab0b955c759d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Re-checked furigana: {3階|さんがい}, {14日前|じゅうよっかまえ}, 3{時間|じかん} (regular) correct. Logic: 30 people -> large room needs 部長承認; external guests -> 10階 = A; 10 days within 14-day window; 2 hours -> no 総務 notice. Answer 2 unique; explanations accurate. No near-duplicate with d6-q06 (same topic id, different tested point: what to say when room occupied).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q41",
+    "hash": "27b7c8231291af9c60e6e664274ea1f3c40432b900b4c26d27f1345a9b6e1a44",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Natural J4 dialogue; {第三会議室|だいさんかいぎしつ}/{第四会議室|だいよんかいぎしつ}, {3階|さんがい}/{5階|ごかい} correct. Room changed 3->4; table: 第4 = 5階 left -> answer 3 unique; option C (old room) is the trap, clearly wrong. Explanations match table. Not a duplicate of d4-q12 (keigo for guiding) or j4-q07/j4-q04 (different clues).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q67",
+    "hash": "6e3774b29b62060360aa1a2de190a909a656f76675117bf009f4a86adc70cd9b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Chat message natural J2; {14時|じゅうよじ}, {15分|じゅうごふん} correct. 待たずに is the only grammatical/meaningful choice; distractors clearly wrong. Explanations accurate. Not close to d1-q07 or d3-q52 (different tested points).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q74",
+    "hash": "8d10ba356728e4948c1f8524814ed1bfa7c5a4bc5b178b2a2d635a51457c02d9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Passage natural; {3階|さんがい}, {24時間|にじゅうよじかん} correct, 内線200 no counter. Answer 1 (社員証 needed to start) unique; A, C (PC screen not machine screen), D contradicted by passage. Not close to d1-q44 (error-code table) or d2-q01 (photo) or j4-q11 (which copier in the morning).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q75",
+    "hash": "b6a4064dbc78a3415f47b199d93c3451f76aa2c05bf32cfbd5a6622f03958386",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Minutes natural J2; {6月|ろくがつ}{11日|じゅういちにち}, {全|ぜん}{12店舗|じゅうにてんぽ}, {3店舗|さんてんぽ}, {15時|じゅうごじ} correct. Answer 1 (item 2) unique; A, C, D (持参 vs 郵送) contradicted. Explanations accurate. Same frame (minutes) as d1-q73/d4-q71 but different facts and tested points; not a duplicate.",
+    "date": "2026-12-14"
   }
 ]

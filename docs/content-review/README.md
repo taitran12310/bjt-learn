@@ -36,6 +36,7 @@ hình được duyệt chính thức ở giai đoạn hình). "Vòng" = số lư
 | de-3 | đang soạn (chờ hình) | 3 | 3 / 0 | furigana đặt sai chỗ với số đếm (d3-q72, d3-q73, d3-q76) |
 | de-4 | đang soạn (chờ hình) | 4 | 4 / 9 | quá giống bộ khác hoặc câu luyện (d4-q33, d4-q63, d4-q64 ba vòng, d4-q73, d4-q80), trùng tình huống trong bộ (d4-q77/d4-q23), giờ tàu phi thực tế (d4-q49), furigana số đếm (d4-q36, d4-q53, d4-q74, d4-q78) |
 | de-5 | đang soạn (chờ hình) | 3 | 3 / 0 | quá giống câu cùng tình huống ở bộ trước (d5-q38 hai vòng, d5-q74), lặp tình huống trong bộ (d5-q53/d5-q22) |
+| de-6 | đang soạn (chờ hình) | 2 | 2 / 3 | hình lặp bộ cũ (d6-q01 ≈ d1-q05), cùng điểm kiểm (d6-q10 ≈ d1-q54), lặp tình huống trong bộ (d6-q67/d6-q14), số 3 của 3階 (さんがい) để ngoài ruby (d6-q41, q74; sửa luôn d1-q18, d3-q16, d4-q50, j4-v08/q04/q07/q11), thứ ngày sai (d6-q75); câu hình fail 2 / 4 |
 
 Pre-pass câu có hình (SPEC-7 AC-7-12, 2026-12-14; `prepass-a.json` / `prepass-b.json`, hash gồm câu + prompt cảnh): Đề 1 và Đề 3 30/30 pass
 cả 2 reviewer ngay vòng 1. Đề 2 vòng 1: d2-q21 (cả 2 reviewer) furigana `週3{日|か}` → `{3日|みっか}`; d2-q09 (reviewer-b) phương án nhiễu

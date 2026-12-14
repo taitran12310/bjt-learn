@@ -1446,5 +1446,293 @@
     "result": "pass",
     "notes": "New {9時|くじ} x3 correct; {一週間前|いっしゅうかんまえ} correct. Answer 3 correct (one week before, video, 9 p.m.). Scene: Rin (purple hair, round glasses) + extra-man (navy suit), phone with bottle photo no text, bottle on table, Exactly 2; consistent.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q01",
+    "hash": "7b60e7472c198c9908dc6c6649305f220d0c7047780a7d90561a2803c8cc2364",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d1-q05 (Part 1 photo): same frame - a lone suited man on a station platform, empty tracks, small suitcase at hand - and option 1 (電車の中で、窓の外を見ながら…) echoes d1-q05 option 1 (座席に座って、窓の外を眺めています). Japanese, furigana, the single answer (3) and scene/prompt consistency are otherwise fine. Fix: move the scene off the platform (e.g. a taxi stand outside a station or a hotel entrance: Kaito standing beside the suitcase, phone to his ear) and replace option 1 with a distractor that is not the d1-q05 seated-window idea (e.g. タクシーに荷物を積んでいます).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q02",
+    "hash": "5bef43efd2e7f50c0fe7ec28400b8fca7b63d1f0207f7a7bf4563f9f374eae5e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked JP, furigana, single answer (1: man holds the poster open, woman writes in the notebook), distractors clearly contradicted (no wall poster, both seated, laptop closed, no phone). vi = prompt, 2 people (ouka + extra-man), poster has no text. Not close to d2-q38 (table item).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q03",
+    "hash": "4d6777a84e5b0c9b1c0375c43b873410aa93f7e4e90e595d3053dcbfa275a2a4",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Content is fine: JP natural, furigana ok, answer 0 unique, distractors contradicted by the scene (standing not seated, no notebook, no customer, no handover). vi = prompt, 2 people. But explanation.correct quotes 「立ったまま電話で頭を下げていて、もう一人はパソコンに入力しています」 while option 0 reads 立って電話で頭を下げていて (no たまま): the quoted answer text is not the actual option. Fix: change the quote in explanation.correct to 「一人の女性が立って電話で頭を下げていて、もう一人はパソコンに入力しています」. (Option 1 mirrors the d4-q06 picture on purpose, fine as a distractor.)",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q04",
+    "hash": "f00a7daa8e100de5dc97b4bb6018d981f83535f3f1010a6a7e3b3b44198cd959",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "JP, furigana ok; answer 0 unique (woman shows the bin she took from the shelf to the man with folded arms); distractors contradicted (he holds nothing, nobody records, both wear helmets, no machine operated). vi = prompt, 2 people. Same factory/helmet frame as d3-q04 but a different action tested; note: option 3 (女性が機械を操作していて…) reuses the d3-q04 option-1 pattern - acceptable, could be varied.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q05",
+    "hash": "e5adb5eaec7bfd1a8ed80816e5b0c8abcedb3fd886e618088961f516724a27b0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "JP natural (留めて, 足を止めて), furigana ok; answer 2 unique, option 3 is a clean role swap, option 1 contradicted (both face the board, only he has a cup), option 0 (no poster removed). vi = prompt, 2 people, poster has no text/numbers.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q06",
+    "hash": "b4917c5c67bfd5aca070b18626bb471492c07c983f7bdeeeb52c0874cdaa819e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Polite indirect 〜んですが (answer 2) is the only appropriate line; 0/1/3 clearly wrong (asks someone else to book, cedes the room, rude). 2{時|じ} regular reading. Scene (Rin in doorway, 2 seated looking up) = prompt, 3 people, image 2/3 order matches extras. Not close to d4-q50 (booking rules table).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q07",
+    "hash": "f03067a2e10a5217b44bf55fef243c012f49f56f994b12ea7c08bad8910e6965",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "ご記入いただけますか correct; 〜てあげてください / ご記入いたします / 書いてもいいですか each clearly wrong, explanations accurate. Scene = prompt, 2 people, empty visitor book, no badge. Same reception-book frame as d3-q01 but that is a Part 1 photo (who writes / badge), different tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q08",
+    "hash": "eff0c56941f4c445ecb8e2c629be4f1ee0894c5db57da5891f0defcdaf360b88",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (reason + 教えてもらえますか + Friday deadline) unique; 0 (asks them to make the rota), 1 (あげます wrong direction), 2 (assign duty on their bad days) clearly wrong. Furigana ok. Scene = prompt, 2 people, grid without text. Same phone-duty theme as d4-q13 but different request (swap vs collecting unavailable days).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q09",
+    "hash": "c3d57f4629be9c4f22cc93a75e190549cfdfd30a292bcc22300264cb201cc826",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "ご来場くださいますよう、お願い申し上げます correct; いたします / てさしあげて / 参加してあげて clearly wrong keigo. Furigana ok. Scene (Ouka typing, invitation card with coffee-machine photo, no text) = prompt, 1 person. Not close to d2-q69 (different blank/expression).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q10",
+    "hash": "c76531c8541ecb320d8d24dc0089e96c94377aa9cdd71cb0e63b162d07dccc51",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Language and logic are fine (answer 1 ご覧いただけましたか with reason; 0 command, 2 wrong person, 3 absurd), scene = prompt, 2 people walking. But the tested point duplicates d1-q54: asking the boss whether he has already read the report you sent yesterday, testing the correct honorific for the boss seeing it (d1-q54: 部長、昨日お送りした報告書はもう（ご覧になりました）か). Fix: keep the scene but change what you need from the boss, e.g. 課長の確認が済んでいれば3時に先方へ送りたい → ask permission to send: 「…3時に先方へお送りしてもよろしいでしょうか」 with distractors on 送らせていただけますか misuse / お送りになって / 送っておいてください, or another point not tested in d1-q54.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q11",
+    "hash": "3f4097fd970e10969dc9effcc5cdc22366ef2f17db4444923aef2afc304b4aaa",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "務めさせていただく + どうぞよろしくお願いいたします correct; お務めになる (sonkeigo for self), 務めてさしあげる, calling oneself 佐藤さん + 協力してあげて all clearly wrong. Scene = prompt, 3 people (sora, kaito, extra-woman = image 3). Not close to d4-q16 / d3-q30.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q12",
+    "hash": "353b46687eee8da7195bf9097751329e6bcefb78ea3789322062cd2a458aef28",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (reason + こちらをかぶっていただけますか) unique; 1 (かぶらせていただけますか = I wear it), 2 (false: he wears none), 3 (contradicts 必要) clearly wrong. Scene = prompt, 2 people, helmet visible on Hina, none on the man. d2-q54/d3-q54 are vocab items, different point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q13",
+    "hash": "f7c1ad9ac3d034a5b4163d0e1da8db78eb4b79cdb9f44997ebb166df9f147afb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (reason + offer this evening's truck) unique; 1, 2 contradict 一日出荷を止めます, 3 contradicts まだ間に合います. {一日|いちにち} reading correct. Scene = prompt, 2 people. d3-q71 is a reading notice about inventory stoppage - different tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q14",
+    "hash": "2ee07740a03725a1bdae9174c923a11752f513f4edf76b3df59eab4914bf23f4",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Keigo and options are fine (answer 2 unique: reason, ETA, arrangements; 0 sonkeigo for self, 1 contradicts 11時ごろ, 3 materials already in the folder). Scene (Sora in home kitchen, bucket/towels) = prompt, 1 person, no headphones. But it repeats the situation+facts of d6-q67 in the same set: running late for a 10時 meeting and the materials are already in the shared folder (d6-q67: 10時からの会議に15分ほど遅れそうです。資料は共有フォルダに入れてありますので…). Fix: change q14's arrangement facts, e.g. a 10時 client visit that 中村さん will receive, with the handout already printed on your desk / sent to 中村さん by email (no 共有フォルダ, no 10時の会議), and adjust options 1-3 and explanations accordingly.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q15",
+    "hash": "01c64eab77c6b3904e94fe64a559b06067f28a33d60034dbf987422b2aad8829",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (恐縮なのですが + time limit + ご都合のよいときに + 伺えないでしょうか) unique for J1+; 1 offloads heavy work, 2 is a command, 3 お聞きになっていただけますか wrong direction/keigo. {十五分|じゅうごふん} ok. Scene = prompt, 2 people standing. Not close to d4-q43 / d5-q13.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q16",
+    "hash": "067192822e72449db07dca17b4aba242854c4b3bb0928254704eaca9034bd4fc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Sequence question: answer 2 (今から部長にあいさつ, then 経理課); 0 done, 1 next week, 3 later (そのあと). Furigana ok. Scene (Kaito with bouquet by empty desk, Hina) = prompt, 2 people. Not close to d4-q44.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q17",
+    "hash": "7cace7df5137a3297e72ac5cc0f15ffa4321b362d5d4d37ef269a93463b38049",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "2割引き applies to notebook, yellow-sticker diary stays at sticker price: answer 1 unique, 0/2/3 contradicted by audio (対象外). 2{割引|わりび}き regular. Scene = prompt (Rin clerk in apron, sticker without text), 2 people. Not close to d3-q64.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q18",
+    "hash": "55b8637150488d678b14d7869064b5ccf173565b4c99984d89362a8bfb462ead",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hotel refuses sales calls and mailed materials, directs to the website form; answer 2 unique, 0/1/3 contradicted. Keigo natural (当ホテル, お受けしておりません). Scene = prompt (Hina with headset - allowed for Hina; laptop hotel photo, no text), 1 person. Different facts from d4-q25 (that caller may send materials and call back).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q19",
+    "hash": "087d691c500e5b1a52438fcb965a5f2428c0b92165ac186fb6d4d7234eb4509f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Logo towels from 500 pcs, samples only after ordering; she will consult internally first: answer 2 unique, 0/1/3 contradicted. Numbers/furigana ok. Scene = prompt, 1 person, no headphones. Note (style, not fail): the picture repeats d4-q26 (supplier first call: person at desk with desk phone + laptop showing the product photo) and is also very close to d6-q18 right before it (woman at desk on a call, laptop showing a photo). Consider varying, e.g. Sora standing by a window with a smartphone, a plain logo sketch sheet in her other hand.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q20",
+    "hash": "34b7c7ccdf7d1b2ec05c5d2926db94fc10793bcf8b8609f32b1be160da80ad0b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Client will decline all gifts from next year; he will send only a greeting letter at next year-end: answer 0 unique, 1/2/3 contradicted. Keigo natural. Scene = prompt, 2 people, no gift boxes. Note: same pair (Kaito + extra-woman seated face to face at a small meeting table) as d6-q27; consider another cast or setting for variety. Not close to d4-q46.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q21",
+    "hash": "470718099819fc16d90be7b1f229a7aa8e3279cccdab17f2418ffcd36e96d602",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 (attend next Wednesday's first meeting) unique; 0 (advised experience first), 2 (no transfer mentioned), 3 (boss will talk to them) contradicted. Scene = prompt (Ouka + Kaito at round table), 2 people. Not close to d4-q47.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q22",
+    "hash": "a5fc4e075ffed94e417cbd53c81f862a8597da947bb9193a18a0d4873a1f58e0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "From April: put ゆうなぎ2 refill into the current pen: answer 2 unique; 0 (no new pen needed), 1 (old refill only until March), 3 (no repair) contradicted. {4月|しがつ} wrapped correctly. Scene = prompt (customer with old pen + plain postcard, Kaito offers refill), 2 people. Not close to d3-q80.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q23",
+    "hash": "bf7f2d843ef0a553337f9d4781c63471e0d416ea23fea4f6bcb30a562e32b6bb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Rule: any participant pressing 利用開始 within 15 min keeps the booking: answer 2 unique; 0 (本人でなくても), 1 (shared space still no booking), 3 (no client meetings in shared space) contradicted. 15{分|ふん}, 5{階|かい} regular. Scene = prompt, green button without text, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q24",
+    "hash": "6802d4eeb021dfd89546392ed7dc2f67955b11f7d76fe39c256a5e2e8e545051",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Time-zone facts correct (JST-CET = 8 h in winter; JP 16:00 = DE 08:00; new JP 17:00 = DE 09:00). Answer 2 unique; option 3 has the right DE time but the wrong mail timing (翌日 vs その日のうちに), clearly wrong; 0/1 contradicted. Ruby on {4時|よじ}, {9時|くじ}, {30分|さんじゅっぷん} correct. Scene = prompt (map, no text/clocks), 2 people. d3-q77 is a reading essay on time zones - different tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q25",
+    "hash": "875a1df21cdf4b38e5a6ba665ab12e27a2a5f99a7ae91f2e10b5174466d8d326",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (admits anxiety, cites back-calculating plans from inventory-reduction targets) unique; 0, 1 (target was inventory not sales; she admits 不安), 2 contradicted. Humble speech natural. Scene = prompt, one interviewer + Rin, 2 people. Different from d4-q02 (photo with two interviewers).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q26",
+    "hash": "95b8f08f16033223a1e215e0a361d07a2a94f725eee06bbd60c80960e4cd6334",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Photo is for the email to the carrier (メールに付けてください): answer 0 unique; 1 (count already known), 2, 3 not mentioned. {二枚|にまい} ok. Scene = prompt (crushed box + 2 broken plates, man photographing, Hina with clipboard), 2 people. Same damaged-goods/carrier theme as d4-q36 but different tested point (purpose of photo vs counting).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q27",
+    "hash": "83c655d2a9a6897e84144ce79c339eac89c55446510a0aa56575cc1a85cdef95",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Catalog only for those who asked; answer 2 unique, 0/1/3 contradicted or unmentioned. Picture shows the small pile, consistent. Scene = prompt, 2 people, no catalogs. Different from d4-q09 (keigo of the thank-you mail). See note on d6-q20 (same seated pair).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q28",
+    "hash": "81abc26912c5d32d00972b7ceee3f47d21712b4232725a43e5ab47f74d7178dd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Must register tomorrow's visitor in the system today: answer 1 unique; 0/3 not asked, 2 badge cannot be prepared yet. {十時|じゅうじ} ok. Scene = prompt (Sora at reception, empty calendar grid), 2 people. Not close to d3-q41.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q29",
+    "hash": "e36b3fd5e7980c3e1bfa48f217cb51c6abe44eb3d65c9071b106e78a1cee09bf",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "She spoke to tell him the materials were not attached: answer 0 unique; 1/2/3 not in audio. Scene = prompt (Rin turns laptop, Kaito surprised), 2 people, no text. Different from d4-q14 (apology to client). Minor note: the 件名に「再送」 advice parallels d6-q43 (件名の頭に【訂正】, resend to all) - different tested points, acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q30",
+    "hash": "46f8ec69d0f6e8af9fcfea27604b9514335e13b0e2ae0eebd00f5c8eac2977f4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Manager tells him to ask the client whether the extra screens can be delivered later: answer 2 unique; 0 (only his idea), 1 (she will handle cost), 3 (not asked) contradicted. {三|みっ}つ, {二週間|にしゅうかん}, {一週間|いっしゅうかん} ok. Scene = prompt (bars without text/numbers, red bar longest), 2 people. Not close to d4-q41 or j2-q05.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q18",
+    "hash": "f8c7294e0614eb65a1c7168ad9b47126df73801633b32719434343aebc2c24aa",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Furigana re-checked: {3階|さんがい} wraps digit (special reading); 5{階|かい} and 8{人|にん} are regular readings outside ruby, OK. Natural J3 dialogue; answer 3 (book 5F room + borrow projector) unique; distractors clearly wrong (3F full, printing is the man's task, nobody mentions telling 総務 the headcount). Explanations accurate. Scene vi = prompt (Rin + extra-senior, blank tablet, 2 people). Not a duplicate of j3-q07 (room choice by table) or d3-q27.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q16",
+    "hash": "d05f00dba34778b1e8968917a1800b2801fefb9da28df362293d7c87f5aa1940",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Furigana: {3階|さんがい} digit inside ruby OK; 2{階|かい} regular OK; {忘|わす}れ{物|もの} OK. Natural J5. Answer 3 (2階の総務) unique; options cross floor/place cleanly. Explanations accurate. Scene vi = prompt (Sora with headband, extra-man, no umbrella, 2 people); picture does not give the answer away. No similar item found.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q01",
+    "hash": "6c889ea33aae9e328da9f7c6998177c066c7d68f56e441b6a3d3f2b1584663e6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Natural J4 Part-1 description. Answer 3 matches scene (standing beside suitcase, on phone); A (trunk closed, suitcase on ground), B (nobody in taxi), C (outside, no sofa) all clearly excluded by the prompt. Kaito matches CHARACTERS (spiky black hair, charcoal suit, red tie, no cape). 1 person, no text needed. Different frame from d1-q05 (platform), d2-q04 (hotel counter), d3-q32.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q03",
+    "hash": "73c96088654c8909abd070502f196fad4aea49b5d9344422534cade753d06d37",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Furigana complete ({一人|ひとり}, {二人|ふたり}, {受話器|じゅわき} etc.). Answer 0 unique: B excluded (she stands, no notebook), C (only one stands, no customer), D (handset at the standing woman's ear, sitter types with both hands). Rin + extra-woman match definitions; 2 people; screen not readable. Different from j1p-q01/d4-q03 (in-person bows).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q10",
+    "hash": "c3e8aad9b8c48b1618a1fa555544f0643d49375747bc82dddac487e37e679623",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo point correct: お送りしてもよろしいでしょうか (humble, own action) is the only correct option; お送りになっても (honorific on self), 送っていただいても (asks the chief to send), お送りいたしました (already sent, not a request) clearly wrong. 3{時|じ} regular reading OK. Hina + extra-senior match, 2 people walking in a corridor, report has no text. Related to j1-q03 but tests the opposite direction (asking permission for own action vs asking the partner to send) in a different frame - acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d6-q14",
+    "hash": "2ee07740a03725a1bdae9174c923a11752f513f4edf76b3df59eab4914bf23f4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pair with rewritten d6-q67 re-checked: q67 is now a 表現読解 grammar item (待たずに) - colleague chat, late back from a client visit, 14時 meeting, about 15 min late, materials sent by email. q14 is a home water failure, arrival about 11時, 10時 meeting, materials in shared folder, Nakamura leading, phone to 課長. Different situation ids (late-arrival-notice vs meeting-punctuality) and different facts - no longer a repeat. Furigana: {10時|じゅうじ} inside ruby, 11{時|じ} regular OK. Answer 2 unique (A honorific on self, B contradicts 11時, D asks chief for materials already prepared). Sora matches (dark-navy twin tails, light-blue headband, no headphones), 1 person. Style note only: J1 label is generous for this content.",
+    "date": "2026-12-14"
   }
 ]
