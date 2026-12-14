@@ -348,14 +348,20 @@ export function validateSamples(samples) {
   return errors;
 }
 
-/** Mẫu mới nhất của đợt và kết quả: {sample, rate, enough} hoặc null. */
+const QID_WAVE_RE = /^d(\d+)-q\d+$/;
+/**
+ * Mẫu mới nhất của đợt và kết quả: {sample, rate, enough} hoặc null. Chỉ đếm id câu thuộc đúng đợt đó, mỗi id một lần
+ * (code gate #320: mẫu lặp "x0" hay id của đợt khác không được tính là đủ 10 %); fails chỉ tính trong các id hợp lệ đó.
+ */
 export function waveSample(samples, wave, questionCount) {
   const list = (isArr(samples) ? samples : []).filter((s) => s?.wave === wave);
   const sample = list[list.length - 1];
   if (!sample) return null;
-  const items = isArr(sample.items) ? sample.items : [];
-  const rate = items.length ? (isArr(sample.fails) ? sample.fails.length : 0) / items.length : 1;
-  return { sample, rate, enough: items.length >= Math.ceil(questionCount * SAMPLE_RATE) };
+  const inWave = (id) => { const m = QID_WAVE_RE.exec(String(id)); return Boolean(m) && waveOf(Number(m[1])) === wave; };
+  const items = new Set((isArr(sample.items) ? sample.items : []).filter(inWave));
+  const fails = new Set((isArr(sample.fails) ? sample.fails : []).filter((id) => items.has(id)));
+  const rate = items.size ? fails.size / items.size : 1;
+  return { sample, rate, enough: items.size >= Math.ceil(questionCount * SAMPLE_RATE) };
 }
 
 /**

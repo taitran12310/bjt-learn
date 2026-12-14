@@ -158,6 +158,7 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
   assert.ok(app.includes("import('./study.mjs')"), 'study.mjs (luyện tập, thi thử, lịch sử) tải lười, trang chủ không tải (AC-1-35 v18): cập nhật test nếu đổi tên');
   const study = readFileSync(join(dir, 'assets/js/study.mjs'), 'utf8');
   assert.ok(study.includes("import('./sets.mjs')"), 'sets.mjs (SPEC-5) tải lười ở trang thi thử và lịch sử: cập nhật test nếu đổi tên');
+  assert.ok(study.includes("import('./sets-ui.mjs')") && study.includes("import('./history.mjs')"), 'sets-ui.mjs (trang chọn bộ đề) và history.mjs (lịch sử) tải lười: cập nhật test nếu đổi tên');
   assert.ok(!existsSync(join(dir, 'assets/js/infographic.mjs')), 'v16 bỏ infographic.mjs');
   const pagesHtml = walk(dir).filter((x) => x.endsWith('.html'));
   let seenSpeak = false;
@@ -175,6 +176,9 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
     if (html.includes('data-speak=')) { files.push('assets/js/player.mjs', 'assets/player.css'); seenSpeak = true; }
     if (/class="(?:[^"]* )?quiz[ "]| data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/study.mjs');
     if (/ data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/sets.mjs');
+    // SPEC-7: trang chọn bộ đề (có thẻ bộ đề) tải thêm sets-ui.mjs, trang lịch sử tải history.mjs
+    if (/ data-set-card=/.test(html)) files.push('assets/js/sets-ui.mjs');
+    if (/ data-history[ >]/.test(html)) files.push('assets/js/history.mjs');
     // SPEC-3 AC-3-8: trang hội thoại tính cả phần tải lười (giao diện, engine, CSS riêng, trình phát của nút Nghe)
     if (/ data-chat[ >]/.test(html)) files.push('assets/js/chat-ui.mjs', 'assets/js/chat.mjs', 'assets/chat.css', 'assets/js/player.mjs', 'assets/player.css');
     else assert.ok(!html.includes('assets/chat.css'), `${relative(dir, f)} không có [data-chat] mà tải chat.css`);
@@ -539,7 +543,7 @@ test('CSS (style, home, player): không gõ cứng màu trắng ngoài khối bi
 // ---- SPEC-5: bộ đề thi thử (AC-5-5, AC-5-7 → AC-5-11) ----
 const setPages = (d) => (existsSync(join(d, 'thi-thu')) ? readdirSync(join(d, 'thi-thu')).filter((f) => /^de-/.test(f)) : []);
 
-test('chưa đủ 3 bộ: build thường không có trang bộ đề, /thi-thu/ giữ Thi nhanh + Thi giờ thật ngân hàng; --draft dựng bộ đang có (AC-5-5, AC-5-11)', () => {
+test('chưa có đợt phát hành: build thường không có trang bộ đề, /thi-thu/ giữ Thi nhanh + Thi giờ thật ngân hàng; --draft dựng bộ đang có (AC-5-5, AC-5-11)', () => {
   const html = read(dir, 'thi-thu/index.html');
   const real = JSON.parse(html.match(/data-real="([^"]+)"/)[1].replace(/&quot;/g, '"'));
   assert.ok(real.length === 3 && html.includes('data-start="real"'), 'còn Thi giờ thật dùng ngân hàng');
@@ -562,25 +566,25 @@ test('chưa đủ 3 bộ: build thường không có trang bộ đề, /thi-thu/
   }
 });
 
-/** Dựng site trong bộ nhớ với 3 bộ đề 80 câu (bản sao câu luyện thật, đủ dài như câu thật) để kiểm trạng thái phát hành. */
-async function releaseBuild() {
+/** Dựng site trong bộ nhớ với n bộ đề 80 câu (bản sao câu luyện thật, đủ dài như câu thật) để kiểm trạng thái phát hành. */
+async function releaseBuild(n = 5) {
   const { loadContent } = await import('../scripts/lib/load.mjs');
   const { buildSite } = await import('../src/lib/site.mjs');
   const { clonedSet } = await import('./fixtures/mock-sets.mjs');
   const c = loadContent(root);
   const practice = c.levels.flatMap((l) => l.questions);
-  const sets = ['de-1', 'de-2', 'de-3'].map((id) => clonedSet(id, practice));
+  const sets = Array.from({ length: n }, (_, i) => clonedSet(`de-${i + 1}`, practice));
   const files = Object.fromEntries(buildSite({ ...c, sets }, { siteUrl: SUB }).map((f) => [f.path, f.content]));
   return { files, sets, c };
 }
 
-test('đủ 3 bộ: /thi-thu/ chỉ còn Thi nhanh + 3 thẻ bộ đề, bỏ Thi giờ thật dùng ngân hàng (AC-5-8, AC-5-11)', async () => {
+test('có đợt phát hành (5 bộ): /thi-thu/ chỉ còn Thi nhanh + 5 thẻ bộ đề và bộ lọc, bỏ Thi giờ thật dùng ngân hàng (AC-5-8, AC-5-11 v5, AC-7-5)', async () => {
   const { files, c } = await releaseBuild();
   const html = files['thi-thu/index.html'];
-  for (const id of ['de-1', 'de-2', 'de-3']) {
+  for (const id of ['de-1', 'de-2', 'de-3', 'de-4', 'de-5']) {
     const card = html.match(new RegExp(`<section class="mode-card set-card" data-set-card="${id}"[\\s\\S]*?</section>`))[0];
     assert.ok(card.includes(`href="/bjt-learn/thi-thu/${id}/"`), id);
-    assert.ok(card.includes('<b>80 câu</b> · 105 phút (phần 1: 45 phút, phần 2: 30 phút, phần 3: 30 phút)'), id);
+    assert.ok(card.includes('<b>80 câu</b> · 105 phút</p>'), id);
     assert.match(card, /<span class="badge" data-set-suggest hidden>Gợi ý làm tiếp<\/span> <span data-set-status hidden><\/span>/, `${id}: không JS chỉ có liên kết`);
   }
   assert.ok(html.includes('data-real="[]"'));
@@ -588,10 +592,16 @@ test('đủ 3 bộ: /thi-thu/ chỉ còn Thi nhanh + 3 thẻ bộ đề, bỏ Th
   assert.ok(html.includes('data-start="quick"') && html.includes('tỉ lệ rút gọn từ 30 phút/30 câu'), 'Thi nhanh giữ nguyên');
   const quickIds = JSON.parse(c.mock.parts.length ? JSON.stringify(c.mock.parts.flatMap((p) => p.items)) : '[]');
   assert.deepEqual([...html.matchAll(/class="q-card" id="([^"]+)"/g)].map((m) => m[1]).sort(), [...quickIds].sort(), 'chỉ còn câu của Thi nhanh');
-  assert.match(html, /<title>Thi thử BJT: 3 bộ đề 80 câu và thi nhanh \d+ câu \| BJT-Learn<\/title>/);
+  assert.ok(text(html).includes('Mỗi bộ đề: 80 câu, 105 phút (phần 1: 45 phút, phần 2: 30 phút, phần 3: 30 phút)'), 'thời gian từng phần ghi một lần');
+  assert.match(html, /<title>Thi thử BJT: 5 bộ đề 80 câu và thi nhanh \d+ câu \| BJT-Learn<\/title>/);
   assert.ok(text(html).includes('không phải điểm BJT'));
   // lịch sử biết tên bộ đề
-  assert.ok(files['lich-su/index.html'].includes('data-sets="{&quot;de-1&quot;:&quot;Đề 1&quot;,&quot;de-2&quot;:&quot;Đề 2&quot;,&quot;de-3&quot;:&quot;Đề 3&quot;}"'));
+  assert.ok(files['lich-su/index.html'].includes('data-sets="{&quot;de-1&quot;:&quot;Đề 1&quot;,&quot;de-2&quot;:&quot;Đề 2&quot;,&quot;de-3&quot;:&quot;Đề 3&quot;,&quot;de-4&quot;:&quot;Đề 4&quot;,&quot;de-5&quot;:&quot;Đề 5&quot;}"'));
+  // bộ lọc Chưa làm / Đã làm (JS hiện), đứng trước các thẻ
+  assert.match(html, /<p class="set-filter" data-set-filter role="group" aria-label="Lọc bộ đề" hidden><button type="button" class="btn small" data-f="all" aria-pressed="true">Tất cả<\/button> <button type="button" class="btn small" data-f="todo" aria-pressed="false">Chưa làm<\/button> <button type="button" class="btn small" data-f="done" aria-pressed="false">Đã làm<\/button> <span data-set-count role="status"><\/span><\/p>/);
+  assert.ok(html.indexOf('data-set-filter') < html.indexOf('data-set-card'), 'bộ lọc trước thẻ');
+  // lịch sử: lọc theo bộ và chỗ thống kê theo dạng
+  assert.ok(files['lich-su/index.html'].includes('<select data-history-set><option value="">Tất cả</option></select>') && files['lich-su/index.html'].includes('<div data-history-stats></div>'));
 });
 
 test('trang bộ đề: 80 câu đọc được không cần JS, đồng hồ 45/30/30, chú thích ước lượng, luật AC-1-9 (AC-5-4, AC-5-7)', async () => {
@@ -756,4 +766,27 @@ test('BL-10: danh sách nguồn không lặp một nguồn', () => {
       assert.equal(new Set(hrefs).size, hrefs.length, `${relative(dir, f)}: ${hrefs.join(' ')}`);
     }
   }
+});
+
+test('SPEC-7 AC-7-5, AC-7-7: 50 bộ — trang chọn ≤ 100 KB, mỗi trang bộ đề ≤ 400 KB, Bộ trước/Bộ sau đúng, ghi chú AI soạn', async () => {
+  const { files, sets } = await releaseBuild(50);
+  const chooser = files['thi-thu/index.html'];
+  assert.ok(Buffer.byteLength(chooser) <= 100 * 1024, `trang chọn ${Buffer.byteLength(chooser)} B`);
+  assert.equal((chooser.match(/data-set-card="/g) || []).length, 50);
+  // ngân sách AC-1-18 của trang chọn có thẻ bộ đề (code gate #320): phần luôn tải + mock.css + study + sets + sets-ui (+ trình phát nếu có)
+  const assets = ['assets/style.css', 'assets/js/app.mjs', 'assets/js/core.mjs', 'assets/js/icons.mjs', 'assets/mock.css', 'assets/js/study.mjs', 'assets/js/sets.mjs', 'assets/js/sets-ui.mjs'];
+  if (chooser.includes('data-speak=')) assets.push('assets/js/player.mjs', 'assets/player.css');
+  assert.ok(chooser.includes('assets/mock.css"') && !chooser.includes('assets/home.css"'));
+  const budget = assets.reduce((n, p) => n + statSync(join(dir, p)).size, 0);
+  assert.ok(budget < 60 * 1024, `trang chọn 50 bộ: CSS+JS ${budget} B`);
+  assert.ok(!chooser.includes('class="q-card"') || !chooser.includes('d1-q01'), 'trang chọn không chứa câu của bộ đề');
+  sets.forEach((st, i) => {
+    const html = files[`thi-thu/${st.id}/index.html`];
+    assert.ok(Buffer.byteLength(html) <= 400 * 1024, `${st.id} ${Buffer.byteLength(html)} B`);
+    const prev = html.match(/<a class="btn" href="([^"]+)" rel="prev">/);
+    const next = html.match(/<a class="btn" href="([^"]+)" rel="next">/);
+    assert.equal(prev?.[1], i ? `/bjt-learn/thi-thu/${sets[i - 1].id}/` : undefined, `${st.id}: Bộ trước`);
+    assert.equal(next?.[1], i < sets.length - 1 ? `/bjt-learn/thi-thu/${sets[i + 1].id}/` : undefined, `${st.id}: Bộ sau`);
+    assert.ok(text(html).includes('Câu hỏi do AI soạn, 2 AI duyệt, chưa có người bản xứ duyệt.'), `${st.id}: ghi chú AI`);
+  });
 });

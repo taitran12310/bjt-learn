@@ -23,3 +23,14 @@ Ngoài 2 lỗi trên, vòng 1 có các góp ý không làm sai đáp án nhưng 
 - j1-q03: biểu tượng 📧 thành 📞 (tình huống gọi điện).
 
 Mọi mục đã sửa được cả 2 reviewer duyệt lại ở vòng 2.
+
+## Bộ đề thi thử: lỗi theo bộ (SPEC-7 AC-7-11)
+
+Mỗi bộ đề (đã phát hành hoặc đang soạn) có một dòng. Số liệu đếm từ `reviewer-a.json` / `reviewer-b.json` (50 câu chữ mỗi bộ; 30 câu có
+hình được duyệt chính thức ở giai đoạn hình). "Vòng" = số lượt duyệt nhiều nhất của một câu.
+
+| Bộ | Trạng thái | Vòng duyệt chữ | Câu fail (reviewer-a / reviewer-b) | Loại lỗi |
+|---|---|---|---|---|
+| de-1 | đang soạn (chờ hình) | 3 | 3 / 1 | trùng tình huống trong bộ (d1-q72/d1-q17), quá giống câu luyện (d1-q65), giải thích sai (d1-q45) |
+| de-2 | đang soạn (chờ hình) | 3 | 4 / 2 | quá giống câu luyện hoặc bộ khác (d2-q51, d2-q55), giải thích nêu dữ kiện không có (d2-q44, d2-q76), phương án nhiễu vẫn đúng (d2-q62) |
+| de-3 | đang soạn (chờ hình) | 3 | 3 / 0 | furigana đặt sai chỗ với số đếm (d3-q72, d3-q73, d3-q76) |

@@ -123,7 +123,7 @@ test('facts: nguồn phải tồn tại và có ngày đối chiếu', () => {
 // ---- SPEC-5: bộ đề 80 câu (AC-5-1 → AC-5-6) ----
 import {
   validateMockSet, validateMockSets, releasableSets, isFullRelease, setsFor, validateContent, bareKanji, normText,
-  SET_FRAME, SET_BANDS, SET_LEVELS, bandOf, RELEASE_SET_IDS, QUESTION_TYPES,
+  SET_FRAME, SET_BANDS, SET_LEVELS, bandOf, QUESTION_TYPES,
 } from '../src/lib/schema.mjs';
 import { pendingSceneKeys, SCENE_KEYS } from '../src/lib/art.mjs';
 import { pendingScene } from '../src/lib/canonical.mjs';
@@ -238,9 +238,8 @@ test('không trùng: stem+options chuẩn hoá, passage, document, lời thoại
   assert.match(validateMockSets([a], { ...opts, practice: [q1()], shas }).join('\n'), /d1-q01: ảnh "t-d1-q01" trùng sha256 với ảnh phone/);
 });
 
-test('phát hành: build thường chỉ dựng khi đủ 3 bộ và 240 câu verified; bản nháp dựng mọi bộ (AC-5-5, AC-5-11)', () => {
-  const sets = RELEASE_SET_IDS.map((id, i) => fakeSet(id, i * 100));
-  // review giả: 2 reviewer pass đúng hash (khoá hình giả có sha giả)
+test('phát hành theo đợt (SPEC-7 AC-7-4, SPEC-5 AC-5-5 v5): dãy liên tiếp từ Đề 1, bội của 5, dừng ở đợt chưa đạt lấy mẫu', () => {
+  const sets = Array.from({ length: 15 }, (_, i) => fakeSet(`de-${i + 1}`, i * 100));
   const shas = Object.fromEntries(sceneKeysOf(...sets).map((k, i) => [k, String(i).padStart(64, '0')]));
   const reports = { ra: [], rb: [] };
   const verify = (st) => ({
@@ -252,21 +251,44 @@ test('phát hành: build thường chỉ dựng khi đủ 3 bộ và 240 câu ve
     }),
   });
   const ok = sets.map(verify);
-  assert.deepEqual(releasableSets(ok, { reports, shas }).sets.map((s) => s.id), ['de-1', 'de-2', 'de-3']);
-  assert.ok(isFullRelease(ok));
-  // thiếu một bộ, hoặc một câu chưa duyệt (sửa sau khi duyệt), hoặc một bộ còn nháp → không dựng bộ nào
-  assert.deepEqual(releasableSets(ok.slice(0, 2), { reports, shas }).sets, []);
-  assert.match(releasableSets(ok.slice(0, 2), { reports, shas }).reasons.join(), /chưa có bộ de-3/);
-  const edited = [ok[0], ok[1], withQ(ok[2], 5, { stem: `${ok[2].questions[5].stem}。` })];
-  assert.match(releasableSets(edited, { reports, shas }).reasons.join(), /de-3: 1 câu chưa kiểm định/);
-  assert.deepEqual(releasableSets(edited, { reports, shas }).sets, []);
-  const drafty = [ok[0], ok[1], { ...ok[2], draft: true }];
-  assert.deepEqual(releasableSets(drafty, { reports, shas }).sets, []);
-  assert.ok(!isFullRelease(drafty));
-  assert.ok(!isFullRelease(ok.slice(0, 2)));
+  const waveIds = (wave) => Array.from({ length: 40 }, (_, i) => `d${(wave - 1) * 5 + 1 + (i % 5)}-q${String(1 + Math.floor(i / 5)).padStart(2, '0')}`);
+  const sample = (wave, fails = 0) => ({ wave, seed: 1, items: waveIds(wave), fails: waveIds(wave).slice(0, fails), date: '2026-12-14' });
+  const samples = [sample(1), sample(2), sample(3)];
+  const ids = (list, extra = {}) => releasableSets(list, { reports, shas, samples, ...extra }).sets.map((st) => st.id);
+  const first = (n) => ok.slice(0, n).map((st) => st.id);
+  // dãy 0, 3, 5, 9, 10 bộ verified → phát hành 0, 0, 5, 5, 10
+  for (const [n, want] of [[0, 0], [3, 0], [5, 5], [9, 5], [10, 10]]) assert.deepEqual(ids(ok.slice(0, n)), first(want), `${n} bộ`);
+  assert.match(releasableSets(ok.slice(0, 3), { reports, shas, samples }).reasons.join(), /đợt 1 mới có 3\/5 bộ/);
+  assert.deepEqual(releasableSets(ok.slice(0, 10), { reports, shas, samples }).reasons, [], 'phát hành hết thì không có lý do');
+  // dãy có lỗ: Đề 6 chưa xong (sửa sau khi duyệt), Đề 7–11 xong → chỉ Đề 1–5
+  const hole = ok.slice(0, 11).map((st, i) => (i === 5 ? withQ(st, 3, { stem: `${st.questions[3].stem}。` }) : st));
+  assert.deepEqual(ids(hole), first(5));
+  assert.match(releasableSets(hole, { reports, shas, samples }).reasons.join(), /de-6: 1 câu chưa kiểm định/);
+  const gap = [...ok.slice(0, 5), ...ok.slice(6, 11)];
+  assert.deepEqual(ids(gap), first(5), 'thiếu file Đề 6');
+  assert.match(releasableSets(gap, { reports, shas, samples }).reasons.join(), /chưa có bộ de-6/);
+  // bộ nháp giữa đợt 2 → đợt 2 không phát hành; bộ thiếu câu cũng dừng dãy
+  assert.deepEqual(ids(ok.slice(0, 10).map((st, i) => (i === 7 ? { ...st, draft: true } : st))), first(5));
+  assert.deepEqual(ids(ok.slice(0, 10).map((st, i) => (i === 7 ? { ...st, questions: st.questions.slice(0, 79) } : st))), first(5));
+  // bộ không nháp chưa verified không làm hỏng: trả về, không ném
+  assert.deepEqual(ids(sets.slice(0, 5)), []);
+  // đợt 2 lỗi mẫu > 5 % hoặc chưa lấy mẫu, đợt 1 và 3 đạt → chỉ Đề 1–5
+  assert.deepEqual(ids(ok, { samples: [sample(1), sample(2, 3), sample(3)] }), first(5));
+  assert.match(releasableSets(ok, { reports, shas, samples: [sample(1), sample(2, 3), sample(3)] }).reasons.join(), /đợt 2 .*7\.5 % > 5 %/);
+  assert.deepEqual(ids(ok, { samples: [sample(1), sample(3)] }), first(5));
+  assert.deepEqual(ids(ok, { samples: [sample(1), sample(2, 2), sample(3)] }), first(15), 'đúng 5 % vẫn đạt');
+  assert.deepEqual(ids(ok, { samples: [] }), [], 'chưa lấy mẫu đợt 1');
+  assert.deepEqual(ids(ok, { samples: [{ ...sample(1), items: ['x0'] }] }), [], 'mẫu chưa đủ 10 %');
+  assert.deepEqual(ids(ok, { samples: [{ ...sample(1), items: Array(40).fill('d1-q01') }] }), [], 'mẫu lặp một id không đủ 10 %');
+  // mẫu mới nhất của đợt thắng mẫu cũ
+  assert.deepEqual(ids(ok.slice(0, 5), { samples: [sample(1, 10), sample(1)] }), first(5));
+  // có bộ phát hành (≥ 5 bộ không nháp) thì bỏ Thi giờ thật dùng ngân hàng
+  assert.ok(isFullRelease(ok.slice(0, 5)));
+  assert.ok(!isFullRelease(ok.slice(0, 4)));
+  assert.ok(!isFullRelease(ok.slice(0, 5).map((st, i) => (i ? st : { ...st, draft: true }))));
   // bản nháp: mọi bộ có, kể cả câu chưa duyệt và bộ nháp
   const mau = { ...setMeta('de-mau'), draft: true, questions: [] };
-  assert.deepEqual(releasableSets([...sets, mau], { draft: true }).sets.map((s) => s.id), ['de-1', 'de-2', 'de-3', 'de-mau']);
+  assert.deepEqual(releasableSets([...sets.slice(0, 3), mau], { draft: true }).sets.map((s) => s.id), ['de-1', 'de-2', 'de-3', 'de-mau']);
   assert.deepEqual(releasableSets([mau], {}).sets, []);
 });
 

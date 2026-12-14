@@ -23,7 +23,7 @@ export function resolveMock(mock, levels) {
 
 /**
  * content.sets: bộ đề được dựng (đã lọc ở build.mjs theo releasableSets, SPEC-5 AC-5-5). Rỗng = /thi-thu/ như cũ.
- * Đủ 3 bộ de-1…de-3 không nháp thì bỏ Thi giờ thật dùng ngân hàng (AC-5-11).
+ * Có bộ phát hành (≥ 5 bộ không nháp, SPEC-7) thì bỏ Thi giờ thật dùng ngân hàng (SPEC-5 AC-5-11 v5).
  */
 export function buildSite(content, { siteUrl } = {}) {
   const { site, facts } = content;
@@ -89,11 +89,11 @@ export function buildSite(content, { siteUrl } = {}) {
       crumb: 'Thi thử',
       jsonLd: [quizLd({ name: 'Thi thử BJT', description: 'Thi nhanh mô phỏng 3 phần BJT và các bộ đề 80 câu như đề thật.', page: 'thi-thu/', questions: mockQuestions.flatMap((p) => p.questions) }, site, urls)],
     },
-    ...sets.map((set) => ({
+    ...sets.map((set, i) => ({
       page: `thi-thu/${set.id}/`,
       title: `${set.title} | ${site.name}`,
       description: set.metaDescription,
-      main: setMain(ctx, set),
+      main: setMain(ctx, set, { prev: sets[i - 1], next: sets[i + 1] }),
       crumbs: [MOCK_CRUMB, { name: set.name, page: `thi-thu/${set.id}/` }],
       jsonLd: [quizLd({ name: set.title, description: set.metaDescription, page: `thi-thu/${set.id}/`, questions: set.questions, educationalLevel: 'J5–J1+' }, site, urls)],
     })),

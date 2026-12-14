@@ -249,7 +249,9 @@ test('partTicks: vạch tiến độ của phần (AC-1-34)', () => {
 });
 
 // ---- SPEC-5: bộ đề — kết quả theo dạng, lịch sử có `set`, trang chọn (AC-5-8, AC-5-9) ----
-import { mockByType, byTypeTable, recordLabel, setStatuses, statusText, suggestSet, mountChooser } from '../src/assets/js/sets.mjs';
+import { mockByType, byTypeTable } from '../src/assets/js/sets.mjs';
+import { setStatuses, statusText, suggestSet, mountChooser, filterSets } from '../src/assets/js/sets-ui.mjs';
+import { recordLabel, typeStats } from '../src/assets/js/history.mjs';
 
 test('kết quả theo 9 dạng: đúng/tổng theo thứ tự dạng chính thức, bỏ dạng không có (AC-5-9)', () => {
   const s = { ...mockInit([{ part: 1, ids: ['a', 'b'] }, { part: 3, ids: ['c', 'd', 'e'] }]), answers: { a: 1, b: 0, c: 2, e: 3 } };
@@ -326,4 +328,46 @@ test('trang chọn: trạng thái từng bộ và gợi ý làm tiếp (AC-5-8)'
   assert.deepEqual(cards.map((c) => [c.status.textContent, c.status.hidden, c.tag.hidden]), [
     ['Đã làm 2 lần · lần gần nhất 52/80', false, true], ['Chưa làm', false, false], ['Chưa làm', false, true],
   ]);
+});
+
+test('SPEC-7 AC-7-5: lọc bộ đề Tất cả / Chưa làm / Đã làm theo trạng thái lịch sử', () => {
+  const ids = ['de-1', 'de-2', 'de-3'];
+  const st = { 'de-1': { count: 2 }, 'de-2': { count: 0 }, 'de-3': undefined };
+  assert.deepEqual(filterSets(ids, st, 'all'), ids);
+  assert.deepEqual(filterSets(ids, st, 'todo'), ['de-2', 'de-3']);
+  assert.deepEqual(filterSets(ids, st, 'done'), ['de-1']);
+});
+
+test('SPEC-7 AC-7-8: thống kê 9 dạng gộp mọi lần thi, lọc theo bộ, bỏ bản ghi cũ không có byType, thứ tự dạng chính thức', () => {
+  const h = [
+    { set: 'de-1', byType: [{ type: '総合読解', correct: 3, total: 10 }, { type: '場面把握', correct: 4, total: 5 }] },
+    { set: 'de-2', byType: [{ type: '総合読解', correct: 5, total: 10 }] },
+    { set: 'quick', mode: 'quick' },
+    { mode: 'real' },
+    null,
+    { set: 'de-1', byType: [{ type: 'lạ', correct: 1, total: 1 }, { type: '場面把握', correct: 1, total: 5 }] },
+  ];
+  assert.deepEqual(typeStats(h), [{ type: '場面把握', correct: 5, total: 10 }, { type: '総合読解', correct: 8, total: 20 }]);
+  assert.deepEqual(typeStats(h, 'de-2'), [{ type: '総合読解', correct: 5, total: 10 }]);
+  assert.deepEqual(typeStats(h, 'de-9'), []);
+  assert.deepEqual(typeStats(undefined), []);
+});
+
+test('SPEC-7 AC-7-5: mountChooser hiện bộ lọc, ẩn thẻ theo nút bấm, cập nhật aria-pressed và số bộ', () => {
+  const mk = (id) => ({ dataset: { setCard: id }, hidden: false, querySelector: () => ({ hidden: true, textContent: '' }) });
+  const cards = ['de-1', 'de-2', 'de-3'].map(mk);
+  const btns = ['all', 'todo', 'done'].map((f) => ({ dataset: { f }, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }));
+  const count = { textContent: '' };
+  let onClick;
+  const bar = { hidden: true, querySelectorAll: () => btns, querySelector: () => count, addEventListener: (_, fn) => { onClick = fn; } };
+  const root = { querySelectorAll: () => cards, querySelector: (sel) => (sel === '[data-set-filter]' ? bar : null) };
+  mountChooser(root, [{ set: 'de-2', finishedAt: 1, correct: 1, total: 80 }]);
+  assert.equal(bar.hidden, false);
+  assert.equal(count.textContent, '3/3 bộ');
+  onClick({ target: { closest: () => btns[1] } });
+  assert.deepEqual(cards.map((c) => c.hidden), [false, true, false]);
+  assert.deepEqual(btns.map((b) => b.attrs['aria-pressed']), ['false', 'true', 'false']);
+  assert.equal(count.textContent, '2/3 bộ');
+  onClick({ target: { closest: () => btns[2] } });
+  assert.deepEqual(cards.map((c) => c.hidden), [true, false, true]);
 });

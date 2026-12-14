@@ -1,7 +1,7 @@
 // Kiểm tra dữ liệu nội dung. Hàm thuần: nhận dữ liệu đã đọc, trả về danh sách lỗi (rỗng = hợp lệ).
 // Quy tắc lấy từ SPEC-1: AC-1-2, AC-1-3, AC-1-4, AC-1-6.
 import { itemHash, canonicalJson } from './canonical.mjs';
-import { scaleErrors } from './scale.mjs';
+import { scaleErrors, numberedSets, setNumber, waveSample, SAMPLE_FAIL_MAX, WAVE_SIZE } from './scale.mjs';
 import { validateChatKg, chatReviewNodes, chatItemHash } from './chat-kg.mjs';
 
 export { validateChatKg };
@@ -347,8 +347,6 @@ export const SET_FRAME = Object.freeze({
   総合読解: [0, 2, 4, 2, 2],
 });
 export const SET_SIZE = 80;
-/** Ba bộ đề phát hành cùng lúc (người dùng chọn "chờ đủ 3 bộ"). */
-export const RELEASE_SET_IDS = Object.freeze(['de-1', 'de-2', 'de-3']);
 const SET_ID_RE = /^de-([a-z0-9]+)$/;
 const TYPES = Object.keys(QUESTION_TYPES);
 
@@ -473,22 +471,43 @@ export function validateMockSets(sets, { practice = [], siteName, pendingScenes 
 }
 
 /**
- * Bộ đề được dựng (AC-5-5). Bản nháp: mọi bộ (kể cả bộ nháp, câu chưa duyệt). Build thường: chỉ khi đủ 3 bộ de-1…de-3 (không nháp)
- * và cả 240 câu verified đúng hash có 2 reviewer pass; chưa đủ thì không dựng bộ nào. Trả về { sets, reasons }.
+ * Bộ đề được dựng (SPEC-5 AC-5-5 v5, SPEC-7 AC-7-4). Bản nháp: mọi bộ (kể cả bộ nháp, câu chưa duyệt).
+ * Build thường: dãy bộ liên tiếp từ Đề 1, mỗi bộ không nháp, đủ 80 câu và mọi câu verified đúng hash; lấy theo đợt 5 bộ, dừng ở đợt
+ * đầu tiên chưa đủ 5 bộ như vậy hoặc chưa đạt lấy mẫu (mẫu mới nhất của đợt ≥ 10 % số câu, lỗi ≤ 5 %). Bộ chưa đạt không làm hỏng build,
+ * chỉ không được dựng. Trả về { sets, reasons } (reasons: vì sao dãy dừng; rỗng khi mọi bộ đánh số đều được dựng).
  */
-export function releasableSets(sets, { draft = false, reports = {}, shas = {} } = {}) {
+export function releasableSets(sets, { draft = false, reports = {}, shas = {}, samples = [] } = {}) {
   const usable = setsFor(sets, { draft });
   if (draft) return { sets: usable, reasons: [] };
+  const byNum = new Map(numberedSets(usable).map((st) => [setNumber(st.id), st]));
+  const ready = [];
   const reasons = [];
-  const byId = new Map(usable.map((st) => [st.id, st]));
-  for (const id of RELEASE_SET_IDS) if (!byId.has(id)) reasons.push(`chưa có bộ ${id}`);
-  for (const st of usable) {
-    if (!RELEASE_SET_IDS.includes(st.id)) reasons.push(`bộ ${st.id} không thuộc ${RELEASE_SET_IDS.join(', ')}`);
-    const bad = (st.questions || []).filter((q) => validateReview(q, reports, q.id, shas).length).map((q) => q.id);
-    if (bad.length) reasons.push(`${st.id}: ${bad.length} câu chưa kiểm định đúng hash`);
+  const last = Math.max(0, ...byNum.keys());
+  if (!last) reasons.push('chưa có bộ đề đánh số nào ngoài bản nháp');
+  for (let n = 1; n <= last; n++) {
+    const st = byNum.get(n);
+    if (!st) { reasons.push(`chưa có bộ de-${n}`); break; }
+    const qs = isArr(st.questions) ? st.questions : [];
+    if (qs.length !== SET_SIZE) { reasons.push(`${st.id}: có ${qs.length}/${SET_SIZE} câu`); break; }
+    const bad = qs.filter((q) => validateReview(q, reports, q.id, shas).length).length;
+    if (bad) { reasons.push(`${st.id}: ${bad} câu chưa kiểm định đúng hash`); break; }
+    ready.push(st);
   }
-  return reasons.length ? { sets: [], reasons } : { sets: RELEASE_SET_IDS.map((id) => byId.get(id)), reasons };
+  const released = [];
+  for (let wave = 1; wave * WAVE_SIZE <= ready.length; wave++) {
+    const ids = ready.slice((wave - 1) * WAVE_SIZE, wave * WAVE_SIZE);
+    const s = waveSample(samples, wave, ids.length * SET_SIZE);
+    const label = `đợt ${wave} (${ids[0].id}…${ids[ids.length - 1].id})`;
+    if (!s) { reasons.unshift(`${label} chưa lấy mẫu reviewer 3`); break; }
+    if (!s.enough) { reasons.unshift(`${label}: mẫu chưa đủ 10 % số câu`); break; }
+    if (s.rate > SAMPLE_FAIL_MAX) { reasons.unshift(`${label}: tỉ lệ lỗi mẫu ${(s.rate * 100).toFixed(1)} % > 5 %`); break; }
+    released.push(...ids);
+  }
+  if (ready.length % WAVE_SIZE && released.length === ready.length - (ready.length % WAVE_SIZE)) {
+    reasons.unshift(`đợt ${Math.floor(ready.length / WAVE_SIZE) + 1} mới có ${ready.length % WAVE_SIZE}/${WAVE_SIZE} bộ sẵn sàng`);
+  }
+  return { sets: released, reasons };
 }
 
-/** Đã đủ 3 bộ đề hoàn chỉnh (không nháp) → /thi-thu/ bỏ "Thi giờ thật" dùng ngân hàng (AC-5-11). */
-export const isFullRelease = (sets) => RELEASE_SET_IDS.every((id) => (sets || []).some((st) => st.id === id && st.draft !== true));
+/** Có bộ đề phát hành (≥ 1 đợt 5 bộ không nháp) → /thi-thu/ bỏ "Thi giờ thật" dùng ngân hàng (SPEC-5 AC-5-11 v5). */
+export const isFullRelease = (sets) => numberedSets((sets || []).filter((st) => st?.draft !== true)).length >= WAVE_SIZE;

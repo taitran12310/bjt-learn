@@ -249,14 +249,15 @@ test('người phụ cùng phong cách: EXTRAS, ảnh tham chiếu ≤ 4, cảnh
 
 // ---- SPEC-5: bộ đề thi thử (AC-5-1 → AC-5-6). Đề 1–3 chưa soạn (bước 2–3) thì test đủ bộ ghi todo. ----
 import {
-  validateMockSet, validateMockSets, releasableSets, setsFor, SET_FRAME, SET_BANDS, SET_LEVELS, SET_SIZE, RELEASE_SET_IDS, bandOf,
+  validateMockSet, validateMockSets, releasableSets, setsFor, SET_FRAME, SET_BANDS, SET_LEVELS, SET_SIZE, bandOf,
 } from '../src/lib/schema.mjs';
 import { pendingScene } from '../src/lib/canonical.mjs';
 
 const { sets, pendingScenes, site } = content;
 const practiceQs = levels.flatMap((l) => l.questions);
-const realSets = () => RELEASE_SET_IDS.map((id) => sets.find((st) => st.id === id && st.draft !== true)).filter(Boolean);
-const allSetsDone = realSets().length === 3;
+// Bộ phát hành theo đợt (SPEC-7 AC-7-4, SPEC-5 v5): dãy liên tiếp từ Đề 1, bội của 5, đợt đạt lấy mẫu.
+const realSets = () => releasableSets(sets, { reports, shas, samples: content.scale?.samples }).sets;
+const allSetsDone = realSets().length > 0;
 
 test('khoá chờ ảnh: có prompt trong art-prompts, chưa có ảnh/manifest, không nằm trong SCENE_KEYS (SPEC-5 thiết kế, AC-5-6)', async () => {
   const P = await import('../scripts/art-prompts.mjs');
@@ -290,19 +291,18 @@ test('đề mẫu bản nháp: đúng định dạng ở --draft, bị loại kh
   assert.ok(validateContent(asFinal, { requireReview: false }).some((e) => /dmau-q01\.scene\.art/.test(e)));
 });
 
-test('chưa đủ 3 bộ đã kiểm định thì build thường không dựng bộ đề nào (AC-5-5)', () => {
-  const rel = releasableSets(sets, { reports, shas });
-  if (!allSetsDone) {
-    assert.deepEqual(rel.sets, []);
-    assert.ok(rel.reasons.length > 0);
-  }
+test('build thường chỉ dựng bộ phát hành theo đợt 5 bộ; chưa có đợt đạt thì không dựng bộ nào (AC-5-5 v5, AC-7-4)', () => {
+  const rel = releasableSets(sets, { reports, shas, samples: content.scale?.samples });
+  assert.equal(rel.sets.length % 5, 0);
+  assert.deepEqual(rel.sets.map((st) => st.id), rel.sets.map((_, i) => `de-${i + 1}`), 'dãy liên tiếp từ Đề 1');
+  if (!allSetsDone) assert.ok(rel.reasons.length > 0);
   assert.ok(existsSync(join(root, 'docs', 'research', '04-do-kho-de-thi.md')), 'nghiên cứu 04 ghi nguồn và suy luận (AC-5-4)');
 });
 
-test('3 bộ đề: 80 câu, đúng dạng/thứ tự/id, khung độ khó, không trùng, mỗi câu một hình, verified đúng hash (AC-5-1 → AC-5-6)',
-  { todo: allSetsDone ? false : 'chờ soạn Đề 1–3 (SPEC-5 bước 2–3)' }, () => {
+test('mọi bộ phát hành: 80 câu, đúng dạng/thứ tự/id, khung độ khó, không trùng, mỗi câu một hình, verified đúng hash (AC-5-1 → AC-5-6 v5, AC-7-3)',
+  { todo: allSetsDone ? false : 'chờ đợt 1 (Đề 1–5) xong hình và lấy mẫu (SPEC-7)' }, () => {
     const three = realSets();
-    assert.equal(three.length, 3);
+    assert.ok(three.length >= 5);
     for (const st of three) {
       assert.deepEqual(validateMockSet(st, { siteName: site.name }), [], st.id);
       assert.equal(st.questions.length, SET_SIZE);
@@ -317,10 +317,9 @@ test('3 bộ đề: 80 câu, đúng dạng/thứ tự/id, khung độ khó, khô
       }
     }
     assert.deepEqual(validateMockSets(three, { practice: practiceQs, siteName: site.name, shas }), []);
-    assert.deepEqual(releasableSets(sets, { reports, shas }).sets.map((s) => s.id), RELEASE_SET_IDS);
-    // không trùng khoá hay sha256 với câu khác (3 bộ + câu luyện)
+    // không trùng khoá hay sha256 với câu khác (mọi bộ phát hành + câu luyện)
     const keys = three.flatMap((st) => st.questions).filter((q) => q.scene).map((q) => q.scene.art);
-    assert.equal(new Set(keys).size, 90);
+    assert.equal(new Set(keys).size, 30 * three.length);
     const practiceShas = new Set(practiceQs.filter((q) => q.scene).map((q) => shas[q.scene.art]));
     for (const k of keys) assert.ok(!practiceShas.has(shas[k]), k);
   });
@@ -335,4 +334,15 @@ test('AC-7-1: danh mục tình huống đủ cho targetSets bộ (mô phỏng pl
   assert.deepEqual(planAhead(topics, { from: last + 1, to: targetSets }), []);
   const sizes = Object.values(topics.situations.reduce((m, x) => ({ ...m, [x.topic]: (m[x.topic] || 0) + 1 }), {}));
   assert.ok(Math.max(...sizes) <= 8, `chủ đề lớn nhất ${Math.max(...sizes)} tình huống`);
+});
+
+test('AC-7-11: README kiểm định có bảng lỗi theo bộ, mỗi bộ phát hành (và mỗi bộ đánh số đang có) một dòng', () => {
+  const md = readFileSync(join(root, 'docs', 'content-review', 'README.md'), 'utf8');
+  const sec = md.slice(md.indexOf('## Bộ đề thi thử: lỗi theo bộ'));
+  assert.ok(sec.startsWith('## Bộ đề thi thử: lỗi theo bộ'), 'có mục bảng lỗi theo bộ');
+  assert.match(sec, /\| Bộ \| Trạng thái \| Vòng duyệt chữ \| Câu fail \(reviewer-a \/ reviewer-b\) \| Loại lỗi \|/);
+  const rows = [...sec.matchAll(/^\| (de-\d+) \|[^|]+\| (\d+) \| (\d+) \/ (\d+) \|([^|]+)\|$/gm)].map((m) => m[1]);
+  assert.equal(new Set(rows).size, rows.length, 'mỗi bộ một dòng');
+  const ids = [...realSets().map((st) => st.id), ...sets.filter((st) => /^de-\d+$/.test(st.id)).map((st) => st.id)];
+  for (const id of new Set(ids)) assert.ok(rows.includes(id), `${id}: có dòng trong bảng lỗi theo bộ`);
 });

@@ -50,8 +50,8 @@ if (levelIdx >= 0) {
   errors = validateContent(c, { requireReview: !draft, draft, pendingScenes: c.pendingScenes });
   okMessage = draft ? '✓ Cấu trúc dữ liệu hợp lệ (bản nháp, chưa kiểm định).' : '✓ Dữ liệu hợp lệ và đã kiểm định đầy đủ.';
   if (!draft && !errors.length) {
-    const rel = releasableSets(c.sets, { reports: c.reports, shas: sceneShas(c.images) });
-    okMessage += rel.sets.length ? ' 3 bộ đề sẵn sàng phát hành.' : ` Bộ đề chưa phát hành (${rel.reasons.join('; ')}).`;
+    const rel = releasableSets(c.sets, { reports: c.reports, shas: sceneShas(c.images), samples: c.scale?.samples });
+    okMessage += rel.sets.length ? ` ${rel.sets.length} bộ đề sẵn sàng phát hành.` : ` Bộ đề chưa phát hành (${rel.reasons.join('; ')}).`;
   }
 }
 

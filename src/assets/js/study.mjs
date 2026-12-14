@@ -1,6 +1,6 @@
 // Phần DOM chỉ cần ở trang level, thi thử và lịch sử (chấm câu, luyện tập, thi thử, lịch sử). app.mjs tải lười module này
 // bằng import() khi trang có .quiz / [data-mock] / [data-history], để trang chủ không tính nó vào ngân sách AC-1-18 (SPEC-1 v18, AC-1-35).
-import { stars, recordBest, mockInit, mockCurrentId, canGoBack, mockAnswer, mockNext, mockPrev, mockFinish, mockSkipPart, mockScore, partTicks, historyRecord, historyAdd, historyRemove, historyList, HISTORY_KEY, formatClock, formatDuration } from './core.mjs';
+import { stars, recordBest, mockInit, mockCurrentId, canGoBack, mockAnswer, mockNext, mockPrev, mockFinish, mockSkipPart, mockScore, partTicks, historyRecord, historyAdd, HISTORY_KEY, formatClock, formatDuration } from './core.mjs';
 import { icon, starRow } from './icons.mjs';
 
 /** Gắn mọi hành vi của trang; nhận các tiện ích dùng chung từ app.mjs. */
@@ -86,9 +86,10 @@ if (quiz) {
 const mock = document.querySelector('[data-mock]');
 if (mock) {
   document.documentElement.classList.add('mock-js');
-  // sets.mjs (tải lười): kết quả theo dạng, trạng thái + gợi ý bộ đề trên /thi-thu/.
+  // sets.mjs (tải lười): kết quả theo dạng; sets-ui.mjs: trạng thái, gợi ý, bộ lọc bộ đề trên /thi-thu/ (chỉ khi có thẻ bộ đề).
   let sx = null;
-  import('./sets.mjs').then((m) => { sx = m; m.mountChooser(document, store.get(HISTORY_KEY, [])); }).catch(() => {});
+  import('./sets.mjs').then((m) => { sx = m; }).catch(() => {});
+  if (mock.querySelector('[data-set-card]')) import('./sets-ui.mjs').then((m) => m.mountChooser(document, store.get(HISTORY_KEY, []))).catch(() => {});
   const plans = { quick: JSON.parse(mock.dataset.quick), real: JSON.parse(mock.dataset.real) };
   const cards = Object.fromEntries($$('.q-card', mock).map((c) => [c.dataset.id, c]));
   const answerKey = Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, Number(c.dataset.answer)]));
@@ -249,45 +250,8 @@ if (mock) {
   visibleOnly([]);
 }
 
-/* ---------- trang lịch sử (AC-1-23) ---------- */
+/* ---------- trang lịch sử (AC-1-23): history.mjs, tải lười ---------- */
 const hist = document.querySelector('[data-history]');
-if (hist) {
-  const list = hist.querySelector('[data-history-list]');
-  const msg = hist.querySelector('[data-history-msg]');
-  const tools = hist.querySelector('[data-history-tools]');
-  const setNames = JSON.parse(hist.dataset.sets || '{}');
-  let label = (r) => r.set || r.mode;
-  const fmtDate = (ms) => new Date(ms).toLocaleString('vi-VN', { dateStyle: 'medium', timeStyle: 'short' });
-  const render = () => {
-    const ok = store.available();
-    const rows = ok ? historyList(store.get(HISTORY_KEY, [])) : [];
-    list.innerHTML = '';
-    tools.hidden = !rows.length;
-    msg.textContent = !ok
-      ? 'Trình duyệt đang chặn lưu trữ (ví dụ chế độ riêng tư), nên không có lịch sử để hiển thị.'
-      : rows.length ? `${rows.length} lần thi đã lưu.` : 'Chưa có lần thi thử nào được lưu. Hãy làm một bài thi thử.';
-    for (const r of rows) {
-      const li = el('li', 'history-item');
-      const parts = r.parts.map((p) => `<li>Phần ${p.part}: ${p.correct}/${p.total} đúng (trả lời ${p.answered})</li>`).join('');
-      li.innerHTML = `<div class="history-head"><b>${txt(fmtDate(r.finishedAt))}</b> <span class="badge">${txt(label(r))}</span>${r.timedOut ? ' <span class="badge soft">hết giờ</span>' : ''}</div>`
-        + `<p class="history-score">${r.correct}/${r.total} câu đúng · ${txt(formatDuration(r.durationSec))}</p><ul class="history-parts">${parts}</ul>`;
-      const del = el('button', 'btn small', `${icon('trash')} Xoá lần này`);
-      del.type = 'button';
-      del.addEventListener('click', () => {
-        if (!window.confirm(`Xoá lần thi ${fmtDate(r.finishedAt)}?`)) return;
-        store.set(HISTORY_KEY, historyRemove(store.get(HISTORY_KEY, []), r.id));
-        render();
-      });
-      li.append(del);
-      list.append(li);
-    }
-  };
-  hist.querySelector('[data-clear-all]').addEventListener('click', () => {
-    if (!window.confirm('Xoá toàn bộ lịch sử thi thử? Tiến độ level và cài đặt khác vẫn giữ nguyên.')) return;
-    store.remove(HISTORY_KEY);
-    render();
-  });
-  // Tên bộ đề / bản ghi cũ không có `set` (SPEC-5) ở sets.mjs, tải lười.
-  import('./sets.mjs').then((m) => { label = (r) => m.recordLabel(r, setNames); }).catch(() => {}).finally(render);
-}
+if (hist) import('./history.mjs').then((m) => m.mountHistory(hist, { store, el, txt })).catch(() => {});
+
 }

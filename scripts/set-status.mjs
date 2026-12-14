@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const c = loadContent(root);
 const shas = sceneShas(c.images);
-const released = releasableSets(c.sets, { reports: c.reports, shas }).sets.map((st) => st.id);
+const released = releasableSets(c.sets, { reports: c.reports, shas, samples: c.scale.samples }).sets.map((st) => st.id);
 const ctx = {
   validateReview: (q) => validateReview(q, c.reports, q.id, shas),
   validateSet: (st) => validateMockSet(st, { siteName: c.site.name, pendingScenes: c.pendingScenes }),

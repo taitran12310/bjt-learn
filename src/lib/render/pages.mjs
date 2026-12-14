@@ -264,20 +264,22 @@ ${sections}
 </div>`;
 }
 
+/** Lọc bộ đề trên /thi-thu/ (SPEC-7 AC-7-5): sets.mjs hiện nhóm nút và ẩn thẻ theo lịch sử; không JS thì không có. */
+const SET_FILTER = `<p class="set-filter" data-set-filter role="group" aria-label="Lọc bộ đề" hidden>${[['all', 'Tất cả'], ['todo', 'Chưa làm'], ['done', 'Đã làm']]
+  .map(([f, t]) => `<button type="button" class="btn small" data-f="${f}" aria-pressed="${f === 'all'}">${t}</button>`).join(' ')} <span data-set-count role="status"></span></p>`;
+
 /** Thẻ một bộ đề trên /thi-thu/ (AC-5-8): trạng thái và nhãn gợi ý do sets.mjs điền từ lịch sử; không JS thì chỉ có liên kết. */
 function setCard(ctx, set) {
   const plan = setPlan(set);
-  return `<section class="mode-card set-card" data-set-card="${esc(set.id)}" aria-labelledby="m-${esc(set.id)}">
-        <h2 id="m-${esc(set.id)}">${icon('doc')} ${esc(set.name)}</h2>
-        <p><b>${planCount(plan)} câu</b> · ${planMinutes(plan)} phút (${plan.map((p) => `phần ${p.part}: ${minutes(p.seconds)} phút`).join(', ')}), theo cấu trúc đề thật.</p>
-        <p class="set-status"><span class="badge" data-set-suggest hidden>Gợi ý làm tiếp</span> <span data-set-status hidden></span></p>
-        <p><a class="btn primary" href="${ctx.urls.path(`thi-thu/${set.id}/`)}">Làm ${esc(set.name)}</a></p>
-      </section>`;
+  // Gọn (SPEC-7 AC-7-5: 50 bộ, trang chọn ≤ 100 KB): thời gian từng phần ghi một lần ở ghi chú dưới lưới.
+  return `<section class="mode-card set-card" data-set-card="${esc(set.id)}" aria-labelledby="m-${esc(set.id)}"><h2 id="m-${esc(set.id)}">${esc(set.name)}</h2>
+<p><b>${planCount(plan)} câu</b> · ${planMinutes(plan)} phút</p><p class="set-status"><span class="badge" data-set-suggest hidden>Gợi ý làm tiếp</span> <span data-set-status hidden></span></p>
+<p><a class="btn primary" href="${ctx.urls.path(`thi-thu/${set.id}/`)}">Làm ${esc(set.name)}</a></p></section>`;
 }
 
 /**
  * /thi-thu/: Thi nhanh (AC-1-9) + Thi giờ thật dùng ngân hàng (AC-1-22) khi `bankReal`, + thẻ các bộ đề đã dựng (SPEC-5).
- * Khi đủ 3 bộ đề (bankReal = false) chế độ dùng ngân hàng được bỏ (AC-5-11) và trang chỉ còn câu của Thi nhanh.
+ * Khi có bộ đề phát hành (bankReal = false) chế độ dùng ngân hàng được bỏ (AC-5-11) và trang chỉ còn câu của Thi nhanh.
  */
 export function mockMain(ctx, quickParts, { sets = [], bankReal = true } = {}) {
   const { urls } = ctx;
@@ -296,7 +298,7 @@ export function mockMain(ctx, quickParts, { sets = [], bankReal = true } = {}) {
         <p class="note">Thời gian là <b>tỉ lệ theo thời lượng thật</b> (45 phút/25 câu, 30 phút/25 câu, 30 phút/30 câu), không phải quy định; trong đề thật phần 1–2 chạy theo âm thanh. Hết giờ một phần thì tự sang phần sau, hết phần 3 thì tự nộp.</p>
         <p><button type="button" class="btn primary" data-start="real">Bắt đầu thi giờ thật</button></p>
       </section>` : '';
-  const start = `    <div class="mode-grid">
+  const start = `    ${sets.length ? SET_FILTER : ''}<div class="mode-grid">
       <section class="mode-card" aria-labelledby="m-quick">
         <h2 id="m-quick">${icon('play')} Thi nhanh</h2>
         <p><b>${planCount(quick)} câu</b> chọn sẵn (${quick.map((p) => `phần ${p.part}: ${p.ids.length}`).join(', ')}).</p>
@@ -304,7 +306,7 @@ export function mockMain(ctx, quickParts, { sets = [], bankReal = true } = {}) {
         <p><button type="button" class="btn primary" data-start="quick">Bắt đầu thi nhanh</button></p>
       </section>${realCard}${sets.map((st) => `\n      ${setCard(ctx, st)}`).join('')}
     </div>
-    ${sets.length ? `<p class="note">Mỗi bộ đề có 80 câu mới theo đúng cấu trúc đề thật, không trùng câu luyện ở trang level. Nhãn độ khó trong bộ đề là <b>ước lượng của ${esc(ctx.site.name)}</b>; kết quả không phải điểm BJT.</p>\n    ` : ''}${mockRules(urls)}`;
+    ${sets.length ? `<p class="note">Mỗi bộ đề: 80 câu, 105 phút (phần 1: 45 phút, phần 2: 30 phút, phần 3: 30 phút), 80 câu mới theo đúng cấu trúc đề thật, không trùng câu luyện ở trang level. Nhãn độ khó trong bộ đề là <b>ước lượng của ${esc(ctx.site.name)}</b>; kết quả không phải điểm BJT.</p>\n    ` : ''}${mockRules(urls)}`;
   const shell = mockShell(ctx, {
     attrs: { quick, real, types: typeNames(ctx.facts) },
     start,
@@ -321,7 +323,7 @@ export function mockMain(ctx, quickParts, { sets = [], bankReal = true } = {}) {
 }
 
 /** Trang một bộ đề /thi-thu/<id>/ (AC-5-7): thi giờ thật theo bộ, đọc được cả đề khi không có JS. */
-export function setMain(ctx, set) {
+export function setMain(ctx, set, { prev, next } = {}) {
   const { urls, site } = ctx;
   const plan = setPlan(set);
   const n = planCount(plan);
@@ -339,7 +341,7 @@ export function setMain(ctx, set) {
     ${mockRules(urls)}`;
   return `<h1>${esc(set.name)}: thi thử BJT ${n} câu theo giờ thật</h1>
 <p class="lead answer">${esc(set.intro)}</p>
-<p class="note">Mỗi câu có nhãn độ khó J5–J1+ là <b>ước lượng của ${esc(site.name)}</b> (người soạn gán, chưa hiệu chỉnh), không phải dữ liệu của kỳ thi. Kết quả là số câu đúng theo phần và theo dạng câu, <b>không phải điểm BJT</b>.</p>
+<p class="note">Câu hỏi do AI soạn, 2 AI duyệt, chưa có người bản xứ duyệt. Mỗi câu có nhãn độ khó J5–J1+ là <b>ước lượng của ${esc(site.name)}</b> (người soạn gán, chưa hiệu chỉnh), không phải dữ liệu của kỳ thi. Kết quả là số câu đúng theo phần và theo dạng câu, <b>không phải điểm BJT</b>.</p>
 ${mockShell(ctx, {
     attrs: { set: set.id, name: set.name, quick: [], real: plan, types: typeNames(ctx.facts) },
     start,
@@ -347,7 +349,7 @@ ${mockShell(ctx, {
     byId,
     resultNote: `Đây là số câu đúng của bài tự soạn, <b>không phải điểm BJT</b>; nhãn độ khó từng câu là ước lượng của ${esc(site.name)}.`,
   })}
-<p class="link-row"><a class="btn" href="${urls.path('thi-thu/')}">${chev('left')} Chọn đề thi thử khác</a></p>`;
+<p class="link-row">${prev ? `<a class="btn" href="${urls.path(`thi-thu/${prev.id}/`)}" rel="prev">${chev('left')} Bộ trước: ${esc(prev.name)}</a> ` : ''}<a class="btn" href="${urls.path('thi-thu/')}">Chọn đề thi thử khác</a>${next ? ` <a class="btn" href="${urls.path(`thi-thu/${next.id}/`)}" rel="next">Bộ sau: ${esc(next.name)} ${chev()}</a>` : ''}</p>`;
 }
 
 /* ---------------- lịch sử, quyền riêng tư, 404 ---------------- */
@@ -359,6 +361,8 @@ export function historyMain(ctx, sets = []) {
 <p class="lead answer">Trang này liệt kê các lần thi thử đã lưu trên trình duyệt của bạn (mới nhất trước): ngày giờ, chế độ, số câu đúng từng phần và thời gian làm. Dữ liệu chỉ nằm trên máy này, không gửi đi đâu.</p>
 <div class="history" data-history data-key="${esc(HISTORY_KEY)}" data-sets="${esc(JSON.stringify(names))}">
   <p class="history-msg" data-history-msg role="status"></p>
+  <p class="history-filter" data-history-filter hidden><label>Bộ đề <select data-history-set><option value="">Tất cả</option></select></label></p>
+  <div data-history-stats></div>
   <div class="history-tools" data-history-tools hidden><button type="button" class="btn danger" data-clear-all>${icon('trash')} Xoá toàn bộ lịch sử</button></div>
   <ol class="history-list" data-history-list></ol>
   <noscript><p>Cần bật JavaScript để xem lịch sử lưu trên máy.</p></noscript>

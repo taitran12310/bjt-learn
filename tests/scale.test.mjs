@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   validateTopics, validatePhrases, crossFieldDups, nearDupPairs, jaccard, grams, fullText, answerBalance, isUniqueLongest,
-  prepassHash, sceneKeyErrors, prepassErrors, setStatus, imageGate, waveOf, waveSets, validateSamples, planSet, planAhead, scaleErrors,
+  prepassHash, sceneKeyErrors, prepassErrors, setStatus, imageGate, waveOf, waveSets, waveSample, validateSamples, planSet, planAhead, scaleErrors,
   NEAR_DUP,
 } from '../src/lib/scale.mjs';
 import { fakeSet } from './fixtures/mock-sets.mjs';
@@ -215,8 +215,9 @@ test('đợt: 6 đợt × 5 bộ (đợt 1 = Đề 1–5)', () => {
 test('AC-7-12: imageGate — thiếu bộ, đợt chưa lấy mẫu, mẫu thiếu 10 %, lỗi 6 % bị chặn; đúng 5 % và đủ mọi thứ thì được', () => {
   const plan = { targetSets: 10 };
   const statuses = (n) => Array.from({ length: n }, (_, i) => ({ id: `de-${i + 1}`, status: 'text-done' }));
-  const items = (k) => Array.from({ length: k }, (_, i) => `x${i}`);
-  const sample = (wave, k, fails = 0) => ({ wave, seed: 1, items: items(k), fails: items(k).slice(0, fails), date: '2026-12-13' });
+  // id câu thật của đợt: đợt w gồm Đề 5w-4 … 5w (code gate #320: waveSample chỉ đếm id thuộc đợt, mỗi id một lần)
+  const items = (k, wave = 1) => Array.from({ length: k }, (_, i) => `d${(wave - 1) * 5 + 1 + (i % 5)}-q${String(1 + Math.floor(i / 5)).padStart(2, '0')}`);
+  const sample = (wave, k, fails = 0) => ({ wave, seed: 1, items: items(k, wave), fails: items(k, wave).slice(0, fails), date: '2026-12-13' });
   const good = [sample(1, 40), sample(2, 40)];
   assert.deepEqual(imageGate(statuses(10), good, plan), []);
   assert.match(imageGate(statuses(9), good, plan).join(), /còn 1\/10 bộ chưa xong chữ: de-10/);
@@ -313,4 +314,49 @@ test('AC-7-10: biên — mỗi vị trí đúng 15 hoặc 25 câu và đúng 22 
   assert.deepEqual(make([15, 25, 20, 20], 22), []);
   assert.match(make([14, 26, 20, 20]).join('\n'), /vị trí 1 có 14 câu[\s\S]*vị trí 2 có 26 câu/);
   assert.match(make([20, 20, 20, 20], 23).join('\n'), /23 câu/);
+});
+
+test('AC-7-1: biên lệch lần dùng toàn ngân hàng — lệch 3 đạt, lệch 4 lỗi', () => {
+  const run = (k) => {
+    const sets = Array.from({ length: k }, (_, i) => mini(`de-${i + 1}`, 1));
+    const t = catalogue();
+    t.assign = Object.fromEntries(sets.map((s) => [s.questions[0].id, 's1']));
+    return validateTopics(t, sets).join('\n');
+  };
+  assert.equal(run(3), '', 'lệch 3 = SITUATION_SPREAD vẫn đạt');
+  assert.match(run(4), /lệch 4 \(> 3\)/);
+});
+
+test('AC-7-1: planAhead — thiếu tình huống cho ô thì báo; dòng của chính bộ from bị bỏ; ngân hàng gốc lỗi thì trả lỗi gốc', () => {
+  const tiny = catalogue();
+  // 5 tình huống, 2 chủ đề (t1 ≤ 3, t2 1 tình huống): bộ 5 câu chỉ xếp được 4 ô
+  assert.match(planAhead(tiny, { from: 1, to: 1, size: 5 }).join('\n'), /^de-1 \(mô phỏng\): thiếu tình huống cho 1 ô/);
+  const ok = catalogue();
+  ok.assign = { 'd2-q01': 's1', 'd2-q02': 's1' };
+  assert.deepEqual(planAhead(ok, { from: 2, to: 2, size: 4 }), [], 'dòng assign của bộ = from bị bỏ (sẽ xếp lại)');
+  const bad = catalogue();
+  bad.assign = { 'd1-q01': 'khong-co' };
+  const e = planAhead(bad, { from: 2, to: 5, size: 4 });
+  assert.ok(e.length && e.every((x) => !x.includes('mô phỏng')), 'lỗi ngân hàng gốc báo trước, không mô phỏng');
+});
+
+test('AC-7-2: đúng ngưỡng 0,45 vẫn bị báo (≥), ngay dưới thì không', () => {
+  const q = (id, stem) => ({ id, stem, options: [] });
+  const pair = (a, b, threshold) => nearDupPairs([{ id: 'de-1', questions: [q('d1-q01', a)] }, { id: 'de-2', questions: [q('d2-q01', b)] }], { threshold });
+  const a = 'あいうえおかきくけこさしすせそたちつてと';
+  const b = a.slice(0, 15) + 'なにぬねの';
+  const s = jaccard(grams(a), grams(b));
+  assert.equal(pair(a, b, s).length, 1, 'điểm = ngưỡng thì báo');
+  assert.equal(pair(a, b, s + 1e-9).length, 0, 'điểm < ngưỡng thì không');
+});
+
+test('AC-7-7 (code gate #320): mẫu lấy mẫu chỉ đếm id câu thuộc đúng đợt, mỗi id một lần; fails ngoài items không tính', () => {
+  const ids = (k, from = 1) => Array.from({ length: k }, (_, i) => `d${from + (i % 5)}-q${String(1 + Math.floor(i / 5)).padStart(2, '0')}`);
+  const s = (items, fails = []) => [{ wave: 1, seed: 1, items, fails, date: '2026-12-14' }];
+  assert.equal(waveSample(s(ids(40)), 1, 400).enough, true);
+  assert.equal(waveSample(s(Array(40).fill('d1-q01')), 1, 400).enough, false, '40 bản sao một id không đủ');
+  assert.equal(waveSample(s(ids(40, 6)), 1, 400).enough, false, 'id của đợt 2 không tính cho đợt 1');
+  assert.equal(waveSample(s([...ids(39), 'x0']), 1, 400).enough, false, 'id lạ không tính');
+  assert.equal(waveSample(s(ids(40), ['d9-q01', 'd1-q01', 'd1-q01']), 1, 400).rate, 1 / 40, 'fails ngoài items và trùng không tính');
+  assert.equal(waveSample(s([]), 1, 400).rate, 1, 'mẫu rỗng coi như lỗi 100 %');
 });
