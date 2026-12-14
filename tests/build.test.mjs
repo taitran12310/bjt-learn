@@ -715,3 +715,45 @@ test('AC-3-8: không emoji, không ảnh nhân vật ở /hoi-thoai/; chat.css c
   const ui = readFileSync(join(root, 'src/assets/js/chat-ui.mjs'), 'utf8');
   assert.ok(!/<img(?![^>]*class="icon)/.test(ui), 'chỉ dùng icon, không ảnh khác');
 });
+
+test('BL-10: mở "Nguồn" không đổi chiều cao mục (hộp nổi, in thì trong luồng); thẻ level có padding dưới', () => {
+  const css = readFileSync(join(root, 'src/assets/home.css'), 'utf8');
+  assert.match(css, /\.src-more \{ position: relative;/);
+  // hộp luôn mở xuống dưới nút: mở lên thì header dính (z-index 10, ngoài stacking context của mục) che hộp khi nút gần đầu màn (gate #295)
+  assert.match(css, /\.src-more \.src \{ position: absolute;[^}]*top: 100%;[^}]*max-width: min\(64ch, calc\(100vw - 32px\)\);/);
+  // ngoài snap: chỉ mở xuống; trong khối snap (≥ 1081×700) mở lên — mục dừng dưới header, nút ở cuối mục (gate #301)
+  // khối snap: từ dòng mở tới dấu } đóng khối đầu tiên ở đầu dòng (không cắt tới hết file — gate #304)
+  const snapStart = css.indexOf('\n@media screen and (min-width: 1081px) and (min-height: 700px) {\n');
+  assert.ok(snapStart >= 0, 'có khối snap');
+  const snapBlock = css.slice(snapStart, css.indexOf('\n}\n', snapStart) + 3);
+  assert.match(snapBlock, /scroll-snap-type: y mandatory/, 'đúng khối snap');
+  assert.match(snapBlock, /\n {2}\.snap-home \.src-more \.src \{ top: auto; bottom: 100%;/, 'luật mở lên nằm trong khối snap');
+  const srcRules = [...css.matchAll(/([^{}\n]*\.src-more \.src) \{([^}]*)\}/g)];
+  assert.equal(srcRules.filter((m) => /bottom: 100%/.test(m[2])).length, 1, 'chỉ một luật mở lên');
+  // không luật nào khác (kể cả sau luật mở lên trong khối snap) đặt lại top/bottom cho hộp
+  const tb = srcRules.filter((m) => /\b(top|bottom|inset):/.test(m[2])).map((m) => m[1].trim());
+  assert.deepEqual(tb, ['.src-more .src', '.snap-home .src-more .src'], `luật đặt top/bottom: ${tb}`);
+  assert.match(css, /@media print \{ \.src-more \.src \{ position: static;/);
+  // Hộp nguồn nằm trên mọi lớp trong mục (thanh tiến độ thẻ level từng thừa z-index 9 của thanh level dính đầu trang, test gate #292)
+  const srcZ = Number(css.match(/\.src-more \.src \{ position: absolute; z-index: (\d+);/)[1]);
+  assert.match(css, /\n\.level-bar \{ position: static; z-index: auto;/, 'thanh tiến độ trong thẻ không sticky, không z-index');
+  const zs = [...readFileSync(join(root, 'src/assets/style.css'), 'utf8').matchAll(/([^{}]+)\{[^}]*z-index: (\d+)/g)]
+    // bỏ đầu trang, link bỏ qua và chú thích nút (tooltip ::after): không nằm trong nội dung mục
+    .filter((m) => !/header|skip|::after/.test(m[1])).map((m) => Number(m[2]));
+  assert.ok(zs.every((z) => z < srcZ), `z-index hộp nguồn ${srcZ} phải lớn hơn mọi z-index trong nội dung: ${zs}`);
+  assert.match(css, /--pad: 20px; padding: 22px var\(--pad\) (\d+)px;/);
+  assert.match(css, /\.quick-sec::before \{[^}]*clip-path: inset\(0 -100vmax\);/, 'dải nền cắt ở ::before, không cắt hộp nguồn');
+  assert.ok(!/\.quick-sec \{[^}]*clip-path/.test(css), '.quick-sec không còn clip-path');
+  assert.match(css, /justify-items: start; padding: 16px; min-height: 88px;/, 'thẻ dạng hàng ≤ 760 px: padding 16px');
+  assert.ok(Number(css.match(/--pad: 20px; padding: 22px var\(--pad\) (\d+)px;/)[1]) >= 16, 'padding dưới thẻ level ≥ 16px');
+  assert.ok(Number(css.match(/\.level-card \{ --pad: 12px; padding: 12px var\(--pad\) (\d+)px; \}/)[1]) >= 12, 'màn ≤ 380px: ≥ 12px');
+});
+
+test('BL-10: danh sách nguồn không lặp một nguồn', () => {
+  for (const f of walk(dir).filter((x) => x.endsWith('.html'))) {
+    for (const m of read(dir, relative(dir, f)).matchAll(/<p class="src">([\s\S]*?)<\/p>/g)) {
+      const hrefs = [...m[1].matchAll(/href="([^"]+)"/g)].map((x) => x[1]);
+      assert.equal(new Set(hrefs).size, hrefs.length, `${relative(dir, f)}: ${hrefs.join(' ')}`);
+    }
+  }
+});

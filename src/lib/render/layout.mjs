@@ -108,7 +108,8 @@ ${body}
 
 /** Dòng nguồn nhỏ dưới mỗi khối thông tin. */
 export function sourceNote(facts, keys, checked) {
-  const links = join(keys.map((k) => {
+  // Bỏ khoá trùng khi ghép nguồn của nhiều mục (BL-10).
+  const links = join([...new Set(keys)].map((k) => {
     const s = facts.sources[k];
     return `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>`;
   }), ', ');

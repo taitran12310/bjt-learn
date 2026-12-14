@@ -19,7 +19,7 @@
 .level-card {
   position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); grid-template-areas: "art stage" "art name" "score score" "line line" "tags tags" "bar bar" "foot foot";
   grid-template-rows: auto auto auto 1fr auto auto auto; align-items: center; column-gap: 14px; row-gap: 0;
-  --pad: 20px; padding: 22px var(--pad) 4px; border-radius: 20px; color: var(--ink); text-decoration: none; overflow: hidden;
+  --pad: 20px; padding: 22px var(--pad) 16px; border-radius: 20px; color: var(--ink); text-decoration: none; overflow: hidden;
   background: var(--card); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--line)); box-shadow: var(--sh-1);
   transition: transform .2s, box-shadow .2s, border-color .2s;
 }
@@ -91,7 +91,7 @@
 @media (max-width: 760px) {
   .level-grid { grid-template-columns: 1fr; gap: 12px; }
   .level-card, .level-card:nth-child(4) { grid-column: auto; grid-template-columns: 64px auto minmax(0, 1fr) auto; grid-template-areas: "art stage stage go" "art name score go" "art foot foot go";
-    grid-template-rows: auto; justify-items: start; padding: 14px 16px; min-height: 88px; }
+    grid-template-rows: auto; justify-items: start; padding: 16px; min-height: 88px; }
   .level-card::before { inset: 0 auto 0 0; width: 4px; height: auto; }
   .level-art { width: 64px; height: 64px; }
   .level-icon { width: 52px; height: 52px; }
@@ -116,7 +116,7 @@
 }
 @media (max-width: 380px) {
   .hero-title { font-size: 2.6rem; }
-  .level-card { --pad: 12px; padding: 12px var(--pad) 0; }
+  .level-card { --pad: 12px; padding: 12px var(--pad) 12px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .hero-inner { padding: 110px 0 28px; }
@@ -138,11 +138,16 @@
 .sec-kicker { margin: 0 0 8px; font-size: .85rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
 .sec-lead { max-width: 46rem; color: var(--muted); font-size: 1.12rem; margin: 12px 0 28px; }
 .sec-note { margin: 24px 0 0; font-size: .95rem; color: var(--muted); }
-.src-more { margin: 4px 0; font-size: .9rem; color: var(--muted); }
+/* Nguồn mở ra thành hộp nổi phía trên nội dung: không đổi chiều cao mục nên bố cục không nhảy (BL-10); khi in thì nằm trong luồng. */
+.src-more { position: relative; margin: 4px 0; font-size: .9rem; color: var(--muted); }
 .src-more summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--brand); }
-.src-more .src { margin: 0 0 8px; }
+/* Mặc định mở xuống: mở lên thì header dính che hộp khi nút gần đầu màn. Riêng khi snap (khối ≥ 1081×700 dưới) thì mở lên. */
+.src-more .src { position: absolute; z-index: 20; left: 0; top: 100%; width: max-content; max-width: min(64ch, calc(100vw - 32px)); margin: 6px 0 0; padding: 12px 14px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--sh-2); }
+@media print { .src-more .src { position: static; width: auto; max-width: none; box-shadow: none; border: 0; padding: 0; } }
 /* Thẻ level v16: thanh tiến độ mảnh. */
-.level-bar { align-self: stretch; height: 6px; margin: 14px 0 0; border-radius: 99px; background: var(--track); overflow: hidden; }
+/* Thanh tiến độ trùng tên với thanh level dính đầu trang (style.css: sticky, z-index 9): trả về static để không vẽ đè hộp "Nguồn" (BL-10). */
+.level-bar { position: static; z-index: auto; align-self: stretch; height: 6px; margin: 14px 0 0; border-radius: 99px; background: var(--track); overflow: hidden; }
 .level-bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--c); }
 /* v17 (AC-1-35): đầu mục 2 cột, thẻ thang điểm, dải chặng. */
 .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 24px 56px; align-items: end; margin-bottom: 36px; }
@@ -170,7 +175,9 @@
 .stage-strip li { position: relative; justify-self: center; padding: 0 10px; background: var(--bg); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ct); }
 /* Mục 3: lưới khối (v17). */
 .quick-sec, .mock-sec { position: relative; }
-.quick-sec { background: var(--panel); box-shadow: 0 0 0 100vmax var(--panel); clip-path: inset(0 -100vmax); }
+/* Dải nền tràn viền nằm ở ::before: clip-path chỉ cắt dải nền, không cắt hộp "Nguồn" mở ra ngoài mục (BL-10). */
+.quick-sec { z-index: 1; isolation: isolate; }
+.quick-sec::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--panel); box-shadow: 0 0 0 100vmax var(--panel); clip-path: inset(0 -100vmax); }
 .q-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
 .q-box { display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px 26px; }
 .q-box p { margin: 0; }
@@ -258,6 +265,8 @@ details.faq-item[open] { padding-bottom: 16px; }
   .snap-home { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
   .snap-home .hero-banner, .home-sec { scroll-snap-align: start; }
   .snap-home .site-footer { scroll-snap-align: end; }
+  /* BL-10: khi snap, mục dừng ngay dưới header và nút "Nguồn" ở cuối mục: mở lên (mở xuống bị mép dưới cắt mà snap không cho cuộn). */
+  .snap-home .src-more .src { top: auto; bottom: 100%; margin: 0 0 6px; }
   .home-sec { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--hdr-h, 64px) + 24px) 0 40px; }
   .has-hero .levels-section { margin-top: 0; }
   .sec-dots { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 9; display: grid; gap: 4px; }
