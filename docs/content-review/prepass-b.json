@@ -2038,5 +2038,317 @@
     "result": "pass",
     "notes": "Round-2 issue fixed: explanation.correct now only says Mon PM = her visitor, Thu = his all-day trip, Wed AM chosen so both can go, Fri PM added because one slot is hard for the client to choose; it no longer claims both are free Fri PM, and every fact is in the audio. Answer 2 (Wed AM + Fri PM) is the only option matching the man's instruction and the woman's 'その二つ'; A (Mon PM conflict), B and D (Thu trip) are clearly wrong; per-option explanations correct. Japanese natural J3 business register (来社される, 先方, 返信). Furigana correct, counters wrapped ({二人|ふたり}, {一日|いちにち}, {二|ふた}つ, {一|ひと}つ). Scene vi and prompt match (Rin = purple hair, round glasses, purple blazer; extra-man = brown hair, navy suit; both seated; Exactly 2 people; planner grid has no text/numbers; laptop screen turned away); nothing forbidden; picture not needed to answer, fine for 総合聴解. No overlap with d7-q16 any more: q16 is a lunch phone-duty rota (Tuesday 11:30), q17 is meeting-date candidates for a client email with no Tuesday or training. Compared with de-1..7 and levels: d5-q10 (choose reply wording), d5-q22 (health-check slot), d5-q36 (table of visit dates), j3-q04 (phone reschedule) test different points/frames; no duplicate.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q01",
+    "hash": "93d31ff709723fefdd58aada332aac718e101bf308d9be272763078b61f4928e",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Japanese, furigana, answer 3 and explanations are correct; scene vi and prompt match, 2 people. FAIL (rule 7, picture composition): the picture repeats d4-weekly-report (used by d4-q15) almost exactly: Ouka SITS at her desk holding a printed report in both hands reading it, Kaito STANDS in front of the desk with arms at his sides. In a 場面把握 item the composition is the tested content, and the correct option (女の人が座って、書類を読んでいます) describes that earlier picture. Only the unopened gift box is added and it is not tested. Fix: recompose so that the tested action is new, e.g. Kaito standing and holding out the wrapped souvenir box with both hands while Ouka, standing, receives it; or Ouka standing at a cabinet. Then rewrite the options to match.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q02",
+    "hash": "e3cbec7d6d3327340d7a76a395eb950a07eadf5e2acbe9a75ec36d1217cf4172",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Natural J4 Japanese, furigana OK ({二人|ふたり}). Answer 0 (パンフレットを持って話しています) is the only option the scene supports; the distractors (handing over, both sitting, walking while reading) are clearly excluded by the scene ('nobody sits, nobody hands anything'). Cast hina + extra-man = 2 people, prompt matches vi. Different from the earlier applicant-motivation items (d3-q22, d5-q69) and from the d3 booth picture.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q03",
+    "hash": "e7c50fc4c1cd9407bd4c63188d885b4b6b0f2f5943d54e1c71954129a7a74bd5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J3 Japanese OK; のぞいています is acceptable (のぞき込んでいます would be a little more natural, style only). Answer 0 is correct; 受話器 (handset on cradle), 切手 (no stamp, envelope opened) and 手渡し (envelope on desk) are all excluded by the scene. Rin + extra-woman = 2, vi and prompt agree. No overlap with d1-q80/d5-q06.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q04",
+    "hash": "585279fd874d5404002094832eab33e3bb5981da92662fb1e21a02bf61f568c0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Furigana OK (台車, 床, 貼, 外). Answer 1 (床にしゃがんで、テープを貼っています) matches; the distractors are excluded by the scene (empty cart not pushed, nobody peels tape, both wear helmets, no desk). Hina + extra-senior = 2. Composition is new (no earlier floor-tape picture); different from d6-q04 and d4-q37.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q05",
+    "hash": "fcfa055399973b434d5231d48cd64b708ca0895f441ae506a867789a7a650d61",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J2 Japanese natural (紙袋を提げています, 宛名を書き込んで); furigana correct ({提|さ}げて). Answer 1 matches both people; the distractors (writing addresses, post-office counter, opening envelopes) are excluded. Sora + Kaito = 2; prompt and vi agree; no text is needed. New composition.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q06",
+    "hash": "a56f3934d6bdd138f41bf61dff18be4180cffb820a104e2c41535f0222ad506c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Stem/audio natural for J4. Answer 3 (はい。何人で使いますか。) accepts the request and asks the number of people; 0 is illogical (he is asking you to book), 1 has the wrong tense, and 2 refuses and does not ask. Explanations are accurate. The picture is only context; Hina + extra-man = 2. Not the same point as d6-q06 / d4-q50 / d1-q18.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q07",
+    "hash": "31913162b0155396f785a3436db85bd2ef0ed3f6a9d2267ba44c47c1b89236f7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo correct (ご利用いただけますか, お越しください). Answer 1 is the only polite and true reply; 0 is untrue, 2 tells the visitor to park on the street and is impolite, 3 is rude. Hina alone at reception, 1 person, prompt matches vi. Different from d2-q42 (vehicle height) and d5-q75.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q08",
+    "hash": "33c7029c63ca76283aaf5047a814630cb0795635533811e4663ea4270d2ff4a3",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Japanese and uchi/soto are correct; answer 3 is the only right option (0: さん + 出ていらっしゃいます to an outsider; 1: wrong fact, absent; 2: asks for a call back although the call ends soon, and the wording is curt). The scene matches (Sora and Kaito on two phones, 2 people). FAIL (rule 4): explanation.correct quotes the answer as 「少々お待ちいただけますか」, but option 3 actually says 「このまま少しお待ちいただけますでしょうか」. A learner would look for a phrase that does not exist. Fix: quote the option text exactly: このまま少しお待ちいただけますでしょうか. Note: d6-q68 uses the same situation (別の電話に出ております) but tests a cushion word, so it is acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q09",
+    "hash": "b1b9b5c40fd06eb6b9bae4901b33502c5a8bb796041f2318fcc6cb960dc67b0f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J3 Japanese OK; furigana correct ({空|から}, {至急|しきゅう}, {件名|けんめい}). The subject string is given in the stem, not in the image. Answer 0 is the only option that matches 'make the subject fit the content'; the distractors are clearly wrong. Hina + Kaito = 2, screen hidden. Different from d5-q49 (choosing a subject) and d3-q55.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q10",
+    "hash": "a82c41cc626a90fa7b5545d654ddf1b8385602a87c2538e99efcf0c73b82e02c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Natural Japanese; answer 2 (report the error and say you will fix and resubmit at once) is correct; 0 shifts the work to the boss, 1 says to read wrong figures, 3 delays. The explanations are accurate. Rin + extra-senior = 2, prompt matches vi. Different point from d4-q15 and d5-q50.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q11",
+    "hash": "a9c75e978e00b33358b65a451a8dbbff784a852cfa6cc15d0907fe0cce5061c3",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Japanese and answer 3 are correct, and the scene matches (Kaito, Sora + extra-woman = 3). FAIL (rule 7): same frame and tested point as d2-q15 (発言聴解: a proposal to halve next year's ad budget, '来年度の広告費…半分に減らそう', and you must voice disagreement/an alternative in a reply). It repeats the same facts (来年度, 広告費, 半分) and the same skill. Fix: change the cost item and the proposal, e.g. a colleague proposes to stop all business trips (出張費をゼロに) or to cut the exhibition budget, and you agree in part and propose another split. Style: 「印刷費も削って合わせませんか」 is vague; 「印刷費と合わせて少しずつ削りませんか」 is clearer.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q12",
+    "hash": "f12c1c19d1b9c43bc03de6ad93450c3336187796071fa771838cd5caba63d330",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Natural J2 Japanese; answer 0 follows the stated rule (do not open, report to 情報システム部). The other options all break the rule (open it, reply to the sender, forward it home). The explanations are correct. Sora + extra-man = 2, screen hidden; the 'wait' palm motif also appears in q30, but it is a different situation. No overlap with d1-q66/d3-q42.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q13",
+    "hash": "cfb7b59093ee64aff560f1bced787562fcfc45decfd82deb507ce74e53716947",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tests 〜ていただく vs させていただく / てあげる / おかけになって; answer 2 is correct and the explanations are accurate (ご迷惑をおかけして is the correct humble form). Natural reply to もう体は大丈夫ですか (はい、おかげさまで). Rin + extra-woman = 2, no masks. Different from d6-q10 (asking permission to send) and d4-q18.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q14",
+    "hash": "939da2952cc4bc8000ae9c11efd8efd26119d9461a92815e72988323ef05ff69",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Arithmetic: 34 - 6 = 28 against 30 on the slip, so 2 short. Answer 3 is correct and options 0-2 are all wrong. Furigana correct ({30箱|さんじゅっぱこ}, {34箱|さんじゅうよんはこ}, {6箱|ろっぱこ}, {4箱|よんはこ}, {2箱|ふたはこ}; 第3 reads as さん). Kaito + extra-senior = 2, two stacks, no labels. Note: same situation family as d2-q47 (counting returned boxes, also 34) and d5-q54, but the type and task differ (a reply to a senior with a computed shortfall), so acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q15",
+    "hash": "5e9fa80139b190303fe71e41793e792851299a63600fb8cca727dba61c6e1924",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J1+ keigo correct (心苦しい限り, お邪魔してご説明させていただけないでしょうか, 御社/弊社). Answer 0 matches both conditions (price kept, visit their office). 2 has the visit direction reversed, 1 withdraws the increase, 3 is dismissive. Options 0 and 2 share an opening, but that is a fair contrast, not a giveaway. Ouka alone, 1 person. Different from d1-q78/d3-q68 (reading/fill-in).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q16",
+    "hash": "75a264f075dadb35f51a3c604a8c1635a9c19f5bc98a889af18ba95439881fbc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J4 dialogue clear; answer 3 (病院に行く) is the stated first action; going to the office (afternoon, conditional), the phone call (after the hospital) and sleeping are excluded. Furigana OK. Kaito at home in a sweater with a thermometer, 1 person, not the d7-q03 composition. Different from d3-q19/d4-q18.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q17",
+    "hash": "a0eba6e01b08f9c1230a67575bb5ae5d4622eea28ae4832350cb0dc3db7c1f52",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Japanese/keigo fine (作っておりまして, よろしいでしょうか); answer 1 is correct; {20部|にじゅうぶ}, {2時|にじ} correct; Ouka + extra-man = 2. FAIL (rule 7, same set): it repeats the situation and facts of d8-q43 (総合聴読解): meeting materials, a 20-copy job, a 見積書 to a client, and the boss ruling that the 見積書 goes first and the copying later the same day (q43: 見積書を送ってください。コピーは午後でかまわない; table: 会議資料のコピー（20部）). Fix: change q17's competing task and request, e.g. the boss asks for a room setup or a data entry job while he is preparing for a client call at 2, or change q43's competing task.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q18",
+    "hash": "9373de1028ea67bd7a966e897129d87958bd3233b56c5ac528f717ebe66ad5bf",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Natural J3 dialogue; answer 3 (leave a memo on Yamaguchi's desk) is the advice for the moment of borrowing. Returning and thanking come later, and the distractors (go to the meeting room, borrow senpai's, wait) are clearly wrong. Hina + Kaito = 2, empty desk. No overlap with d1-q06/d2-q06.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q19",
+    "hash": "52c6c4fd1cedf5965489f1ec504b21ed3cebd351e2f8b167021cf241f2e18dfc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo fine (比べていらっしゃる); answer 2 (ask はやて運輸 whether the date can change) matches すぐ、はやてさんに電話します. Option 1 is conditional (だめなら), and 0/3 are wrong. Ouka + Kaito on stairs = 2; new composition. Different from d4-q24/d5-q26 (deal priority with numbers).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q20",
+    "hash": "c3ba1d57c3d35abed971506bfa402bc2ceac6fde28010fc23e5737a64afa81b8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Business phone keigo correct (扱っております, ご担当の方, ご覧いただければ). Answer 2 matches (店長会議, 15分, 写真と動画). 0 contradicts 写真と動画で結構, 1 (mail beforehand) is not mentioned, 3 is wrong. {15分|じゅうごふん} OK. Sora alone, no headset. Note: same cold-call opening as d4-q25/d6-q18 but a different outcome; q49 of this set also deals with business dishwashers (different situation).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q21",
+    "hash": "5612e3ad97426695bbd06231b9199e24cea10b5d7aaba12094387192264a3661",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Japanese and answer 0 are correct; Ouka + extra-man = 2, the line chart has no numbers. FAIL (rule 7): same frame, type and question as d1-q25 (総合聴解: a business in the red for years, 役員 voices for withdrawal (撤退), the boss decides; stem 話し合いで決まったこと ~ d1 話し合いの結果として正しいもの; distractors 'withdraw now' / 'continue' / 'decide later'). d3-q50 is also close. Fix: change the decision topic, e.g. whether to raise the delivery fee or to narrow the delivery area of a new service, with a conditional decision, so that 赤字/撤退 is no longer the frame.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q22",
+    "hash": "5f4db2b4da409d5512681298fe864a261de0323a4299085e1e773a422c335141",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Calculation checked: A (18,000 + 3,000) x 40 = 840,000 yen > B 20,000 x 40 = 800,000 yen (assembly and pick-up included). Answer 1 is correct; 0 and 2 choose A, and 3 (delivery speed) is never mentioned. Furigana OK ({40脚|よんじゅっきゃく}, {1脚|いっきゃく}, {二社|にしゃ}). Hina + extra-senior = 2, no price tags. Note: same pattern as d2-q48 (the cheaper unit price loses), but a different type and a different reversing factor; acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q23",
+    "hash": "46b5df04ae6b423fd9d6b17989e8cd512ffedbebf1c9e3671ab1487fb4552c2e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J1 Japanese natural; furigana correct ({26日|にじゅうろくにち}, {8日|ようか}, 松の内, 寒中お見舞い). Answer 2 matches the woman's advice (after 松の内 use 寒中見舞い, deliver on the 8th). The distractors contradict the dialogue. Note (style): 松の内 ends on the 7th mainly in Kanto (on the 15th in parts of Kansai); 一般的 covers it. Only the paper band appears in the picture, no text. Different from d4-q46/d6-q20.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q24",
+    "hash": "1fbae6342f852d3bfae9bed908b21f6cf3d5df4260f4cce9bd20d31c00faad3e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo correct (技術の者, お電話を差し上げて, ご案内いたします). Answer 2 (a specialist calls and guides the operation) is the first step; a 3 pm visit is refused, the after-closing visit is only a fallback, and shipping the register is never mentioned. Rin with a headset is allowed; 1 person; the monitor has no text. Different from d2-q13/d3-q11.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q25",
+    "hash": "bdec2d50ffe7ba6c5a39f1883418396712ef9b9ea9444bbda91cd6e89218c01f",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "J1+ Japanese good (やぶさかではない, 段取りがついたら); answer 0 is correct; Rin + extra-senior = 2. FAIL (rule 7): same frame, type and question as d6-q21 (総合聴解: an employee tells the 課長 he/she wants to move into another job field, proposes a first step, the boss redirects, stem 'まず何をする'; both have the distractor 'apply for a transfer (異動) now'). d4-q47 is also similar. Fix: change the situation, e.g. consulting the 課長 about taking childcare leave or a shorter working schedule, and handing over clients first; or make the tested point the condition, not the first step.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q26",
+    "hash": "6f08c9d1d3ddb402805a322b8da59ebe7a35b189a582875dd4d7ad78a55ebd22",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J4 Japanese clear; furigana OK ({一か月|いっかげつ}, {五|いつ}つ, {十月|じゅうがつ}). Answer 2 matches the instruction; buying in a store, moving the date to November and notifying staff are not in the dialogue. Ouka + extra-man = 2, plain backpacks. Different from d3-q75/d5-q65.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q27",
+    "hash": "a48dcfa7da297936f7fe2bb5a7617e094c765faabdc41eea7b87f4a16d6dbecc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J4 dialogue clear; answer 2 (put the cabinet documents into boxes) is the task in the email; desks are moved by the 業者, no contact with the 業者 is asked for, Wednesday is the packing deadline. Kaito + Sora = 2, flat box, open cabinet, no moving workers. Note: same 'office move task division' family as d1-q72/d5-q33, but a different task and type; acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q28",
+    "hash": "1f7e3282a1e68500b2a0af4197a346c8496d23b7c555c03bf40c44a06bc7ddbf",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Natural J3; answer 3 (eat when free, in the next-door meeting room) combines both decisions; 0, 1 and 2 are each contradicted. Furigana OK ({十人|じゅうにん}, {一段落|いちだんらく}). Hina + extra-man = 2, the leaflet has no text, nobody is eating. Different from d1-q41/d2-q19.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q29",
+    "hash": "e3d71e49c6a576a07a5e0397a01a49044464275552175d7f9672570a749ca687",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 (leave it at reception and tell the employee who met the guest) follows both instructions; 総務 is for staff items, calling yourself is forbidden, putting it back is not mentioned. Furigana OK ({名刺入|めいしい}れ). Rin + extra-senior = 2. Different point from d3-q16 (lost umbrella, 総務).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q30",
+    "hash": "6cd56fc81ce1055f43583aeeca2374aa8c16b80057f70edc7f96e25536d1f580",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Time difference checked: JST 14:00 = São Paulo 02:00 (UTC-3, no daylight saving since 2019); SP 08:00 = JST 20:00. Answer 3 (send the question by chat now) is correct; 0 calls at night, 1 calls at 8 pm, 2 (email tomorrow morning) misses the same-day need. Furigana OK. Kaito + Hina = 2, phone not at ear. Different from d6-q24/d3-q77.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q01",
+    "hash": "7333c93e1d9417574cb86c3c23deb59036114ff6d53a3e924e51870ef1d18187",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked JP/furigana (お{菓子|かし}, {布|ぬの}), answer 3 matches scene (standing, setting opened sweets box on table, no cups/cloth, nobody eats); distractors clearly excluded by scene; vi = prompt; Exactly 1 = cast [kaito]; Kaito appearance matches CHARACTERS, no cape issue. Round-1 overlap with d4-q15 resolved (no longer boss/report frame). Sweets box art resembles d1-souvenir but d1-q09 tests keigo (発言), not picture description -> not same tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q04",
+    "hash": "e8fa09311061c33b4301fa3b7660efdb52ffa46a29eef753257807338df21c1d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked JP ({下|お}ろして, {掛|か}けて, {二人|ふたり}) and furigana; answer 1 (hanging tool on wall board) uniquely supported; distractors excluded (no shelf/box, no tool on floor, both standing, no desk); explanations accurate; vi = prompt; Exactly 2 = kaito+sora; Sora appearance and no headphones OK; no text needed. Round-1 overlap with d6-q04 (shelf parts box shown to chief) resolved: different action and frame.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q08",
+    "hash": "7c47bc608fb7fa9f49ee03a8b55d1b02d23ddb07d2e15c86343487f8662d88c4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked keigo: option 3 correct uchi/soto (中村 without さん, 出ております, このまま少しお待ちいただけますでしょうか); 0 wrong (さん + 尊敬語 for own staff), 1 contradicts stem (not absent), 2 rude/unneeded callback. Explanation now quotes the option text correctly (round-1 misquote fixed). Scene: two people on two different desk phones, Exactly 2 = sora+kaito, vi = prompt. Related but not same frame: d3-q10 (uchi/soto, lobby visitor, meeting overrun) and d6-q68 (別の電話に出ております, tests cushion phrase) -> acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q11",
+    "hash": "f3466ef0aa703868129b1f509e6a3504b63c49c0ccf0ec73ed3477a9ec123eeb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked J2 JP/furigana; answer 3 expresses partial agreement + alternative exactly as stem; 0 (all online), 1 (cannot reduce), 2 (evasion) clearly wrong; explanations accurate. Scene: 3 people = kaito+sora+extra-woman ('woman of image 3' matches cast-then-extras order), vi = prompt (extra-woman: black low ponytail, beige suit). Round-1 overlap with d2-q15 (ad budget, oppose) resolved; d3-q23 travel-cost topic differs. Style suggestion only: '新しいお客様は訪問しませんか' could be misparsed as negative by learners; consider '新しいお客様には訪問を続けませんか'. Same partial-agree pattern as d8-q38 but different situation/type.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q14",
+    "hash": "d6d0bd0daa04ac700962a9dd76c633f8c2b6bfdb125850404216217538e44f74",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked numbers: slip 25, delivered 28, 5 for 第3倉庫 -> 23 returns, 2 fewer -> answer 3 correct; 0 (3 surplus), 1 (matches), 2 (3 boxes for warehouse 3) all contradict stem; explanations' arithmetic correct. Furigana: counters inside ruby ({25箱|にじゅうごはこ}, {28箱|にじゅうはっぱこ}, {2箱|ふたはこ}); 第3 digit outside ruby is regular さん -> OK. Scene: Exactly 2 = kaito+extra-senior (image 2), vi = prompt, no labels needed. Round-1 number reuse with d2-q47 fixed (36/4 no longer used). d5-q54 shares the returns-vs-slip situation but tests vocabulary (比べて) -> not same tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q17",
+    "hash": "a0eba6e01b08f9c1230a67575bb5ae5d4622eea28ae4832350cb0dc3db7c1f52",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked dialogue/keigo and furigana ({20部|にじゅうぶ}, {2時|にじ}, {今日中|きょうじゅう}); answer 1 (after sending quote, today) supported; 0 contradicts 見積書を優先, 2 contradicts すぐにコピー, 3 misuses 2時 deadline; explanations accurate. Scene: ouka + extra-man (image 2), Exactly 2, laptop screen away, no copier; vi = prompt. Round-1 overlap with d8-q43 resolved (q43 now sample-shipping apology). d3-q27 (copy 8部, asks what is requested) and d7-q18 (when resubmit) differ in tested point/situation.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q20",
+    "hash": "ba873e720cc2e18b1f35d1d47703cd3420deeb3c91ac884b02bc1f5d0d64136e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked cold-call keigo and furigana ({15分|じゅうごふん}, {一人|ひとり}ひとり); answer 2 (15-min explanation with photos/videos at 店長会議) supported; 0 contradicts 写真と動画で結構, 1 (mail) not said, 3 not said; explanations accurate. Scene: Sora alone with smartphone, no headphones/headset (forbidden item respected), catalog without text; Exactly 1; vi = prompt. Round-1 same-product issue with d8-q49 resolved: product is now 製氷機 (no other 製氷機 item in Đề 1-8 or levels). No dated weekday to verify.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q21",
+    "hash": "e289d73662085e75129f263728b054df65043791b5bcfd83e8deef69620aa208",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked JP/furigana ({10店|じゅってん}, {三億円|さんおくえん}, {二店|にてん}); answer 0 (pilot in 2 stores, expand after results) matches decision; 1, 2, 3 (single store, re-decide at board) clearly contradicted; explanations accurate (三億円 = ba trăm triệu yên). Scene: ouka + extra-man (image 2), Exactly 2, floor plan without text; vi = prompt. Round-1 overlap with d1-q25 (withdrawal deferred pending P&L) resolved: new facts/decision. Staged rollout also appears in d8-q69 but as a vocabulary blank (認識) -> different tested point. Picture frame (Ouka at table with man reporting) is generic for 総合聴解.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d8-q25",
+    "hash": "8dc87dac757f04a0994b82b9364e5047638e3b64616209e02f88a16c1b617303",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked J1+ JP/furigana ({何社|なんしゃ}, {面談|めんだん}); answer 0 matches 何社か持ち続けている人が多い + 今と同じだけ持つのは無理; 1 contradicts というわけでもない, 2 contradicts 来月の面談まで, 3 contradicts 無理; explanations accurate. Scene: rin + extra-senior (image 2), Exactly 2, high stools at window counter, paper cups; vi = prompt. Round-1 overlap with d6-q21 (career talk with Ouka, qualification vs experience) resolved: different people, topic (promotion to management) and facts; d6-q25 interview differs.",
+    "date": "2026-12-14"
   }
 ]
