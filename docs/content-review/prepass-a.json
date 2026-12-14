@@ -734,5 +734,309 @@
     "result": "pass",
     "notes": "Fix verified: now {週|しゅう}{3日|みっか} - the digit is inside the ruby and the reading みっか is correct (週3日 = しゅうみっか). Fresh re-check: the dialogue is natural J2 business Japanese (中途採用, 在宅勤務を希望されています, 少なめ, 半年後). Furigana correct ({三人|さんにん}, {半年|はんとし}{後|ご}, {二次|にじ}, {来月|らいげつ}, {少|すく}なめ). Exactly one answer: Satō is out (wants fully remote vs the 3 days/week office policy), Watanabe is out (can only join in six months; 半年は待てない), and the manager says 二次面接は高橋さんにお願いしよう -> 高橋さん, answer=1 is correct; opt4 'Satō and Takahashi' is clearly wrong. Explanations are accurate and use only facts from the audio. Scene: cast rin + extra-senior (middle-aged man with glasses) = Exactly 2 people, matching scene.vi (manager with glasses + HR woman with purple hair and glasses); three closed folders with no names, so the picture does not give the answer away; no text needed, nothing forbidden. Minor style note: the man calls himself 課長, but the Vietnamese says 'trưởng ban'; 'trưởng phòng' would be the more usual translation.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q01",
+    "hash": "04ea2da3e9724437b7df8ff42bb310413c8cdf4a5918bb8c1a4a7c927dff875f",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Too close to practice j3-q01 (場面把握): same frame (office worker at desk, desk-phone handset to ear, writing a memo, laptop open) and same correct option 'X は電話で話しながら、メモを書いています' (only 女→男 changed). Same pattern as past error d1-q65 vs j2-q10. Fix: replace the scene and tested action with something not used in j3-q01/d1-d3 場面把握 (e.g. a man photocopying while a colleague waits is used in d2-q01, so pick e.g. a man hanging his coat / filing documents into a cabinet / setting up a projector), and rebuild options accordingly. Otherwise Japanese, furigana ({閉|と}じて ok), answer index, explanations and scene/prompt consistency (Kaito, 1 person) are fine.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q02",
+    "hash": "9b0e9682c508bf9b6fdda3371f1af650dad7b12c8721a7d23a3dd14640e9b888",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: Japanese natural, furigana complete ({三人|さんにん},{二人|ふたり},{面接官|めんせつかん}). Answer 2 matches scene (applicant Hina seated facing two seated interviewers Ouka + extra-senior, door closed, papers lying on table). Distractors clearly contradicted (nobody stands, door closed, no paper handed). VI and prompt agree; 3 people = 2 cast + 1 extra. No overlap with d1-d3/practice 場面把握.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q03",
+    "hash": "4b7c8d3bf8abd67fa46d6eaebad66ac012fa88fa7640d40327cfac32b1d1b481",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: answer 1 matches (Hina bows, Rin + extra-man seated clapping); distractors contradicted (newcomer stands, man not bowing, two people still seated). Furigana ok ({拍手|はくしゅ},{辞儀|じぎ}). VI/prompt agree, 4 people = 3 cast + 1 extra. Note: composition (one person bows deeply, standing person introduces with open palm, two clap) is very similar to d4-q28's picture; consider varying q28 so the set's images are distinguishable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q04",
+    "hash": "2b877c6c3ead941b2c3d015641ff2e93f4f5b2d85c89f3f223e0e2e05928fb3d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: answer 2 (holding document, checking screen) matches Rin holding invoice and pointing at laptop; calculator untouched, no shredder, no printer explicitly in both VI and prompt, so distractors 0/1/3 are clearly wrong. Furigana ok ({電卓|でんたく},{印刷|いんさつ}). 1 person.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q05",
+    "hash": "de56c34cda923b87aabfec6101020aed808e558ae61de1f8a8c4d263ea233341",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: answer 1 matches (Sora standing points at catalog, Kaito typing). Distractors contradicted (man not pointing, does not take catalog, they are not seated side by side). Furigana ok ({指|ゆび}さし,{込|こ}んで). VI/prompt agree, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q06",
+    "hash": "0c8cf386394cb3c660739b3568d69da7aa0bf0177e125016fb9420186b8931da",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: complaint call, first response = apology; ご迷惑をおかけして、申し訳ございません correct keigo. Distractors clearly wrong (thanks+またお願いします, blaming customer, asking to call back). Explanations accurate. Scene Sora on phone apologetic, no headphones. No duplicate found in levels/d1-d3.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q07",
+    "hash": "fd2a3227fd7a83c6f78f8e589445e54dee39a3175328213e59a125499bbdff11",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: request from 課長 (extra-senior) to go for a week; you accept -> 承知しました。明日から行ってきます。 Distractors clearly wrong (refusal, いってらっしゃい, sending 課長). Furigana ok ({一週間|いっしゅうかん},{指導|しどう}). VI/prompt agree (2 people). Fine for J4.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q08",
+    "hash": "dd7fbf667e7b94c3e44bcc92ce854177a84b46a00043a0a127625fbdf239b849",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked keigo: ご覧ください correct; 拝見してください (humble for guest), お見になられて (non-existent + double), 見てあげて all clearly wrong. Explanations accurate. Scene: Rin + 2 extras in helmets at assembly line, 3 people, VI matches. Not the same frame as d1-q10/d3-q12 (拝見 distractors in different situations).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q09",
+    "hash": "7f1d5c222f0fbec1620e907e26655a7164e81254a648d7c5bfa603611468dc6b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: thank-you email after trade show; 弊社のブースにお立ち寄りいただき correct; 御社 (wrong company), お立ち寄りして (humble for customer), 立ち寄ってあげて clearly wrong. {昨日|さくじつ} reading appropriate for written style; audio {昨日|きのう}. Scene Hina typing, Kaito standing, cards + brochure; VI matches. d2-q69 tests a different point (ご多忙中とは存じますが).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q10",
+    "hash": "3f3256f67cfbfecfb079b74e41955568873469b36ce6b955029d753deebc50c6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: asking client to move Monday meeting to Wednesday for your own reason; answer 3 (申し訳ないのですが…変更させていただけないでしょうか) correct; 0 unilateral, 1 reversed roles, 2 keeps Monday — all clearly wrong. Furigana ok. Scene Kaito on phone, planner with empty squares, 1 person. Different frame from d2-q12 (boss reschedules).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q11",
+    "hash": "f9ab7b4079ee95f5ef356c3f185b950d9b8f5d4f2becf52ae609f1869013b6d2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: online meeting audio dropped during price topic; answer 3 correct and polite; 0 (skip the price topic), 1 (申し上げていただけますか = humble for partner), 2 (end meeting unilaterally) clearly wrong. Furigana ok ({途切|とぎ}れ). Scene Rin at laptop, hand behind ear, mic, no headphones. Note: 'ask politely to repeat what you could not hear' was tested in d2-q10 (training) and d2-q07 (phone); frame here (client online meeting) differs, acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q12",
+    "hash": "bf508d4cae660d23ba19cf328bfb6fc060845dcda5a1e563eba12bdd56cc7d48",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked keigo: ご案内いたします correct; ご案内になります (honorific for self / also 'になります' misuse), 案内してさしあげます (condescending), ご案内いただきます (wrong actor) clearly wrong. Scene Sora + extra-senior visitor at counter, open palm toward corridor, 2 people. No duplicate 発言聴解 in practice/d1-d3.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q13",
+    "hash": "b2773862b568a9376b02fc77219ebded3b7d459e9bc95037fb22db830ae85d43",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: asking senior to swap phone duty; answer 1 (代わっていただけないでしょうか) correct; 0 (offer to do it for her), 2 (order), 3 (decided without asking) clearly wrong. Furigana ok ({電話当番|でんわとうばん},{昼休|ひるやす}み). Scene Hina + extra-woman, plain grid sheet, 2 people; VI matches.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q14",
+    "hash": "81767677ca9c7edd5294fd7aacc9fceedb0db2bae0ec089c4e18aecec1bc45d4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: forgot attachment; answer 2 (誠に申し訳ございません…失念しておりました…改めてお送りいたします) correct J1; 0 blames recipient, 1 shifts burden, 3 お送りになります wrong keigo for own action. Explanations accurate. Scene Kaito on phone, hand on forehead, 1 person.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q15",
+    "hash": "eff76691dca52fc1cd9296dedf95b42b99fc0a14825f9abf9ec9118267082208",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: agreeing with 部長's criticism of weekly report; answer 3 adds results + next actions and resubmits today; 0 rebuts, 1 pushes work to 部長, 2 removes counts/writes impressions — all clearly wrong. Keigo natural for J1+. Scene Ouka (部長) seated with report, Kaito standing; VI matches, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q16",
+    "hash": "f5ff895154b2124aeef87b2d2472bfe134621242e6b3915cda510b6ab049a62d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: woman (林, Hina) takes product photos by next Friday; man writes text. Answer 2 correct; distractors wrong on task or day. Furigana ok. Scene Kaito at empty whiteboard, Hina writing, 2 people. Style suggestion: 'いつまでに撮りますか' -> 'いつまでに撮ればいいですか' sounds more natural when asking a deadline.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q17",
+    "hash": "cd986c69571e89fd9a9b341d05e13e92f9b1f106428552e987a41e022db78a46",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: mail outage until about 3pm; files to customers that cannot wait -> ask 情報システム部 who send by another method. Answer 3 correct; 0 (chat is for internal contact), 1 (cannot wait), 2 (personal mail not instructed) clearly wrong. Furigana ok; 3{時|じ} digit outside ruby is standard reading. Scene extra-man announcing, Sora + Kaito seated, dark monitors, 3 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q18",
+    "hash": "d345e95f65ea4941e0dc1749255ec0e5a15294e4b2d16ddc9f0bb9e485645b95",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Too close to d3-q19 (総合聴解, scene d3-dizzy): same situation and facts — female employee feels ill at the office (hand on forehead), worried male colleague beside her, advises going home, offers to cover her afternoon task, and the point is how/when she informs 課長 (d3-q19 answer: 課長に話す; here: チャットで連絡する). The picture composition is also the same. Fix: change the situation (not sickness/leaving early with 課長 contact), e.g. a different reason for needing to reach a busy 課長, or test a different decision, and redraw the scene without hand-on-forehead. Language, furigana, answer index and explanations are otherwise correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q19",
+    "hash": "fa7d91624f193900ffc8fdd1beaa4d16c776fcd1258ca7584329948c9c6b5471",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Too close to d2-q28 (状況把握): same situation and facts — warehouse delivery call with a transport-company person named 石川, a numbered entrance/gate unusable because of repair/construction (d2: 二番ゲート修理中→四番; here: 一番の入口 工事→二番), redirected to another numbered gate, warehouse loading-dock office scene. Fix: drop the closed-gate redirect and replace the second fact with a different constraint (e.g. unloading needs a forklift only available after 11 / deliver to the second building / bring the slip to the office first), rename 石川 (also used in d4-q26). Otherwise answer 3 (11時, 二番) is logically correct, furigana fine (30{分|ぷん} follows existing convention), scene Rin on phone, 1 person.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q20",
+    "hash": "9e6132b99cab2b854af65dbd07895ab3435e943effd147cba1af9113e78cf05b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: decisions = start one week before release, short videos, 9pm. Answer 3 correct; 0 (rejected release-day morning/photos), 1 (photo + morning), 2 (release day only) clearly wrong. Furigana ok ({一週間前|いっしゅうかんまえ},{埋|う}もれて). Scene Rin + extra-man, phone showing bottle and real bottle; VI matches, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q21",
+    "hash": "129f18a8cac66af9a477955b2e2366eec30f3e99ed79e472d376ca4f54b40b11",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: during her 2-week leave the man only sends Monday stock numbers to 課長; inquiries go to 北村, quote to あさひ商事 waits. Answer 0 correct; 1/2/3 clearly wrong. Furigana ok. Scene Sora seated with list, extra-man standing taking notes, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q22",
+    "hash": "7773e58c874eedd418517f595a104532bd19d051d7e36b6eda450fa3d3a57521",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: Rin (伊藤) declines dinner due to Osaka trip; 課長 will ask 木村 himself; she prepares documents for the client by Thursday. Answer 0 correct; 1 (課長 asks), 2 (trip cannot move), 3 (wrong documents/action) clearly wrong. Furigana ok. Scene extra-senior 課長 + Rin apologetic, 2 people. d1-q22/d1 dinner-decline test different points.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q23",
+    "hash": "96c367a62594cd3e459a69ee67e5691fbbe5a47eb1659a32556765c8d7b7c3ff",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: welcome party moved to after work Friday, light meal in meeting room, ~1.5h. Answer 3 correct; 0 (last year's izakaya), 1 (lunch rejected), 2 (lunch break, only self-introductions) clearly wrong. Furigana ok ({来|こ}られます,{一時間半|いちじかんはん}). Scene Sora + Kaito at round table, no food, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q24",
+    "hash": "8f20629a3857aeb1a8bddf11e9a5cc6efad9be401e2552d8f797cb899e9672bf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked arithmetic: 300万 needed; みなと 500万 next month; ひばり 200 + こだま 150 = 350 reaches target; 'secure the certain one first' -> こだま (price agreed, only delivery date). Answer 2 correct; 0/1/3 clearly wrong. Furigana ok. Scene Ouka + Kaito with list, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q25",
+    "hash": "81b53754c5649a2dd97a5d9d07c18f0726dc73ce34359e2f3245565c538ea158",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: cold call; contract until March, renewal considered after New Year; man sends materials now, calls again after New Year. Answer 0 correct; 1/2/3 clearly wrong. Keigo natural (差し支えなければ…お聞かせいただけますか). Scene Kaito on phone, water purifier brochure, 1 person.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q26",
+    "hash": "bc5a1cbb6a7a060830403b4d9a6a0d8655b8aeceeb61d312e73e5f71370171d2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: first call to a packaging maker looking for a company to make small sweets boxes, asks for samples. Answer 2 correct; 0 (no prior order), 1 (no price talk), 3 (no website question) clearly wrong. Scene Kaito on phone, laptop with brown boxes, 1 person; consistent with male caller. Minor: name 石川 also used in d4-q19 (different role) — consider renaming one.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q27",
+    "hash": "d08c481fe705f2365ea377677f0656579da002c109e23c76f7bc145939a78340",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Explanation error: explanation.options[1] quotes '(そこにしましょう)' but the audio never says it; the man says 'じゃあ、そのお店で。' (the phrase seems copied from d2-q19). Fix: change the quote to 'じゃあ、そのお店で'. Everything else checked: answer 1 (restaurant for dinner with client) correct; distractors 0/2/3 clearly wrong (六人 is the booking size; 駅前 is location); furigana ok ({六人|ろくにん},{寿司屋|すしや}); scene Kaito + Hina at laptop with sushi/private room photos, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q28",
+    "hash": "8e0967cfe21688d9d5da5ea77c733848ea3321246d5f8dccb092d34ce00a5efd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: 部長 announces 高木 becomes 課長 of 営業一課 from April; current 課長 中村 moves to Osaka. Answer 0 correct; 1 (wrong person moves), 2 (not quitting), 3 (no new employee) wrong given audio. Furigana ok ({四月|しがつ},{営業一課|えいぎょういっか},{精一杯|せいいっぱい}). VI/prompt agree, 4 people = 3 cast + 1 extra. Suggestion: picture (Kaito bows deeply, introduced with open palm, two people clapping) looks like a newcomer introduction (supports distractor 3 visually) and nearly duplicates d4-q03's composition; consider e.g. Kaito standing upright bowing lightly beside Ouka with no clapping, or a different layout.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q29",
+    "hash": "307ef1556e3a9d63ea9c9e1ace2090b0b0766a5ec78aeb3a2802a7657be0530a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: Hina reports survey (アンケート) results on new drink (too sweet for 20s, price OK). Answer 0 (調査の結果) correct; 1 (meeting not held), 2 (no price raise), 3 (no sales drop) clearly wrong. Furigana ok ({二十代|にじゅうだい}). Scene Kaito as 課長 seated, Hina with pie chart, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q30",
+    "hash": "ddb21f0d1dfb2726d68fe54a86c1ce35269940e7837c187621132c10aadf2885",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: Minh needs invitation letter for visa; 部長 wants dates/purpose/cost bearer, needs her signature, show draft first. Answer 3 correct; 0 (Minh applies himself), 1 (not signed yet), 2 (no postponement) clearly wrong. Furigana ok ({招聘状|しょうへいじょう},{下書|したが}き,{要|い}る). Scene Ouka + extra-man with laptop email of grey lines, 2 people. Note: composition is close to d2-q30 (d2-wrong-recipient: seated female chief, man holding open laptop with grey-line email toward her, same slot 状況把握 J2); different situation and tested point so acceptable, but consider varying it (e.g. printed letter draft or different pose).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q01",
+    "hash": "f4506551181a4edaf486a8c2a55d1d1054c467e98f7a2aa9a428de33fab5b0fa",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Round-1 issue (j3-q01 phone+memo) fixed, and Japanese/furigana/answer (2: 女の人が男の人の後ろに立って、パソコンを見ています)/explanations/scene (Kaito+Hina, 2 people, no text) are OK. But the new picture is now too close to d4-q05 in this same set: both Part 1 photos show Kaito SITTING at an open laptop with a woman STANDING directly behind him, leaning forward over his shoulder (q05: Sora pointing at a catalog; q01: Hina looking at the screen), and both key options describe the standing woman vs the seated man. Two near-identical compositions in one Part 1 block. Fix: change q01's composition, e.g. Kaito STANDS by the window on his phone while Hina SITS at the desk looking at the laptop with the hotel photo, or Hina hands Kaito a printed hotel brochure across the desk; rebuild the options around that (key not about 'standing behind').",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q18",
+    "hash": "658e7a20d8137371e689f562a4427a93ad9df31e96fe55af8e73a74ba05693a8",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Round-1 issue (d3-q19) fixed: new situation (fever, early leave; question = what to do tomorrow if fever continues -> call 課長 in the morning, answer 1). Options/explanations correct, furigana OK (38度 regular), scene (Ouka seated, Kaito masked, 2 people, no phone) consistent. Problem: the first line '課長、お話し中にすみません' presupposes the 課長 is talking with someone/on the phone, but the scene shows her alone at her desk and 'Nobody holds a phone' - audio contradicts the picture and is unnatural here. Fix: '課長、お忙しいところすみません' (or お仕事中すみません).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q19",
+    "hash": "fb38e516923efd44da7c32ef6b541c2d6f5fc605730adbb11e0a72ae285b78bd",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Round-1 issue (d2-q28 gate redirect, 石川) fixed: now a delay call; key = call again if later than 11 (answer 3), distractors clearly not said; scene (Rin alone, corded phone, closed shutter, no truck) consistent; explanations correct. Problem (furigana): '30{分|ぷん}' - 30分 is さんじゅっぷん, the digit's reading changes but sits outside the ruby (same issue that failed d4-q53 in round 1). Fix: '{30分|さんじゅっぷん}'. (10時/1時間/11時/11時半 are regular, OK.)",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q27",
+    "hash": "92383daea278e814751f4a57adb457dc7c0b1d6796f0f8f6388ac804991cb6e0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-1 explanation error fixed: option 1 now quotes じゃあ、そのお店で, which is in the audio. Answer 1 (restaurant for the client) correct; 六人 = booking size, 駅前 = location, no gift - distractors clearly wrong. Scene (Kaito+Hina, laptop with sushi/private room photos, 2 people, no text) matches vi. Not close to d2-q19 (that tests choosing among 4 venues by conditions).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q28",
+    "hash": "2e4f8844a8920677a0220a0122691330a988f9d71067e7f137e23576f4f82d49",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-1 issue (looked like q03 new-hire intro) addressed: Kaito now at his own well-used desk receiving a folder from Ouka, two seated colleagues smiling, no boxes/bouquet; distinct from q03 (Kaito introducing a bowing new hire, colleagues clapping). Answer 0 (高木さんが課長になる) correct; 大阪支社 is Nakamura, 移られます not 辞める, no new hire. Keigo/furigana OK ({四月|しがつ}, 未熟, 精一杯, 移られます). Cast + extra-man = exactly 4. Minor: explanation option 3 says Takagi is already in the team - inferred, acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q01",
+    "hash": "73446fc03efbdb192ece5f4ed23c9deeae4b730bc10203bd339901830d1eb7e9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-2 problem fixed: no longer seated Kaito at laptop with woman behind (d4-q05) nor phone+memo (j3-q01); now Kaito standing at window on smartphone, Hina seated typing. scene.vi and prompt.text match (Kaito=charcoal suit red tie, Hina=chestnut bob sprout clip), Exactly 2 people matches cast, no text needed (hotel photo has no text), nothing forbidden. Answer index 2 correct; distractors clearly contradicted by the picture (1: man not seated/not co-viewing; 2: woman not at window/no phone; 4: woman seated). Furigana OK, J4-level Japanese natural. Explanations accurate. Suggestions (not blocking): (a) the composition 'Hina seated typing on a laptop + Kaito standing nearby' repeats d4-q09's picture (d4-expo-thanks-mail, same two cast); consider swapping Hina for Sora/Rin or a different seated action (e.g. writing on paper / filing) to keep pictures varied within de-4; (b) distractor 1's 画面をのぞき込んでいます echoes d4-q05 opt 4 and d2-q01 opt 4 — consider another wording; (c) the hotel photo on screen is irrelevant to the options; harmless.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q18",
+    "hash": "24c907d0b09ce759a8d1bf8623fa096a2d5ecd288e5934cc25a414378a5f6668",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-2 problems fixed: no 「お話し中にすみません」 opener (Kaito addresses the 課長 directly); key is now WHEN/HOW to submit the early-leave form (元気になってから、システムで出す), not 'contact the 課長', so no longer mirrors d3-q19 (dizzy, 'first talk to 課長'). Furigana correct ({寒気|さむけ}, {38度|さんじゅうはちど}, {早退|そうたい}, {届|とど}け). Japanese natural for J3; 早退させていただけないでしょうか correct keigo. Answer index 1 correct; distractors clearly wrong per audio (今日でなくていい; phone call is for tomorrow's fever, not the form; システム not paper). Scene: Ouka seated (課長), Kaito masked and standing, Exactly 2 people, cast defined, vi and prompt consistent, no text needed. Explanations accurate. No overlap found in de-1..4 or practice (only item with 早退).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q19",
+    "hash": "d35ad119ea600421536f5db8fb56ddbcf1c223163512f031d5dc7c5305d0de25",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-2 problem fixed: {30分|さんじゅっぷん} now inside ruby. Other numbers: 10{時|じ}, 11{時|じ}{半|はん} regular readings, {1時間|いちじかん} wrapped — OK. Dialogue logic consistent: 10:00 truck ~1h late -> 11:00, unloading 30 min, lunch from 11:30 so OK; if later than 11:00, call again -> option 4 (index 3) correct. Distractors clearly wrong (direct to factory not requested; no 'come after lunch'; no truck change). Scene: Rin alone at dock office with corded phone and blank clipboard, closed shutter, no truck, Exactly 1 person, vi/prompt match, no text needed. 倉庫 in options is supported by the scene (warehouse dock). Explanations accurate. Not too close to d1-q04 (stock-check photo), d3-q47 (dock booking table) or d4-q36 (damage table): different tested point.",
+    "date": "2026-12-14"
   }
 ]
