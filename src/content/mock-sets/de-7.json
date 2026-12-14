@@ -1,0 +1,3910 @@
+{
+  "id": "de-7",
+  "draft": true,
+  "name": "Đề 7",
+  "title": "Đề thi thử BJT số 7: 80 câu có giải thích",
+  "metaDescription": "Đề thi thử BJT số 7 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
+  "intro": "Đề 7 gồm 80 câu tự soạn theo cấu trúc đề BJT hiện hành: phần nghe 25 câu (45 phút), phần nghe-đọc 25 câu (30 phút), phần đọc 30 câu (30 phút). Độ khó trải từ J5–J4 đến J1+ theo khung ước lượng của BJT-Learn.",
+  "questions": [
+    {
+      "id": "d7-q01",
+      "part": 1,
+      "type": "場面把握",
+      "level": "J4",
+      "scene": {
+        "art": "d7-cards-on-table",
+        "vi": "Phòng họp nhỏ: một nhân viên nữ (tóc tím dài, kính tròn, áo tím) và một vị khách nam trung niên (tóc muối tiêu, kính chữ nhật, vest xám) ngồi đối diện nhau qua bàn, mỉm cười nói chuyện. Trên bàn, trước mặt mỗi người có một tấm danh thiếp trắng đặt nằm; không ai cầm danh thiếp. Tay người nữ đặt trên một cuốn sổ đang gập, người nam đan hai tay trên bàn. Không có túi nào mở, không ai cầm điện thoại, không ai đứng."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{写真|しゃしん}を{見|み}てください。{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。"
+        }
+      ],
+      "stem": "{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。",
+      "options": [
+        "{男|おとこ}の{人|ひと}が{名刺|めいし}を{両手|りょうて}で{持|も}って、{女|おんな}の{人|ひと}に{渡|わた}しています。",
+        "{女|おんな}の{人|ひと}が、もらった{名刺|めいし}をかばんにしまっています。",
+        "{二人|ふたり}とも{立|た}ったまま、{名刺|めいし}を{交換|こうかん}しています。",
+        "{二人|ふたり}の{前|まえ}のテーブルに、{名刺|めいし}が{置|お}いてあります。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Hai người ngồi đối diện nhau, danh thiếp được đặt nằm trên bàn trước mặt mỗi người: 二人の前のテーブルに、名刺が置いてあります = trên bàn trước mặt hai người có đặt danh thiếp.",
+        "options": [
+          "Sai: không ai cầm danh thiếp; tay người nam đan lại đặt trên bàn.",
+          "Sai: không có túi nào mở; danh thiếp vẫn nằm trên bàn.",
+          "Sai: cả hai đang ngồi, không đứng, và không ai đang trao danh thiếp.",
+          "Đúng: 名刺が置いてあります = danh thiếp được đặt (trên bàn), khớp với hình."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q02",
+      "part": 1,
+      "type": "場面把握",
+      "level": "J4",
+      "scene": {
+        "art": "d7-mask-coat-leave",
+        "vi": "Văn phòng ban ngày: một nhân viên nữ (tóc xanh đậm buộc hai bên, băng đô xanh nhạt) đeo khẩu trang trắng, mặc áo khoác dài màu nâu nhạt đã cài cúc, đứng cạnh bàn mình, một tay xách túi đeo vai, hơi cúi đầu, vẻ mệt mỏi. Ghế của cô đã đẩy vào bàn, laptop đã gập. Ở bàn bên cạnh, một nhân viên nam trẻ (tóc nâu, vest xanh navy) ngồi xoay ghế về phía cô, giơ một tay vẫy nhẹ với nụ cười lo lắng; anh không mặc áo khoác, không cầm túi. Không ai uống gì, không ai cầm điện thoại."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{写真|しゃしん}を{見|み}てください。{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。"
+        }
+      ],
+      "stem": "{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。",
+      "options": [
+        "マスクをした{女|おんな}の{人|ひと}が、{席|せき}でパソコンを{使|つか}っています。",
+        "{男|おとこ}の{人|ひと}がコートを{着|き}て、かばんを{持|も}っています。",
+        "{二人|ふたり}とも{席|せき}に{座|すわ}って、お{茶|ちゃ}を{飲|の}んでいます。",
+        "マスクをした{女|おんな}の{人|ひと}が、コートを{着|き}て{立|た}っています。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Người nữ đeo khẩu trang, mặc áo khoác và đứng cạnh bàn: マスクをした女の人が、コートを着て立っています.",
+        "options": [
+          "Sai: người nữ đang đứng, laptop đã gập; cô không dùng máy tính.",
+          "Sai: người mặc áo khoác và cầm túi là người nữ; người nam ngồi, không mặc áo khoác.",
+          "Sai: chỉ người nam ngồi; người nữ đứng, và không ai uống trà.",
+          "Đúng: người nữ đeo khẩu trang (マスクをした), mặc áo khoác (コートを着て) và đang đứng (立っています)."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q03",
+      "part": 1,
+      "type": "場面把握",
+      "level": "J3",
+      "scene": {
+        "art": "d7-stomach-aisle",
+        "vi": "Lối đi giữa các dãy bàn văn phòng: một nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) vừa đứng dậy khỏi ghế (ghế đẩy lùi ra sau), đứng ở lối đi, một tay ôm bụng, mặt tái, nhíu mày vì đau và đang nói. Nữ trưởng ban (tóc trắng dài, hai sừng vàng nhỏ, áo nâu đồng) đứng đối diện anh ở lối đi, một tay ôm tập hồ sơ đang đóng trước ngực, lắng nghe với vẻ lo lắng. Không ai cầm cốc, điện thoại, nhiệt kế hay thuốc."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{写真|しゃしん}を{見|み}てください。{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。"
+        }
+      ],
+      "stem": "{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。",
+      "options": [
+        "{男性|だんせい}がおなかに{手|て}を{当|あ}てながら、{立|た}って{女性|じょせい}と{話|はな}しています。",
+        "{男性|だんせい}が{席|せき}に{座|すわ}ったまま、{体温計|たいおんけい}で{熱|ねつ}を{測|はか}っています。",
+        "{女性|じょせい}が{男性|だんせい}に、{薬|くすり}と{水|みず}の{入|はい}ったコップを{渡|わた}しています。",
+        "{女性|じょせい}がファイルを{開|ひら}いて、{男性|だんせい}に{中|なか}に{入|はい}っている{書類|しょるい}を{見|み}せています。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Người nam đã đứng dậy, một tay ôm bụng và đang nói với người nữ: おなかに手を当てながら、立って女性と話しています.",
+        "options": [
+          "Đúng: おなかに手を当てる = đặt tay lên bụng; anh ấy đứng và nói chuyện với người nữ.",
+          "Sai: anh ấy đã đứng dậy, ghế đẩy ra sau; không có nhiệt kế.",
+          "Sai: người nữ chỉ ôm tập hồ sơ; không có thuốc hay cốc nước.",
+          "Sai: tập hồ sơ vẫn đóng và được ôm trước ngực, không mở ra cho xem."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q04",
+      "part": 1,
+      "type": "場面把握",
+      "level": "J3",
+      "scene": {
+        "art": "d7-bento-palms",
+        "vi": "Văn phòng giờ nghỉ trưa: một nhân viên nữ (tóc tím dài, kính tròn, áo tím) ngồi ở bàn, ngẩng lên nhìn. Trên bàn có một hộp cơm bento gói khăn, chưa mở, và một chiếc điện thoại bàn có dây, ống nghe vẫn đặt trên máy. Một nhân viên nam trẻ (tóc nâu, vest xanh navy) đứng cạnh bàn, chắp hai bàn tay trước mặt, hơi cúi đầu, cười vẻ áy náy như đang nhờ vả. Không ai đang ăn, không ai cầm ống nghe, không ai viết gì, không ai đưa vật gì cho ai."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{写真|しゃしん}を{見|み}てください。{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。"
+        }
+      ],
+      "stem": "{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。",
+      "options": [
+        "{男性|だんせい}が{顔|かお}の{前|まえ}で{両手|りょうて}を{合|あ}わせて、{座|すわ}っている{女性|じょせい}に{話|はな}しかけています。",
+        "{女性|じょせい}が{受話器|じゅわき}を{耳|みみ}に{当|あ}てながら、{男性|だんせい}から{聞|き}いた{話|はなし}をメモに{書|か}いています。",
+        "{二人|ふたり}が{並|なら}んで{座|すわ}って、{机|つくえ}の{上|うえ}のお{弁当|べんとう}を{食|た}べています。",
+        "{男性|だんせい}が{席|せき}に{座|すわ}っている{女性|じょせい}に、お{弁当|べんとう}を{手渡|てわた}しています。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Người nam đứng cạnh bàn, chắp hai tay trước mặt và nói với người nữ đang ngồi: 顔の前で両手を合わせて、座っている女性に話しかけています.",
+        "options": [
+          "Đúng: 両手を合わせる = chắp hai tay; người nữ đang ngồi, khớp với hình.",
+          "Sai: ống nghe vẫn đặt trên máy và người nữ không viết gì.",
+          "Sai: chỉ người nữ ngồi; hộp cơm còn chưa mở, không ai ăn.",
+          "Sai: hai tay người nam đang chắp lại; hộp cơm đã nằm sẵn trên bàn, không ai đưa cho ai."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q05",
+      "part": 1,
+      "type": "場面把握",
+      "level": "J2",
+      "scene": {
+        "art": "d7-train-aisle-seat",
+        "vi": "Trong toa tàu shinkansen, nhìn từ lối đi: một dãy ghế hai chỗ. Một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây) ngồi ở ghế phía lối đi, gõ một chiếc laptop nhỏ đang mở đặt trên bàn gập trước mặt (màn hình quay đi). Ghế cạnh cửa sổ bên cạnh cô không có người, chỉ có một chiếc áo khoác màu be gấp lại đặt trên đó. Ngoài cửa sổ là cảnh đồng quê xanh mờ nhòe. Không có hành khách nào khác ở các ghế nhìn thấy, giá hành lý trống, không có đồ ăn thức uống."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{写真|しゃしん}を{見|み}てください。{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。"
+        }
+      ],
+      "stem": "{写真|しゃしん}の{様子|ようす}を{最|もっと}もよく{表|あらわ}しているものはどれですか。",
+      "options": [
+        "{女性|じょせい}は{窓側|まどがわ}の{席|せき}に{座|すわ}って、パソコンを{閉|と}じたまま{外|そと}の{景色|けしき}を{眺|なが}めています。",
+        "{女性|じょせい}は{通路|つうろ}に{立|た}って、{上|うえ}の{棚|たな}に{自分|じぶん}の{荷物|にもつ}を{載|の}せています。",
+        "{女性|じょせい}は{通路側|つうろがわ}の{席|せき}で{作業|さぎょう}をしていて、{隣|となり}の{席|せき}にはコートが{置|お}いてあります。",
+        "{女性|じょせい}は{隣|となり}の{席|せき}の{人|ひと}と{話|はな}しながら、お{弁当|べんとう}を{食|た}べています。"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Người nữ ngồi ghế phía lối đi làm việc trên laptop, ghế cạnh cửa sổ chỉ có chiếc áo khoác: 通路側の席で作業をしていて、隣の席にはコートが置いてあります.",
+        "options": [
+          "Sai: cô ngồi ghế phía lối đi (通路側), không phải ghế cạnh cửa sổ (窓側); laptop đang mở và cô đang gõ.",
+          "Sai: cô đang ngồi, không đứng ở lối đi; giá hành lý trống.",
+          "Đúng: 通路側の席 = ghế phía lối đi; trên ghế bên cạnh có áo khoác (コートが置いてあります).",
+          "Sai: ghế bên cạnh không có người, và không có đồ ăn."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q06",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J4",
+      "scene": {
+        "art": "d7-hr-envelopes",
+        "vi": "Phòng nhân sự: bạn là nhân viên nữ (tóc xanh đậm buộc hai bên, băng đô xanh nhạt) ngồi ở bàn; cạnh laptop có một chồng khoảng mười phong bì trắng đã dán kín, chưa gửi. Một chị đồng nghiệp đi trước (tóc đen buộc đuôi ngựa thấp, vest màu be) đứng cạnh bàn, hơi nghiêng người về phía bạn, mỉm cười hỏi. Không ai cầm phong bì."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{山口|やまぐち}さん、{面接|めんせつ}で{不採用|ふさいよう}になった{方|かた}へのお{知|し}らせ、もう{送|おく}りましたか。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "あなたは、その{手紙|てがみ}をまだ{送|おく}っていません。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "options": [
+        "はい、では{先輩|せんぱい}のほうで{送|おく}ってください。",
+        "いいえ、まだです。これから{送|おく}ります。",
+        "はい、きのうの{午後|ごご}に{送|おく}りました。",
+        "いいえ、その{手紙|てがみ}はもう{送|おく}りません。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Bạn chưa gửi thư báo kết quả, nên trả lời いいえ、まだです (chưa ạ) và nói sẽ gửi ngay sau đây (これから送ります).",
+        "options": [
+          "Sai: はい (rồi) không đúng sự thật, lại nhờ chị đi trước làm việc của mình.",
+          "Đúng: まだです = chưa; これから送ります = bây giờ em sẽ gửi.",
+          "Sai: bạn chưa gửi, nói đã gửi chiều hôm qua là sai sự thật.",
+          "Sai: もう送りません = sẽ không gửi nữa, sai ý; thư vẫn phải gửi."
+        ]
+      },
+      "stem": "あなたは、その{手紙|てがみ}をまだ{送|おく}っていません。{何|なん}と{言|い}いますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q07",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J4",
+      "scene": {
+        "art": "d7-newhire-desk-bow",
+        "vi": "Lối đi cạnh bàn làm việc: một nhân viên nữ mới (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) đứng ở lối đi, hai tay để trước người, cúi chào lễ phép. Bạn là nhân viên nữ (tóc tím dài, kính tròn, áo tím) vừa đứng dậy khỏi ghế, đứng đối diện cô ấy, hơi cúi chào lại với nụ cười thân thiện. Trên bàn bạn có laptop đang mở và một chiếc cốc."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "はじめまして。{今日|きょう}からこの{部|ぶ}でお{世話|せわ}になります、{林|はやし}と{申|もう}します。よろしくお{願|ねが}いします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{新|あたら}しく{入|はい}った{社員|しゃいん}が、あなたの{席|せき}にあいさつに{来|き}ました。あなたは{中村|なかむら}です。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "options": [
+        "{中村|なかむら}です。これまで{長|なが}い{間|あいだ}、お{世話|せわ}になりました。",
+        "{中村|なかむら}です。こちらこそ、よろしくお{願|ねが}いします。",
+        "{中村|なかむら}です。では、お{先|さき}に{失礼|しつれい}します。",
+        "{中村|なかむら}です。{今日|きょう}もお{疲|つか}れさまでした。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Nhân viên mới chào lần đầu (はじめまして…林と申します。よろしくお願いします); người cũ giới thiệu tên mình và đáp こちらこそ、よろしくお願いします (tôi cũng mong được giúp đỡ).",
+        "options": [
+          "Sai: 長い間、お世話になりました là lời chào khi chia tay, nghỉ việc hay chuyển đi.",
+          "Đúng: こちらこそ、よろしくお願いします là câu đáp lại lời chào của người mới.",
+          "Sai: お先に失礼します dùng khi mình về trước, không phải khi được chào.",
+          "Sai: お疲れさまでした dùng lúc kết thúc công việc; người mới vừa đến chào, chưa làm việc cùng."
+        ]
+      },
+      "stem": "{新|あたら}しく{入|はい}った{社員|しゃいん}が、あなたの{席|せき}にあいさつに{来|き}ました。あなたは{中村|なかむら}です。{何|なん}と{言|い}いますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q08",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J3",
+      "scene": {
+        "art": "d7-invoice-handover",
+        "vi": "Góc tiếp khách của công ty, cạnh một chiếc bàn nhỏ có laptop đang gập: một vị khách nam trung niên của công ty đối tác (tóc muối tiêu, kính chữ nhật, vest xám) đứng, hai tay đưa một phong bì trắng, hơi cúi người. Bạn là nhân viên kế toán nữ (tóc trắng dài, hai sừng vàng nhỏ, áo nâu đồng) đứng đối diện, hai tay nhận phong bì, mỉm cười lịch sự. Không ai cầm điện thoại, không ai ngồi."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{今月分|こんげつぶん}の{請求書|せいきゅうしょ}をお{持|も}ちしました。{内容|ないよう}をご{確認|かくにん}いただけますか。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{取引先|とりひきさき}の{人|ひと}から{請求書|せいきゅうしょ}を{受|う}け{取|と}りました。あなたは、{支払|しはら}いの{期限|きげん}を{確|たし}かめたいです。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "options": [
+        "ありがとうございます。{御社|おんしゃ}は、もうお{支払|しはら}いになりましたか。",
+        "ありがとうございます。お{支払|しはら}いの{期限|きげん}を{延|の}ばしていただけますか。",
+        "ありがとうございます。お{支払|しはら}いの{期限|きげん}は、こちらで{決|き}めておきますね。",
+        "ありがとうございます。お{支払|しはら}いの{期限|きげん}は、いつまででしょうか。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Đối tác mang hoá đơn đến, công ty bạn là bên trả tiền. Muốn xác nhận hạn thanh toán thì hỏi lịch sự: お支払いの期限は、いつまででしょうか.",
+        "options": [
+          "Sai: bên phải trả tiền là công ty bạn, không phải đối tác; câu này hỏi đối tác đã trả chưa.",
+          "Sai: câu này xin lùi hạn, không phải hỏi để xác nhận hạn.",
+          "Sai: tự mình quyết định hạn trả tiền, không hỏi đối tác, là thất lễ và sai ý.",
+          "Đúng: いつまででしょうか = đến khi nào ạ; hỏi đúng hạn thanh toán một cách lịch sự."
+        ]
+      },
+      "stem": "{取引先|とりひきさき}の{人|ひと}から{請求書|せいきゅうしょ}を{受|う}け{取|と}りました。あなたは、{支払|しはら}いの{期限|きげん}を{確|たし}かめたいです。{何|なん}と{言|い}いますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q09",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J3",
+      "scene": {
+        "art": "d7-order-sheet-call",
+        "vi": "Bàn làm việc: bạn là nhân viên nữ (tóc tím dài, kính tròn, áo tím) ngồi ở bàn, một tay áp ống nghe điện thoại bàn lên tai, tay kia cầm một tờ đơn đặt hàng in sẵn (chỉ có dòng kẻ và bảng trống), vừa nhìn vừa nói lịch sự. Laptop đang mở hiện hộp thư gồm các dòng kẻ xám. Bạn không viết gì, không có giấy ghi chú."
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "あなたは{今朝|けさ}、{仕入|しい}れ{先|さき}に{注文書|ちゅうもんしょ}をメールで{送|おく}りました。{電話|でんわ}をかけて、{届|とど}いているかどうか{確|たし}かめたいです。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "options": [
+        "{今朝|けさ}お{送|おく}りいただいた{注文書|ちゅうもんしょ}ですが、{届|とど}いているかご{確認|かくにん}いただけますか。",
+        "{今朝|けさ}、{注文書|ちゅうもんしょ}をメールでお{送|おく}りしますので、ご{確認|かくにん}をお{願|ねが}いします。",
+        "{今朝|けさ}、{注文書|ちゅうもんしょ}をメールでお{送|おく}りしたのですが、{届|とど}いているかご{確認|かくにん}いただけますか。",
+        "{今朝|けさ}、{注文書|ちゅうもんしょ}をメールでお{送|おく}りしたので、{今日中|きょうじゅう}に{商品|しょうひん}をこちらまで{届|とど}けてください。"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Bạn đã gửi đơn đặt hàng sáng nay, giờ gọi để nhờ bên kia kiểm tra đã nhận chưa: お送りしたのですが、届いているかご確認いただけますか.",
+        "options": [
+          "Sai: お送りいただいた = (bên kia) đã gửi cho mình; thực tế người gửi là bạn.",
+          "Sai: お送りします là sẽ gửi; bạn đã gửi rồi, và câu này không hỏi đã nhận chưa.",
+          "Đúng: お送りしたのですが (tôi đã gửi) + 届いているかご確認いただけますか (nhờ kiểm tra đã đến chưa).",
+          "Sai: câu này đòi giao hàng trong hôm nay, không hỏi xem đơn đặt hàng đã đến chưa."
+        ]
+      },
+      "stem": "あなたは{今朝|けさ}、{仕入|しい}れ{先|さき}に{注文書|ちゅうもんしょ}をメールで{送|おく}りました。{電話|でんわ}をかけて、{届|とど}いているかどうか{確|たし}かめたいです。{何|なん}と{言|い}いますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q10",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J3",
+      "scene": {
+        "art": "d7-manual-consult",
+        "vi": "Bàn tư vấn khách hàng trong phòng trưng bày, hai ghế đối diện qua một bàn nhỏ: một vị khách nữ (tóc đen buộc đuôi ngựa thấp, vest màu be) ngồi một bên, hai tay mở một cuốn sách hướng dẫn sử dụng dày (chỉ có hình vẽ và dòng kẻ), nghiêng đầu khó hiểu. Giữa hai người, trên bàn có một thiết bị nhỏ màu trắng hình hộp. Bạn là nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) ngồi đối diện, hơi nghiêng người về trước với vẻ chân thành, áy náy, hai tay đặt trên bàn. Không ai cầm điện thoại hay thẻ, không ai đứng."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "この{説明書|せつめいしょ}のとおりに{設定|せってい}しようとしたんですが、3ページ{目|め}から{先|さき}が、どうしてもわからなくて。{家|いえ}で{何度|なんど}も{読|よ}んだんですけど。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "お{客様|きゃくさま}が、{商品|しょうひん}と{説明書|せつめいしょ}を{持|も}って{窓口|まどぐち}に{来|き}ました。あなたは、{自分|じぶん}でもう{一度|いちど}わかりやすく{説明|せつめい}したいです。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "options": [
+        "わかりにくい{説明書|せつめいしょ}で、{申|もう}し{訳|わけ}ございません。よろしければ、{私|わたくし}からここで{順番|じゅんばん}にご{説明|せつめい}いたします。",
+        "わかりにくい{説明書|せつめいしょ}で、{申|もう}し{訳|わけ}ございません。よろしければ、ここで{順番|じゅんばん}にご{説明|せつめい}なさってください。",
+        "わかりにくい{説明書|せつめいしょ}で、{申|もう}し{訳|わけ}ございません。{説明書|せつめいしょ}に{全部|ぜんぶ}{書|か}いてありますので、もう{一度|いちど}よくお{読|よ}みください。",
+        "わかりにくい{説明書|せつめいしょ}で、{申|もう}し{訳|わけ}ございません。ホームページの{動画|どうが}をご{覧|らん}になって、ご{自分|じぶん}で{設定|せってい}なさってください。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Khách làm theo sách hướng dẫn nhưng từ trang 3 trở đi không hiểu, đã đọc nhiều lần ở nhà. Bạn xin lỗi và tự giải thích lại ngay tại quầy: 私からここで順番にご説明いたします (khiêm nhường ngữ cho hành động của mình).",
+        "options": [
+          "Đúng: ご説明いたします = tôi xin giải thích (khiêm nhường); đúng ý muốn tự giải thích lại.",
+          "Sai: ご説明なさってください là kính ngữ, bảo khách giải thích; ngược vai.",
+          "Sai: khách nói đã đọc nhiều lần vẫn không hiểu; bảo khách đọc lại là không giải thích và thất lễ.",
+          "Sai: bảo khách tự xem video rồi tự cài đặt là đẩy việc cho khách, trong khi bạn muốn tự giải thích."
+        ]
+      },
+      "stem": "お{客様|きゃくさま}が、{商品|しょうひん}と{説明書|せつめいしょ}を{持|も}って{窓口|まどぐち}に{来|き}ました。あなたは、{自分|じぶん}でもう{一度|いちど}わかりやすく{説明|せつめい}したいです。{何|なん}と{言|い}いますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q11",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J2",
+      "scene": {
+        "art": "d7-helmet-report",
+        "vi": "Văn phòng nhỏ trong nhà máy, qua ô cửa kính lớn phía sau thấy máy móc của xưởng sản xuất. Trưởng ban (課長, nam trung niên, tóc muối tiêu, kính chữ nhật, vest xám) ngồi ở bàn, ngẩng lên hỏi với vẻ thân thiện. Bạn là nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) đứng trước bàn, một tay kẹp mũ bảo hộ trắng dưới nách, tay kia cầm bảng kẹp hồ sơ có một tờ giấy, chuẩn bị báo cáo. Không ai cầm linh kiện."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "やまびこ{工業|こうぎょう}さんでの{指導|しどう}、お{疲|つか}れさま。どうだった？"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "あなたは{協力会社|きょうりょくがいしゃ}で{品質|ひんしつ}の{指導|しどう}をして{戻|もど}りました。{不良|ふりょう}は{減|へ}りましたが、{検査|けんさ}の{手順|てじゅん}がまだ{守|まも}られていません。{来月|らいげつ}もう{一度|いちど}{行|い}きたいと{課長|かちょう}に{伝|つた}えます。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "options": [
+        "{不良|ふりょう}が{減|へ}りましたので、{向|む}こうでの{指導|しどう}は、これで{終|お}わりにしてもよろしいでしょうか。",
+        "{検査|けんさ}の{手順|てじゅん}がまだ{守|まも}られていないので、{来月|らいげつ}は{課長|かちょう}が{行|い}ってくださいませんか。",
+        "{不良|ふりょう}は{減|へ}りましたが、{検査|けんさ}の{手順|てじゅん}がまだ{守|まも}られていないので、{来月|らいげつ}もう{一度|いちど}いらっしゃってもよろしいでしょうか。",
+        "{不良|ふりょう}は{減|へ}りましたが、{検査|けんさ}の{手順|てじゅん}がまだ{守|まも}られていないので、{来月|らいげつ}また{行|い}かせていただけないでしょうか。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Báo kết quả (lỗi đã giảm nhưng quy trình kiểm tra chưa được tuân thủ) rồi xin trưởng ban cho mình đi lại: 来月また行かせていただけないでしょうか (xin phép cho tôi được đi).",
+        "options": [
+          "Sai: đề nghị kết thúc việc hướng dẫn, trái với ý muốn tháng sau đi lại.",
+          "Sai: nhờ trưởng ban đi thay, trong khi người muốn đi là bạn.",
+          "Sai: いらっしゃる là tôn kính ngữ, không dùng cho hành động của chính mình.",
+          "Đúng: 行かせていただけないでしょうか = xin cho phép tôi đi; nội dung báo cáo cũng đúng."
+        ]
+      },
+      "stem": "あなたは{協力会社|きょうりょくがいしゃ}で{品質|ひんしつ}の{指導|しどう}をして{戻|もど}りました。{不良|ふりょう}は{減|へ}りましたが、{検査|けんさ}の{手順|てじゅん}がまだ{守|まも}られていません。{来月|らいげつ}もう{一度|いちど}{行|い}きたいと{課長|かちょう}に{伝|つた}えます。{何|なん}と{言|い}いますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q12",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J2",
+      "scene": {
+        "art": "d7-tour-no-touch",
+        "vi": "Lối đi dành cho khách tham quan trong nhà máy, cạnh lan can an toàn màu vàng; ngay sau lan can là dây chuyền lắp ráp đang chạy, chở các linh kiện kim loại nhỏ màu bạc. Một vị khách nam trẻ (tóc nâu, vest xanh navy) đội mũ bảo hộ trắng đứng ở lan can, nghiêng người, vươn một bàn tay qua lan can về phía một linh kiện trên dây chuyền như sắp chạm vào; tay kia đặt trên lan can. Anh không cầm điện thoại hay máy ảnh. Bạn là nhân viên hướng dẫn nữ (tóc xanh đậm buộc hai bên), cũng đội mũ bảo hộ trắng, đứng cạnh anh, lịch sự giơ một bàn tay mở về phía anh, mỉm cười hơi khó xử."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "へえ、{小|ちい}さい{部品|ぶひん}ですね。ちょっと{触|さわ}ってみてもいいですか。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{工場|こうじょう}の{見学|けんがく}に{来|き}たお{客様|きゃくさま}を{案内|あんない}しています。ラインを{流|なが}れている{製品|せいひん}には、{触|さわ}ってはいけない{決|き}まりです。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "options": [
+        "{申|もう}し{訳|わけ}ございませんが、ラインの{製品|せいひん}には、お{手|て}を{触|ふ}れないようにいたします。",
+        "{申|もう}し{訳|わけ}ございませんが、ラインの{製品|せいひん}には、お{手|て}を{触|ふ}れないでいただけますでしょうか。",
+        "ラインの{製品|せいひん}は{触|さわ}ってはいけない{決|き}まりになっていますので、{勝手|かって}に{触|さわ}らないでくれますか。",
+        "どうぞ、ラインの{製品|せいひん}をお{手|て}に{取|と}ってご{覧|らん}になってください。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Muốn nhờ khách đừng chạm vào sản phẩm trên dây chuyền một cách lịch sự thì dùng お手を触れないでいただけますでしょうか (xin quý khách vui lòng không chạm tay vào).",
+        "options": [
+          "Sai: 触れないようにいたします là khiêm nhường ngữ, nghĩa là \"tôi sẽ cố không chạm\", chủ thể thành chính mình.",
+          "Đúng: お手を触れないでいただけますでしょうか = nhờ khách không chạm vào, lịch sự.",
+          "Sai: 触らないでくれますか là cách nói thân mật, cộc với khách.",
+          "Sai: quy định là không được chạm vào sản phẩm trên dây chuyền; mời khách cầm lên xem là trái quy định."
+        ]
+      },
+      "stem": "{工場|こうじょう}の{見学|けんがく}に{来|き}たお{客様|きゃくさま}を{案内|あんない}しています。ラインを{流|なが}れている{製品|せいひん}には、{触|さわ}ってはいけない{決|き}まりです。{何|なん}と{言|い}いますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q13",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J2",
+      "scene": {
+        "art": "d7-survey-doorway",
+        "vi": "Phòng họp nhỏ nhìn từ bên trong: bạn là nhân viên nữ (tóc tím dài, kính tròn, áo tím) đứng ở bàn, đang sắp xếp các phiếu khảo sát bằng giấy (chỉ có dòng kẻ và ô đánh dấu). Trên bàn có hai chồng: một chồng cao gọn gàng và một chồng thấp bên cạnh; bạn cầm một tờ trên tay. Trưởng phòng (部長, nam trung niên, tóc muối tiêu, kính chữ nhật, vest xám) đứng ở cửa phòng đang mở, một tay đặt lên khung cửa, đang hỏi. Không ai ngồi."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{展示会|てんじかい}のアンケート、{結果|けっか}はもうまとまった？"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "あなたは、{選|えら}んで{答|こた}える{質問|しつもん}の{集計|しゅうけい}は{終|お}わりましたが、{自由|じゆう}に{書|か}いてもらった{意見|いけん}は、まだ{読|よ}み{終|お}わっていません。このことを{部長|ぶちょう}に{伝|つた}えます。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "options": [
+        "{選択式|せんたくしき}の{質問|しつもん}は{集計|しゅうけい}が{終|お}わりました。{自由記述|じゆうきじゅつ}の{意見|いけん}は、{明日|あした}までにまとめてご{報告|ほうこく}します。",
+        "{選択式|せんたくしき}の{質問|しつもん}も{自由記述|じゆうきじゅつ}の{意見|いけん}も、すべてまとめ{終|お}わりましたので、{資料|しりょう}をお{持|も}ちします。",
+        "{選択式|せんたくしき}の{質問|しつもん}は{終|お}わりましたので、{自由記述|じゆうきじゅつ}の{意見|いけん}のほうは、{部長|ぶちょう}に{読|よ}んでいただけますか。",
+        "{自由記述|じゆうきじゅつ}の{意見|いけん}はまとめましたが、{選択式|せんたくしき}の{質問|しつもん}の{集計|しゅうけい}は、まだ{終|お}わっていません。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Báo đúng tiến độ: phần câu hỏi chọn đáp án (選択式) đã tổng hợp xong; phần ý kiến tự do (自由記述) chưa đọc xong, nên hẹn thời điểm sẽ báo cáo.",
+        "options": [
+          "Đúng: nói đúng phần đã xong và phần chưa xong, kèm hẹn まとめてご報告します.",
+          "Sai: phần ý kiến tự do chưa đọc xong, nói \"đã xong hết\" là sai sự thật.",
+          "Sai: đẩy phần việc của mình sang cho trưởng phòng đọc.",
+          "Sai: đảo ngược: thực tế phần chọn đáp án đã xong, phần ý kiến tự do mới chưa xong."
+        ]
+      },
+      "stem": "あなたは、{選|えら}んで{答|こた}える{質問|しつもん}の{集計|しゅうけい}は{終|お}わりましたが、{自由|じゆう}に{書|か}いてもらった{意見|いけん}は、まだ{読|よ}み{終|お}わっていません。このことを{部長|ぶちょう}に{伝|つた}えます。{何|なん}と{言|い}いますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q14",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J1",
+      "scene": {
+        "art": "d7-boss-tablet-ask",
+        "vi": "Văn phòng: nữ trưởng phòng (部長, tóc trắng dài, hai sừng vàng nhỏ, áo nâu đồng) đứng cạnh bàn bạn, một tay ôm chiếc máy tính bảng đang tắt trước ngực, nói chuyện thoải mái. Bạn là nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) ngồi ở bàn, xoay nửa người về phía cô, tay cầm điện thoại có màn hình hiện lịch dạng ô màu, vẻ do dự, hơi khó xử."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{来週|らいしゅう}の{木曜日|もくようび}、{午後|ごご}{2時|にじ}から{新製品|しんせいひん}の{検討会|けんとうかい}をやるんだけど、{松田|まつだ}さんも{出|で}てくれる？{5時|ごじ}ごろまでかかると{思|おも}うけど。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "あなたはその{日|ひ}、{4時|よじ}に{取引先|とりひきさき}を{訪問|ほうもん}する{約束|やくそく}があり、{3時半|さんじはん}には{会社|かいしゃ}を{出|で}なければなりません。{部長|ぶちょう}に{何|なん}と{返事|へんじ}をしますか。"
+        }
+      ],
+      "options": [
+        "{申|もう}し{訳|わけ}ございません。その{日|ひ}は{4時|よじ}から{取引先|とりひきさき}との{約束|やくそく}がございまして、{3時半|さんじはん}で{中座|ちゅうざ}させていただくことになりますが、よろしいでしょうか。",
+        "{承知|しょうち}いたしました。では、{取引先|とりひきさき}との{約束|やくそく}の{時間|じかん}を{遅|おく}らせていただけるよう、{恐|おそ}れ{入|い}りますが、{部長|ぶちょう}のほうから{先方|せんぽう}にご{連絡|れんらく}いただけますでしょうか。",
+        "{申|もう}し{訳|わけ}ございません。その{日|ひ}は{4時|よじ}から{取引先|とりひきさき}との{約束|やくそく}がございますので、{検討会|けんとうかい}は{欠席|けっせき}なさいます。",
+        "{4時|よじ}から{取引先|とりひきさき}との{約束|やくそく}がありますので、{検討会|けんとうかい}のほうを{3時半|さんじはん}までに{終|お}わらせてください。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Buổi họp kéo dài từ 2 giờ đến khoảng 5 giờ, còn bạn phải rời công ty lúc 3 giờ rưỡi. Cách đáp khéo là nói lý do và xin phép tham dự nhưng rời giữa chừng (中座させていただく), rồi hỏi trưởng phòng có được không.",
+        "options": [
+          "Đúng: nêu lý do, xin phép rời giữa chừng lúc 3 giờ rưỡi và hỏi よろしいでしょうか để trưởng phòng quyết định.",
+          "Sai: nhờ trưởng phòng liên lạc với khách để dời hẹn của mình là đẩy việc lên cấp trên.",
+          "Sai: 欠席なさいます là tôn kính ngữ dùng cho hành động của chính mình; lại từ chối thẳng.",
+          "Sai: ra lệnh cho trưởng phòng phải kết thúc buổi họp trước 3 giờ rưỡi là thất lễ."
+        ]
+      },
+      "stem": "あなたはその{日|ひ}、{4時|よじ}に{取引先|とりひきさき}を{訪問|ほうもん}する{約束|やくそく}があり、{3時半|さんじはん}には{会社|かいしゃ}を{出|で}なければなりません。{部長|ぶちょう}に{何|なん}と{返事|へんじ}をしますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q15",
+      "part": 1,
+      "type": "発言聴解",
+      "level": "J1+",
+      "scene": {
+        "art": "d7-online-unstable",
+        "vi": "Phòng họp nhỏ: bạn là nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) ngồi một mình trước laptop đang mở có gắn webcam nhỏ (màn hình quay đi, không nhìn thấy). Bạn đeo tai nghe có micro, mỉm cười bình tĩnh, hơi giơ một bàn tay mở lên như để trấn an; tay kia đặt cạnh cuốn sổ đang gập. Bạn không bấm chuột, không có vẻ luống cuống. Trong phòng không có ai khác."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "すみません、{先|さき}ほどからこちらの{回線|かいせん}が{不安定|ふあんてい}で、{何度|なんど}も{切|き}れてしまって……。{大変|たいへん}{申|もう}し{訳|わけ}ないです。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "あなたが{進行役|しんこうやく}をしている{取引先|とりひきさき}とのオンライン{会議|かいぎ}で、{相手|あいて}の{映像|えいぞう}と{音声|おんせい}が{何度|なんど}も{止|と}まります。{相手|あいて}に{気|き}を{遣|つか}わせないようにしながら、{続|つづ}け{方|かた}を{提案|ていあん}します。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "options": [
+        "どうぞお{気|き}になさらないでください。よろしければ、いったん{双方|そうほう}のカメラを{切|き}って、{音声|おんせい}だけで{続|つづ}けてみてはいかがでしょうか。",
+        "{御社|おんしゃ}の{回線|かいせん}の{問題|もんだい}ですので、そちらで{直|なお}していただいてから、{改|あらた}めておつなぎいただけますか。",
+        "では、{本日|ほんじつ}はここまでといたしまして、{残|のこ}りの{議題|ぎだい}は{弊社|へいしゃ}のほうで{決|き}めさせていただきます。",
+        "どうぞお{気|き}になさらないでください。よろしければ、いったんカメラをお{切|き}りしていただいて、{音声|おんせい}だけで{続|つづ}けさせていただけますか。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Đối tác đang áy náy vì đường truyền của họ. Người chủ trì trấn an (お気になさらないでください) rồi đề xuất cách tiếp tục với cả hai bên: tắt camera của cả hai, chỉ dùng âm thanh (双方のカメラを切って、音声だけで).",
+        "options": [
+          "Đúng: trấn an đối tác, đề xuất cả hai bên (双方) cùng tắt camera nên không đổ lỗi; 〜てみてはいかがでしょうか là cách đề xuất mềm.",
+          "Sai: nói thẳng lỗi do đường truyền của đối tác và bắt họ tự sửa, làm họ càng áy náy.",
+          "Sai: tự ý dừng họp và để công ty mình quyết định phần còn lại là thất lễ, không phải cách tiếp tục.",
+          "Sai: お切りしていただいて là sai kính ngữ (trộn khiêm nhường お〜する với いただく cho hành động của đối tác); đúng phải là お切りいただいて / 切っていただいて."
+        ]
+      },
+      "stem": "あなたが{進行役|しんこうやく}をしている{取引先|とりひきさき}とのオンライン{会議|かいぎ}で、{相手|あいて}の{映像|えいぞう}と{音声|おんせい}が{何度|なんど}も{止|と}まります。{相手|あいて}に{気|き}を{遣|つか}わせないようにしながら、{続|つづ}け{方|かた}を{提案|ていあん}します。{何|なん}と{言|い}いますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q16",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J4",
+      "scene": {
+        "art": "d7-rota-round-table",
+        "vi": "Góc nghỉ trong văn phòng có một bàn tròn nhỏ: một nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) và một nhân viên nữ mới (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) ngồi đối diện nhau. Người nam cầm một tờ giấy in bảng ô trống đưa về phía người nữ; người nữ cầm bút ghi vào cuốn sổ nhỏ đang mở trên bàn. Trên bàn có hai cốc cà phê giấy. Không ai cầm điện thoại."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{林|はやし}さん、{来月|らいげつ}から{昼休|ひるやす}みの{電話|でんわ}{当番|とうばん}に{入|はい}ってもらいます。{林|はやし}さんは{毎週|まいしゅう}{火曜日|かようび}です。"
+        },
+        {
+          "speaker": "女",
+          "text": "{火曜日|かようび}ですね。{何時|なんじ}から{何時|なんじ}までですか。"
+        },
+        {
+          "speaker": "男",
+          "text": "{12時|じゅうにじ}から{1時|いちじ}までです。お{昼|ひる}ご{飯|はん}は、{当番|とうばん}が{終|お}わってから{食|た}べてください。"
+        },
+        {
+          "speaker": "女",
+          "text": "あの、{火曜日|かようび}は{1時|いちじ}から{研修|けんしゅう}があるんですが……。"
+        },
+        {
+          "speaker": "男",
+          "text": "ああ、そうでしたね。じゃあ、{火曜日|かようび}だけは、{当番|とうばん}の{前|まえ}に、{11時半|じゅういちじはん}から{食|た}べてください。"
+        },
+        {
+          "speaker": "女",
+          "text": "わかりました。{11時半|じゅういちじはん}からですね。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}は{火曜日|かようび}、{何時|なんじ}からお{昼|ひる}ご{飯|はん}を{食|た}べますか。"
+        }
+      ],
+      "options": [
+        "{12時|じゅうにじ}から",
+        "{11時半|じゅういちじはん}から",
+        "{1時|いちじ}から",
+        "{12時半|じゅうにじはん}から"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Bình thường ăn trưa sau ca trực (sau 1 giờ), nhưng thứ Ba có buổi đào tạo từ 1 giờ nên người nam bảo riêng thứ Ba ăn trước ca trực, từ 11 giờ rưỡi (11時半から).",
+        "options": [
+          "Sai: 12 giờ là lúc bắt đầu ca trực điện thoại.",
+          "Đúng: riêng thứ Ba ăn trưa từ 11 giờ rưỡi, trước ca trực.",
+          "Sai: 1 giờ là cách ăn bình thường, nhưng thứ Ba lúc 1 giờ có buổi đào tạo.",
+          "Sai: không ai nói đến 12 giờ rưỡi; 12 giờ đến 1 giờ là giờ trực."
+        ]
+      },
+      "stem": "{女|おんな}の{人|ひと}は{火曜日|かようび}、{何時|なんじ}からお{昼|ひる}ご{飯|はん}を{食|た}べますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q17",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J3",
+      "scene": {
+        "art": "d7-island-desks-mail",
+        "vi": "Văn phòng có hai bàn kê đối diện nhau, ngăn bằng một vách thấp: một nhân viên nữ (tóc tím dài, kính tròn, áo tím) ngồi gõ trên laptop đang mở (màn hình quay đi). Bên kia, một nhân viên nam trẻ (tóc nâu, vest xanh navy) ngồi ở bàn mình, nghiêng người qua vách thấp, cầm cuốn sổ lịch đang mở (chỉ có ô kẻ) hướng về phía cô và nói chuyện. Không ai đứng."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "はるかぜ{商事|しょうじ}の{木村様|きむらさま}から、{打|う}ち{合|あ}わせは{来週|らいしゅう}の{月曜日|げつようび}の{午後|ごご}はどうかと、メールが{来|き}ました。でも{月曜日|げつようび}の{午後|ごご}は、{私|わたし}、ほかのお{客様|きゃくさま}が{来社|らいしゃ}される{予定|よてい}なんです。"
+        },
+        {
+          "speaker": "男",
+          "text": "じゃあ、{別|べつ}の{日|ひ}を{書|か}いて{返信|へんしん}しましょう。{坂本|さかもと}さんは、ほかの{日|ひ}はどうですか。"
+        },
+        {
+          "speaker": "女",
+          "text": "{水曜日|すいようび}の{午前|ごぜん}と、{木曜日|もくようび}と、{金曜日|きんようび}の{午後|ごご}なら{大丈夫|だいじょうぶ}です。"
+        },
+        {
+          "speaker": "男",
+          "text": "{木曜日|もくようび}は、{僕|ぼく}が{一日|いちにち}{出張|しゅっちょう}なんです。{二人|ふたり}で{行|い}くなら{水曜日|すいようび}の{午前|ごぜん}ですね。でも、{一|ひと}つだけだと{先方|せんぽう}も{選|えら}びにくいから、{金曜日|きんようび}の{午後|ごご}も{書|か}いておいてください。"
+        },
+        {
+          "speaker": "女",
+          "text": "はい。では、その{二|ふた}つを{書|か}いて{返信|へんしん}します。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}は、メールにどの{日|ひ}を{書|か}きますか。"
+        }
+      ],
+      "options": [
+        "{月曜日|げつようび}の{午後|ごご}と{水曜日|すいようび}の{午前|ごぜん}",
+        "{水曜日|すいようび}の{午前|ごぜん}と{木曜日|もくようび}",
+        "{水曜日|すいようび}の{午前|ごぜん}と{金曜日|きんようび}の{午後|ごご}",
+        "{木曜日|もくようび}と{金曜日|きんようび}の{午後|ごご}"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Chiều thứ Hai người nữ có khách khác đến công ty; thứ Năm người nam đi công tác cả ngày. Người nam chọn sáng thứ Tư để hai người cùng đi, và vì chỉ một ngày thì khách khó chọn nên ghi thêm chiều thứ Sáu.",
+        "options": [
+          "Sai: chiều thứ Hai người nữ có khách khác đến công ty.",
+          "Sai: thứ Năm người nam đi công tác cả ngày.",
+          "Đúng: sáng thứ Tư (水曜日の午前) và chiều thứ Sáu (金曜日の午後も書いておいてください).",
+          "Sai: thứ Năm người nam không đi được."
+        ]
+      },
+      "stem": "{女|おんな}の{人|ひと}は、メールにどの{日|ひ}を{書|か}きますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q18",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J3",
+      "scene": {
+        "art": "d7-sticky-note-report",
+        "vi": "Văn phòng: nữ trưởng ban (課長, tóc trắng dài, hai sừng vàng nhỏ, áo nâu đồng) ngồi ở bàn; trước mặt là một bản báo cáo dập ghim đang mở nằm trên bàn, mép các trang thò ra vài mẩu giấy nhớ màu vàng. Một tay cô đang dán thêm một mẩu giấy nhớ vàng lên trang, tay kia cầm bút đỏ, ngẩng lên nhìn nhân viên nam với nụ cười áy náy. Nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) đứng cạnh bàn, hơi cúi người nhìn trang giấy."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{課長|かちょう}、{先週|せんしゅう}お{出|だ}しした{出張|しゅっちょう}の{報告書|ほうこくしょ}ですが、{読|よ}んでいただけましたか。"
+        },
+        {
+          "speaker": "女",
+          "text": "ごめんなさい、まだ{半分|はんぶん}なの。でも、{前半|ぜんはん}の{費用|ひよう}の{表|ひょう}で、{交通費|こうつうひ}の{合計|ごうけい}が{一か所|いっかしょ}{違|ちが}っていたわよ。"
+        },
+        {
+          "speaker": "男",
+          "text": "{申|もう}し{訳|わけ}ありません。すぐに{直|なお}して、{今日|きょう}の{夕方|ゆうがた}にお{出|だ}しします。"
+        },
+        {
+          "speaker": "女",
+          "text": "ちょっと{待|ま}って。{後半|こうはん}は{今日|きょう}の{夕方|ゆうがた}までに{読|よ}んでおくから、{直|なお}すところはまとめて{伝|つた}えます。{全部|ぜんぶ}{直|なお}したものを、{明日|あした}の{朝|あさ}に{出|だ}してください。"
+        },
+        {
+          "speaker": "男",
+          "text": "わかりました。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は、{直|なお}した{報告書|ほうこくしょ}をいつ{出|だ}しますか。"
+        }
+      ],
+      "options": [
+        "{今日|きょう}の{夕方|ゆうがた}",
+        "{明日|あした}の{朝|あさ}",
+        "{今|いま}すぐ",
+        "{明日|あした}の{夕方|ゆうがた}"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Người nam định sửa ngay và nộp chiều nay, nhưng trưởng ban sẽ đọc nốt nửa sau trước chiều nay rồi báo các chỗ cần sửa một lần; bản đã sửa hết thì nộp sáng mai (明日の朝に出してください).",
+        "options": [
+          "Sai: chiều nay là lúc trưởng ban đọc xong nửa sau; ý định nộp chiều nay của người nam đã bị trưởng ban dừng lại (ちょっと待って).",
+          "Đúng: nộp bản đã sửa hết vào sáng mai.",
+          "Sai: người nam nói すぐに直して (sửa ngay) nhưng trưởng ban bảo chờ để sửa một lần.",
+          "Sai: không ai nói đến chiều mai."
+        ]
+      },
+      "stem": "{男|おとこ}の{人|ひと}は、{直|なお}した{報告書|ほうこくしょ}をいつ{出|だ}しますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q19",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J3",
+      "scene": {
+        "art": "d7-three-plan-sheets",
+        "vi": "Góc họp nhỏ: một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) và trưởng ban (課長, nam trung niên, tóc muối tiêu, kính chữ nhật, vest xám) ngồi đối diện qua một chiếc bàn vuông nhỏ. Trên bàn đặt cạnh nhau ba tờ giấy in, mỗi tờ có một khối màu khác nhau ở đầu trang (xanh dương, xanh lá, cam). Người nữ cầm bút đang giải thích; người nam xoa cằm suy nghĩ. Không ai chỉ hay chạm vào các tờ giấy."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{受注|じゅちゅう}システムの{件|けん}ですが、{案|あん}が{三|みっ}つあります。{今|いま}のシステムを{直|なお}す{案|あん}、{新|あたら}しいシステムを{買|か}う{案|あん}、それから、クラウドのサービスを{使|つか}う{案|あん}です。"
+        },
+        {
+          "speaker": "男",
+          "text": "{今|いま}のシステムは{古|ふる}くて、{年|ねん}に{何度|なんど}も{止|と}まっているよね。{直|なお}しても、また{止|と}まるんじゃないかな。"
+        },
+        {
+          "speaker": "女",
+          "text": "そう{思|おも}います。{新|あたら}しいシステムは、{使|つか}えるようになるまで{半年|はんとし}かかります。クラウドなら{二か月|にかげつ}で{使|つか}えます。"
+        },
+        {
+          "speaker": "男",
+          "text": "{春|はる}の{忙|いそが}しい{時期|じき}の{前|まえ}に{使|つか}いたいから、{半年|はんとし}は{待|ま}てないな。{費用|ひよう}はどう？"
+        },
+        {
+          "speaker": "女",
+          "text": "クラウドは{毎月|まいつき}{料金|りょうきん}がかかりますが、{最初|さいしょ}にかかるお{金|かね}は、{新|あたら}しいシステムの{五分|ごぶん}の{一|いち}ぐらいです。"
+        },
+        {
+          "speaker": "男",
+          "text": "それなら{今年度|こんねんど}の{予算|よさん}でも{大丈夫|だいじょうぶ}だね。じゃあ、それで{進|すす}めよう。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{課長|かちょう}は、どの{案|あん}に{決|き}めましたか。"
+        }
+      ],
+      "options": [
+        "{今|いま}のシステムを{直|なお}す{案|あん}",
+        "{新|あたら}しいシステムを{買|か}う{案|あん}",
+        "クラウドのサービスを{使|つか}う{案|あん}",
+        "{今|いま}のシステムを{直|なお}してから{新|あたら}しいシステムを{買|か}う{案|あん}"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Sửa hệ thống cũ thì vẫn hay dừng; mua hệ thống mới mất nửa năm, không kịp trước mùa bận mùa xuân; dịch vụ đám mây dùng được sau 2 tháng và chi phí ban đầu chỉ khoảng 1/5, nên trưởng ban chọn đám mây (それで進めよう).",
+        "options": [
+          "Sai: trưởng ban lo sửa xong hệ thống cũ vẫn sẽ lại dừng.",
+          "Sai: mất nửa năm mới dùng được, trưởng ban nói không chờ được (半年は待てない).",
+          "Đúng: dùng dịch vụ đám mây: kịp thời gian và vừa ngân sách năm nay.",
+          "Sai: không ai đề xuất làm cả hai bước như vậy."
+        ]
+      },
+      "stem": "{課長|かちょう}は、どの{案|あん}に{決|き}めましたか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q20",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J2",
+      "scene": {
+        "art": "d7-two-laptops-desk",
+        "vi": "Bàn làm việc: một nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) ngồi ở bàn; trên bàn có hai laptop đang mở đặt cạnh nhau: một chiếc màu xám cũ, hơi trầy và một chiếc màu bạc mới tinh (màn hình quay đi). Dưới sàn cạnh bàn là một thùng các-tông đã mở, rỗng. Một nhân viên IT nữ (tóc đen buộc đuôi ngựa thấp, vest màu be) đứng cạnh bàn, ôm bảng kẹp hồ sơ trước ngực, mỉm cười giải thích. Người nam đặt hai tay trên đùi, lắng nghe. Không ai đưa gì cho ai, không ai chui xuống gầm bàn."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{新|あたら}しいパソコン、{届|とど}きましたね。{今日|きょう}の{3時|さんじ}に{古|ふる}いほうを{回収|かいしゅう}に{来|き}ますので、それまでに、{古|ふる}いパソコンに{入|はい}っている{資料|しりょう}を{共有|きょうゆう}フォルダに{移|うつ}しておいてください。"
+        },
+        {
+          "speaker": "男",
+          "text": "はい。{新|あたら}しいパソコンのメールの{設定|せってい}は、その{前|まえ}にやったほうがいいですか。"
+        },
+        {
+          "speaker": "女",
+          "text": "メールは、{新|あたら}しいパソコンでログインすれば、{自動|じどう}で{使|つか}えるようになります。ただ、プリンターは{自分|じぶん}で{設定|せってい}する{必要|ひつよう}があるので、{資料|しりょう}を{移|うつ}し{終|お}わってからやってください。わからなければ、また{呼|よ}んでくださいね。"
+        },
+        {
+          "speaker": "男",
+          "text": "わかりました。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は、{何|なに}から{始|はじ}めますか。"
+        }
+      ],
+      "options": [
+        "{新|あたら}しいパソコンで、メールの{設定|せってい}をする",
+        "{新|あたら}しいパソコンに、プリンターを{設定|せってい}する",
+        "{女|おんな}の{人|ひと}を{呼|よ}んで、{設定|せってい}を{頼|たの}む",
+        "{古|ふる}いパソコンの{資料|しりょう}を{共有|きょうゆう}フォルダに{移|うつ}す"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Máy cũ sẽ bị thu hồi lúc 3 giờ, nên việc đầu tiên là chuyển tài liệu trong máy cũ sang thư mục dùng chung. Email tự dùng được khi đăng nhập; máy in thì cài sau khi chuyển xong tài liệu.",
+        "options": [
+          "Sai: email tự động dùng được khi đăng nhập máy mới, không cần cài.",
+          "Sai: máy in cài sau khi chuyển xong tài liệu (資料を移し終わってから).",
+          "Sai: chỉ gọi người nữ khi không biết cách làm; không phải việc đầu tiên.",
+          "Đúng: chuyển tài liệu sang thư mục dùng chung trước 3 giờ."
+        ]
+      },
+      "stem": "{男|おとこ}の{人|ひと}は、{何|なに}から{始|はじ}めますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q21",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J2",
+      "scene": {
+        "art": "d7-standing-table-draft",
+        "vi": "Khu họp mở có một chiếc bàn đứng cao, không có ghế: một nhân viên nữ (tóc xanh đậm buộc hai bên, băng đô xanh nhạt) và một nhân viên nam trẻ (tóc nâu, vest xanh navy) đứng đối diện nhau ở bàn. Mỗi người một tay cầm một bản in của cùng một bản dự thảo (chỉ có dòng kẻ). Người nữ cầm bút để phía trên bản của mình như sắp viết thêm một dòng; người nam gật đầu. Không có laptop, bảng trắng hay đồng hồ hẹn giờ."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{部|ぶ}のルール{案|あん}、{読|よ}みました？{会議|かいぎ}に{出|で}る{人|ひと}を{減|へ}らすっていう{話|はなし}。"
+        },
+        {
+          "speaker": "男",
+          "text": "ええ。{話|はなし}を{聞|き}くだけの{人|ひと}は{出|で}なくていい、あとで{議事録|ぎじろく}を{読|よ}めばいい、ということですよね。"
+        },
+        {
+          "speaker": "女",
+          "text": "でも、{今|いま}みたいに{議事録|ぎじろく}が{出|で}るのが{一週間|いっしゅうかん}{後|ご}だと、{意味|いみ}がないと{思|おも}うんです。"
+        },
+        {
+          "speaker": "男",
+          "text": "{確|たし}かに。じゃあ、{議事録|ぎじろく}は{会議|かいぎ}が{終|お}わった{日|ひ}のうちに{共有|きょうゆう}する、という{一文|いちぶん}を{案|あん}に{加|くわ}えましょう。"
+        },
+        {
+          "speaker": "女",
+          "text": "いいですね。それと、{毎週|まいしゅう}{水曜日|すいようび}の{午後|ごご}は{会議|かいぎ}を{入|い}れない、というのはどうですか。"
+        },
+        {
+          "speaker": "男",
+          "text": "それは{来月|らいげつ}の{部会|ぶかい}で{話|はな}し{合|あ}うことになっているので、{今回|こんかい}の{案|あん}には{入|い}れないでおきましょう。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{二人|ふたり}は、ルール{案|あん}に{何|なに}を{加|くわ}えることにしましたか。"
+        }
+      ],
+      "options": [
+        "{話|はなし}を{聞|き}くだけの{人|ひと}も、{会議|かいぎ}に{出|で}るようにすること",
+        "{議事録|ぎじろく}を、{会議|かいぎ}の{当日|とうじつ}のうちに{共有|きょうゆう}すること",
+        "{毎週|まいしゅう}{水曜日|すいようび}の{午後|ごご}には、{会議|かいぎ}を{入|い}れないこと",
+        "{議事録|ぎじろく}を、{会議|かいぎ}の{一週間|いっしゅうかん}{後|ご}までに{共有|きょうゆう}すること"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Người nữ cho rằng biên bản ra sau một tuần thì vô nghĩa; người nam đề nghị thêm câu \"biên bản được chia sẻ ngay trong ngày họp\" (会議が終わった日のうちに共有する) vào bản dự thảo.",
+        "options": [
+          "Sai: dự thảo vốn cho phép người chỉ nghe không cần dự họp; hai người không đổi điều này.",
+          "Đúng: 当日のうちに = ngay trong ngày họp, đúng với 会議が終わった日のうちに.",
+          "Sai: việc không họp chiều thứ Tư sẽ bàn ở cuộc họp phòng tháng sau, không đưa vào lần này.",
+          "Sai: sau một tuần là cách làm hiện nay mà người nữ cho là vô nghĩa."
+        ]
+      },
+      "stem": "{二人|ふたり}は、ルール{案|あん}に{何|なに}を{加|くわ}えることにしましたか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q22",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J2",
+      "scene": {
+        "art": "d7-mailroom-scale",
+        "vi": "Phòng gửi nhận bưu phẩm của công ty: một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) đứng sau quầy, trên quầy có một chiếc cân bưu kiện (màn hình trống). Trước quầy, một nhân viên nam trẻ (tóc nâu, vest xanh navy) đứng cạnh một xe đẩy nhỏ chở ba thùng các-tông cùng cỡ vừa, đã dán kín, xếp chồng lên nhau, đang nói chuyện với cô. Không ai nhấc thùng, không có thùng nào trên cân, không thùng nào bị hỏng."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{福岡|ふくおか}{支店|してん}にカタログを{送|おく}りたいんですが、{送料|そうりょう}はいくらになりますか。{箱|はこ}が{三|みっ}つで、どれも5キロぐらいです。"
+        },
+        {
+          "speaker": "女",
+          "text": "{九州|きゅうしゅう}ですと、10キロまでの{箱|はこ}は{一|ひと}つ1,500{円|えん}です。"
+        },
+        {
+          "speaker": "男",
+          "text": "じゃあ、{三|みっ}つで4,500{円|えん}ですね。"
+        },
+        {
+          "speaker": "女",
+          "text": "でも、{三|みっ}つを{大|おお}きい{箱|はこ}{一|ひと}つにまとめれば、20キロまでの{料金|りょうきん}で、2,000{円|えん}で{済|す}みますよ。ただ、{大|おお}きい{荷物|にもつ}はトラック{便|びん}になるので、{届|とど}くのが{一日|いちにち}{遅|おそ}くなります。"
+        },
+        {
+          "speaker": "男",
+          "text": "{支店|してん}でカタログを{使|つか}うのは{来週|らいしゅう}の{展示会|てんじかい}なので、{一日|いちにち}{遅|おそ}くても{間|ま}に{合|あ}います。じゃあ、まとめてお{願|ねが}いします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{送料|そうりょう}はいくらになりますか。"
+        }
+      ],
+      "options": [
+        "1,500{円|えん}",
+        "3,000{円|えん}",
+        "2,000{円|えん}",
+        "4,500{円|えん}"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Gửi riêng 3 thùng thì 3 × 1.500 = 4.500 yên; gộp vào một thùng lớn (khoảng 15 kg, mức đến 20 kg) chỉ mất 2.000 yên. Hàng đến chậm một ngày vẫn kịp hội chợ tuần sau, nên người nam chọn gộp: 2.000 yên.",
+        "options": [
+          "Sai: 1.500 yên là giá một thùng loại đến 10 kg.",
+          "Sai: không có cách gửi nào tốn 3.000 yên trong hội thoại.",
+          "Đúng: gộp thành một thùng lớn, giá mức đến 20 kg là 2.000 yên.",
+          "Sai: 4.500 yên là khi gửi riêng ba thùng; người nam đã chọn gộp lại (まとめてお願いします)."
+        ]
+      },
+      "stem": "{送料|そうりょう}はいくらになりますか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q23",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J1",
+      "scene": {
+        "art": "d7-contract-tablet-chart",
+        "vi": "Phòng họp ở công ty khách hàng: người phụ trách bên khách (nữ, tóc tím dài, kính tròn, áo tím) ngồi một bên bàn, trước mặt là bản dự thảo hợp đồng in sẵn; cô cầm bút để phía trên, lắng nghe với vẻ nghiêm túc. Phía bên kia, nhân viên kinh doanh của nhà cung cấp (nam trẻ, tóc nâu, vest xanh navy) ngồi giơ một máy tính bảng hiện biểu đồ đường đi lên, xoay về phía cô và giải thích. Không có máy tính bỏ túi, không có hàng mẫu."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{契約|けいやく}{期間|きかん}ですが、{弊社|へいしゃ}としては{三年|さんねん}で、その{間|あいだ}の{単価|たんか}は{据|す}え{置|お}きでお{願|ねが}いしたいのですが。"
+        },
+        {
+          "speaker": "男",
+          "text": "{三年間|さんねんかん}お{取引|とりひき}いただけるのは、{大変|たいへん}ありがたいお{話|はなし}です。ただ、{原材料|げんざいりょう}の{価格|かかく}が{読|よ}みにくい{状況|じょうきょう}でして、{三年間|さんねんかん}の{据|す}え{置|お}きは{難|むずか}しいというのが{正直|しょうじき}なところです。"
+        },
+        {
+          "speaker": "女",
+          "text": "そうですか。では、どこまでなら{可能|かのう}でしょうか。"
+        },
+        {
+          "speaker": "男",
+          "text": "{契約|けいやく}は{三年|さんねん}で{結構|けっこう}です。{単価|たんか}は{最初|さいしょ}の{一年|いちねん}は{据|す}え{置|お}きとし、{二年目|にねんめ}からは{毎年|まいとし}{一度|いちど}、{原材料|げんざいりょう}の{価格|かかく}を{見|み}て{見直|みなお}す、ということでいかがでしょうか。"
+        },
+        {
+          "speaker": "女",
+          "text": "{見直|みなお}しといっても、いきなり{大幅|おおはば}に{上|あ}がるのは{困|こま}ります。{上|あ}げ{幅|はば}に{上限|じょうげん}を{設|もう}けていただけませんか。"
+        },
+        {
+          "speaker": "男",
+          "text": "{承知|しょうち}しました。では、{一回|いっかい}の{見直|みなお}しで{上|あ}げるのは5%まで、ということにいたしましょう。"
+        },
+        {
+          "speaker": "女",
+          "text": "それなら{社内|しゃない}も{説得|せっとく}できます。その{条件|じょうけん}で{進|すす}めてください。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{二人|ふたり}が{合意|ごうい}した{内容|ないよう}はどれですか。"
+        }
+      ],
+      "options": [
+        "{契約|けいやく}は{一年|いちねん}ごとに{更新|こうしん}し、{単価|たんか}は{毎年|まいとし}5%ずつ{上|あ}げる。",
+        "{契約|けいやく}は{三年|さんねん}とし、{二年目|にねんめ}から{毎年|まいとし}{単価|たんか}を{見直|みなお}すが、{上|あ}げ{幅|はば}は5%までとする。",
+        "{契約|けいやく}は{三年|さんねん}とし、その{間|あいだ}の{単価|たんか}は{一度|いちど}も{変|か}えずに{据|す}え{置|お}きとする。",
+        "{単価|たんか}は{最初|さいしょ}の{一年|いちねん}だけ{据|す}え{置|お}き、{二年目|にねんめ}に{一度|いちど}だけ{見直|みなお}して、{上|あ}げ{幅|はば}は{決|き}めない。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Hai bên chốt: hợp đồng 3 năm; năm đầu giữ nguyên đơn giá, từ năm thứ hai mỗi năm xem lại một lần theo giá nguyên liệu; mỗi lần xem lại tăng tối đa 5% (上げるのは5%まで).",
+        "options": [
+          "Sai: hợp đồng 3 năm, không gia hạn từng năm; 5% là mức trần, không phải năm nào cũng tăng 5%.",
+          "Đúng: 3 năm, xem lại hằng năm từ năm thứ hai, trần tăng 5%.",
+          "Sai: nhà cung cấp nói giữ nguyên giá suốt 3 năm là khó; chỉ năm đầu giữ nguyên.",
+          "Sai: xem lại mỗi năm một lần từ năm thứ hai, không phải chỉ một lần; và đã có trần 5%."
+        ]
+      },
+      "stem": "{二人|ふたり}が{合意|ごうい}した{内容|ないよう}はどれですか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q24",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J1",
+      "scene": {
+        "art": "d7-region-map-monitor",
+        "vi": "Phòng họp: một nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) đứng cạnh màn hình lớn treo tường hiện bản đồ nước Nhật, một số vùng tô xanh, các vùng còn lại màu xám; anh xoè một bàn tay về phía màn hình khi báo cáo. Nữ trưởng phòng (部長, tóc trắng dài, hai sừng vàng nhỏ, áo nâu đồng) ngồi ở bàn khoanh tay, nhìn màn hình với vẻ suy nghĩ."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{先月|せんげつ}のテレビCMの{結果|けっか}です。CMを{放送|ほうそう}した{地域|ちいき}では、{売上|うりあげ}が{前|まえ}の{月|つき}より15%{伸|の}びました。"
+        },
+        {
+          "speaker": "女",
+          "text": "15%ね。でも{先月|せんげつ}は、CMを{流|なが}していない{地域|ちいき}でも、{売上|うりあげ}が{伸|の}びていたんじゃない？"
+        },
+        {
+          "speaker": "男",
+          "text": "はい、そちらも10%ほど{伸|の}びています。{年末|ねんまつ}に{向|む}けて、もともと{売|う}れる{時期|じき}だったこともあると{思|おも}います。"
+        },
+        {
+          "speaker": "女",
+          "text": "だとすると、CMの{効果|こうか}と{言|い}えるのは、その{差|さ}の5%ぐらいかもしれないわね。それで{費用|ひよう}に{見合|みあ}うかどうかは、まだ{判断|はんだん}できないな。{春|はる}のCMは、{流|なが}す{地域|ちいき}と{流|なが}さない{地域|ちいき}を{最初|さいしょ}から{決|き}めておいて、{比|くら}べられるようにしてください。{続|つづ}けるかどうかは、その{結果|けっか}を{見|み}てから{決|き}めます。"
+        },
+        {
+          "speaker": "男",
+          "text": "{承知|しょうち}しました。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{部長|ぶちょう}は、CMについてどうすることにしましたか。"
+        }
+      ],
+      "options": [
+        "CMを{流|なが}す{地域|ちいき}と{流|なが}さない{地域|ちいき}を{比|くら}べてから、{続|つづ}けるかどうかを{決|き}める。",
+        "{売上|うりあげ}が15%{伸|の}びたので、{春|はる}のCMも{全国|ぜんこく}で{続|つづ}けることにする。",
+        "CMの{効果|こうか}は5%ほどで{費用|ひよう}に{見合|みあ}わないので、{春|はる}のCMはやめることにする。",
+        "{時期|じき}の{影響|えいきょう}をなくすため、{春|はる}はCMを{流|なが}す{地域|ちいき}を{全国|ぜんこく}に{広|ひろ}げる。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Vùng không phát quảng cáo cũng tăng 10%, nên hiệu quả thật có thể chỉ khoảng 5%. Trưởng phòng chưa kết luận (まだ判断できない): đợt quảng cáo mùa xuân chia sẵn vùng phát và vùng không phát để so sánh, rồi mới quyết định có tiếp tục hay không.",
+        "options": [
+          "Đúng: so sánh vùng phát và vùng không phát rồi mới quyết định tiếp tục hay không.",
+          "Sai: trưởng phòng cho rằng con số 15% có cả ảnh hưởng mùa bán chạy; chưa quyết định tiếp tục.",
+          "Sai: trưởng phòng nói chưa thể đánh giá có xứng chi phí hay không; chưa quyết định dừng.",
+          "Sai: phát khắp cả nước thì không còn vùng để so sánh; trưởng phòng muốn có vùng không phát."
+        ]
+      },
+      "stem": "{部長|ぶちょう}は、CMについてどうすることにしましたか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q25",
+      "part": 1,
+      "type": "総合聴解",
+      "level": "J1+",
+      "scene": {
+        "art": "d7-quiz-cards-corner",
+        "vi": "Góc nghỉ cạnh cửa sổ trong văn phòng: một nhân viên nam trẻ (tóc nâu, vest xanh navy) đứng, một tay cầm xấp thẻ trắng trơn, tay kia khoa lên khi hào hứng giải thích. Một nhân viên nữ (tóc xanh đậm buộc hai bên, băng đô xanh nhạt) đứng đối diện, một tay chống cằm, mỉm cười nhẹ nhưng có vẻ ngần ngừ, suy nghĩ. Không ai ngồi, không ai cầm đồ uống."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{来週|らいしゅう}の{歓迎会|かんげいかい}ですが、{新人|しんじん}の{三人|さんにん}に{答|こた}えてもらうクイズを{考|かんが}えてみました。「{恋人|こいびと}はいますか」とか「{結婚|けっこん}の{予定|よてい}は」とか、{盛|も}り{上|あ}がると{思|おも}うんです。"
+        },
+        {
+          "speaker": "女",
+          "text": "{楽|たの}しそうではあるけど……{中身|なかみ}によっては、{答|こた}えにくい{人|ひと}もいるんじゃないかな。{去年|きょねん}も、{家族|かぞく}のことを{聞|き}かれて、{笑|わら}ってごまかしていた{子|こ}がいたでしょう。"
+        },
+        {
+          "speaker": "男",
+          "text": "あ……そうでしたね。じゃあ、{個人的|こじんてき}なことを{聞|き}く{質問|しつもん}はやめて、{好|す}きな{食|た}べ{物|もの}とか、{入社|にゅうしゃ}して{驚|おどろ}いたこととか、そういう{質問|しつもん}に{変|か}えます。"
+        },
+        {
+          "speaker": "女",
+          "text": "それなら、みんな{気楽|きらく}に{答|こた}えられそうね。あと、{答|こた}えたくない{質問|しつもん}は{飛|と}ばしてもいい、って{最初|さいしょ}に{言|い}っておくと、もっと{安心|あんしん}できるかも。"
+        },
+        {
+          "speaker": "男",
+          "text": "なるほど。そうします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は、クイズをどうすることにしましたか。"
+        }
+      ],
+      "options": [
+        "{個人的|こじんてき}なことは{聞|き}かない{質問|しつもん}に{変|か}え、{答|こた}えたくなければ{飛|と}ばしてよいと{先|さき}に{伝|つた}える。",
+        "{新人|しんじん}が{困|こま}らないように、{歓迎会|かんげいかい}でクイズをすること{自体|じたい}をやめる。",
+        "{質問|しつもん}は{今|いま}のままにしておき、{新人|しんじん}が{答|こた}えにくそうなものだけは{飛|と}ばしてよいことにする。",
+        "{新人|しんじん}ではなく{先輩|せんぱい}たちが{答|こた}えるクイズに{変|か}えて、{新人|しんじん}には{聞|き}いてもらう。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Người nữ không phản đối thẳng mà nhắc khéo: tuỳ nội dung sẽ có người khó trả lời, như năm ngoái. Người nam đổi sang câu hỏi không đụng chuyện riêng (món ăn thích, điều bất ngờ sau khi vào công ty) và nhận thêm gợi ý báo trước rằng câu không muốn trả lời thì được bỏ qua (飛ばしてもいい).",
+        "options": [
+          "Đúng: đổi câu hỏi sang chuyện không riêng tư và báo trước được bỏ qua câu không muốn trả lời.",
+          "Sai: vẫn giữ trò đố vui, chỉ đổi nội dung câu hỏi.",
+          "Sai: câu hỏi về chuyện riêng (người yêu, kết hôn) bị bỏ, không giữ nguyên.",
+          "Sai: người trả lời vẫn là ba nhân viên mới; không ai nói đổi sang các tiền bối trả lời."
+        ]
+      },
+      "stem": "{男|おとこ}の{人|ひと}は、クイズをどうすることにしましたか。",
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q26",
+      "part": 2,
+      "type": "状況把握",
+      "level": "J4",
+      "scene": {
+        "art": "d7-tape-order",
+        "vi": "Văn phòng: một nhân viên nữ (tóc tím dài, kính tròn, áo tím) ngồi ở bàn, tay cầm bút đặt trên một tờ phiếu đặt hàng kẻ dòng; cạnh tờ phiếu là một cuốn ca-ta-lô văn phòng phẩm đang mở, có hình bút, tập hồ sơ và cuộn băng dính. Một nhân viên nam trẻ (tóc nâu ngắn, vest xanh navy) đứng cạnh bàn, một tay giơ lên chiếc hộp cắt băng dính có cuộn băng dính gần hết cho chị xem; người nữ quay đầu nhìn chiếc hộp. Không có laptop, điện thoại hay túi đồ mua."
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{森|もり}さん、{文房具|ぶんぼうぐ}の{注文|ちゅうもん}は{森|もり}さんの{担当|たんとう}ですよね。"
+        },
+        {
+          "speaker": "女",
+          "text": "はい。{明日|あした}の{朝|あさ}、まとめて{注文|ちゅうもん}します。"
+        },
+        {
+          "speaker": "男",
+          "text": "よかった。じゃあ、このテープと{同|おな}じものを{三|みっ}つ、{一緒|いっしょ}に{注文|ちゅうもん}してもらえませんか。もう{残|のこ}りが{少|すく}ないんです。"
+        },
+        {
+          "speaker": "女",
+          "text": "いいですよ。{同|おな}じテープを{三|みっ}つですね。この{紙|かみ}に{書|か}いておきます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は{何|なに}を{頼|たの}んでいますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}は{何|なに}を{頼|たの}んでいますか。",
+      "options": [
+        "テープを{店|みせ}へ{買|か}いに{行|い}くこと",
+        "テープを{一|ひと}つ{貸|か}すこと",
+        "テープを{注文|ちゅうもん}に{入|い}れること",
+        "{今日中|きょうじゅう}に{注文|ちゅうもん}を{出|だ}すこと"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Chị Mori phụ trách đặt văn phòng phẩm và sáng mai sẽ đặt một lượt. Người nam nhờ đặt thêm 3 cuộn băng dính giống cuộn đang dùng (このテープと同じものを三つ、一緒に注文してもらえませんか); trong hình chị đang có phiếu đặt hàng và ca-ta-lô.",
+        "options": [
+          "Sai: người nam không nhờ ra cửa hàng mua; anh nhờ cho vào đơn đặt hàng.",
+          "Sai: anh không mượn băng dính; anh đang cầm cuộn băng dính của mình, chỉ là sắp hết.",
+          "Đúng: 一緒に注文してもらえませんか = nhờ cho băng dính vào đơn đặt hàng chung.",
+          "Sai: chị nói sáng mai mới đặt (明日の朝), người nam không nhờ đặt ngay trong hôm nay."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q27",
+      "part": 2,
+      "type": "状況把握",
+      "level": "J4",
+      "scene": {
+        "art": "d7-water-server-budget",
+        "vi": "Góc pha nước trong văn phòng của khách hàng: có một máy lọc nước nóng lạnh đứng, bình nước lớn màu xanh úp trên đỉnh. Một nhân viên kinh doanh nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) đứng, hai tay mở một cuốn ca-ta-lô có hình mấy chiếc máy lọc nước (không có chữ, không có số) hướng về phía khách. Khách là một người nam trung niên (tóc muối tiêu, kính chữ nhật, vest xám) đứng cạnh máy, khoanh tay, nhìn cuốn ca-ta-lô với vẻ đang cân nhắc. Không ai ngồi, không có bàn."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "こちらの{新|あたら}しいサーバーは、お{水|みず}の{代金|だいきん}も{入|い}れて、{一か月|いっかげつ}{八千円|はっせんえん}です。"
+        },
+        {
+          "speaker": "男",
+          "text": "うーん。{今|いま}のサーバーは{六千円|ろくせんえん}なんですが、それでも{高|たか}いと{言|い}われていて。"
+        },
+        {
+          "speaker": "女",
+          "text": "さようでございますか。{失礼|しつれい}ですが、ご{予算|よさん}はどのくらいでお{考|かんが}えですか。"
+        },
+        {
+          "speaker": "男",
+          "text": "{五千円|ごせんえん}までなら、すぐに{決|き}められると{思|おも}います。"
+        },
+        {
+          "speaker": "女",
+          "text": "かしこまりました。では、{五千円|ごせんえん}までで{使|つか}えるものを、{次|つぎ}にお{持|も}ちします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "お{客様|きゃくさま}の{予算|よさん}は、{一か月|いっかげつ}いくらまでですか。"
+        }
+      ],
+      "stem": "お{客様|きゃくさま}の{予算|よさん}は、{一か月|いっかげつ}いくらまでですか。",
+      "options": [
+        "{三千円|さんぜんえん}",
+        "{六千円|ろくせんえん}",
+        "{八千円|はっせんえん}",
+        "{五千円|ごせんえん}"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Nhân viên kinh doanh hỏi ngân sách (ご予算はどのくらいでお考えですか); khách trả lời 五千円までなら、すぐに決められる = tối đa 5.000 yên một tháng.",
+        "options": [
+          "Sai: không ai nói đến 3.000 yên.",
+          "Sai: 6.000 yên là giá máy đang dùng, khách còn thấy đắt.",
+          "Sai: 8.000 yên là giá máy mới trong ca-ta-lô, không phải ngân sách của khách.",
+          "Đúng: 五千円まで là mức khách có thể quyết ngay."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q28",
+      "part": 2,
+      "type": "状況把握",
+      "level": "J3",
+      "scene": {
+        "art": "d7-bottom-shelf-tea",
+        "vi": "Quầy đồ uống trong một siêu thị: ở ngăn thấp nhất của kệ có một hàng chai trà xanh giống hệt nhau. Nữ trưởng ban (tóc trắng dài, hai sừng vàng nhỏ, áo nâu đồng viền vàng) ngồi xổm cạnh ngăn đó, tay cầm một chai trà vừa lấy ra, nhìn chai trà và hơi nhíu mày. Một nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) đứng bên cạnh, cầm bảng kẹp hồ sơ, nhìn xuống ngăn kệ. Không có khách mua hàng hay nhân viên cửa hàng nào khác."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "うちの{新|あたら}しいお{茶|ちゃ}、{一番下|いちばんした}の{段|だん}に{並|なら}んでいるのね。これだと、お{客様|きゃくさま}の{目|め}に{入|はい}りにくいわ。"
+        },
+        {
+          "speaker": "男",
+          "text": "はい。{店長|てんちょう}さんに、もう{少|すこ}し{上|うえ}の{段|だん}に{移|うつ}していただけないか、お{願|ねが}いしてみましょうか。"
+        },
+        {
+          "speaker": "女",
+          "text": "{棚|たな}の{場所|ばしょ}はお{店|みせ}が{決|き}めることだから、そこは{無理|むり}を{言|い}えないわね。それより、{来週|らいしゅう}からのキャンペーンの{間|あいだ}だけ、{入|い}り{口|ぐち}の{近|ちか}くに{小|ちい}さな{台|だい}を{置|お}かせてもらえないか、{相談|そうだん}してみて。{台|だい}はうちで{用意|ようい}するから。"
+        },
+        {
+          "speaker": "男",
+          "text": "わかりました。{今日|きょう}、{店長|てんちょう}さんにお{願|ねが}いしてみます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は、{店長|てんちょう}に{何|なに}を{頼|たの}みますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}は、{店長|てんちょう}に{何|なに}を{頼|たの}みますか。",
+      "options": [
+        "キャンペーンの{間|あいだ}、{入|い}り{口|ぐち}の{近|ちか}くに{台|だい}を{置|お}かせてもらうこと",
+        "お{茶|ちゃ}を{一番下|いちばんした}の{段|だん}から{上|うえ}の{段|だん}に{移|うつ}してもらうこと",
+        "お{店|みせ}で{台|だい}を{用意|ようい}して、お{茶|ちゃ}を{並|なら}べてもらうこと",
+        "キャンペーンの{間|あいだ}、お{茶|ちゃ}の{値段|ねだん}を{下|さ}げてもらうこと"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Trong hình, trà của công ty nằm ở ngăn thấp nhất. Trưởng ban nói vị trí kệ do cửa hàng quyết nên không thể ép, thay vào đó bảo anh hỏi xin đặt một kệ nhỏ gần lối vào trong thời gian chiến dịch (入り口の近くに小さな台を置かせてもらえないか), kệ do công ty mình chuẩn bị.",
+        "options": [
+          "Đúng: đó là việc trưởng ban bảo anh xin cửa hàng trưởng.",
+          "Sai: đây là ý ban đầu của anh, nhưng trưởng ban gạt đi (そこは無理を言えないわね).",
+          "Sai: kệ do công ty mình chuẩn bị (台はうちで用意する), không nhờ cửa hàng.",
+          "Sai: không ai nói đến chuyện giảm giá."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q29",
+      "part": 2,
+      "type": "状況把握",
+      "level": "J3",
+      "scene": {
+        "art": "d7-dumpling-label-check",
+        "vi": "Phòng quản lý chất lượng: ba người đứng quanh một chiếc bàn nhỏ. Trên bàn xếp thành một hàng mấy túi bánh gyoza đông lạnh giống hệt nhau (bao bì trơn, không có chữ) và một chiếc kính lúp. Một người nam trung niên (tóc muối tiêu, kính chữ nhật, vest xám) chống hai tay lên bàn, cúi người nhìn các túi. Một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) cầm bảng kẹp hồ sơ, đang viết. Một nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) đứng khoanh tay. Không ai giơ túi lên, không có điện thoại hay laptop."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{冷凍|れいとう}ギョーザの{袋|ふくろ}を{調|しら}べたら、{今月|こんげつ}{十日|とおか}に{作|つく}った{分|ぶん}だけ、{原材料|げんざいりょう}の{表示|ひょうじ}から「{卵|たまご}」が{抜|ぬ}けていました。"
+        },
+        {
+          "speaker": "男",
+          "text": "{卵|たまご}のアレルギーがある{人|ひと}が{食|た}べたら{大変|たいへん}ですね。{中身|なかみ}は、ほかの{日|ひ}に{作|つく}ったものと{同|おな}じですか。"
+        },
+        {
+          "speaker": "女",
+          "text": "はい。{中身|なかみ}は{同|おな}じで、{表示|ひょうじ}だけの{間違|まちが}いです。"
+        },
+        {
+          "speaker": "男",
+          "text": "では、{十日|とおか}に{作|つく}った{分|ぶん}だけを{回収|かいしゅう}しましょう。{今日中|きょうじゅう}に{取引先|とりひきさき}のスーパーに{連絡|れんらく}して、{売|う}り{場|ば}から{下|さ}げてもらってください。{買|か}ったお{客様|きゃくさま}には、{代金|だいきん}をお{返|かえ}しします。"
+        },
+        {
+          "speaker": "女",
+          "text": "わかりました。{新聞|しんぶん}にもお{知|し}らせを{出|だ}しますか。"
+        },
+        {
+          "speaker": "男",
+          "text": "それは、もう{何袋|なんふくろ}{売|う}れたかを{調|しら}べてから、{明日|あした}{決|き}めましょう。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "まだ{決|き}まっていないことは{何|なん}ですか。"
+        }
+      ],
+      "stem": "まだ{決|き}まっていないことは{何|なん}ですか。",
+      "options": [
+        "{回収|かいしゅう}する{商品|しょうひん}の{範囲|はんい}",
+        "スーパーに{連絡|れんらく}する{時期|じき}",
+        "お{客様|きゃくさま}への{対応|たいおう}のしかた",
+        "{新聞|しんぶん}にお{知|し}らせを{出|だ}すかどうか"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Đã quyết: chỉ thu hồi phần sản xuất ngày 10, trong hôm nay liên lạc với siêu thị để rút hàng khỏi quầy, và trả lại tiền cho khách đã mua. Còn việc có đăng thông báo trên báo hay không thì để tra xem đã bán bao nhiêu túi rồi mai mới quyết (明日決めましょう).",
+        "options": [
+          "Sai: đã quyết chỉ thu hồi phần làm ngày 10 (十日に作った分だけを回収しましょう).",
+          "Sai: đã quyết liên lạc với siêu thị trong hôm nay (今日中に).",
+          "Sai: đã quyết trả lại tiền cho khách (代金をお返しします).",
+          "Đúng: đăng báo hay không là việc còn để mai quyết."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q30",
+      "part": 2,
+      "type": "状況把握",
+      "level": "J2",
+      "scene": {
+        "art": "d7-two-sensors",
+        "vi": "Phòng họp nhỏ cạnh nhà máy, qua cửa kính phía sau thấy một dây chuyền sản xuất. Một nữ nhân viên của nhà cung cấp (tóc tím dài, kính tròn, áo tím) ngồi ở bàn, hai tay đặt trên bàn, hơi cúi đầu với vẻ áy náy. Ngồi đối diện là một người nam trung niên (tóc muối tiêu, kính chữ nhật, vest xám) cầm sát mắt một linh kiện điện tử nhỏ màu đen để xem kỹ. Trên bàn, một linh kiện màu đen giống hệt nằm trên chiếc khay nhỏ. Không ai đội mũ bảo hộ, không có laptop."
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{本日|ほんじつ}は{急|きゅう}にお{時間|じかん}をいただき、ありがとうございます。{実|じつ}は、{弊社|へいしゃ}がセンサーの{材料|ざいりょう}を{仕入|しい}れている{海外|かいがい}の{工場|こうじょう}が、{大雨|おおあめ}の{影響|えいきょう}で{操業|そうぎょう}を{止|と}めておりまして、{来月分|らいげつぶん}のセンサーをお{納|おさ}めできない{見込|みこ}みです。"
+        },
+        {
+          "speaker": "男",
+          "text": "そうですか。それでは、うちのラインも{止|と}まってしまいますね。"
+        },
+        {
+          "speaker": "女",
+          "text": "{大変|たいへん}{申|もう}し{訳|わけ}ございません。そこで、こちらをお{持|も}ちしました。{別|べつ}の{工場|こうじょう}で{作|つく}っている{同|おな}じ{規格|きかく}のセンサーです。{形|かたち}と{大|おお}きさは{同|おな}じですが、{材料|ざいりょう}が{一部|いちぶ}{違|ちが}いますので、{御社|おんしゃ}で{性能|せいのう}をお{確|たし}かめいただけないでしょうか。{問題|もんだい}がなければ、{来月|らいげつ}も{予定|よてい}どおりお{納|おさ}めできます。"
+        },
+        {
+          "speaker": "男",
+          "text": "わかりました。では、こちらのサンプルをお{預|あず}かりして、{来週|らいしゅう}までに{試験|しけん}をします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}は{何|なに}を{頼|たの}んでいますか。"
+        }
+      ],
+      "stem": "{女|おんな}の{人|ひと}は{何|なに}を{頼|たの}んでいますか。",
+      "options": [
+        "{来月|らいげつ}の{注文|ちゅうもん}の{数|かず}を{減|へ}らすこと",
+        "センサーの{納品|のうひん}を{再来月|さらいげつ}まで{待|ま}つこと",
+        "{別|べつ}の{工場|こうじょう}のセンサーを{試験|しけん}すること",
+        "ラインを{止|と}める{日|ひ}を{早|はや}めること"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Nhà máy cung cấp nguyên liệu bị dừng vì mưa lớn nên tháng sau không giao được cảm biến. Người nữ mang đến cảm biến cùng tiêu chuẩn do nhà máy khác làm và nhờ bên mua kiểm tra tính năng (御社で性能をお確かめいただけないでしょうか); trong hình người nam đang xem kỹ mẫu đó.",
+        "options": [
+          "Sai: không ai nhờ giảm số lượng đặt hàng.",
+          "Sai: người nữ không nhờ chờ; nếu mẫu đạt thì tháng sau vẫn giao đúng hẹn (予定どおりお納めできます).",
+          "Đúng: nhờ thử nghiệm cảm biến của nhà máy khác.",
+          "Sai: không ai nói đến việc cho dây chuyền dừng sớm hơn."
+        ]
+      },
+      "author": "bjt-learn-author"
+    },
+    {
+      "id": "d7-q31",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J4",
+      "document": {
+        "kind": "table",
+        "title": "新しい社員の紹介",
+        "headers": [
+          "名前",
+          "部署",
+          "好きなこと"
+        ],
+        "rows": [
+          [
+            "森 さくら",
+            "営業部",
+            "山登り"
+          ],
+          [
+            "林 だいき",
+            "経理部",
+            "料理"
+          ],
+          [
+            "西田 ゆうと",
+            "営業部",
+            "サッカー"
+          ],
+          [
+            "小川 あおい",
+            "総務部",
+            "山登り"
+          ]
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{歓迎会|かんげいかい}で、{部長|ぶちょう}が{乾杯|かんぱい}のあいさつをしています。"
+        },
+        {
+          "speaker": "男",
+          "text": "{皆|みな}さん、{今日|きょう}は{新|あたら}しい{仲間|なかま}の{歓迎会|かんげいかい}です。{四人|よにん}とも、{来|き}てくれてありがとう。{営業部|えいぎょうぶ}に{入|はい}った{人|ひと}の{中|なか}に、{山登|やまのぼ}りが{好|す}きな{人|ひと}がいると{聞|き}きました。{私|わたし}も{山|やま}が{大好|だいす}きなので、{今度|こんど}{一緒|いっしょ}に{行|い}きましょう。では、グラスを{持|も}ってください。これからよろしく。{乾杯|かんぱい}！"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{部長|ぶちょう}が{乾杯|かんぱい}のあいさつで{話題|わだい}にしたのはだれですか。"
+        }
+      ],
+      "stem": "{部長|ぶちょう}が{乾杯|かんぱい}のあいさつで{話題|わだい}にしたのはだれですか。",
+      "options": [
+        "{西田|にしだ}さん",
+        "{小川|おがわ}さん",
+        "{森|もり}さん",
+        "{林|はやし}さん"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Trưởng phòng nói về người vào phòng kinh doanh (営業部) và thích leo núi (山登り). Trong bảng, người vừa ở 営業部 vừa thích leo núi là Mori.",
+        "options": [
+          "Sai: Nishida ở phòng kinh doanh nhưng thích bóng đá, không phải leo núi.",
+          "Sai: Ogawa thích leo núi nhưng ở phòng tổng vụ (総務部).",
+          "Đúng: Mori ở 営業部 và thích 山登り.",
+          "Sai: Hayashi ở phòng kế toán và thích nấu ăn."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "48215763de863430b6f0514ca6cde4e28421f38d0c7f19b4811bcd61e1460f9c"
+      }
+    },
+    {
+      "id": "d7-q32",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J3",
+      "document": {
+        "kind": "text",
+        "title": "ウェブ明細サービス　登録の手順",
+        "lines": [
+          "1．登録ページで、お客様番号とメールアドレスを入力してください。",
+          "2．入力したアドレスに確認のメールが届きます。メールにあるURLから、パスワードを設定してください。URLは、メールが届いてから24時間使えます。",
+          "3．登録が終わると、毎月の明細をウェブで見られるようになります。紙の明細の郵送は、翌月から止まります。",
+          "※お客様番号は、紙の明細の右上にある8けたの番号です。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "すみません、ウェブで{明細|めいさい}を{見|み}られるように{登録|とうろく}をしているんですが。{一昨日|おととい}、{番号|ばんごう}とメールアドレスを{入|い}れて、{届|とど}いたメールを{今日|きょう}{開|ひら}いたら、URLが{使|つか}えないと{出|で}てしまって。"
+        },
+        {
+          "speaker": "女",
+          "text": "それはご{不便|ふべん}をおかけしました。メールのURLは、{届|とど}いてから{二十四時間|にじゅうよじかん}で{使|つか}えなくなってしまいます。お{手数|てすう}ですが、{最初|さいしょ}の{手順|てじゅん}から、もう{一度|いちど}お{手続|てつづ}きいただけますでしょうか。"
+        },
+        {
+          "speaker": "男",
+          "text": "わかりました。{番号|ばんごう}は{明細|めいさい}を{見|み}ればわかるので、すぐやってみます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{登録|とうろく}を{終|お}わらせるために、{男|おとこ}の{人|ひと}がまずすることはどれですか。"
+        }
+      ],
+      "stem": "{登録|とうろく}を{終|お}わらせるために、{男|おとこ}の{人|ひと}がまずすることはどれですか。",
+      "options": [
+        "{紙|かみ}の{明細|めいさい}の{郵送|ゆうそう}を{止|と}める{手続|てつづ}きをする",
+        "{届|とど}いたメールのURLから、パスワードを{設定|せってい}する",
+        "{登録|とうろく}ページで、{番号|ばんごう}とアドレスをもう{一度|いちど}{入力|にゅうりょく}する",
+        "お{客様|きゃくさま}{番号|ばんごう}を{聞|き}くために、もう{一度|いちど}{電話|でんわ}する"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "URL trong email chỉ dùng được 24 giờ; anh mở sau 2 ngày nên đã hết hạn. Nhân viên nhờ làm lại từ bước đầu (最初の手順から), tức bước 1 của tài liệu: nhập số khách hàng và địa chỉ email ở trang đăng ký.",
+        "options": [
+          "Sai: tài liệu ghi gửi bảng kê giấy tự dừng từ tháng sau khi đăng ký xong, không có thủ tục riêng.",
+          "Sai: URL trong email đã hết hạn (使えなくなってしまいます), không dùng được nữa.",
+          "Đúng: làm lại bước 1 = nhập lại số và địa chỉ ở trang đăng ký.",
+          "Sai: anh nói xem bảng kê là biết số (明細を見ればわかる), không cần gọi lại để hỏi."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "37bd9adea5be8316fbd23c3206310b54f3fa4cf0b934b5e59fb5102bb47ff3b2"
+      }
+    },
+    {
+      "id": "d7-q33",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J3",
+      "document": {
+        "kind": "text",
+        "title": "上期の評価の基準（営業部）",
+        "lines": [
+          "A：目標の120％以上",
+          "B：目標の100％以上120％未満",
+          "C：目標の80％以上100％未満",
+          "D：目標の80％未満",
+          "※取引先の倒産など、本人の責任ではない理由でなくなった売り上げの分は、目標から差し引いて計算します。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{宮田|みやた}さん、{上期|かみき}の{評価|ひょうか}の{話|はなし}をしましょう。{今|いま}のお{客様|きゃくさま}からの{売|う}り{上|あ}げは、{目標|もくひょう}が{千万円|せんまんえん}で、{実績|じっせき}は{九百五十万円|きゅうひゃくごじゅうまんえん}でした。ただ、{長|なが}くお{取引|とりひき}のあった{会社|かいしゃ}が{一社|いっしゃ}、{春|はる}に{倒産|とうさん}してしまいましたね。あの{会社|かいしゃ}から{見込|みこ}んでいた{百万円|ひゃくまんえん}は、{基準|きじゅん}のとおりに{扱|あつか}います。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{宮田|みやた}さんの{評価|ひょうか}はどれですか。"
+        }
+      ],
+      "stem": "{宮田|みやた}さんの{評価|ひょうか}はどれですか。",
+      "options": [
+        "A",
+        "C",
+        "D",
+        "B"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Theo ghi chú, doanh số mất vì khách hàng phá sản (không phải lỗi của nhân viên) được trừ khỏi mục tiêu: 10 triệu − 1 triệu = 9 triệu yên. Thực tế 9,5 triệu ÷ 9 triệu ≈ 106%, nằm trong khoảng 100% đến dưới 120% nên được B.",
+        "options": [
+          "Sai: A cần từ 120% trở lên; 9,5 triệu ÷ 9 triệu chỉ khoảng 106%.",
+          "Sai: C là kết quả nếu quên trừ (9,5 triệu ÷ 10 triệu = 95%); người nói bảo xử lý theo tiêu chuẩn (基準のとおりに), tức phải trừ 1 triệu yên.",
+          "Sai: D là dưới 80%, không khớp với cách tính nào.",
+          "Đúng: mục tiêu sau khi trừ là 9 triệu yên, đạt khoảng 106% → B."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "1254e9ef922646cc488bcbe9cb5d6b36a83fde5b8bb8bceafdbea33bfc381490"
+      }
+    },
+    {
+      "id": "d7-q34",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J3",
+      "document": {
+        "kind": "bar",
+        "title": "新しい水筒の名前　社内投票の結果",
+        "unit": "票",
+        "labels": [
+          "スイスイボトル",
+          "ミズイロ",
+          "カルボトル",
+          "ノミゴロ"
+        ],
+        "values": [
+          48,
+          41,
+          36,
+          29
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{皆|みな}さん、{新|あたら}しい{水筒|すいとう}の{名前|なまえ}の{投票|とうひょう}、ありがとうございました。{結果|けっか}はグラフのとおりです。ただ、{一番|いちばん}{票|ひょう}が{多|おお}かった{案|あん}は{六文字|ろくもじ}{以上|いじょう}あるので、{水筒|すいとう}の{横|よこ}に{入|はい}りません。デザインの{担当|たんとう}から、{名前|なまえ}は{五文字|ごもじ}までにしてほしいと{言|い}われています。それから、{二番目|にばんめ}の{案|あん}は、うちの{会社|かいしゃ}にもう{似|に}た{名前|なまえ}の{商品|しょうひん}があるので、{使|つか}いません。{残|のこ}った{中|なか}で{票|ひょう}が{一番|いちばん}{多|おお}いものに{決|き}めます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{新|あたら}しい{水筒|すいとう}の{名前|なまえ}はどれになりますか。"
+        }
+      ],
+      "stem": "{新|あたら}しい{水筒|すいとう}の{名前|なまえ}はどれになりますか。",
+      "options": [
+        "スイスイボトル",
+        "ミズイロ",
+        "ノミゴロ",
+        "カルボトル"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Bỏ phương án nhiều phiếu nhất スイスイボトル (7 chữ, quá 5 chữ) và phương án thứ hai ミズイロ (công ty đã có sản phẩm tên giống). Trong hai phương án còn lại, カルボトル (5 chữ, 36 phiếu) nhiều phiếu hơn ノミゴロ (29 phiếu).",
+        "options": [
+          "Sai: nhiều phiếu nhất nhưng có 7 chữ, không in vừa bên hông bình (五文字までに).",
+          "Sai: phương án thứ hai bị loại vì công ty đã có sản phẩm tên giống (似た名前の商品).",
+          "Sai: ノミゴロ chỉ có 29 phiếu, ít hơn カルボトル.",
+          "Đúng: カルボトル có 5 chữ, nhiều phiếu nhất trong số còn lại."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "cdc65f158f68ba84a2681aec100691c25440d15c1982c6dfb279e97656e6495d"
+      }
+    },
+    {
+      "id": "d7-q35",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J2",
+      "document": {
+        "kind": "text",
+        "title": "荷物の移動についてのお願い（総務部）",
+        "lines": [
+          "・10kg以上の箱は手で運ばず、必ず台車を使ってください。",
+          "・台車は1階の受付で貸し出しています（地下の倉庫の台車は、倉庫の中だけで使います）。",
+          "・エレベーターには、ほかの人も乗れるよう、一度に台車1台までにしてください。",
+          "・箱には、運ぶ先の階と部署名を書いたシールを貼ってください。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{林|はやし}さん、ちょっといいですか。この{箱|はこ}、{書類|しょるい}が{入|はい}っていて{十五|じゅうご}キロぐらいあるんです。{三階|さんがい}の{新|あたら}しい{席|せき}まで{運|はこ}びたいので、{手伝|てつだ}ってもらえませんか。"
+        },
+        {
+          "speaker": "男",
+          "text": "いいですよ。じゃあ、{二人|ふたり}で{持|も}ちましょうか。"
+        },
+        {
+          "speaker": "女",
+          "text": "いえ、{総務|そうむ}のお{知|し}らせに{重|おも}い{箱|はこ}のことが{書|か}いてあったので、そのとおりにしたいんです。シールはもう{貼|は}りました。{私|わたし}はここで{箱|はこ}を{見|み}ているので、{借|か}りてきてもらえますか。"
+        },
+        {
+          "speaker": "男",
+          "text": "わかりました。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は、{女|おんな}の{人|ひと}に{頼|たの}まれて{何|なに}をしますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}は、{女|おんな}の{人|ひと}に{頼|たの}まれて{何|なに}をしますか。",
+      "options": [
+        "{女|おんな}の{人|ひと}と{二人|ふたり}で{箱|はこ}を{持|も}って、エレベーターで{運|はこ}ぶ",
+        "{一階|いっかい}の{受付|うけつけ}へ{行|い}って、{台車|だいしゃ}を{借|か}りてくる",
+        "{地下|ちか}の{倉庫|そうこ}へ{行|い}って、{台車|だいしゃ}を{借|か}りてくる",
+        "{箱|はこ}に、{運|はこ}ぶ{先|さき}の{階|かい}を{書|か}いたシールを{貼|は}る"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Thùng nặng khoảng 15 kg, mà thông báo ghi thùng từ 10 kg trở lên không khiêng tay, phải dùng xe đẩy; xe đẩy cho mượn ở quầy lễ tân tầng 1. Người nữ nhờ anh đi mượn (借りてきてもらえますか) nên anh ra quầy lễ tân tầng 1.",
+        "options": [
+          "Sai: người nữ từ chối khiêng tay hai người (いえ) vì thùng trên 10 kg phải dùng xe đẩy.",
+          "Đúng: xe đẩy cho mượn ở 1階の受付.",
+          "Sai: xe đẩy dưới kho tầng hầm chỉ dùng trong kho (倉庫の中だけで使います).",
+          "Sai: người nữ đã dán nhãn rồi (シールはもう貼りました)."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "e72214ba4cb2341ba66dcbb18f3ed372d6a169e27352d015da9ead1d6acde1fc"
+      }
+    },
+    {
+      "id": "d7-q36",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J2",
+      "document": {
+        "kind": "table",
+        "title": "会社の近くのお店（ランチ）",
+        "headers": [
+          "店",
+          "ランチの時間",
+          "休み",
+          "席の予約"
+        ],
+        "rows": [
+          [
+            "ナン（カレー）",
+            "11:30〜14:30",
+            "土・日",
+            "できる"
+          ],
+          [
+            "キッチン丸（洋食）",
+            "11:30〜13:30",
+            "水",
+            "できる"
+          ],
+          [
+            "まつ（そば）",
+            "11:00〜14:00",
+            "日",
+            "できない"
+          ],
+          [
+            "東園（中華）",
+            "11:00〜15:00",
+            "月",
+            "できない"
+          ]
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{新商品|しんしょうひん}の{資料|しりょう}、{今日|きょう}でやっと{完成|かんせい}しますね。お{疲|つか}れさまの{意味|いみ}で、チームの{四人|よにん}でお{昼|ひる}を{食|た}べに{行|い}きませんか。"
+        },
+        {
+          "speaker": "男",
+          "text": "いいですね。でも、{今日|きょう}は{会議|かいぎ}が{一時半|いちじはん}ごろまでかかりそうですよ。"
+        },
+        {
+          "speaker": "女",
+          "text": "じゃあ、そのあとでも{入|はい}れるお{店|みせ}にしましょう。{四人|よにん}だと{待|ま}つかもしれないから、{席|せき}を{予約|よやく}できるところがいいですね。{今日|きょう}は{水曜日|すいようび}だから…。"
+        },
+        {
+          "speaker": "男",
+          "text": "{予約|よやく}は{私|わたし}がしておきます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}は、どの{店|みせ}を{予約|よやく}しますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}は、どの{店|みせ}を{予約|よやく}しますか。",
+      "options": [
+        "ナン（カレー）",
+        "キッチン{丸|まる}（{洋食|ようしょく}）",
+        "まつ（そば）",
+        "{東園|とうえん}（{中華|ちゅうか}）"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Cần quán vẫn phục vụ bữa trưa sau khoảng 13:30, đặt được chỗ cho 4 người và hôm nay (thứ Tư) mở cửa. Chỉ có ナン: bữa trưa đến 14:30, nghỉ thứ Bảy và Chủ nhật, đặt chỗ được.",
+        "options": [
+          "Đúng: ナン đáp ứng cả ba điều kiện.",
+          "Sai: キッチン丸 nghỉ thứ Tư, và bữa trưa chỉ đến 13:30.",
+          "Sai: まつ không nhận đặt chỗ (できない).",
+          "Sai: 東園 mở đến 15:00 nhưng không nhận đặt chỗ."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "f56474621fd3421750e34e29a219b951608bd5c8c56832c2863469bfb8008bd5"
+      }
+    },
+    {
+      "id": "d7-q37",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J2",
+      "document": {
+        "kind": "text",
+        "title": "会議室の鍵の使い方（7月から）",
+        "lines": [
+          "・鍵は、予約した時間の10分前から、受付で受け取れます。",
+          "・使い終わったら、受付の前の返却ボックスに入れてください。受付に人がいないときも返せます。",
+          "・予約の時間を延ばしたいときは、次の予約が入っていなければ、社内システムで延長の手続きをしてから使い続けてください。",
+          "・鍵をなくしたときは、すぐに総務部（内線200）に連絡してください。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{西川|にしかわ}さん、{第三会議室|だいさんかいぎしつ}の{予約|よやく}、{二時|にじ}までですよね。お{客様|きゃくさま}との{打|う}ち{合|あ}わせ、まだ{続|つづ}きそうですか。"
+        },
+        {
+          "speaker": "男",
+          "text": "ええ、{三十分|さんじゅっぷん}ほど{延|の}びそうです。{次|つぎ}の{予約|よやく}は{入|はい}っていないようなので、このまま{使|つか}ってもかまいませんか。"
+        },
+        {
+          "speaker": "女",
+          "text": "{七月|しちがつ}からは、そのまま{使|つか}うのではなくて、{先|さき}にしておくことがありますよ。お{知|し}らせを{見|み}てください。"
+        },
+        {
+          "speaker": "男",
+          "text": "あ、そうでした。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{会議室|かいぎしつ}を{使|つか}い{続|つづ}けるために、{男|おとこ}の{人|ひと}は{先|さき}に{何|なに}をしますか。"
+        }
+      ],
+      "stem": "{会議室|かいぎしつ}を{使|つか}い{続|つづ}けるために、{男|おとこ}の{人|ひと}は{先|さき}に{何|なに}をしますか。",
+      "options": [
+        "{受付|うけつけ}へ{行|い}って、{鍵|かぎ}を{一度|いちど}{返|かえ}してから{借|か}り{直|なお}す",
+        "{総務部|そうむぶ}に{内線|ないせん}で{電話|でんわ}して、{延長|えんちょう}を{頼|たの}む",
+        "{社内|しゃない}システムで、{予約|よやく}の{延長|えんちょう}の{手続|てつづ}きをする",
+        "{返却|へんきゃく}ボックスに{鍵|かぎ}を{入|い}れてから、{会議|かいぎ}を{続|つづ}ける"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Cuộc họp kéo dài thêm khoảng 30 phút và phòng không có lịch đặt tiếp theo. Theo quy định từ tháng 7, muốn kéo dài thì phải làm thủ tục gia hạn trên hệ thống nội bộ trước rồi mới dùng tiếp (社内システムで延長の手続きをしてから使い続けてください).",
+        "options": [
+          "Sai: quy định không có việc trả chìa rồi mượn lại để gia hạn.",
+          "Sai: số nội bộ 200 của phòng tổng vụ chỉ dùng khi làm mất chìa khoá.",
+          "Đúng: gia hạn bằng thủ tục trên 社内システム.",
+          "Sai: hộp trả chìa dùng khi đã dùng xong phòng; anh vẫn còn dùng phòng."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "d73d56f22c8f075f3b19f113286a3c59e8cebd5092d0dd215a42daa09bac7827"
+      }
+    },
+    {
+      "id": "d7-q38",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J1",
+      "document": {
+        "kind": "text",
+        "title": "工場見学の受け入れ条件",
+        "lines": [
+          "1．見学は、1回につき6名までとします。",
+          "2．製造ラインの写真・動画の撮影はお断りしています。会社紹介用の写真が必要な場合は、当社で用意したものをお渡しします。",
+          "3．見学の5営業日前までに、参加される方全員のお名前とご所属をお知らせください。",
+          "4．初めて見学される会社には、見学の前に秘密保持契約書へのご署名をお願いしています。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "ナレーター",
+          "text": "{工場|こうじょう}の{事務所|じむしょ}で、{男|おとこ}の{人|ひと}が{女|おんな}の{人|ひと}に{話|はな}しています。"
+        },
+        {
+          "speaker": "男",
+          "text": "タイのスリン{社|しゃ}から、{工場|こうじょう}{見学|けんがく}のお{申|もう}し{込|こ}みが{届|とど}いたね。{来月|らいげつ}{十日|とおか}に{五名|ごめい}で、{通訳|つうやく}も{先方|せんぽう}が{連|つ}れていらっしゃるそうだ。ただ、ラインを{動画|どうが}で{撮|と}って、{本社|ほんしゃ}の{役員|やくいん}に{見|み}せたい、と{書|か}いてある。そこは{条件|じょうけん}に{合|あ}わないので、{失礼|しつれい}のないようにお{断|ことわ}りして、{代|か}わりにこちらの{写真|しゃしん}をお{渡|わた}しできるとお{伝|つた}えしてください。スリン{社|しゃ}には{去年|きょねん}も{見学|けんがく}に{来|き}ていただいて、そのときに{契約書|けいやくしょ}にもご{署名|しょめい}いただいているから、{今回|こんかい}は{必要|ひつよう}ない。{名簿|めいぼ}の{期限|きげん}だけは、{忘|わす}れずにお{知|し}らせしておいて。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}が{返信|へんしん}のメールに{書|か}くこととして、{合|あ}っているものはどれですか。"
+        }
+      ],
+      "stem": "{女|おんな}の{人|ひと}が{返信|へんしん}のメールに{書|か}くこととして、{合|あ}っているものはどれですか。",
+      "options": [
+        "{人数|にんずう}が{条件|じょうけん}を{超|こ}えるため、{一名|いちめい}{減|へ}らしてほしいこと",
+        "{見学|けんがく}の{前|まえ}に、{秘密保持契約書|ひみつほじけいやくしょ}に{署名|しょめい}してほしいこと",
+        "{役員|やくいん}に{見|み}せる{分|ぶん}だけなら、ラインを{撮影|さつえい}してもよいこと",
+        "{撮影|さつえい}は{断|ことわ}るが{写真|しゃしん}は{渡|わた}せることと、{名簿|めいぼ}の{期限|きげん}"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Trưởng ban dặn: từ chối lịch sự việc quay video dây chuyền, báo là có thể đưa ảnh do công ty chuẩn bị (điều 2), và nhớ báo hạn gửi danh sách người tham gia (điều 3: chậm nhất 5 ngày làm việc trước buổi tham quan). Thoả thuận bảo mật đã ký năm ngoái nên lần này không cần.",
+        "options": [
+          "Sai: đoàn có 5 người, không vượt giới hạn 6 người của điều 1.",
+          "Sai: điều 4 chỉ áp dụng cho công ty tham quan lần đầu; công ty này đã ký năm ngoái (今回は必要ない).",
+          "Sai: điều 2 từ chối mọi việc quay chụp dây chuyền, dù chỉ để cho ban lãnh đạo xem.",
+          "Đúng: từ chối quay chụp, báo đưa được ảnh, và báo hạn gửi danh sách."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "17288d8b5e802bd6e11ea9b6ed188cd6465e0978e81997853f08dfd8e349dea1"
+      }
+    },
+    {
+      "id": "d7-q39",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J1",
+      "document": {
+        "kind": "text",
+        "title": "出張中のお願い（森→田村さん）",
+        "lines": [
+          "・12日：ほしの商会への見積書を、午前中にメールで送る（ファイルは共有フォルダ）。",
+          "・13日：午後に届く新しいカタログ200部を、倉庫に運ぶ。",
+          "・14日：朝の部内会議で、先週の売り上げを報告する（資料は森が12日までに作る）。",
+          "・15日：森が出社。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{田村|たむら}さん、{出張先|しゅっちょうさき}から{失礼|しつれい}します。{今|いま}、{少|すこ}しよろしいですか。"
+        },
+        {
+          "speaker": "女",
+          "text": "はい、どうぞ。"
+        },
+        {
+          "speaker": "男",
+          "text": "お{願|ねが}いしていた{件|けん}で、{変更|へんこう}が{二|ふた}つあります。ほしの{商会|しょうかい}さんの{見積書|みつもりしょ}ですが、{先方|せんぽう}が{金額|きんがく}を{見直|みなお}してほしいとおっしゃって、{私|わたし}がこちらで{直接|ちょくせつ}お{渡|わた}しすることになりました。ですので、メールはお{送|おく}りいただかなくて{結構|けっこう}です。それから、{会議|かいぎ}の{資料|しりょう}がまだできていなくて、{報告|ほうこく}は{私|わたし}が{戻|もど}ってから、{課長|かちょう}に{直接|ちょくせつ}することになりました。{課長|かちょう}にはもうお{話|はなし}ししてあります。"
+        },
+        {
+          "speaker": "女",
+          "text": "わかりました。じゃあ、{残|のこ}りは{予定|よてい}どおりですね。"
+        },
+        {
+          "speaker": "男",
+          "text": "はい、よろしくお{願|ねが}いします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{田村|たむら}さんが、{森|もり}さんの{出張中|しゅっちょうちゅう}にすることはどれですか。"
+        }
+      ],
+      "stem": "{田村|たむら}さんが、{森|もり}さんの{出張中|しゅっちょうちゅう}にすることはどれですか。",
+      "options": [
+        "ほしの{商会|しょうかい}に{見積書|みつもりしょ}をメールで{送|おく}る",
+        "{部内|ぶない}{会議|かいぎ}で{先週|せんしゅう}の{売|う}り{上|あ}げを{報告|ほうこく}する",
+        "{届|とど}いたカタログを{倉庫|そうこ}に{運|はこ}ぶ",
+        "{会議|かいぎ}の{資料|しりょう}を{作|つく}って{課長|かちょう}に{渡|わた}す"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Anh Mori đổi hai việc: báo giá sẽ tự đưa trực tiếp cho khách nên không cần gửi email (お送りいただかなくて結構です), và phần báo cáo ở cuộc họp sẽ do anh tự báo cáo với trưởng ban sau khi về. Việc còn lại theo dự định (残りは予定どおり) là chuyển 200 cuốn ca-ta-lô mới về kho ngày 13.",
+        "options": [
+          "Sai: anh Mori sẽ đưa trực tiếp, không cần gửi email nữa.",
+          "Sai: phần báo cáo đổi thành anh Mori tự báo cáo với trưởng ban sau khi về.",
+          "Đúng: việc ca-ta-lô không đổi, chị Tamura vẫn làm.",
+          "Sai: tài liệu do anh Mori làm (資料は森が作る), và báo cáo cũng do anh làm sau khi về."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "8fea3379577fb60d5672978203e5d3f14b222b62602aee6b5bdd7701fa906988"
+      }
+    },
+    {
+      "id": "d7-q40",
+      "part": 2,
+      "type": "資料聴読解",
+      "level": "J1+",
+      "document": {
+        "kind": "text",
+        "title": "業務委託契約（案）の主な条件",
+        "lines": [
+          "1．業務内容：オンラインショップの商品紹介文の作成（月8本）",
+          "2．打ち合わせ：月1回、平日の午後に当社の事務所で行う。",
+          "3．報酬：月6万円。9本目からは、1本につき8,000円を追加する。",
+          "4．本業の勤務先で副業が認められていることを、契約の前に書面で確認する。",
+          "5．納品した文章の著作権は、当社に移る。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{契約書|けいやくしょ}の{案|あん}、{拝見|はいけん}いたしました。{全体|ぜんたい}として、{特|とく}に{異存|いぞん}はございません。{本業|ほんぎょう}の{勤務先|きんむさき}には、すでに{副業|ふくぎょう}の{届|とど}けを{出|だ}して{許可|きょか}を{得|え}ておりまして、その{書面|しょめん}も{契約|けいやく}の{前|まえ}にお{送|おく}りいたします。{報酬|ほうしゅう}につきましても、{追加|ついか}の{分|ぶん}を{含|ふく}め、ご{提示|ていじ}いただいたとおりで{結構|けっこう}です。{文章|ぶんしょう}の{権利|けんり}が{御社|おんしゃ}に{移|うつ}る{点|てん}も、{承知|しょうち}しております。ただ、{一点|いってん}だけご{相談|そうだん}させてください。{平日|へいじつ}の{昼間|ひるま}は{本業|ほんぎょう}の{勤務|きんむ}と{重|かさ}なりますので、{事務所|じむしょ}までお{邪魔|じゃま}するのは{難|むずか}しいかと{存|ぞん}じます。{差|さ}し{支|つか}えなければ、{夜|よる}の{時間帯|じかんたい}に、オンラインでお{願|ねが}いするわけにはまいりませんでしょうか。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}の{話|はなし}に{合|あ}っているものはどれですか。"
+        }
+      ],
+      "stem": "{女|おんな}の{人|ひと}の{話|はなし}に{合|あ}っているものはどれですか。",
+      "options": [
+        "{副業|ふくぎょう}の{許可|きょか}は、{契約|けいやく}のあとで{勤務先|きんむさき}に{申|もう}し{出|で}るつもりだ",
+        "{打|う}ち{合|あ}わせを、{夜|よる}にオンラインで{行|おこな}えるようにしてほしい",
+        "{九本目|きゅうほんめ}からの{報酬|ほうしゅう}を、もう{少|すこ}し{上|あ}げてほしい",
+        "{納品|のうひん}した{文章|ぶんしょう}の{権利|けんり}を、{自分|じぶん}にも{残|のこ}してほしい"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Người nữ đồng ý gần hết các điều kiện; điều duy nhất chị xin bàn lại là điều 2 (họp vào chiều ngày thường tại văn phòng công ty): ban ngày trùng giờ làm ở công ty chính, nên chị xin họp trực tuyến vào buổi tối (夜の時間帯に、オンラインで).",
+        "options": [
+          "Sai: chị đã nộp đơn và được công ty chính cho phép (許可を得ております), sẽ gửi văn bản trước khi ký.",
+          "Đúng: chị xin đổi điều 2 thành họp trực tuyến buổi tối.",
+          "Sai: chị đồng ý thù lao, kể cả phần cộng thêm, đúng như đề xuất (ご提示いただいたとおりで結構です).",
+          "Sai: chị nói đã hiểu việc bản quyền chuyển sang công ty (承知しております)."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "4d0af197417b71136998213e0699000e091d5996173409e96d37d97502dd169b"
+      }
+    },
+    {
+      "id": "d7-q41",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J4",
+      "document": {
+        "kind": "table",
+        "title": "今週のチェック（林さん）",
+        "headers": [
+          "できること",
+          "チェック"
+        ],
+        "rows": [
+          [
+            "あいさつ",
+            "○"
+          ],
+          [
+            "電話の取り次ぎ",
+            "○"
+          ],
+          [
+            "メールの書き方",
+            "△"
+          ],
+          [
+            "コピー機の使い方",
+            "○"
+          ],
+          [
+            "名刺の渡し方",
+            "○"
+          ]
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{林|はやし}さん、{今週|こんしゅう}のチェックを{見|み}ましょう。ほとんど「まる」ですね。よくできました。「さんかく」のものは、{明日|あした}の{午前|ごぜん}、{私|わたし}ともう{一度|いちど}{練習|れんしゅう}しましょう。"
+        },
+        {
+          "speaker": "女",
+          "text": "はい。あの、コピー{機|き}は、{昨日|きのう}も{少|すこ}し{間違|まちが}えてしまったんですが…。"
+        },
+        {
+          "speaker": "男",
+          "text": "コピー{機|き}は、{昨日|きのう}の{午後|ごご}にできるようになったので、「まる」にしました。{大丈夫|だいじょうぶ}ですよ。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{林|はやし}さんは{明日|あした}、{何|なに}を{練習|れんしゅう}しますか。"
+        }
+      ],
+      "stem": "{林|はやし}さんは{明日|あした}、{何|なに}を{練習|れんしゅう}しますか。",
+      "options": [
+        "メールの{書|か}き{方|かた}",
+        "コピー{機|き}の{使|つか}い{方|かた}",
+        "{電話|でんわ}の{取|と}り{次|つ}ぎ",
+        "{名刺|めいし}の{渡|わた}し{方|かた}"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Người hướng dẫn nói mục có dấu △ (さんかく) sẽ luyện lại vào sáng mai. Trong bảng, chỉ có メールの書き方 là △.",
+        "options": [
+          "Đúng: mục duy nhất có dấu △.",
+          "Sai: hôm qua Hayashi có nhầm, nhưng chiều qua đã làm được nên được đánh ○ (まるにしました).",
+          "Sai: 電話の取り次ぎ là ○.",
+          "Sai: 名刺の渡し方 là ○."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "01bac00c1f93b5f6ea8963043a14138bc0e40ace83300892c7e1628546416d62"
+      }
+    },
+    {
+      "id": "d7-q42",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J3",
+      "document": {
+        "kind": "text",
+        "title": "お支払いについてのご確認（送信済み）",
+        "lines": [
+          "とうかい建材株式会社　経理ご担当者様",
+          "5月31日がお支払い期限のご請求（請求書No.4127、88,000円）につきまして、6月5日現在、ご入金の確認ができておりません。",
+          "なお、振込手数料は、お客様のご負担でお願いしております。",
+          "ご確認のほど、よろしくお願いいたします。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "とうかい{建材|けんざい}の{山口|やまぐち}です。お{支払|しはら}いの{件|けん}でメールをいただいたんですが、うちでは{五月|ごがつ}{三十日|さんじゅうにち}に{振|ふ}り{込|こ}んでいるはずなんです。"
+        },
+        {
+          "speaker": "女",
+          "text": "さようでございますか。こちらの{記録|きろく}を{確|たし}かめますので、{少|すこ}しお{時間|じかん}をください。…{確|たし}かめましたところ、{三十日|さんじゅうにち}に、{八万七千五百六十円|はちまんななせんごひゃくろくじゅうえん}のご{入金|にゅうきん}がございました。ご{名義|めいぎ}が{別|べつ}のお{名前|なまえ}になっていたため、{確認|かくにん}が{遅|おく}れてしまいました。{申|もう}し{訳|わけ}ございません。"
+        },
+        {
+          "speaker": "男",
+          "text": "ああ、そうでしたか。"
+        },
+        {
+          "speaker": "女",
+          "text": "ただ、{恐|おそ}れ{入|い}りますが、ご{請求額|せいきゅうがく}との{差額|さがく}が{残|のこ}っておりまして…。"
+        },
+        {
+          "speaker": "男",
+          "text": "ああ、{手数料|てすうりょう}を{引|ひ}いて{振|ふ}り{込|こ}んでしまったんですね。わかりました。{残|のこ}りをすぐにお{支払|しはら}いします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}の{会社|かいしゃ}は、あといくら{払|はら}いますか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}の{会社|かいしゃ}は、あといくら{払|はら}いますか。",
+      "options": [
+        "0{円|えん}",
+        "87,560{円|えん}",
+        "88,000{円|えん}",
+        "440{円|えん}"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Số tiền yêu cầu trong email là 88.000 yên; công ty anh Yamaguchi đã chuyển 87.560 yên vì tự trừ phí chuyển khoản, trong khi email ghi phí chuyển khoản do khách chịu. Còn thiếu 88.000 − 87.560 = 440 yên.",
+        "options": [
+          "Sai: vẫn còn khoản chênh lệch (差額が残っております) và anh đồng ý trả phần còn lại.",
+          "Sai: 87.560 yên là số đã chuyển ngày 30/5, không phải số còn phải trả.",
+          "Sai: 88.000 yên là toàn bộ số tiền yêu cầu; phần lớn đã được chuyển rồi.",
+          "Đúng: phần chênh lệch là 440 yên."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "79d9206a4bcaed9c63aa666c9d865730aa368d828e54ca386acce2c6f07235ae"
+      }
+    },
+    {
+      "id": "d7-q43",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J3",
+      "document": {
+        "kind": "table",
+        "title": "在庫と入荷予定（6月10日現在）",
+        "headers": [
+          "商品",
+          "在庫",
+          "次の入荷"
+        ],
+        "rows": [
+          [
+            "コピー用紙 A4（500枚×5冊）",
+            "30箱",
+            "6月15日（100箱）"
+          ],
+          [
+            "コピー用紙 A3（500枚×3冊）",
+            "8箱",
+            "6月20日（50箱）"
+          ],
+          [
+            "トナー（黒）",
+            "12個",
+            "6月18日（30個）"
+          ]
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "お{世話|せわ}になっております。みなみ{設計|せっけい}の{大野|おおの}です。{昨日|きのう}{注文|ちゅうもん}したA4のコピー{用紙|ようし}なんですが、{二十箱|にじゅっぱこ}を{四十箱|よんじゅっぱこ}に{増|ふ}やしていただけますか。"
+        },
+        {
+          "speaker": "女",
+          "text": "いつもありがとうございます。{在庫|ざいこ}をお{調|しら}べしますので、{少々|しょうしょう}お{待|ま}ちいただけますか。…{確認|かくにん}いたしました。ただいまの{在庫|ざいこ}で{足|た}りない{分|ぶん}は、{次|つぎ}の{入荷|にゅうか}のあとになってしまいます。{在庫|ざいこ}のある{分|ぶん}を{明日|あした}{先|さき}にお{届|とど}けして、{残|のこ}りをあとからお{届|とど}けすることもできますが、いかがいたしましょうか。"
+        },
+        {
+          "speaker": "男",
+          "text": "{二回|にかい}に{分|わ}けると{受|う}け{取|と}りが{大変|たいへん}なので、まとめてお{願|ねが}いできますか。{急|いそ}ぎではないので。"
+        },
+        {
+          "speaker": "女",
+          "text": "かしこまりました。では、{入荷|にゅうか}の{翌日|よくじつ}に、まとめてお{届|とど}けいたします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "コピー{用紙|ようし}は、いつ、どのように{届|とど}きますか。"
+        }
+      ],
+      "stem": "コピー{用紙|ようし}は、いつ、どのように{届|とど}きますか。",
+      "options": [
+        "{明日|あした}、{四十箱|よんじゅっぱこ}すべて",
+        "{明日|あした}{三十箱|さんじゅっぱこ}、{十六日|じゅうろくにち}に{十箱|じゅっぱこ}",
+        "{十六日|じゅうろくにち}に、{四十箱|よんじゅっぱこ}まとめて",
+        "{十五日|じゅうごにち}に、{四十箱|よんじゅっぱこ}まとめて"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Tồn kho giấy A4 chỉ có 30 thùng, phần thiếu phải chờ đợt nhập hàng ngày 15/6. Khách muốn giao một lần, và nhân viên giao gộp vào ngày hôm sau ngày nhập hàng (入荷の翌日) → ngày 16, đủ 40 thùng.",
+        "options": [
+          "Sai: tồn kho chỉ có 30 thùng, ngày mai không đủ 40.",
+          "Sai: đây là cách chia hai lần mà nhân viên đề nghị, nhưng khách từ chối (まとめてお願いできますか).",
+          "Đúng: giao gộp 40 thùng vào ngày 16, sau ngày nhập hàng 15.",
+          "Sai: ngày 15 là ngày nhập hàng; giao vào ngày hôm sau."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "8c278861421e4e51682f979e0bc3f7af91ca81ca9d4c256e14af3aea4d584257"
+      }
+    },
+    {
+      "id": "d7-q44",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J3",
+      "document": {
+        "kind": "text",
+        "title": "加湿器 KS-30　回収のお知らせ",
+        "lines": [
+          "対象：製造番号の上4けたが「2503」〜「2506」の製品（本体の底のラベルに書いてあります）",
+          "内容：電源コードの付け根が熱くなるおそれがあります。",
+          "お願い：対象の製品は使うのをやめてください。回収用の箱をお送りしますので、届いた箱に入れてご返送ください（送料は当社が負担します）。",
+          "対象外の製品は、そのままお使いいただけます。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "もしもし、{加湿器|かしつき}の{回収|かいしゅう}のお{知|し}らせを{見|み}たんですが。うちにはKS-30が{二台|にだい}あって、{底|そこ}のラベルを{見|み}たら、{一台|いちだい}は「2504」、もう{一台|いちだい}は「2508」で{始|はじ}まっていました。"
+        },
+        {
+          "speaker": "男",
+          "text": "お{電話|でんわ}ありがとうございます。ご{心配|しんぱい}をおかけして{申|もう}し{訳|わけ}ございません。では、{対象|たいしょう}になる{一台|いちだい}の{分|ぶん}の、{回収用|かいしゅうよう}の{箱|はこ}をお{送|おく}りいたします。"
+        },
+        {
+          "speaker": "女",
+          "text": "わかりました。お{願|ねが}いします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}は、これからどうしますか。"
+        }
+      ],
+      "stem": "{女|おんな}の{人|ひと}は、これからどうしますか。",
+      "options": [
+        "「2504」の{一台|いちだい}だけを{箱|はこ}に{入|い}れて{送|おく}り{返|かえ}す",
+        "{二台|にだい}とも{使|つか}うのをやめて、{箱|はこ}に{入|い}れて{送|おく}る",
+        "「2508」の{一台|いちだい}だけを{箱|はこ}に{入|い}れて{送|おく}り{返|かえ}す",
+        "{二台|にだい}とも{買|か}ったお{店|みせ}に{持|も}っていき、{交換|こうかん}してもらう"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Đối tượng thu hồi là máy có 4 chữ số đầu từ 2503 đến 2506. Máy 2504 thuộc đối tượng, máy 2508 thì không. Nhân viên gửi hộp cho một máy thuộc đối tượng, nên chị cho máy 2504 vào hộp gửi trả; máy 2508 vẫn dùng tiếp được (対象外の製品は、そのままお使いいただけます).",
+        "options": [
+          "Đúng: chỉ gửi trả máy 2504.",
+          "Sai: máy 2508 không thuộc đối tượng, vẫn dùng được.",
+          "Sai: 2508 nằm ngoài khoảng 2503–2506; máy cần gửi trả là 2504.",
+          "Sai: thông báo không nói mang ra cửa hàng; hộp thu hồi được gửi đến nhà để gửi trả công ty."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "a24d208e64c6905c85d572de470f071209f266e0f78226e89b56de0d299c900f"
+      }
+    },
+    {
+      "id": "d7-q45",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J2",
+      "document": {
+        "kind": "text",
+        "title": "抜き取り検査の手順（第3ライン）",
+        "lines": [
+          "1．30分ごとに、検査台に流れてきた製品を5個取る。動いているベルトから直接取らない。",
+          "2．重さ・キズ・ラベルの位置を確かめて、記録表に書く。",
+          "3．基準に合わないものが1個のときは、その製品を赤い箱に入れ、すぐに5個を追加で検査する。",
+          "4．基準に合わないものが2個以上のとき、または追加の5個にも1個でもあったときは、ラインを止めて班長に連絡する。",
+          "5．機械の設定は、班長以外は変えない。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{宮本|みやもと}さん、{十時|じゅうじ}の{抜|ぬ}き{取|と}り、{終|お}わりました。{五個|ごこ}のうち{一個|いっこ}、ラベルが{少|すこ}し{斜|なな}めに{貼|は}られていました。"
+        },
+        {
+          "speaker": "男",
+          "text": "そうか。{重|おも}さとキズは？"
+        },
+        {
+          "speaker": "女",
+          "text": "{全部|ぜんぶ}{問題|もんだい}ありません。{機械|きかい}のラベルの{位置|いち}、{私|わたし}が{少|すこ}し{直|なお}しておきましょうか。"
+        },
+        {
+          "speaker": "男",
+          "text": "いや、それは{私|わたし}たちがしていいことじゃないよ。まずは{手順|てじゅん}どおりに{進|すす}めて、{結果|けっか}を{教|おし}えて。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}が{次|つぎ}にすることは{何|なん}ですか。"
+        }
+      ],
+      "stem": "{女|おんな}の{人|ひと}が{次|つぎ}にすることは{何|なん}ですか。",
+      "options": [
+        "{検査|けんさ}をやめてラインを{止|と}め、すぐに{班長|はんちょう}に{連絡|れんらく}する",
+        "{機械|きかい}のラベルの{位置|いち}の{設定|せってい}を{直|なお}す",
+        "その{一個|いっこ}を{赤|あか}い{箱|はこ}に{入|い}れ、{五個|ごこ}を{追加|ついか}で{検査|けんさ}する",
+        "その{一個|いっこ}を{記録表|きろくひょう}に{書|か}いて、{三十分後|さんじゅっぷんご}の{検査|けんさ}を{待|ま}つ"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Trong 5 sản phẩm có 1 cái dán nhãn lệch, các mục khác đều ổn. Theo bước 3, khi có đúng 1 sản phẩm không đạt thì cho sản phẩm đó vào hộp đỏ và kiểm tra thêm ngay 5 cái. Anh Miyamoto cũng bảo làm theo quy trình.",
+        "options": [
+          "Sai: dừng dây chuyền chỉ khi có từ 2 cái không đạt, hoặc 5 cái kiểm thêm cũng có cái không đạt (bước 4).",
+          "Sai: bước 5 ghi chỉ tổ trưởng mới được đổi cài đặt máy; anh Miyamoto cũng gạt đi.",
+          "Đúng: bước 3 = cho vào hộp đỏ và kiểm thêm 5 cái ngay.",
+          "Sai: bước 3 ghi kiểm thêm ngay (すぐに), không chờ đến lượt kiểm 30 phút sau."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "2b040102aec631bffdb87d4f5dd21dee8d2ae5903f2b25e7ea2ccb60b42828ca"
+      }
+    },
+    {
+      "id": "d7-q46",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J2",
+      "document": {
+        "kind": "table",
+        "title": "総務・人事フォーラム　午後のプログラム",
+        "headers": [
+          "時間",
+          "会場",
+          "講演",
+          "録画の配信"
+        ],
+        "rows": [
+          [
+            "13:00〜14:00",
+            "第1会場",
+            "防災備蓄の見直し方",
+            "なし"
+          ],
+          [
+            "13:00〜14:00",
+            "第2会場",
+            "社用車の管理と安全運転",
+            "なし"
+          ],
+          [
+            "14:15〜15:15",
+            "第1会場",
+            "社員の健康づくり",
+            "なし"
+          ],
+          [
+            "14:15〜15:15",
+            "第2会場",
+            "株主総会の準備と運営",
+            "あり"
+          ],
+          [
+            "15:30〜16:30",
+            "第1会場",
+            "ペーパーレス化の進め方",
+            "なし"
+          ],
+          [
+            "15:30〜16:30",
+            "第2会場",
+            "オフィスのレイアウト",
+            "あり"
+          ]
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "女",
+          "text": "{午後|ごご}のプログラム、どう{分|わ}けましょうか。{録画|ろくが}が{配信|はいしん}されるものは、{会社|かいしゃ}に{戻|もど}ってから{見|み}られますね。"
+        },
+        {
+          "speaker": "男",
+          "text": "ええ。だから、{会場|かいじょう}では{録画|ろくが}のないものを{優先|ゆうせん}しましょう。{一時|いちじ}の{回|かい}はどちらも{録画|ろくが}がないので、{僕|ぼく}が{第一会場|だいいちかいじょう}、{松井|まつい}さんが{第二会場|だいにかいじょう}でどうですか。"
+        },
+        {
+          "speaker": "女",
+          "text": "いいですよ。{二時十五分|にじじゅうごふん}の{回|かい}は？"
+        },
+        {
+          "speaker": "男",
+          "text": "{株主総会|かぶぬしそうかい}の{講演|こうえん}は{録画|ろくが}がありますが、{質問|しつもん}の{時間|じかん}があるそうなので、{僕|ぼく}は{会場|かいじょう}で{聞|き}きたいです。"
+        },
+        {
+          "speaker": "女",
+          "text": "じゃあ、{同|おな}じ{時間|じかん}のもう{一|ひと}つのほうは{私|わたし}が{出|で}ます。{最後|さいご}の{回|かい}は、{録画|ろくが}のないほうに{二人|ふたり}で{出|で}ましょうか。うちの{課|か}で{今|いま}{一番|いちばん}{関心|かんしん}が{高|たか}いテーマですし。"
+        },
+        {
+          "speaker": "男",
+          "text": "そうしましょう。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{二人|ふたり}とも{会場|かいじょう}で{聞|き}かない{講演|こうえん}はどれですか。"
+        }
+      ],
+      "stem": "{二人|ふたり}とも{会場|かいじょう}で{聞|き}かない{講演|こうえん}はどれですか。",
+      "options": [
+        "{社用車|しゃようしゃ}の{管理|かんり}と{安全運転|あんぜんうんてん}",
+        "{株主総会|かぶぬしそうかい}の{準備|じゅんび}と{運営|うんえい}",
+        "ペーパーレス{化|か}の{進|すす}め{方|かた}",
+        "オフィスのレイアウト"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Lượt 13:00: mỗi người một hội trường. Lượt 14:15: người nam nghe 株主総会 (có ghi hình nhưng có phần hỏi đáp), người nữ nghe 社員の健康づくり. Lượt cuối: cả hai cùng nghe bài không ghi hình là ペーパーレス化の進め方. Vậy bài không ai nghe tại hội trường là オフィスのレイアウト (có ghi hình, xem lại sau).",
+        "options": [
+          "Sai: lượt 13:00 cả hai bài đều không ghi hình, người nữ nghe ở hội trường 2.",
+          "Sai: người nam muốn nghe bài này tại hội trường vì có phần hỏi đáp.",
+          "Sai: lượt cuối cả hai cùng nghe bài không ghi hình này.",
+          "Đúng: bài có ghi hình ở lượt cuối, không ai vào nghe."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "5fbdbfe05f45b4307a47f1e3c8649d4c3ce64e4889fe0916bf874d1b0089f958"
+      }
+    },
+    {
+      "id": "d7-q47",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J2",
+      "document": {
+        "kind": "text",
+        "title": "小野さんに相談したいこと（木村のメモ）",
+        "lines": [
+          "1．新人研修の講師をだれに頼むか（人事部への返事：明日の朝まで）",
+          "2．展示会のパンフレットの印刷部数（印刷会社への返事：今日の17時まで）",
+          "3．展示会のブースの配置（決める期限：来週の金曜日）",
+          "4．来月の出張の日程（期限は特にない）"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{小野|おの}さん、{相談|そうだん}したいことがいくつかあるんですが、{少|すこ}しお{時間|じかん}をいただけますか。"
+        },
+        {
+          "speaker": "女",
+          "text": "ごめんなさい、{今|いま}は{会議|かいぎ}と{会議|かいぎ}の{間|あいだ}で、{次|つぎ}が{始|はじ}まるまで{十分|じゅっぷん}しかないんです。{全部|ぜんぶ}は{無理|むり}なので、{今日中|きょうじゅう}に{決|き}めないといけないことだけ、{今|いま}{話|はな}しましょう。"
+        },
+        {
+          "speaker": "男",
+          "text": "わかりました。{明日|あした}の{朝|あさ}までのものは、どうしましょうか。"
+        },
+        {
+          "speaker": "女",
+          "text": "それは、{明日|あした}{始業|しぎょう}の{前|まえ}に{少|すこ}し{早|はや}く{来|き}て{聞|き}きます。ほかのものは、{来週|らいしゅう}ゆっくり{話|はな}しましょう。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{二人|ふたり}が{今|いま}{話|はな}すことは{何|なん}ですか。"
+        }
+      ],
+      "stem": "{二人|ふたり}が{今|いま}{話|はな}すことは{何|なん}ですか。",
+      "options": [
+        "パンフレットの{印刷|いんさつ}{部数|ぶすう}",
+        "{新人|しんじん}{研修|けんしゅう}の{講師|こうし}",
+        "{展示会|てんじかい}のブースの{配置|はいち}",
+        "{来月|らいげつ}の{出張|しゅっちょう}の{日程|にってい}"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Chị Ono chỉ có 10 phút giữa hai cuộc họp nên chỉ bàn việc phải quyết trong hôm nay (今日中に決めないといけないこと). Theo bản ghi nhớ, việc phải trả lời trong hôm nay (17 giờ, cho công ty in) là số lượng in tờ giới thiệu.",
+        "options": [
+          "Đúng: hạn trả lời công ty in là 17 giờ hôm nay.",
+          "Sai: hạn là sáng mai; chị nói sáng mai sẽ đến sớm trước giờ làm để nghe.",
+          "Sai: hạn là thứ Sáu tuần sau, để tuần sau bàn.",
+          "Sai: không có hạn, để tuần sau bàn."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "d83ee2e78e72cd0cb04f76a32d5886a11006838e4f4b8e6d36ebab551d99f364"
+      }
+    },
+    {
+      "id": "d7-q48",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J1",
+      "document": {
+        "kind": "table",
+        "title": "本日の来客（第2応接室）",
+        "headers": [
+          "時間",
+          "お客様",
+          "人数",
+          "当社の出席者",
+          "メモ"
+        ],
+        "rows": [
+          [
+            "10:00",
+            "ふじみ銀行",
+            "2名",
+            "原課長",
+            "—"
+          ],
+          [
+            "13:30",
+            "東和建設",
+            "3名",
+            "原課長・森部長",
+            "前回、温かい飲み物は苦手とのこと"
+          ],
+          [
+            "16:00",
+            "やまと工業",
+            "1名",
+            "森部長",
+            "—"
+          ]
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{一時半|いちじはん}の{東和建設|とうわけんせつ}さんだけど、さっき{先方|せんぽう}から、お{一人|ひとり}{増|ふ}えると{連絡|れんらく}があったんだ。それから、{森部長|もりぶちょう}は{急|きゅう}に{本社|ほんしゃ}の{会議|かいぎ}に{出|で}られることになったので、うちからは{私|わたし}だけで{対応|たいおう}します。{飲|の}み{物|もの}は、{前回|ぜんかい}のメモを{見|み}て、{失礼|しつれい}のないように{用意|ようい}してください。{私|わたし}の{分|ぶん}も{一緒|いっしょ}にお{願|ねが}いします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}は、{一時半|いちじはん}のお{客様|きゃくさま}のときに、{何|なに}をいくつ{用意|ようい}しますか。"
+        }
+      ],
+      "stem": "{女|おんな}の{人|ひと}は、{一時半|いちじはん}のお{客様|きゃくさま}のときに、{何|なに}をいくつ{用意|ようい}しますか。",
+      "options": [
+        "{冷|つめ}たいお{茶|ちゃ}を{四|よっ}つ",
+        "{冷|つめ}たいお{茶|ちゃ}を{五|いつ}つ",
+        "{温|あたた}かいお{茶|ちゃ}を{五|いつ}つ",
+        "{冷|つめ}たいお{茶|ちゃ}を{六|むっ}つ"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Khách Towa Kensetsu tăng từ 3 lên 4 người; trưởng phòng Mori không dự nên bên mình chỉ có trưởng ban Hara, và trưởng ban dặn chuẩn bị cả phần của mình: 4 + 1 = 5. Ghi chú lần trước cho biết khách không thích đồ uống nóng, nên chuẩn bị đồ uống lạnh.",
+        "options": [
+          "Sai: 4 là chỉ tính khách, quên phần của trưởng ban (私の分も一緒に).",
+          "Đúng: 4 khách + trưởng ban = 5, đồ uống lạnh.",
+          "Sai: ghi chú nói khách không thích đồ uống nóng (温かい飲み物は苦手).",
+          "Sai: 6 là tính cả trưởng phòng Mori, nhưng trưởng phòng không dự nữa."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "527d629f697855df563c8c633be4ff4a97bb7bbcd872708f44777fdd2b28492c"
+      }
+    },
+    {
+      "id": "d7-q49",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J1",
+      "document": {
+        "kind": "table",
+        "title": "営業二課　今日の予定",
+        "headers": [
+          "名前",
+          "担当のお客様",
+          "今日の予定"
+        ],
+        "rows": [
+          [
+            "西村",
+            "東西電機・かもめ商事",
+            "13:00〜16:00 外出（かもめ商事）"
+          ],
+          [
+            "小林",
+            "東西電機・いずみ工業",
+            "14:00〜15:00 社内会議"
+          ],
+          [
+            "中島",
+            "いずみ工業・北山食品",
+            "午後休み"
+          ],
+          [
+            "山下課長",
+            "課のお客様全体",
+            "終日 大阪へ出張"
+          ]
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "いつもお{世話|せわ}になっております。{東西電機|とうざいでんき}の{佐々木|ささき}と{申|もう}します。{先日|せんじつ}いただいたお{見積|みつ}もりの{件|けん}で、{西村|にしむら}さんに{確認|かくにん}したいことがありまして。"
+        },
+        {
+          "speaker": "女",
+          "text": "いつもお{世話|せわ}になっております。あいにく{西村|にしむら}は{外出|がいしゅつ}しておりまして、{戻|もど}りは{四時|よじ}の{予定|よてい}でございます。"
+        },
+        {
+          "speaker": "男",
+          "text": "そうですか。{実|じつ}は、{今日|きょう}の{四時|よじ}から{社内|しゃない}の{会議|かいぎ}でこのお{見積|みつ}もりの{話|はなし}をすることになっていまして、それまでに{数字|すうじ}を{一|ひと}つ{確|たし}かめておきたかったんです。"
+        },
+        {
+          "speaker": "女",
+          "text": "さようでございますか。{御社|おんしゃ}のご{担当|たんとう}は、{西村|にしむら}のほかにもう{一人|ひとり}おります。ただいま{会議|かいぎ}に{入|はい}っておりますが、{三時|さんじ}には{終|お}わる{予定|よてい}ですので、{終|お}わりしだい、その{者|もの}から{折|お}り{返|かえ}しお{電話|でんわ}を{差|さ}し{上|あ}げるということでよろしいでしょうか。"
+        },
+        {
+          "speaker": "男",
+          "text": "{助|たす}かります。よろしくお{願|ねが}いします。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{女|おんな}の{人|ひと}は、だれに{何|なに}を{伝|つた}えますか。"
+        }
+      ],
+      "stem": "{女|おんな}の{人|ひと}は、だれに{何|なに}を{伝|つた}えますか。",
+      "options": [
+        "{西村|にしむら}さんに、{戻|もど}ったらすぐ{佐々木|ささき}さんに{電話|でんわ}するよう{伝|つた}える",
+        "{中島|なかじま}さんに、{今|いま}すぐ{佐々木|ささき}さんに{電話|でんわ}するよう{伝|つた}える",
+        "{小林|こばやし}さんに、{会議|かいぎ}のあと{佐々木|ささき}さんに{電話|でんわ}するよう{伝|つた}える",
+        "{山下課長|やましたかちょう}に、{出張先|しゅっちょうさき}から{佐々木|ささき}さんに{電話|でんわ}するよう{伝|つた}える"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Anh Sasaki cần xác nhận trước cuộc họp lúc 4 giờ, mà Nishimura 4 giờ mới về. Người nữ nói còn một người khác phụ trách Tozai Denki, đang họp và họp xong lúc 3 giờ. Theo bảng, người cùng phụ trách 東西電機 và họp nội bộ 14:00–15:00 là Kobayashi.",
+        "options": [
+          "Sai: Nishimura 4 giờ mới về, đúng lúc anh Sasaki bắt đầu họp, không kịp.",
+          "Sai: Nakajima không phụ trách Tozai Denki và nghỉ buổi chiều.",
+          "Đúng: Kobayashi cùng phụ trách 東西電機, họp xong lúc 15:00 sẽ gọi lại.",
+          "Sai: trưởng ban Yamashita đi công tác cả ngày, và người nữ không nói sẽ nhờ trưởng ban."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "c926a439ef878bbcc08792b7c1f34f0fc94d1661060a29b4703f6d966237d801"
+      }
+    },
+    {
+      "id": "d7-q50",
+      "part": 2,
+      "type": "総合聴読解",
+      "level": "J1+",
+      "document": {
+        "kind": "text",
+        "title": "送信済みメール",
+        "lines": [
+          "送信日時：6月12日 10:12",
+          "宛先：つばさ精機　購買部　木下様",
+          "CC：つばさ精機　購買部（部署の共有アドレス）",
+          "件名：お見積書の送付について",
+          "添付：見積書_みどり化成様.pdf",
+          "本文：いつもお世話になっております。先日のお見積書をお送りいたします。"
+        ]
+      },
+      "audio": [
+        {
+          "speaker": "男",
+          "text": "{部長|ぶちょう}、{申|もう}し{訳|わけ}ございません。{先|さき}ほどつばさ{精機|せいき}さんにお{送|おく}りしたメールに、みどり{化成|かせい}さん{向|む}けの{見積書|みつもりしょ}を{添付|てんぷ}してしまいました。"
+        },
+        {
+          "speaker": "女",
+          "text": "{送|おく}ってすぐに{気|き}づいたのね。{木下|きのした}{様|さま}からお{返事|へんじ}は？"
+        },
+        {
+          "speaker": "男",
+          "text": "まだございません。これからすぐお{電話|でんわ}で{事情|じじょう}をご{説明|せつめい}して、ファイルを{消|け}していただくようお{願|ねが}いするつもりです。"
+        },
+        {
+          "speaker": "女",
+          "text": "それでいいわ。ただ、{届|とど}いているのは{木下|きのした}{様|さま}お{一人|ひとり}ではないわね。そちらの{分|ぶん}もあわせて{削除|さくじょ}していただけるよう、お{願|ねが}いしてちょうだい。{電話|でんわ}のあとで、{同|おな}じお{願|ねが}いをメールでもお{送|おく}りしておくこと。{正|ただ}しい{見積書|みつもりしょ}は、そのメールに{添付|てんぷ}すればいいわ。みどり{化成|かせい}さんには、{私|わたし}から{先方|せんぽう}の{部長|ぶちょう}にご{連絡|れんらく}します。"
+        },
+        {
+          "speaker": "ナレーター",
+          "text": "{男|おとこ}の{人|ひと}がすることとして、{部長|ぶちょう}の{指示|しじ}に{合|あ}っているものはどれですか。"
+        }
+      ],
+      "stem": "{男|おとこ}の{人|ひと}がすることとして、{部長|ぶちょう}の{指示|しじ}に{合|あ}っているものはどれですか。",
+      "options": [
+        "{木下|きのした}{様|さま}に{電話|でんわ}で、{共有|きょうゆう}アドレスの{分|ぶん}も{含|ふく}めて{削除|さくじょ}を{頼|たの}み、{後|あと}でメールでも{頼|たの}む",
+        "{木下|きのした}{様|さま}にはメールで{削除|さくじょ}を{頼|たの}み、{共有|きょうゆう}アドレスの{分|ぶん}は{部長|ぶちょう}から{連絡|れんらく}してもらう",
+        "みどり{化成|かせい}の{担当者|たんとうしゃ}に{自分|じぶん}から{電話|でんわ}をして、{見積書|みつもりしょ}が{他社|たしゃ}に{届|とど}いたことをおわびする",
+        "{削除|さくじょ}の{確認|かくにん}が{取|と}れるまでは、{正|ただ}しい{見積書|みつもりしょ}を{送|おく}らずに{木下|きのした}{様|さま}からの{返事|へんじ}を{待|ま}つ"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Theo email đã gửi, thư còn đến địa chỉ dùng chung của phòng mua hàng (CC). Trưởng phòng dặn: gọi điện giải thích và nhờ xoá cả phần đến địa chỉ dùng chung (そちらの分もあわせて), sau cuộc gọi gửi email nhờ lại một lần nữa, kèm báo giá đúng trong email đó. Phía Midori Kasei do trưởng phòng tự liên lạc.",
+        "options": [
+          "Đúng: gọi điện nhờ xoá cả phần ở địa chỉ dùng chung, sau đó nhờ lại bằng email.",
+          "Sai: phải gọi điện trước rồi mới gửi email; phần địa chỉ dùng chung anh cũng tự nhờ, trưởng phòng chỉ liên lạc với Midori Kasei.",
+          "Sai: trưởng phòng nói tự mình liên lạc với trưởng phòng bên Midori Kasei (私から先方の部長に).",
+          "Sai: báo giá đúng được đính kèm ngay trong email gửi sau cuộc gọi, không chờ xác nhận đã xoá."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "64e9106d15e6e364b61f6dec4e047a8b99e15dc8903dfbcffb87b24664679759"
+      }
+    },
+    {
+      "id": "d7-q51",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J4",
+      "stem": "（{会議|かいぎ}で{課長|かちょう}に）{今月|こんげつ}は、{駅前店|えきまえてん}のお{客様|おきゃくさま}が{増|ふ}えた（　　）、{売上|うりあげ}が{目標|もくひょう}を{超|こ}えました。",
+      "options": [
+        "のに",
+        "ので",
+        "まで",
+        "より"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "ので nêu lý do – kết quả: vì khách ở cửa hàng trước ga tăng nên doanh số vượt mục tiêu.",
+        "options": [
+          "Sai: のに = \"vậy mà\", dùng khi kết quả trái với điều mong đợi; khách tăng rồi doanh số vượt mục tiêu là chuyện thuận chiều.",
+          "Đúng: ので = \"vì … nên …\": khách tăng (lý do) → doanh số vượt mục tiêu (kết quả).",
+          "Sai: まで = \"đến (khi)\"; \"増えたまで、売上が…\" không thành câu.",
+          "Sai: より dùng để so sánh (\"hơn\"); \"増えたより、売上が…\" không có nghĩa."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "445a763dd69835f1baa505493968eeda108ed6e3668766eb20eabb1d33a71958"
+      }
+    },
+    {
+      "id": "d7-q52",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J4",
+      "stem": "（{会議|かいぎ}で{課長|かちょう}が）{来月|らいげつ}、{新|あたら}しい{機械|きかい}が{入|はい}ります。そうすると、{1日|いちにち}に{作|つく}れる{数|かず}が{今|いま}の2（　　）になります。",
+      "options": [
+        "{回|かい}",
+        "{台|だい}",
+        "{倍|ばい}",
+        "{番|ばん}"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "2倍 = gấp 2 lần: có máy mới thì số sản phẩm làm được trong một ngày sẽ gấp đôi bây giờ.",
+        "options": [
+          "Sai: 2回 = 2 lần (số lần làm một việc), không dùng để nói số lượng tăng \"gấp mấy lần\".",
+          "Sai: 台 là từ đếm máy móc, xe; \"今の2台になります\" không nói về số sản phẩm làm được.",
+          "Đúng: 今の2倍 = gấp đôi hiện nay.",
+          "Sai: 2番 = số 2, thứ 2 (thứ tự), không chỉ mức tăng."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "195cbd6263f6c7a9343f5e26a81ba455e661c3076b337016aca554d3b2c57375"
+      }
+    },
+    {
+      "id": "d7-q53",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J3",
+      "stem": "（{課長|かちょう}への{報告|ほうこく}）{新|あたら}しい{勤怠管理|きんたいかんり}システムのテストが{終|お}わりました。{来月|らいげつ}{1日|ついたち}から、{全社|ぜんしゃ}で（　　）を{始|はじ}める{予定|よてい}です。",
+      "options": [
+        "{運用|うんよう}",
+        "{運転|うんてん}",
+        "{運送|うんそう}",
+        "{運動|うんどう}"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "運用 = đưa vào vận hành, sử dụng (hệ thống, quy chế): thử nghiệm xong thì từ ngày 1 tháng sau bắt đầu vận hành hệ thống chấm công trên toàn công ty.",
+        "options": [
+          "Đúng: システムの運用を始める = bắt đầu đưa hệ thống vào sử dụng.",
+          "Sai: 運転 = lái (xe), cho chạy (máy móc); không dùng cho việc đưa một hệ thống quản lý chấm công vào sử dụng.",
+          "Sai: 運送 = vận chuyển hàng hoá.",
+          "Sai: 運動 = vận động, tập thể dục, hoặc phong trào."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "ade3a8d46aafa64f944832ec27e8792279f4efd054676cdf29c7bc53b5d612ef"
+      }
+    },
+    {
+      "id": "d7-q54",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J3",
+      "stem": "（{社内|しゃない}のお{知|し}らせ）{来月|らいげつ}から、{毎週|まいしゅう}{水曜日|すいようび}をノー{残業|ざんぎょう}デーとします。{水曜日|すいようび}は、（　　）の{18時|じゅうはちじ}になったら{仕事|しごと}を{終|お}えて、{退社|たいしゃ}してください。",
+      "options": [
+        "{定休|ていきゅう}",
+        "{定時|ていじ}",
+        "{定期|ていき}",
+        "{定員|ていいん}"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "定時 = giờ làm việc quy định (giờ tan làm): ngày không làm thêm thì đến 18 giờ, đúng giờ tan làm, là kết thúc công việc và ra về.",
+        "options": [
+          "Sai: 定休 = ngày nghỉ cố định (như 定休日 của cửa hàng), không chỉ một giờ trong ngày.",
+          "Đúng: 定時の18時 = 18 giờ là giờ tan làm quy định.",
+          "Sai: 定期 = định kỳ, vé tháng; \"定期の18時\" không có nghĩa.",
+          "Sai: 定員 = số người tối đa (sức chứa), không liên quan đến giờ."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "cd41e7b41e34d3d260e8e55ef1c160777c1e5d5e8962d65ef9d5dcae72442a41"
+      }
+    },
+    {
+      "id": "d7-q55",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J3",
+      "stem": "（{防災|ぼうさい}{訓練|くんれん}の{案内|あんない}）{訓練|くんれん}では、{消火器|しょうかき}の{使|つか}い{方|かた}を{練習|れんしゅう}したあと、{全員|ぜんいん}で{階段|かいだん}を{使|つか}って{建物|たてもの}の{外|そと}へ（　　）します。",
+      "options": [
+        "{非難|ひなん}",
+        "{困難|こんなん}",
+        "{避難|ひなん}",
+        "{災難|さいなん}"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "避難 = sơ tán, lánh nạn: tập dùng bình chữa cháy xong, mọi người đi cầu thang để sơ tán ra ngoài toà nhà.",
+        "options": [
+          "Sai: 非難 (cùng âm ひなん) = chỉ trích, phê phán; không đi với \"建物の外へ\".",
+          "Sai: 困難 = khó khăn; không nói \"困難します\".",
+          "Đúng: 外へ避難する = sơ tán ra ngoài.",
+          "Sai: 災難 = tai hoạ, chuyện xui; không đi với します."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "d614957395969e6c122174e307220325f6ab637b3027521210c7fba879d0214e"
+      }
+    },
+    {
+      "id": "d7-q56",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J2",
+      "stem": "（{課長|かちょう}への{報告|ほうこく}）{昨日|きのう}の{誤出荷|ごしゅっか}は、{品番|ひんばん}がよく{似|に}た{二|ふた}つの{商品|しょうひん}を、ピッキングの{担当者|たんとうしゃ}が（　　）ことが{原因|げんいん}でした。",
+      "options": [
+        "{取|と}り{寄|よ}せた",
+        "{取|と}り{消|け}した",
+        "{取|と}り{違|ちが}えた",
+        "{取|と}り{扱|あつか}った"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "取り違える = lấy nhầm cái này thành cái kia: hai sản phẩm có mã gần giống nhau, người lấy hàng lấy nhầm nên giao nhầm.",
+        "options": [
+          "Sai: 取り寄せる = đặt cho gửi đến; việc này không làm giao nhầm hàng.",
+          "Sai: 取り消す = huỷ (đơn hàng, đặt chỗ); không hợp với \"hai sản phẩm có mã giống nhau\".",
+          "Đúng: 似た二つの商品を取り違えた = lấy nhầm giữa hai sản phẩm giống nhau.",
+          "Sai: 取り扱う = xử lý, kinh doanh (mặt hàng); đó là việc bình thường, không phải nguyên nhân lỗi."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "1a050ca0b0b81d721343ae458429be907fe18b4acaf5686f189396440379f490"
+      }
+    },
+    {
+      "id": "d7-q57",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J2",
+      "stem": "（お{客様|おきゃくさま}へのお{見積|みつ}もりのメール）お{見積書|みつもりしょ}を{添付|てんぷ}いたしました。なお、{年間|ねんかん}{500個|ごひゃっこ}{以上|いじょう}のご{発注|はっちゅう}（　　）、{単価|たんか}を5%お{値引|ねび}きいたします。",
+      "options": [
+        "をめぐって",
+        "をはじめ",
+        "にかかわらず",
+        "を{条件|じょうけん}に"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "を条件に = với điều kiện là: nếu khách đặt từ 500 cái mỗi năm trở lên thì được giảm 5% đơn giá.",
+        "options": [
+          "Sai: をめぐって = xoay quanh (tranh luận, vấn đề …); không nêu điều kiện giảm giá.",
+          "Sai: をはじめ = \"tiêu biểu là …, và cả …\"; không hợp nghĩa.",
+          "Sai: にかかわらず = bất kể; nếu bất kể số lượng thì nêu \"500個以上\" là vô nghĩa.",
+          "Đúng: 500個以上のご発注を条件に = với điều kiện đặt từ 500 cái trở lên."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "d83ed8c7704ede0980dc76a316b7839294e5ddc9d034545c1e645f3abf7faa71"
+      }
+    },
+    {
+      "id": "d7-q58",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J2",
+      "stem": "（SNSの{投稿|とうこう}{計画|けいかく}の{会議|かいぎ}で、{同僚|どうりょう}に）{投稿|とうこう}の（　　）が{高|たか}すぎると、かえってフォローを{外|はず}されることもあるので、{週|しゅう}{3回|さんかい}ぐらいにしましょう。",
+      "options": [
+        "{程度|ていど}",
+        "{速度|そくど}",
+        "{頻度|ひんど}",
+        "{角度|かくど}"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "頻度 = tần suất: đăng quá dày (頻度が高すぎる) có khi lại bị bỏ theo dõi, nên chỉ đăng khoảng 3 lần mỗi tuần.",
+        "options": [
+          "Sai: 程度 = mức độ; \"投稿の程度\" không chỉ số lần đăng, không hợp với \"週3回\".",
+          "Sai: 速度 = tốc độ (đi lại, xử lý); không dùng cho số lần đăng mỗi tuần.",
+          "Đúng: 投稿の頻度が高い = đăng bài quá thường xuyên.",
+          "Sai: 角度 = góc (độ); không liên quan."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "00f7e2c74f7f0764e7daa130c018df47c6f150fd7303288972d391f20cd1e8a4"
+      }
+    },
+    {
+      "id": "d7-q59",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J1",
+      "stem": "（{部長|ぶちょう}への{休暇届|きゅうかとどけ}の{理由欄|りゆうらん}）{家族|かぞく}の{入院|にゅういん}の{付|つ}き{添|そ}い（　　）、{下記|かき}のとおり{休暇|きゅうか}を{申請|しんせい}いたします。",
+      "options": [
+        "につき",
+        "をよそに",
+        "にかけて",
+        "ともなると"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "につき (văn viết trang trọng) = vì, do: vì phải chăm người nhà nằm viện nên xin nghỉ như dưới đây.",
+        "options": [
+          "Đúng: 付き添いにつき = vì việc chăm người nhà, dùng trong đơn từ.",
+          "Sai: をよそに = mặc kệ, không đếm xỉa đến …; trái với ý xin nghỉ để chăm người nhà.",
+          "Sai: にかけて = \"từ … đến …\" (khoảng thời gian, khu vực) hoặc \"về mặt …\"; không nêu lý do.",
+          "Sai: ともなると = \"một khi đã là / đến mức …\"; không dùng để nêu lý do xin nghỉ."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "0451fe07035df56e1f863c5d6e94c784bf39b9b0eb915c7c7dfdba82a077317a"
+      }
+    },
+    {
+      "id": "d7-q60",
+      "part": 3,
+      "type": "語彙・文法",
+      "level": "J1+",
+      "stem": "（{部長|ぶちょう}に{相談|そうだん}して）{今月|こんげつ}は{工場|こうじょう}の{監査|かんさ}の{対応|たいおう}と{新|あたら}しいシステムのテストが{重|かさ}なっておりまして、{毎週|まいしゅう}の{業務|ぎょうむ}{報告|ほうこく}を、なくしていただくとまではいか（　　）、{今月|こんげつ}に{限|かぎ}り{隔週|かくしゅう}にさせていただけないでしょうか。",
+      "options": [
+        "ないことには",
+        "ないばかりか",
+        "ずじまいで",
+        "ないまでも"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "〜とまではいかないまでも = \"dù không đến mức …, thì ít nhất …\": không xin bỏ hẳn báo cáo hằng tuần, chỉ xin riêng tháng này báo cáo hai tuần một lần.",
+        "options": [
+          "Sai: ないことには = \"nếu không … thì không thể …\" (điều kiện cần); vế sau ở đây là lời đề nghị, không phải kết quả xấu.",
+          "Sai: ないばかりか = \"không những không … mà còn …\"; dùng để thêm ý cùng chiều, không dẫn tới một đề nghị nhẹ hơn.",
+          "Sai: ずじまいで = \"rốt cuộc đã không …\" (chuyện đã qua, tiếc nuối); không hợp với lời xin cho tháng này.",
+          "Đúng: なくしていただくとまではいかないまでも、…隔週に = không xin bỏ hẳn, chỉ xin giảm còn hai tuần một lần."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "80153067e515a57bb7fb2c8398019e67fa749750445c0140b5de24867d44434e"
+      }
+    },
+    {
+      "id": "d7-q61",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J4",
+      "stem": "（{取引先|とりひきさき}の{山下様|やましたさま}へのメール）{山下様|やましたさま}　みなみ{商事|しょうじ}の{西村|にしむら}です。お{返事|へんじ}が{遅|おそ}くなり、（　　）。ご{質問|しつもん}の{件|けん}は、{下記|かき}のとおりです。",
+      "options": [
+        "おめでとうございます",
+        "お{大事|だいじ}にどうぞ",
+        "{申|もう}し{訳|わけ}ありません",
+        "いただきます"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "Trả lời email chậm thì xin lỗi: お返事が遅くなり、申し訳ありません = xin lỗi vì trả lời muộn.",
+        "options": [
+          "Sai: おめでとうございます = chúc mừng; không hợp với việc mình trả lời chậm.",
+          "Sai: お大事にどうぞ = chúc mau khỏe, nói với người bị ốm.",
+          "Đúng: 遅くなり、申し訳ありません = xin lỗi vì đã chậm.",
+          "Sai: いただきます = câu nói trước khi ăn."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "ccd3659369fdf38ab0bd6ec6bea9d3d36b78fe20aeef7edd1e6bac78cdc75d02"
+      }
+    },
+    {
+      "id": "d7-q62",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J3",
+      "stem": "（{営業部|えいぎょうぶ}へのお{知|し}らせ）お{客様|おきゃくさま}からいただいた{名刺|めいし}の{情報|じょうほう}は、{顧客|こきゃく}リストに{登録|とうろく}して、{部|ぶ}の{全員|ぜんいん}で（　　）してください。{担当者|たんとうしゃ}が{休|やす}みの{日|ひ}でも、ほかの{人|ひと}がお{客様|おきゃくさま}に{連絡|れんらく}できるようにするためです。",
+      "options": [
+        "{共通|きょうつう}",
+        "{共有|きょうゆう}",
+        "{協力|きょうりょく}",
+        "{公開|こうかい}"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "共有 = dùng chung: cả phòng cùng dùng chung thông tin trên danh thiếp, để khi người phụ trách nghỉ người khác vẫn liên lạc được với khách.",
+        "options": [
+          "Sai: 共通 = chung, giống nhau (共通の話題); không nói \"情報を全員で共通する\".",
+          "Đúng: 全員で共有する = mọi người cùng dùng chung thông tin.",
+          "Sai: 協力 = hợp tác, đi với に (〜に協力する); \"情報を協力する\" sai ngữ pháp.",
+          "Sai: 公開 = công khai ra bên ngoài; câu chỉ nói về người trong phòng, và thông tin khách hàng không được công khai."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "8629c8d4f39cbb2c3cec1c9146bfa4e0805cbd4adfb7352e2e10c4389a50a688"
+      }
+    },
+    {
+      "id": "d7-q63",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J3",
+      "stem": "（{初|はじ}めて{訪問|ほうもん}したお{客様|おきゃくさま}へのお{礼|れい}のメール）{本日|ほんじつ}は{弊社|へいしゃ}のご{説明|せつめい}を{熱心|ねっしん}にお{聞|き}きいただき、ありがとうございました。{来月|らいげつ}の{打|う}ち{合|あ}わせで、またお{目|め}にかかれるのを（　　）しております。",
+      "options": [
+        "{心配|しんぱい}に",
+        "{楽|たの}しみに",
+        "{気|き}の{毒|どく}に",
+        "{残念|ざんねん}に"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "〜を楽しみにしております = rất mong chờ: mong được gặp lại khách ở buổi họp tháng sau. Đây là câu kết quen thuộc của thư cảm ơn.",
+        "options": [
+          "Sai: \"心配にしております\" không phải cách nói tự nhiên, và nói lo lắng về việc gặp lại khách là thất lễ.",
+          "Đúng: お目にかかれるのを楽しみにしております = mong được gặp lại.",
+          "Sai: 気の毒 = đáng thương, tội nghiệp (dùng khi thông cảm với người gặp chuyện không may); không hợp với việc được gặp lại.",
+          "Sai: 残念 = tiếc; tiếc vì được gặp lại là trái với lời cảm ơn, và \"残念にしております\" cũng không tự nhiên."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "1c920558b52c07a9f88a5374fed1ef9f59afe414f9470e4ac95aa6a10c7ef324"
+      }
+    },
+    {
+      "id": "d7-q64",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J3",
+      "stem": "（{課長|かちょう}への{報告|ほうこく}）{事業別|じぎょうべつ}に{見|み}ると、{通販|つうはん}{事業|じぎょう}の{売上|うりあげ}は{前|まえ}の{年|とし}より20%（　　）しましたが、{店舗|てんぽ}{事業|じぎょう}はほとんど{変|か}わりませんでした。",
+      "options": [
+        "{追加|ついか}",
+        "{増加|ぞうか}",
+        "{参加|さんか}",
+        "{加入|かにゅう}"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "増加 = tăng: doanh số mảng bán hàng online tăng 20% so với năm trước, còn mảng cửa hàng gần như không đổi.",
+        "options": [
+          "Sai: 追加 = thêm vào, bổ sung (ai đó thêm cái gì); \"売上が追加しました\" sai.",
+          "Đúng: 売上が20%増加しました = doanh số tăng 20%.",
+          "Sai: 参加 = tham gia (sự kiện, cuộc họp).",
+          "Sai: 加入 = gia nhập (hội, bảo hiểm)."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "5a9a23fc9106f7e0a3daaf28a3f059f7641283ea5cf00fb72bdbb4ec62b515d3"
+      }
+    },
+    {
+      "id": "d7-q65",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J2",
+      "stem": "（{課長|かちょう}に{相談|そうだん}して）B{社|しゃ}の{部品|ぶひん}は{不良|ふりょう}が{続|つづ}いていますが、すぐに{取引|とりひき}をやめるのは{難|むずか}しいです。そこで、{品質|ひんしつ}が{安定|あんてい}するまで、{注文|ちゅうもん}の{半分|はんぶん}をC{社|しゃ}に（　　）のはいかがでしょうか。",
+      "options": [
+        "{振|ふ}り{込|こ}む",
+        "{振|ふ}り{返|かえ}る",
+        "{振|ふ}り{落|お}とす",
+        "{振|ふ}り{分|わ}ける"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "振り分ける = chia ra, phân bổ: cho đến khi chất lượng ổn định thì chia một nửa đơn hàng sang công ty C, không ngừng giao dịch với B ngay.",
+        "options": [
+          "Sai: 振り込む = chuyển khoản (tiền); không dùng cho đơn hàng.",
+          "Sai: 振り返る = ngoảnh lại, nhìn lại (quá khứ); không hợp.",
+          "Sai: 振り落とす = rũ cho rơi xuống, loại bớt; \"注文の半分をC社に振り落とす\" không có nghĩa.",
+          "Đúng: 注文の半分をC社に振り分ける = chia một nửa đơn hàng cho công ty C."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "0d567463e687b9cc78fdfbed2a8a1822be0dd4f9c04516ac3323417cb7e4f70c"
+      }
+    },
+    {
+      "id": "d7-q66",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J2",
+      "stem": "（{取引先|とりひきさき}との{食事|しょくじ}で、お{酒|さけ}を{勧|すす}められて）ありがとうございます。ですが、{明日|あした}は{朝早|あさはや}くから{車|くるま}でお{客様|おきゃくさま}のところを{回|まわ}る{予定|よてい}がございますので、お{酒|さけ}は（　　）。",
+      "options": [
+        "{控|ひか}えさせていただきます",
+        "{控|ひか}えていただけますか",
+        "お{控|ひか}えになります",
+        "{控|ひか}えてさしあげたいと{思|おも}います"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "控えさせていただきます = xin phép không uống: khiêm nhường ngữ cho hành động của chính mình, từ chối lịch sự.",
+        "options": [
+          "Đúng: お酒は控えさせていただきます = tôi xin phép không uống rượu.",
+          "Sai: 控えていただけますか là nhờ đối phương kiêng rượu; người kiêng là mình chứ không phải đối tác.",
+          "Sai: お控えになります là tôn kính ngữ cho hành động của người khác, không dùng cho mình.",
+          "Sai: 控えてさしあげる = \"tôi kiêng giúp anh/chị\", nghe như kể ơn, sai với tình huống."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "1d4e7e634bd77e17ba4883564e165af81174836231222c17c3849337b6ff6aa8"
+      }
+    },
+    {
+      "id": "d7-q67",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J2",
+      "stem": "（{課長|かちょう}への{月次|げつじ}{報告|ほうこく}）{先月|せんげつ}は、{電話|でんわ}での{問|と}い{合|あ}わせが{前|まえ}の{月|つき}より15%{減|へ}った（　　）、チャットでの{問|と}い{合|あ}わせは{120件|ひゃくにじゅっけん}から{230件|にひゃくさんじゅっけん}に{増|ふ}えました。",
+      "options": [
+        "につれて",
+        "のに{対|たい}して",
+        "からといって",
+        "ばかりか"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "のに対して = trong khi đó (so sánh đối lập): hỏi qua điện thoại giảm 15% trong khi hỏi qua chat tăng từ 120 lên 230 lượt.",
+        "options": [
+          "Sai: につれて đi với thể từ điển (減るにつれて); \"減ったにつれて\" sai ngữ pháp.",
+          "Đúng: 減ったのに対して、…増えました = cái này giảm, còn cái kia tăng.",
+          "Sai: からといって = \"dù … nhưng không hẳn là …\", vế sau thường là phủ định; ở đây chỉ nêu hai số liệu ngược chiều.",
+          "Sai: ばかりか = \"không những … mà còn …\", thêm ý cùng chiều; ở đây hai xu hướng ngược nhau."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "c5bb852af2f2bf587c552302805c7c55463ebb2fcdfd258c1a78ffb35117dab1"
+      }
+    },
+    {
+      "id": "d7-q68",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J1",
+      "stem": "（{人事部|じんじぶ}からのお{知|し}らせ）{10月|じゅうがつ}{1日|ついたち}{付|づけ}で、{物流課|ぶつりゅうか}の{林|はやし}さんが{物流課長|ぶつりゅうかちょう}に{昇格|しょうかく}します。なお、{林|はやし}さんは{後任|こうにん}が{決|き}まるまで、これまで{担当|たんとう}していた{倉庫|そうこ}の{在庫管理|ざいこかんり}も（　　）します。",
+      "options": [
+        "{勤務|きんむ}",
+        "{兼務|けんむ}",
+        "{義務|ぎむ}",
+        "{事務|じむ}"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "兼務 = kiêm nhiệm: anh/chị Hayashi lên trưởng ban nhưng đến khi có người kế nhiệm vẫn kiêm luôn việc quản lý tồn kho trước đây.",
+        "options": [
+          "Sai: 勤務 = làm việc (ở đâu, giờ nào), không nói \"在庫管理を勤務する\".",
+          "Đúng: 在庫管理も兼務します = kiêm cả việc quản lý tồn kho.",
+          "Sai: 義務 = nghĩa vụ; không nói \"義務します\".",
+          "Sai: 事務 = việc văn phòng, giấy tờ; không nói \"在庫管理も事務します\"."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "7b22573b03bccabdfbe2ee2f37f55258cdd5607072e2b8b44546f4fe799e6d4c"
+      }
+    },
+    {
+      "id": "d7-q69",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J1",
+      "stem": "（{部長|ぶちょう}への{提案書|ていあんしょ}）{少量|しょうりょう}パックは、{初|はじ}めてのお{客様|おきゃくさま}に{気軽|きがる}に{試|ため}していただける（　　）、{1個|いっこ}あたりの{包装|ほうそう}のコストが{高|たか}くなるという{課題|かだい}もあります。",
+      "options": [
+        "{以上|いじょう}",
+        "{反面|はんめん}",
+        "{限|かぎ}り",
+        "{末|すえ}に"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "反面 = mặt khác (một mặt … nhưng mặt khác …): gói nhỏ giúp khách mới dễ dùng thử, nhưng chi phí bao bì mỗi gói lại cao hơn.",
+        "options": [
+          "Sai: 以上 = \"một khi đã … thì …\"; vế sau phải là kết luận hoặc ý chí, không phải một nhược điểm.",
+          "Đúng: 試していただける反面、…課題もあります = có ưu điểm nhưng cũng có vấn đề.",
+          "Sai: 限り = \"chừng nào còn …\"; không nối ưu điểm với nhược điểm.",
+          "Sai: 末に = \"sau khi (trải qua nhiều) …\", đi với thể た (考えた末に); không hợp."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "f78bde2d33ccfee9897e2cf56949b2284202121c8b3f80fe07c276777dc0658b"
+      }
+    },
+    {
+      "id": "d7-q70",
+      "part": 3,
+      "type": "表現読解",
+      "level": "J1+",
+      "stem": "（ビル{管理|かんり}{会社|かいしゃ}からのお{知|し}らせ）{電気|でんき}{設備|せつび}の{年次|ねんじ}{点検|てんけん}を、{下記|かき}の{日程|にってい}で{実施|じっし}いたします。{作業|さぎょう}にあたりましては{安全|あんぜん}には（　　）を{期|き}してまいりますが、{点検中|てんけんちゅう}は{全館|ぜんかん}が{停電|ていでん}となりますので、ご{了承|りょうしょう}ください。",
+      "options": [
+        "{万一|まんいち}",
+        "{万能|ばんのう}",
+        "{万全|ばんぜん}",
+        "{万事|ばんじ}"
+      ],
+      "answer": 2,
+      "explanation": {
+        "correct": "万全を期す = chuẩn bị chu đáo, không để sơ suất: công ty quản lý toà nhà cam kết đảm bảo an toàn tối đa khi kiểm tra.",
+        "options": [
+          "Sai: 万一 = vạn nhất, lỡ như (万一の場合); không đi với \"を期す\".",
+          "Sai: 万能 = vạn năng, dùng được cho mọi việc; không hợp.",
+          "Đúng: 安全には万全を期して = đảm bảo an toàn một cách chu đáo nhất.",
+          "Sai: 万事 = mọi việc (万事休す); không nói \"万事を期す\"."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "c213fa08a936f31404c15086ecd26818ec17426e205dd936dab227ded1b0ec00"
+      }
+    },
+    {
+      "id": "d7-q71",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J3",
+      "passage": {
+        "title": "{社員旅行|しゃいんりょこう}のお{知|し}らせ",
+        "lines": [
+          "{全社員|ぜんしゃいん}の{皆|みな}さんへ",
+          "{今年|ことし}の{社員旅行|しゃいんりょこう}の{日程|にってい}と{行|い}き{先|さき}が{決|き}まりましたので、お{知|し}らせします。",
+          "{日程|にってい}：{11月|じゅういちがつ}{14日|じゅうよっか}（{土|ど}）〜{15日|じゅうごにち}（{日|にち}）　{行|い}き{先|さき}：{日光|にっこう}",
+          "{集合|しゅうごう}は{14日|じゅうよっか}の{朝|あさ}{8時|はちじ}、{本社|ほんしゃ}の{前|まえ}です。そこからバスで{出発|しゅっぱつ}します。",
+          "{旅行|りょこう}の{費用|ひよう}は{会社|かいしゃ}が{出|だ}しますが、{2日目|ふつかめ}の{昼|ひる}ご{飯|はん}とお{土産|みやげ}のお{金|かね}は、{自分|じぶん}で{払|はら}ってください。",
+          "{参加|さんか}できない{人|ひと}は、{10月|じゅうがつ}{30日|さんじゅうにち}までに{総務部|そうむぶ}の{村田|むらた}に{連絡|れんらく}してください。{参加|さんか}する{人|ひと}は、{連絡|れんらく}しなくてもかまいません。",
+          "{部屋割|へやわ}りは、{11月|じゅういちがつ}の{初|はじ}めにメールでお{知|し}らせします。",
+          "{総務部|そうむぶ}　{村田|むらた}"
+        ]
+      },
+      "stem": "この{旅行|りょこう}のお{知|し}らせの{内容|ないよう}と{合|あ}っているものはどれですか。",
+      "options": [
+        "{旅行|りょこう}に{参加|さんか}する{人|ひと}は、{総務部|そうむぶ}に{連絡|れんらく}しなくてもよい。",
+        "{2日目|ふつかめ}の{昼|ひる}ご{飯|はん}のお{金|かね}は、{会社|かいしゃ}が{払|はら}う。",
+        "{部屋割|へやわ}りは、{旅行|りょこう}の{当日|とうじつ}に、バスの{中|なか}で{村田|むらた}さんから{発表|はっぴょう}される。",
+        "{14日|じゅうよっか}の{朝|あさ}は、{日光|にっこう}の{駅|えき}の{前|まえ}に{集|あつ}まる。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Thông báo ghi: 参加する人は、連絡しなくてもかまいません — người tham gia không cần liên lạc; chỉ người không đi được mới báo cho anh/chị Murata trước ngày 30/10.",
+        "options": [
+          "Đúng: 参加する人は、連絡しなくてもかまいません.",
+          "Sai: tiền ăn trưa ngày thứ hai và tiền quà là 自分で払ってください (tự trả).",
+          "Sai: việc chia phòng được báo bằng email vào đầu tháng 11 (11月の初めにメールで), không phải trên xe buýt.",
+          "Sai: tập trung lúc 8 giờ sáng ngày 14 ở trước trụ sở công ty (本社の前), không phải trước ga Nikko."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "cb1d474eb390f9e20bcb61fa6275c25910faa29806c3cd7a417bf56b3262ab7d"
+      }
+    },
+    {
+      "id": "d7-q72",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J3",
+      "passage": {
+        "title": "Re：{契約書|けいやくしょ}の{確認|かくにん}のお{願|ねが}い",
+        "lines": [
+          "{木下|きのした}さん",
+          "お{疲|つか}れさまです。{法務部|ほうむぶ}の{井上|いのうえ}です。",
+          "{昨日|きのう}いただいた、ふじ{運輸|うんゆ}さんとの{業務委託|ぎょうむいたく}{契約書|けいやくしょ}を{確認|かくにん}しました。",
+          "{大|おお}きな{問題|もんだい}はありませんが、{2か所|にかしょ}、{直|なお}したほうがいいところがあります。",
+          "{一|ひと}つは、{代金|だいきん}を{支払|しはら}う{期限|きげん}が{書|か}かれていないこと、もう{一|ひと}つは、{秘密|ひみつ}を{守|まも}る{期間|きかん}が{1年|いちねん}と{短|みじか}いことです。",
+          "{直|なお}した{案|あん}を、{赤|あか}い{字|じ}にして{添付|てんぷ}しました。",
+          "この{案|あん}でよいかどうか、ふじ{運輸|うんゆ}さんに{聞|き}いて、{結果|けっか}を{金曜日|きんようび}までに{教|おし}えてください。",
+          "{先方|せんぽう}がこの{案|あん}でよければ、{契約|けいやく}の{手続|てつづ}きに{進|すす}んでかまいません。"
+        ]
+      },
+      "stem": "このメールで、{木下|きのした}さんが{頼|たの}まれていることは{何|なん}ですか。",
+      "options": [
+        "{直|なお}したほうがいいところを、{自分|じぶん}で{赤|あか}い{字|じ}にして{法務部|ほうむぶ}に{送|おく}る。",
+        "{法務部|ほうむぶ}が{直|なお}した{案|あん}でよいか、ふじ{運輸|うんゆ}に{聞|き}いて{結果|けっか}を{知|し}らせる。",
+        "{代金|だいきん}を{支払|しはら}う{期限|きげん}を{決|き}めて、{金曜日|きんようび}までにふじ{運輸|うんゆ}に{払|はら}う。",
+        "{契約書|けいやくしょ}に{大|おお}きな{問題|もんだい}があるので、ふじ{運輸|うんゆ}との{契約|けいやく}をやめる。"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Anh/chị Inoue (phòng pháp chế) đã sửa sẵn và nhờ: この案でよいかどうか、ふじ運輸さんに聞いて、結果を金曜日までに教えてください.",
+        "options": [
+          "Sai: bản sửa bằng chữ đỏ là do phòng pháp chế làm và đã đính kèm (直した案を、赤い字にして添付しました).",
+          "Đúng: hỏi Fuji Unyu xem bản sửa có được không rồi báo kết quả trước thứ Sáu.",
+          "Sai: email chỉ nói hợp đồng chưa ghi hạn thanh toán; không nhờ trả tiền trước thứ Sáu.",
+          "Sai: email nói 大きな問題はありません (không có vấn đề lớn); nếu đối tác đồng ý thì tiến hành thủ tục ký."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "58f582471f5acea6bc907e771919b9e3e1147856b28de0ed51e4449d9138a8a4"
+      }
+    },
+    {
+      "id": "d7-q73",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J2",
+      "passage": {
+        "title": "{輸入|ゆにゅう}{商品|しょうひん}の{価格|かかく}{改定|かいてい}のお{知|し}らせ",
+        "lines": [
+          "お{取引先各位|とりひきさきかくい}",
+          "{平素|へいそ}より{格別|かくべつ}のお{引|ひ}き{立|た}てを{賜|たまわ}り、{厚|あつ}く{御礼|おんれい}{申|もう}し{上|あ}げます。",
+          "さて、{昨今|さっこん}の{急激|きゅうげき}な{円安|えんやす}により、{輸入|ゆにゅう}{商品|しょうひん}の{仕入|しい}れ{価格|かかく}が{大|おお}きく{上昇|じょうしょう}しております。{弊社|へいしゃ}では{経費|けいひ}の{削減|さくげん}に{努|つと}めてまいりましたが、これ{以上|いじょう}{価格|かかく}を{維持|いじ}することが{難|むずか}しくなりました。",
+          "つきましては、{12月|じゅうにがつ}{1日|ついたち}ご{注文|ちゅうもん}{分|ぶん}より、{輸入|ゆにゅう}{商品|しょうひん}の{価格|かかく}を{平均|へいきん}8%{改定|かいてい}させていただきます。",
+          "なお、{11月|じゅういちがつ}{30日|さんじゅうにち}までにいただいたご{注文|ちゅうもん}は、お{届|とど}けが{12月|じゅうにがつ}{以降|いこう}になる{場合|ばあい}でも、{現行|げんこう}の{価格|かかく}で{承|うけたまわ}ります。",
+          "{国内|こくない}で{製造|せいぞう}している{商品|しょうひん}の{価格|かかく}は{変|か}わりません。",
+          "{新|あたら}しい{価格表|かかくひょう}は、{来週中|らいしゅうちゅう}に{担当者|たんとうしゃ}よりお{届|とど}けいたします。{何卒|なにとぞ}ご{理解|りかい}を{賜|たまわ}りますようお{願|ねが}い{申|もう}し{上|あ}げます。",
+          "{株式会社|かぶしきがいしゃ}みのり{貿易|ぼうえき}　{営業部|えいぎょうぶ}"
+        ]
+      },
+      "stem": "この{文書|ぶんしょ}の{内容|ないよう}に{合|あ}うものはどれですか。",
+      "options": [
+        "{12月|じゅうにがつ}{1日|ついたち}{以降|いこう}に{届|とど}く{商品|しょうひん}は、{注文|ちゅうもん}した{日|ひ}に{関係|かんけい}なく、すべて{新|あたら}しい{価格|かかく}になる。",
+        "{国内|こくない}で{製造|せいぞう}している{商品|しょうひん}も、{平均|へいきん}8%{値上|ねあ}がりする。",
+        "{新|あたら}しい{価格表|かかくひょう}は、{価格|かかく}{改定|かいてい}の{当日|とうじつ}に{郵送|ゆうそう}される。",
+        "{11月|じゅういちがつ}{30日|さんじゅうにち}までに{注文|ちゅうもん}すれば、{届|とど}くのが{12月|じゅうにがつ}でも{今|いま}の{価格|かかく}で{買|か}える。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Văn bản ghi: 11月30日までにいただいたご注文は、お届けが12月以降になる場合でも、現行の価格で承ります — đặt trước 30/11 thì dù hàng đến vào tháng 12 vẫn tính giá hiện hành.",
+        "options": [
+          "Sai: giá mới tính theo ngày đặt hàng (12月1日ご注文分より), không theo ngày giao; đơn đặt trước 30/11 vẫn giữ giá cũ.",
+          "Sai: 国内で製造している商品の価格は変わりません.",
+          "Sai: bảng giá mới do người phụ trách mang đến trong tuần sau (来週中に担当者よりお届けいたします), văn bản không nói gửi bưu điện vào ngày đổi giá.",
+          "Đúng: đặt trước 30/11 thì vẫn mua theo giá hiện hành (現行の価格) dù hàng giao vào tháng 12."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "094ab9f896f886f54b596e3dbf8455ffc077a7f58fb4205ae051a858c0e39375"
+      }
+    },
+    {
+      "id": "d7-q74",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J2",
+      "passage": {
+        "title": "ご{予約|よやく}{内容|ないよう}の{確認|かくにん}（ホテルかもめ{仙台|せんだい}）",
+        "lines": [
+          "{株式会社|かぶしきがいしゃ}すずらん{食品|しょくひん}　{総務部|そうむぶ}　{石原様|いしはらさま}",
+          "{本日|ほんじつ}はお{電話|でんわ}にてご{予約|よやく}いただき、{誠|まこと}にありがとうございました。ご{予約|よやく}の{内容|ないよう}は{次|つぎ}のとおりです。",
+          "ご{宿泊|しゅくはく}：{12月|じゅうにがつ}{9日|ここのか}（{水|すい}）から{2泊|にはく}、シングルルーム{1室|いっしつ}（ご{宿泊者|しゅくはくしゃ}：{村井様|むらいさま}）",
+          "{朝食|ちょうしょく}は、ご{予約|よやく}のプランに{含|ふく}まれております。",
+          "お{電話|でんわ}でご{依頼|いらい}のあった{会社名|かいしゃめい}での{領収書|りょうしゅうしょ}は、チェックアウトの{際|さい}にフロントでお{渡|わた}しいたします。",
+          "ご{予約|よやく}の{取|と}り{消|け}しは、{前日|ぜんじつ}の{18時|じゅうはちじ}までは{無料|むりょう}です。それ{以降|いこう}は、{宿泊|しゅくはく}{料金|りょうきん}の50%を{頂戴|ちょうだい}いたします。",
+          "お{車|くるま}でお{越|こ}しの{場合|ばあい}、{駐車場|ちゅうしゃじょう}は{先着順|せんちゃくじゅん}のため、{事前|じぜん}のご{予約|よやく}はできません。"
+        ]
+      },
+      "stem": "{石原|いしはら}さんが{受|う}け{取|と}ったこのメールについて、{正|ただ}しいものはどれですか。",
+      "options": [
+        "{会社名|かいしゃめい}を{書|か}いた{領収書|りょうしゅうしょ}は、ホテルを{出|で}る{日|ひ}にフロントで{受|う}け{取|と}れる。",
+        "{朝食|ちょうしょく}を{食|た}べる{場合|ばあい}は、{宿泊|しゅくはく}{料金|りょうきん}とは{別|べつ}に{料金|りょうきん}がかかる。",
+        "{前日|ぜんじつ}の{18時|じゅうはちじ}より{前|まえ}に{取|と}り{消|け}しても、{料金|りょうきん}の{半分|はんぶん}がかかる。",
+        "{車|くるま}で{行|い}く{場合|ばあい}は、{駐車場|ちゅうしゃじょう}を{前|まえ}もって{予約|よやく}しておく{必要|ひつよう}がある。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Email ghi: 会社名での領収書は、チェックアウトの際にフロントでお渡しいたします — hoá đơn ghi tên công ty được đưa ở quầy lễ tân lúc trả phòng, tức ngày rời khách sạn.",
+        "options": [
+          "Đúng: チェックアウトの際にフロントでお渡しいたします.",
+          "Sai: 朝食は、ご予約のプランに含まれております (bữa sáng đã có trong gói).",
+          "Sai: huỷ trước 18 giờ ngày hôm trước là miễn phí (前日の18時までは無料です); chỉ sau đó mới mất 50%.",
+          "Sai: bãi đỗ xe theo thứ tự đến trước, 事前のご予約はできません (không đặt trước được)."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "a89f5d3d1b084b1738ef10e7c03dce5beff0d5dde7f11b68e297a21975e92964"
+      }
+    },
+    {
+      "id": "d7-q75",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J2",
+      "passage": {
+        "title": "{採用|さいよう}{会議|かいぎ}　{議事録|ぎじろく}（{来年度|らいねんど}の{中途|ちゅうと}{採用|さいよう}）",
+        "lines": [
+          "{日時|にちじ}：{11月|じゅういちがつ}{6日|むいか}（{金|きん}）10:00〜11:00　{出席|しゅっせき}：{小松|こまつ}{部長|ぶちょう}、{人事課|じんじか}　{森|もり}、{坂口|さかぐち}",
+          "1．{昨年度|さくねんど}の{振|ふ}り{返|かえ}り",
+          "・{求人|きゅうじん}サイト{経由|けいゆ}の{採用者|さいようしゃ}は{12人|じゅうににん}だったが、そのうち{5人|ごにん}が{1年|いちねん}{以内|いない}に{退職|たいしょく}した。",
+          "・{社員|しゃいん}{紹介|しょうかい}による{採用者|さいようしゃ}は{4人|よにん}で、{全員|ぜんいん}が{今|いま}も{在籍|ざいせき}している。",
+          "2．{決定事項|けっていじこう}",
+          "・{社員|しゃいん}{紹介|しょうかい}を{増|ふ}やすため、{紹介|しょうかい}した{社員|しゃいん}への{謝礼|しゃれい}を{3万円|さんまんえん}から{5万円|ごまんえん}に{上|あ}げる。",
+          "・{求人|きゅうじん}サイトは、{営業職|えいぎょうしょく}の{募集|ぼしゅう}のみに{絞|しぼ}って{続|つづ}ける。",
+          "・{合同説明会|ごうどうせつめいかい}への{出展|しゅってん}は、{費用|ひよう}に{見合|みあ}う{応募|おうぼ}がなかったため、{来年度|らいねんど}は{見送|みおく}る。",
+          "3．{次回|じかい}まで：{坂口|さかぐち}が{謝礼|しゃれい}の{変更案|へんこうあん}を{作|つく}り、{社内|しゃない}に{知|し}らせる{文|ぶん}を{準備|じゅんび}する。"
+        ]
+      },
+      "stem": "この{議事録|ぎじろく}からわかる{決定事項|けっていじこう}はどれですか。",
+      "options": [
+        "{求人|きゅうじん}サイトは、{辞|や}めた{人|ひと}が{多|おお}かったので、{来年度|らいねんど}はすべてやめる。",
+        "{合同説明会|ごうどうせつめいかい}には、{来年度|らいねんど}も{今年度|こんねんど}と{同|おな}じように{出展|しゅってん}する。",
+        "{社員|しゃいん}{紹介|しょうかい}で{入|はい}った{人|ひと}のうち、{半分|はんぶん}{近|ちか}くが{1年|いちねん}{以内|いない}に{辞|や}めた。",
+        "{社員|しゃいん}を{紹介|しょうかい}した{人|ひと}に{払|はら}う{謝礼|しゃれい}を、{今|いま}より{増|ふ}やす。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Mục 決定事項 ghi: 紹介した社員への謝礼を3万円から5万円に上げる — tiền cảm ơn cho nhân viên giới thiệu người tăng từ 30.000 lên 50.000 yên.",
+        "options": [
+          "Sai: trang tuyển dụng vẫn tiếp tục, chỉ thu hẹp vào tuyển nhân viên kinh doanh (営業職の募集のみに絞って続ける).",
+          "Sai: hội chợ tuyển dụng chung năm sau tạm dừng (来年度は見送る).",
+          "Sai: người nghỉ trong vòng 1 năm là 5 trên 12 người vào qua trang tuyển dụng; 4 người vào qua giới thiệu đều vẫn đang làm (全員が今も在籍している).",
+          "Đúng: 謝礼を3万円から5万円に上げる."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "915fd33088ebb55ce0b62a8d85ce7c941919659c77b583e77fe885c3f70758d1"
+      }
+    },
+    {
+      "id": "d7-q76",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J2",
+      "passage": {
+        "title": "キャップの{締|し}め{付|つ}け{不良|ふりょう}の{原因|げんいん}について",
+        "lines": [
+          "{株式会社|かぶしきがいしゃ}なごみ{商店|しょうてん}　{仕入部|しいれぶ}　{長谷川様|はせがわさま}",
+          "いつも{大変|たいへん}お{世話|せわ}になっております。すずかぜ{化粧品|けしょうひん}{品質保証課|ひんしつほしょうか}の{大塚|おおつか}でございます。",
+          "このたびは、{弊社|へいしゃ}のハンドソープ（300ml）において、キャップのゆるみによる{液漏|えきも}れが{発生|はっせい}し、{多大|ただい}なご{迷惑|めいわく}をおかけいたしました。",
+          "{調査|ちょうさ}の{結果|けっか}、{先月|せんげつ}の{機械|きかい}の{整備|せいび}の{後|あと}、キャップを{締|し}める{力|ちから}の{設定|せってい}が{規定|きてい}より{弱|よわ}くなっていたことがわかりました。{締|し}める{力|ちから}の{確認|かくにん}は{毎朝|まいあさ}の{始業時|しぎょうじ}にしか{行|おこな}っていなかったため、{設定|せってい}の{誤|あやま}りに{気|き}づくのが{遅|おく}れました。",
+          "{設定|せってい}はすでに{正|ただ}しい{値|あたい}に{戻|もど}し、{今後|こんご}は{2時間|にじかん}ごとに{確認|かくにん}を{行|おこな}います。",
+          "つきましては、{整備|せいび}の{後|あと}から{設定|せってい}を{直|なお}すまでの{間|あいだ}に{製造|せいぞう}した{商品|しょうひん}を、{良品|りょうひん}とお{取|と}り{替|か}えいたします。{御社|おんしゃ}の{在庫|ざいこ}の{数|かず}をお{知|し}らせいただければ、{弊社|へいしゃ}の{担当者|たんとうしゃ}が{回収|かいしゅう}に{伺|うかが}います。"
+        ]
+      },
+      "stem": "{大塚|おおつか}さんの{報告|ほうこく}の{内容|ないよう}と{合|あ}っているものはどれですか。",
+      "options": [
+        "{液漏|えきも}れの{原因|げんいん}は、キャップの{形|かたち}が{設計|せっけい}と{違|ちが}っていたことだ。",
+        "{締|し}める{力|ちから}の{確認|かくにん}は、これからも{毎朝|まいあさ}{1回|いっかい}だけ{行|おこな}う。",
+        "{在庫|ざいこ}の{商品|しょうひん}は、{長谷川|はせがわ}さんの{会社|かいしゃ}が{送|おく}り{返|かえ}す{必要|ひつよう}がある。",
+        "すずかぜ{化粧品|けしょうひん}の{担当者|たんとうしゃ}が、{商品|しょうひん}を{回収|かいしゅう}しに{来|き}てくれる。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Báo cáo ghi: 御社の在庫の数をお知らせいただければ、弊社の担当者が回収に伺います — người phụ trách của Suzukaze sẽ đến lấy hàng.",
+        "options": [
+          "Sai: nguyên nhân là lực vặn nắp được cài yếu hơn quy định sau khi bảo dưỡng máy (締める力の設定が規定より弱くなっていた), không phải hình dạng nắp.",
+          "Sai: từ nay kiểm tra mỗi 2 tiếng (2時間ごとに確認を行います), không còn chỉ một lần buổi sáng.",
+          "Sai: công ty khách chỉ cần báo số lượng tồn kho; bên Suzukaze sẽ đến thu hồi, không phải gửi trả.",
+          "Đúng: 弊社の担当者が回収に伺います."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "aac1afbc9d2166279d55e51a313f56e047f290ef3fe9ffe64770fa03723eac2e"
+      }
+    },
+    {
+      "id": "d7-q77",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J1",
+      "passage": {
+        "title": "ワイヤレスマウス（M-300）の{不具合|ふぐあい}への{対応|たいおう}について",
+        "lines": [
+          "{品質保証部|ひんしつほしょうぶ}　{中島部長|なかじまぶちょう}",
+          "お{疲|つか}れさまです。{品質保証課|ひんしつほしょうか}の{今井|いまい}です。",
+          "{先週|せんしゅう}、お{客様|おきゃくさま}から「{電池|でんち}のふたがすぐに{外|はず}れる」とのお{申|もう}し{出|で}が{3件|さんけん}あった{件|けん}について、{調査|ちょうさ}{結果|けっか}と{対応案|たいおうあん}をご{報告|ほうこく}します。",
+          "{調|しら}べたところ、ふたの{爪|つめ}の{部分|ぶぶん}の{寸法|すんぽう}が{基準|きじゅん}より{小|ちい}さい{部品|ぶひん}が{見|み}つかりました。{該当|がいとう}するのは{9月|くがつ}{15日|じゅうごにち}から{17日|じゅうしちにち}に{成形|せいけい}した{部品|ぶひん}のみで、これを{使|つか}った{製品|せいひん}は{約|やく}{1,200台|せんにひゃくだい}です。",
+          "{安全上|あんぜんじょう}の{問題|もんだい}はないことから、{全数|ぜんすう}の{回収|かいしゅう}までは{必要|ひつよう}ないと{考|かんが}えます。まず、{該当|がいとう}{製品|せいひん}の{出荷先|しゅっかさき}である{3社|さんしゃ}の{販売店|はんばいてん}に、{店頭|てんとう}{在庫|ざいこ}の{販売|はんばい}{停止|ていし}と{返品|へんぴん}をお{願|ねが}いします。そのうえで、ホームページでお{知|し}らせを{出|だ}し、すでに{購入|こうにゅう}されたお{客様|おきゃくさま}には、お{申|もう}し{出|で}に{応|おう}じて{無償|むしょう}で{交換|こうかん}いたします。",
+          "ホームページの{掲載|けいさい}は、{交換|こうかん}の{受付|うけつけ}{窓口|まどぐち}を{整|ととの}えたうえで、{来週中|らいしゅうちゅう}を{予定|よてい}しております。",
+          "{本件|ほんけん}の{進|すす}め{方|かた}について、{明日|あす}までにご{判断|はんだん}いただけますと{幸|さいわ}いです。"
+        ]
+      },
+      "stem": "{今井|いまい}さんの{提案|ていあん}の{内容|ないよう}に{合|あ}うものはどれですか。",
+      "options": [
+        "{販売店|はんばいてん}にある{製品|せいひん}は{返品|へんぴん}してもらい、{購入者|こうにゅうしゃ}には{申|もう}し{出|で}があれば{交換|こうかん}する。",
+        "{安全上|あんぜんじょう}の{問題|もんだい}があるため、すべての{製品|せいひん}をすぐに{回収|かいしゅう}する。",
+        "お{知|し}らせは、{交換|こうかん}の{窓口|まどぐち}を{整|ととの}える{前|まえ}に、{今日|きょう}のうちにホームページに{載|の}せる。",
+        "{不良|ふりょう}の{部品|ぶひん}は、{9月|くがつ}に{作|つく}ったすべての{製品|せいひん}に{使|つか}われている。"
+      ],
+      "answer": 0,
+      "explanation": {
+        "correct": "Anh/chị Imai đề xuất: nhờ 3 đại lý ngừng bán và trả hàng tồn ở cửa hàng (店頭在庫の販売停止と返品), còn khách đã mua thì đổi miễn phí khi có yêu cầu (お申し出に応じて無償で交換).",
+        "options": [
+          "Đúng: hàng ở đại lý thì trả về, khách đã mua thì đổi khi có yêu cầu.",
+          "Sai: báo cáo viết 安全上の問題はない nên 全数の回収までは必要ない.",
+          "Sai: thông báo trên trang web dự kiến trong tuần sau, sau khi chuẩn bị xong quầy tiếp nhận đổi hàng (受付窓口を整えたうえで、来週中).",
+          "Sai: chỉ linh kiện đúc từ ngày 15 đến 17/9 (15日から17日に成形した部品のみ), khoảng 1.200 chiếc."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "09d92ee84fd1cbd0c37119a4e0e0c09f722748b46b75402da2b4ac3905cf8b5f"
+      }
+    },
+    {
+      "id": "d7-q78",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J1",
+      "passage": {
+        "title": "{展示会|てんじかい}でのチラシ{配布|はいふ}について",
+        "lines": [
+          "ブース{担当|たんとう}の{皆|みな}さん",
+          "{来週|らいしゅう}の{展示会|てんじかい}では、{新製品|しんせいひん}のチラシを{3日間|みっかかん}で{計|けい}{1,500部|せんごひゃくぶ}{用意|ようい}しています。",
+          "{前回|ぜんかい}は{初日|しょにち}の{午前中|ごぜんちゅう}に{通路|つうろ}で{配|くば}り{終|お}えてしまい、{2日目|ふつかめ}{以降|いこう}に{来場|らいじょう}された{見込|みこ}み{客|きゃく}にお{渡|わた}しできませんでした。",
+          "{今回|こんかい}は{通路|つうろ}での{配布|はいふ}は{行|おこな}わず、ブースで{製品|せいひん}の{説明|せつめい}を{聞|き}いてくださった{方|かた}にお{渡|わた}しするようにしてください。その{際|さい}、できるだけ{名刺|めいし}をいただき、{裏|うら}に{関心|かんしん}のある{製品|せいひん}を{書|か}き{留|と}めておいてください。",
+          "ただし、{名刺|めいし}をお{持|も}ちでない{方|かた}でも、ご{希望|きぼう}があればチラシはお{渡|わた}しして{構|かま}いません。",
+          "{1日|いちにち}に{配|くば}る{目安|めやす}は{500部|ごひゃくぶ}です。{毎日|まいにち}、{終了後|しゅうりょうご}に{残|のこ}りの{部数|ぶすう}を{数|かぞ}え、{私|わたし}まで{報告|ほうこく}してください。",
+          "{営業企画課|えいぎょうきかくか}　{安田|やすだ}"
+        ]
+      },
+      "stem": "{安田|やすだ}さんがブースの{担当者|たんとうしゃ}に{求|もと}めていることはどれですか。",
+      "options": [
+        "チラシは、{通路|つうろ}を{歩|ある}いている{来場者|らいじょうしゃ}にも{積極的|せっきょくてき}に{渡|わた}す。",
+        "{名刺|めいし}をもらえない{来場者|らいじょうしゃ}には、チラシを{渡|わた}してはいけない。",
+        "チラシは{初日|しょにち}に{多|おお}めに{配|くば}り、{残|のこ}りを{2日目|ふつかめ}{以降|いこう}に{回|まわ}す。",
+        "{説明|せつめい}を{聞|き}いた{来場者|らいじょうしゃ}に{渡|わた}し、{残|のこ}った{部数|ぶすう}を{毎日|まいにち}{報告|ほうこく}する。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Anh/chị Yasuda yêu cầu đưa tờ rơi cho người đã nghe giới thiệu sản phẩm ở gian hàng (ブースで製品の説明を聞いてくださった方にお渡し) và mỗi ngày đếm số còn lại để báo cáo (毎日、終了後に残りの部数を数え、私まで報告).",
+        "options": [
+          "Sai: lần này không phát ở lối đi (通路での配布は行わず).",
+          "Sai: người không có danh thiếp nếu muốn vẫn được đưa (お渡しして構いません).",
+          "Sai: mức phát mỗi ngày là khoảng 500 tờ; lần trước phát hết ngay buổi sáng ngày đầu là điều cần tránh.",
+          "Đúng: đưa cho người đã nghe giới thiệu và báo cáo số tờ còn lại mỗi ngày."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "ec776c7f06ae81483adfc1df590aaa8dd57a16be3cae7b40a5e6a56c8c8e14ca"
+      }
+    },
+    {
+      "id": "d7-q79",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J1+",
+      "passage": {
+        "title": "{15日|じゅうごにち}の{合同|ごうどう}{会議|かいぎ}の{件|けん}",
+        "lines": [
+          "{藤井|ふじい}さん",
+          "お{疲|つか}れさまです。{経営企画部|けいえいきかくぶ}の{三宅|みやけ}です。",
+          "{15日|じゅうごにち}の{台湾|たいわん}の{取引先|とりひきさき}との{合同|ごうどう}{会議|かいぎ}の{件|けん}で、ご{相談|そうだん}です。{昨日|きのう}、{先方|せんぽう}から{出席者|しゅっせきしゃ}が{2名|にめい}{増|ふ}えるとの{連絡|れんらく}があり、{増|ふ}えるお{二人|ふたり}はいずれも{現地|げんち}からオンラインで{参加|さんか}されるとのことでした。",
+          "お{二人|ふたり}はオンラインでのご{参加|さんか}ですので、{会場|かいじょう}は{第2|だいに}{会議室|かいぎしつ}のままで{差|さ}し{支|つか}えありません。",
+          "ただ、{前回|ぜんかい}は{開始|かいし}{直前|ちょくぜん}になって{先方|せんぽう}の{音声|おんせい}がつながらず、{冒頭|ぼうとう}の{15分|じゅうごふん}を{無駄|むだ}にしてしまいました。{同|おな}じことを{繰|く}り{返|かえ}すわけにはいきません。",
+          "{資料|しりょう}の{印刷|いんさつ}と{席札|せきふだ}の{用意|ようい}は{私|わたし}のほうで{引|ひ}き{受|う}けますので、{藤井|ふじい}さんには、{前日|ぜんじつ}までに{先方|せんぽう}と{回線|かいせん}をつないで、{音声|おんせい}と{画面|がめん}の{共有|きょうゆう}が{問題|もんだい}なくできるか{確|たし}かめておいていただけると{助|たす}かります。{先方|せんぽう}の{窓口|まどぐち}は{呉|ご}さんで、{日本語|にほんご}でやり{取|と}りできます。",
+          "なお、{通訳|つうやく}の{手配|てはい}はすでに{済|す}んでおりますので、その{点|てん}はご{放念|ほうねん}ください。"
+        ]
+      },
+      "stem": "{三宅|みやけ}さんが{藤井|ふじい}さんに{最|もっと}も{頼|たの}みたいことは{何|なん}ですか。",
+      "options": [
+        "{出席者|しゅっせきしゃ}が{増|ふ}えるので、もっと{広|ひろ}い{会議室|かいぎしつ}を{予約|よやく}し{直|なお}すこと",
+        "{前日|ぜんじつ}までに、オンラインで{参加|さんか}する{人|ひと}と{回線|かいせん}のテストをすること",
+        "{人数分|にんずうぶん}の{資料|しりょう}を{印刷|いんさつ}して、{席札|せきふだ}と{一緒|いっしょ}に{会議室|かいぎしつ}に{並|なら}べること",
+        "{台湾|たいわん}の{取引先|とりひきさき}との{会議|かいぎ}のために、{通訳|つうやく}を{探|さが}して{手配|てはい}すること"
+      ],
+      "answer": 1,
+      "explanation": {
+        "correct": "Anh/chị Miyake nhờ: 前日までに先方と回線をつないで、音声と画面の共有が問題なくできるか確かめておいていただけると助かります — vì lần trước mất 15 phút đầu do âm thanh không kết nối được.",
+        "options": [
+          "Sai: hai người tăng thêm tham gia online nên 会場は第2会議室のままで差し支えありません (giữ nguyên phòng họp số 2).",
+          "Đúng: trước một ngày, kết nối thử với phía đối tác để kiểm tra âm thanh và chia sẻ màn hình.",
+          "Sai: in tài liệu và chuẩn bị bảng tên là 私のほうで引き受けます (anh/chị Miyake tự làm).",
+          "Sai: phiên dịch 手配はすでに済んでおります (đã sắp xếp xong); ご放念ください = xin đừng bận tâm việc đó."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "ac97f59b1f33abe8d7c3d44a5d7758f24e4be9a21645e2393cc911e56dfb18f4"
+      }
+    },
+    {
+      "id": "d7-q80",
+      "part": 3,
+      "type": "総合読解",
+      "level": "J1+",
+      "passage": {
+        "title": "{宅配|たくはい}{荷物|にもつ}の{受|う}け{取|と}り{方法|ほうほう}の{変更|へんこう}について",
+        "lines": [
+          "{社員|しゃいん}{各位|かくい}",
+          "{受付|うけつけ}に{届|とど}く{宅配便|たくはいびん}の{数|かず}は、ここ{1年|いちねん}で{大幅|おおはば}に{増|ふ}えており、{受付|うけつけ}{担当者|たんとうしゃ}が{来客|らいきゃく}の{対応|たいおう}に{十分|じゅうぶん}な{時間|じかん}を{割|さ}けない{状況|じょうきょう}が{続|つづ}いております。",
+          "そこで、{来月|らいげつ}{1日|ついたち}より{1階|いっかい}ロビーに{宅配|たくはい}ロッカーを{設置|せっち}し、{社員|しゃいん}{宛|あ}ての{荷物|にもつ}は、{原則|げんそく}として{配達員|はいたついん}がロッカーへ{直接|ちょくせつ}{入|い}れる{運用|うんよう}に{改|あらた}めます。",
+          "{荷物|にもつ}が{入|はい}ると、{宛先|あてさき}の{社員|しゃいん}に{暗証番号|あんしょうばんごう}を{記載|きさい}したメールが{自動|じどう}で{送|おく}られますので、{各自|かくじ}で{取|と}り{出|だ}してください。ロッカーに{入|い}れる{荷物|にもつ}については、{受付|うけつけ}でのサインや{押印|おういん}は{不要|ふよう}となります。",
+          "ただし、ロッカーに{入|はい}らない{大型|おおがた}の{荷物|にもつ}と、{受取人|うけとりにん}{本人|ほんにん}の{確認|かくにん}が{必要|ひつよう}な{書留|かきとめ}などは、{従来|じゅうらい}どおり{受付|うけつけ}で{受|う}け{取|と}ります。",
+          "また、{3日|みっか}を{過|す}ぎても{取|と}り{出|だ}されない{荷物|にもつ}は{総務部|そうむぶ}で{保管|ほかん}いたしますので、{総務部|そうむぶ}まで{申|もう}し{出|で}てください。",
+          "{総務部|そうむぶ}"
+        ]
+      },
+      "stem": "この{文書|ぶんしょ}の{内容|ないよう}から{判断|はんだん}できることはどれですか。",
+      "options": [
+        "{来月|らいげつ}からは、{社員|しゃいん}{宛|あ}ての{荷物|にもつ}をすべて{受付|うけつけ}の{担当者|たんとうしゃ}が{受|う}け{取|と}る。",
+        "{書留|かきとめ}も、ロッカーに{入|い}れてもらえば{受付|うけつけ}を{通|とお}さずに{受|う}け{取|と}れる。",
+        "{3日|みっか}{以内|いない}に{取|と}り{出|だ}さなかった{荷物|にもつ}は、{配達員|はいたついん}が{持|も}ち{帰|かえ}る。",
+        "ロッカーを{置|お}くのは、{受付|うけつけ}が{来客|らいきゃく}の{対応|たいおう}に{時間|じかん}を{使|つか}えるようにするためだ。"
+      ],
+      "answer": 3,
+      "explanation": {
+        "correct": "Văn bản nêu lý do: lễ tân 来客の対応に十分な時間を割けない (không đủ thời gian tiếp khách) vì bưu kiện tăng mạnh (大幅に増えており), \"そこで\" lắp tủ nhận hàng — mục đích là để lễ tân có thời gian tiếp khách.",
+        "options": [
+          "Sai: từ tháng sau, về nguyên tắc người giao hàng bỏ thẳng vào tủ (配達員がロッカーへ直接入れる); lễ tân chỉ nhận hàng cỡ lớn và thư bảo đảm.",
+          "Sai: 書留など…は、従来どおり受付で受け取ります (thư bảo đảm vẫn nhận qua lễ tân).",
+          "Sai: hàng quá 3 ngày chưa lấy thì 総務部で保管 (phòng tổng vụ giữ), không phải người giao hàng mang về.",
+          "Đúng: bối cảnh \"受付担当者が来客の対応に十分な時間を割けない\" → \"そこで\" lắp tủ, tức là để lễ tân có thời gian tiếp khách."
+        ]
+      },
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "38c64ab04a9e47ca913af827ba314407e5c6b4849fd04d9ea3a4695a02687a03"
+      }
+    }
+  ]
+}

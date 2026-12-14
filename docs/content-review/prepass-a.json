@@ -1734,5 +1734,309 @@
     "result": "pass",
     "notes": "Re-checked pair with rewritten d6-q67: q67 is now a 表現読解 chat to a colleague (back late from client, 14時 meeting, 15 min late, materials emailed, 待たずに) - different situation, facts and tested point; no repetition. q14 itself: answer 2 gives reason, ETA, and arrangements; A honorific misuse for own action, B contradicts 11時 arrival vs 10時 meeting, D asks boss for materials already in shared folder. 11{時|じ} regular, {10時|じゅうじ} in ruby ok. Scene vi matches d6-home-leak-call (Sora, 1 person, no headphones). Not the same as d1-q27 (receiver side, train) or d5-q56 (grammar).",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q01",
+    "hash": "5437f4472d66c109bace274d70322148a35a8a4360b51e5dc947b766662f871e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Only option 3 matches cards lying flat on the table; holding/handing/standing/bag distractors all contradicted by the scene. Same situation id as d4-q39 (card phone numbers, document item): different point. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q02",
+    "hash": "800184fcc6a0bb48eaf40a81332cf0eb1fec3397b3b5ccacaccf6658db4bf764",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Mask+coat+standing woman, seated man without coat: each distractor contradicted. d4-q18 (same situation) is a 総合聴解 about the early-leave form: no overlap. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q03",
+    "hash": "12fc0c19f3a7c7f4f5d5b1a6ac53e0873d6ff041112a4a69738f4ffaf497138a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "おなかに手を当てる, standing, closed file, no thermometer/medicine/cup: distractors clearly excluded. d3-q19 (dizzy, 総合聴解) differs. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q04",
+    "hash": "6cdcaa483f6e4828cf60aef17c5be9eceaaa5b2c2ef72a9774a24f51253e494e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "両手を合わせる pleading gesture; handset on cradle, bento unopened, nothing handed over. d2-q43 (phone duty swap, reading item) differs. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q05",
+    "hash": "f0f282291888cf3de8f166e5cec30d272de29306b3b8d0dff4822b4be341e155",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Aisle seat vs window seat with coat is clearly drawable from the aisle viewpoint; option 0 also wrong on laptop/looking out. d1-q05 (platform) and d2-q04 (hotel) differ. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q06",
+    "hash": "ee421d0b6424e7e6ceda18ee74e38a49771ab15ae4028cc7889bddcfc32c90c5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "いいえ、まだです。これから送ります is the only truthful reply; もう送りません wrong meaning. Audio お知らせ vs stem 手紙 is consistent with the envelope stack. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q07",
+    "hash": "fbf7ef7d5e77b8bec3185fb957d4e0cffc460233ac5ee977f306272b76182c06",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "こちらこそ、よろしくお願いします is the standard reply; others are farewell/leaving/end-of-day set phrases. d4-q03/d5-q03 are Part 1 picture-description items, not this point. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q08",
+    "hash": "1b40e20fb1e40cc9e046ddb3ca2167d124e9385bb39792c0dd225310622709da",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "いつまででしょうか asks the deadline; other options ask the partner whether they paid, request extension, or unilaterally set it. d4-q04/d5-q04 picture items differ. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q09",
+    "hash": "61df4505b1b5954ec2322bb6f3ff174ae140eb0acdc82abdaa5dcdd11825110a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "お送りしたのですが + 届いているかご確認いただけますか correct direction; お送りいただいた (reversed), お送りします (future), demand for delivery all wrong. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q10",
+    "hash": "b89f8fbc448fee79850bc6ce151efa8f36b4890a3dfa14f28ad082b3f632f3a2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Option 0 (私からもう一度ご説明いたします) correct; ご説明なさってください role reversal; others refuse to explain. Note (non-blocking): premise 'きのう電話で聞いた説明がわかりにくかった' at a service counter with the same middle-aged customer repeats d5-q06 (same situation id) almost verbatim, but the tested point differs (d5: thanking for written feedback). Consider varying the premise (e.g. explanation read on the website). Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q11",
+    "hash": "c738cd681849cf6cd224685295435051b51e60576e48a3fba33101ae7a0e5646",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "行かせていただけないでしょうか correct humble request; いらっしゃって (honorific for self), sending 課長 instead, or ending guidance all wrong. d4-q07/d5-q43 differ. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q12",
+    "hash": "5cfc34efab8c4cf1283bbc24685b1885aa1e3d101c65dfcac7762d2d46bf2c66",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "ご遠慮いただけますでしょうか correct; ご遠慮いたします wrong subject, くれますか too casual, inviting photos violates rule. Sora helmet over headband, no headphones: OK. Note: d7-q38 (same set) also has 'production line photography refused' as a rule, but a different situation (email reply to tour application, document item) and different point; acceptable. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q13",
+    "hash": "e4fec0099ef1d7b40be8ad87cebbf868973d0ae55469daadc9dc4d2c8ac3ca08",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Option 0 correctly maps 選んで答える→選択式 done, 自由に書いた→自由記述 not done (with report promise); option 3 is the reversal, 1 false, 2 dumps work on 部長. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q14",
+    "hash": "6aa08a66b8eaa14d7e6a1ff1eb0070366be6c20809666653019ece7cefffc108",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "中座させていただく + よろしいでしょうか is the only appropriate reply; 欠席なさいます wrong keigo, others push work/orders on 部長. Furigana {2時|にじ}{4時|よじ}{3時半|さんじはん} inside ruby: OK. Style suggestion: explanation.correct 'Buổi họp kéo dài 2 giờ đến khoảng 5 giờ' could be misread as 'lasts 2 hours'; write 'kéo dài từ 2 giờ đến khoảng 5 giờ'. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q15",
+    "hash": "92c2ee84930b5898fda73553c7a218df86e424203f5690b0c31b63dc7063c47d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Option 0 (お気になさらないでください + 双方のカメラを切って…いかがでしょうか) correct; option 3 has wrong keigo お切りしていただいて and puts burden on partner; 1 blames, 2 ends meeting unilaterally. Hina wearing a headset is allowed (headset ban is Sora only). d4-q11/d5-q11 test different online-meeting problems. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q16",
+    "hash": "bac1fc3ee94e31d7b6526c81d0a073962a8ee094736b7bb306758866fb996629",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tuesday: training from 1, duty 12–1, so eat from 11:30; answer 1 matches. Timeline consistent. Hina=林 consistent with d7-q07. Same situation as d4-q13/d6-q08 (phone duty) but different point. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q17",
+    "hash": "9f6cf2b0ec886951cfa2a58f29dd55694fe550e99d50e976666dfb703d2aed36",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Woman free Wed AM/Thu/Fri PM, man away Thu; write Wed AM + Fri PM -> option 2. Minor: Tuesday-afternoon training also appears in q16 (different person); harmless. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q18",
+    "hash": "fa689e3977a56fedbc23e6b4354e10bd5188c697df85531346fd789da4fe01f5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "課長 stops same-day fix; full corrected version tomorrow morning -> option 1; 今日の夕方 trap well explained. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q19",
+    "hash": "d9bc0ef5b4e173087bad8a1d4abfe659bd699c52ee3907e285bbaaffc9afe168",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Fix=keeps failing, new system=6 months too late, cloud=2 months & 1/5 initial cost within budget -> option 2. Picture of three colored sheets needs no text. d5-q16/d1-q79 differ. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q20",
+    "hash": "281a3b74adacf76dfc6d2c78c8969036ed759bef667ee6a335de6e07474fd43d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Old PC collected at 3, move files first; mail auto, printer after files -> option 3. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q21",
+    "hash": "b9c89f1dfe2112d84b3b0586f84e6a622ac0a0320f1840ce161c78158cfebc3b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Added line: share minutes the same day -> option 1; Wednesday no-meeting deferred; one-week-later is current practice. d5-q18 differs. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q22",
+    "hash": "c81b6ab115fc46a5adfd5757270a3b42e4528ed588e3ea099be110cbecace0d6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "3×1,500=4,500 vs consolidated ≤20 kg = 2,000; man chooses consolidation -> option 2; 3,000 unmentioned. 1,500{円|えん} digit outside ruby is a regular reading: OK. Picture (3 boxes, blank scale) consistent. d1-q34 is a table-based shipping fee item with different facts. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q23",
+    "hash": "521c0578684bb37de10bed5b52bf421bb11b61b14fa959c9898db9feb0f5e980",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Agreed: 3-year contract, year 1 fixed, annual review from year 2, cap 5% per review -> option 1; others each contradict one term. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q24",
+    "hash": "21b3c082973b6b4c5686442737f0abf5ecf476b9d0aee7698e5b72ba81f0cfb3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "部長 cannot judge yet; next spring split regions to compare -> option 0; nationwide expansion/continue/stop all contradicted. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q25",
+    "hash": "b54015913654c4a5c0ce754749f5ffeff1347ea879494c2a624b72d1bb72cc3d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Man accepts both changes (non-personal questions + announce skipping allowed) -> option 0. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q26",
+    "hash": "03c89aaa5be19407ef5039160a3c42ecd7e683486f0ea87d30f1c8907a101802",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "He asks her to add 3 identical tapes to tomorrow's order -> option 2; picture (order form, catalog, almost-empty tape) supports it without text. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q27",
+    "hash": "57c76a3e79b735d9c2910788bb8a3a7f195932e841b63a127a14e912e5caf4ca",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Budget 五千円まで -> option 3; 8,000 (new), 6,000 (current) traps well explained; kanji-number readings correct. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q28",
+    "hash": "6a6b64be39ecf43eeff6573aa28a95c212bc4d8115f606594b16bf03d0436e24",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Shelf position is the store's call; ask to place a small stand near the entrance during the campaign -> option 0. d3-q29 (poster by register, same situation id) has different facts. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q29",
+    "hash": "f0ea019f64bcba88294538ef2761f6df9c6f093c784afdd8dd669b9f0db72ea1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Undecided: exchange vs refund -> option 3; stop sales, full recall, announcement tomorrow are decided. Prompt 'man of image 3' correct (2 cast + 1 extra). Note (non-blocking): the decided facts (stop selling, recall sold items, announce on homepage tomorrow) mirror d5-q27 (same situation id), but d5-q27 asks what was decided and d7-q29 asks what is still open, so the tested point differs. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q30",
+    "hash": "0e6a610ce284a6aca72083fde7842c120cb8d2468f082f99ffa6e0b3f30bf796",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "She asks the buyer to test the same-spec sensor from another plant -> option 2; delay/order cut/line stop not requested. Picture of a man examining the sample fits. d5-q28 (delay notice) differs. Checked Japanese/keigo, furigana (all kanji ruby'd, readings and counter boundaries correct), single correct answer, answer index, vi explanations, scene.vi vs prompt.text (cast/extras/people count, no text needed, nothing forbidden), and overlap with Đề 1–6/practice/rest of Đề 7.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q05",
+    "hash": "9ba77eaf9d9b0113892825a1a0395bd00fc2f852808fefa2b4f4cf282b6a68c7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Re-checked seat positions: scene.vi and prompt agree Hina sits on the AISLE seat, coat on the empty WINDOW seat, prompt repeats it explicitly. Option 2 (通路側・隣にコート) is the only match; 0 (窓側, laptop closed), 1 (standing, rack empty), 3 (talking/eating; seat empty, no food) clearly wrong. No length trick (option 0 is longer). Furigana OK (閉じ=と, 載せ=の, 眺め=なが). Distinct from d1-q05/d2-q04 (same situation trip-on-the-road, different frame/point). Exactly 1 person matches.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q07",
+    "hash": "ea342cc154f8d8dbcac8f3c6c2adebab1ce2050ebb9f12a0205df39eac68a495",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-1 issue fixed: audio now has 林's self-introduction (はじめまして…林と申します。よろしくお願いします), so こちらこそ、よろしくお願いします has a line to answer. Only option 1 fits; 0 (farewell), 2 (leaving first), 3 (end of work) clearly wrong. Furigana OK (部=ぶ, 林=はやし, 長い間=ながい/あいだ). Scene.vi and prompt match (Hina bowing, Rin=中村 standing, 2 people). Not a repeat of j4-q09 (that tests the self-intro side よろしくお願いします, this tests the reply こちらこそ) nor d4-q03/d5-q03 (場面把握 pictures). Note: distractors echo j4 practice set phrases, acceptable at J4.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q10",
+    "hash": "8e84ce59a92c16b2a0a9fcd9d7ffa4aea51fcc6d1e062a7fbd8785a1e561dd4b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-1 issue fixed: premise is now a customer who cannot follow a manual from page 3 (not a feedback card about a phone explanation as in d5-q06), and the tested point is humble ご説明いたします vs respectful ご説明なさってください / pushing work to the customer; distinct from d5-q06 (thanking for feedback) and d1-q80. Only option 0 correct; 1 wrong role, 2 contradicts 何度も読んだ, 3 pushes customer to self-set-up. Shared opening in all options, no length trick. Furigana OK (3ページ目: 目=め regular, digit outside fine; 私=わたくし). Scene.vi = prompt, 2 people, extra-woman matches. Metadata suggestion: _topics assign maps d7-q10 to complaint-phone-explanation ('Khách góp ý về cách giải thích qua điện thoại'), which no longer fits; consider service-terms-explain or a product-support situation.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q12",
+    "hash": "6c8bd54a784192d441e10859781c205658894265e775556462f63c1b7b42779d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-1 issue fixed: ban is now on touching products on the line, distinct from d7-q38 (video filming of the line) and from d4-q08 (ご覧ください keigo) / d5-q44. Only option 1 (お手を触れないでいただけますでしょうか) correct; 0 humble self-subject, 2 casual くれますか, 3 invites touching against the rule. Furigana OK (触れ=ふ, 触る=さわ, 勝手=かって). Scene.vi = prompt; visitor reaching over railing, no phone/camera; Sora helmet over headband, explicitly no headphones; extra-man matches brown hair/navy suit; 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q14",
+    "hash": "f452a6c4f04d1df149597e35c4ca6bf72bfe11d9f80b8a06f390173f2cd04311",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Explanation Vietnamese now clear for correct and options 0,1,3; facts (2 giờ – khoảng 5 giờ, rời công ty 3 giờ rưỡi) match audio/stem. Only option 0 (state reason, 中座させていただく at 3:30, ask よろしいでしょうか) correct; 1 pushes rescheduling onto boss, 2 honorific なさいます on own action + flat refusal, 3 orders the boss. Furigana OK: {2時|にじ}, {5時|ごじ}, {4時|よじ}, {3時半|さんじはん} digit inside ruby; 中座=ちゅうざ. Scene.vi = prompt (Ouka 部長 standing with closed tablet, Kaito=松田 seated, calendar blocks without text). Distinct from d2-q12/d5-q46 (reschedule/decline) — here partial attendance. Style suggestion only: options[2] 'là tôn kính ngữ dùng cho hành động của chính mình' reads better as 'là tôn kính ngữ nhưng lại dùng sai cho hành động của chính mình'.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q17",
+    "hash": "470c5bee17cb30c3a0d23e3a3a6c430a4abdc07f9cf5f28066f60fb4aef6ff3c",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Round-1 Tuesday overlap with q16 is fixed (now Monday PM visitor / Thursday trip; q16 keeps Tuesday training). Answer 2 (水曜日の午前と金曜日の午後) is unique and correct; furigana OK (一日=いちにち, 二人=ふたり, 一つ/二つ, 来社). PROBLEM: explanation.correct says 'Hai người cùng đi được vào sáng thứ Tư và chiều thứ Sáu', but the audio never says the man is free Friday afternoon; on the contrary he says 二人で行くなら水曜日の午前ですね。でも、一つだけだと…金曜日の午後も書いておいてください, implying Wed AM is the only joint slot and Fri PM is an extra option. The explanation states a fact not in the audio. FIX (either): (a) change explanation.correct to 'Chiều thứ Hai người nữ có khách; thứ Năm người nam đi công tác cả ngày nên hai người cùng đi được vào sáng thứ Tư. Để khách dễ chọn, người nam bảo ghi thêm chiều thứ Sáu. Vậy email ghi sáng thứ Tư và chiều thứ Sáu.'; or (b) change the man's line to 'じゃあ、二人とも大丈夫なのは水曜日の午前と金曜日の午後ですね。一つだけだと先方も選びにくいから、両方書いておいてください。' and keep the explanation.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q29",
+    "hash": "80249e847e9170bcfcb30b92c4d1333ef36b60a73e2d79555609b4e89e633bd5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-1 issue fixed: facts now differ from d5-q27 (cracked lids, asks what was decided: recall + homepage notice) and d3-q25 (recall debate): here a missing allergen (卵) on the label of one production day, recall limited to 十日 batch, supermarkets contacted today, refunds, and the asked point is what is NOT yet decided (newspaper notice, tomorrow). Only option 3 correct; 0/1/2 each explicitly decided in audio. Furigana OK ({十日|とおか} whole in ruby, 今日中=きょうじゅう, 売り場=うりば, 下げて=さ, 何袋=なんふくろ). Scene.vi = prompt, 3 people (Hina, Kaito, extra-senior). Note: Đề 7 now has four recall-themed items (q29, q44, q76, q77); q77 has a similar decision structure (batch-limited scope, retailer pull, buyer remedy, public notice) but different product/defect/format/question, so not a fail; consider varying one of them if the set allows.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q17",
+    "hash": "901fd6673e641b9779952322b60aee13e2aa20cf1c157ae1e9e06a203e2aea0e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-2 issue fixed: explanation.correct now only says the man picks Wed AM so both can go and adds Fri PM because one slot is hard for the client to choose; it no longer claims both are free Fri PM. Logic: Mon PM out (her visitor), Thu out (his all-day trip), Wed AM both, Fri PM added at his request -> answer 2 correct; A/B/D each contain a ruled-out slot; per-option Vietnamese explanations accurate. No overlap with d7-q16 (q16 = J4 lunch-duty/lunch time, Tuesday; q17 no longer mentions Tuesday or training). Not a duplicate of d5-q10 (reply-wording 発言 item, single Thu PM slot) or other de-1..7/levels items. Furigana complete and correct (一日|いちにち, 二人|ふたり, 一つ|ひと, 二つ|ふた, 木村様|きむらさま); keigo natural for J3. Scene vi matches prompt (Rin + extra-man, both sitting, island desks, blank planner grid, no text, Exactly 2 people); cast/extras defined, nothing forbidden. Style only: Rin's yellow tie not in vi (optional).",
+    "date": "2026-12-14"
   }
 ]

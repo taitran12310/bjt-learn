@@ -1734,5 +1734,309 @@
     "result": "pass",
     "notes": "Pair with rewritten d6-q67 re-checked: q67 is now a 表現読解 grammar item (待たずに) - colleague chat, late back from a client visit, 14時 meeting, about 15 min late, materials sent by email. q14 is a home water failure, arrival about 11時, 10時 meeting, materials in shared folder, Nakamura leading, phone to 課長. Different situation ids (late-arrival-notice vs meeting-punctuality) and different facts - no longer a repeat. Furigana: {10時|じゅうじ} inside ruby, 11{時|じ} regular OK. Answer 2 unique (A honorific on self, B contradicts 11時, D asks chief for materials already prepared). Sora matches (dark-navy twin tails, light-blue headband, no headphones), 1 person. Style note only: J1 label is generous for this content.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q01",
+    "hash": "5437f4472d66c109bace274d70322148a35a8a4360b51e5dc947b766662f871e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked furigana, cast (rin + extra-senior = 2), vi/prompt match. Picture: cards lie flat on the table, nobody holds one, both sit, so only O3 (名刺が置いてあります) fits; O0/O1/O2 each contradicted by the scene. Not the same point as j4-q01 (handing a card) or d6-q27 (card piles). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q02",
+    "hash": "800184fcc6a0bb48eaf40a81332cf0eb1fec3397b3b5ccacaccf6658db4bf764",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Sora in mask + buttoned coat standing; man seated, no coat/bag, no drinks; O3 only correct, O0/O1/O2 clearly contradicted. Furigana fine. Different composition and point from d4-q18 (masked man reporting chill). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q03",
+    "hash": "12fc0c19f3a7c7f4f5d5b1a6ac53e0873d6ff041112a4a69738f4ffaf497138a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito standing, hand on stomach, talking to Ouka; folder closed, no thermometer/medicine/cup. O0 correct, distractors contradicted by explicit negatives in prompt. Different from d3-q19 (dizzy, what to do first). Furigana fine.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q04",
+    "hash": "6cdcaa483f6e4828cf60aef17c5be9eceaaa5b2c2ef72a9774a24f51253e494e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Palms pressed together in front of face, Rin seated, handset on cradle, bento unopened, nothing handed over: only O0 fits. Furigana fine (受話器, 手渡し). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q05",
+    "hash": "f0f282291888cf3de8f166e5cec30d272de29306b3b8d0dff4822b4be341e155",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hina in aisle seat typing, window seat holds folded coat, rack empty, no food, no other passengers: only O2 fits; 通路側/窓側 contrast is the tested point. No overlap with d1-q05/d2-q04. Note (style): prompt says 'seen from the aisle' — make sure the generator keeps her clearly in the seat nearer the viewer and the window beyond the coat.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q06",
+    "hash": "ee421d0b6424e7e6ceda18ee74e38a49771ab15ae4028cc7889bddcfc32c90c5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Stem fixes that the letter is not sent; O1 いいえ、まだです。これから送ります is the only truthful reply; O0/O2/O3 wrong for the reasons given. Picture of unsent sealed envelopes consistent. Furigana (不採用, 面接) correct. No overlap with d1-q69/d4-q79 (reading items).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q07",
+    "hash": "fbf7ef7d5e77b8bec3185fb957d4e0cffc460233ac5ee977f306272b76182c06",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "O1 こちらこそ、よろしくお願いします is the standard reply; O0 (farewell), O2 (leaving first), O3 (end of work) clearly wrong. Cast hina+rin = 2. Suggestion (style): add よろしくお願いします to the new hire's line (…林です。よろしくお願いします。) so こちらこそ has an explicit phrase to answer; also 林と申します would be more polite. Different point from d4-q03/d5-q03.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q08",
+    "hash": "1b40e20fb1e40cc9e046ddb3ca2167d124e9385bb39792c0dd225310622709da",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Partner brings invoice; your company pays. O3 いつまででしょうか is the only option that asks the deadline; O0 (who pays reversed), O1 (asks extension), O2 (decides alone) wrong. Scene (envelope handover, Ouka + extra-senior) matches prompt. Different from d4-q04/d5-q04.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q09",
+    "hash": "61df4505b1b5954ec2322bb6f3ff174ae140eb0acdc82abdaa5dcdd11825110a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "O2 お送りしたのですが、届いているかご確認いただけますか correct; O0 reverses sender (お送りいただいた), O1 future tense and no check, O3 demands delivery. Scene: Rin on phone with order sheet, inbox lines, no text. Furigana (仕入れ先, 注文書, 今日中) fine.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q10",
+    "hash": "b89f8fbc448fee79850bc6ce151efa8f36b4890a3dfa14f28ad082b3f632f3a2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "O0 私からもう一度ご説明いたします correct humble form; O1 (ご説明なさってください, role reversal), O2 (re-read leaflet he just said he cannot understand), O3 (sends him back to the phone desk) clearly wrong. Furigana fine. Note: premise 'yesterday's phone explanation was hard to understand' + extra-senior customer at a counter is very close to d5-q06; tested point differs (offer to re-explain vs thank for feedback) so pass, but consider changing the premise (e.g. the website/letter explanation) to look less derivative.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q11",
+    "hash": "c738cd681849cf6cd224685295435051b51e60576e48a3fba33101ae7a0e5646",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Report content (defects down, procedure not followed) + request to go again: O3 行かせていただけないでしょうか correct; O2 uses いらっしゃる for self, O1 asks boss to go, O0 ends guidance. Scene (factory office, Kaito with helmet + clipboard, extra-senior chief) matches. Different from d4-q07 (accepting assignment).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q12",
+    "hash": "5cfc34efab8c4cf1283bbc24685b1885aa1e3d101c65dfcac7762d2d46bf2c66",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Language and keying are fine (O1 ご遠慮いただけますでしょうか correct; O0 ご遠慮いたします humble for self, O2 too blunt, O3 contradicts the ban). Problem: repeated fact within Đề 7 — d7-q38 is also about a factory tour where photographing/filming the production line is refused (受け入れ条件 2．製造ラインの写真・動画の撮影はお断り). Two questions of the same set test the same situation+fact (factory visit, no photography). Fix: change q12's prohibited act, e.g. the visitor reaches over the yellow railing toward a part on the line and you say 申し訳ございませんが、ラインの製品にはお手を触れないでいただけますでしょうか (distractors: お手を触れないようにいたします / 触らないでくれますか / どうぞお手に取ってご覧になってください); update audio (ちょっと触ってみてもいいですか), scene.vi and the d7-tour-no-photo prompt (visitor's hand reaching over the railing, no phone). Alternatively change d7-q38's condition so filming is no longer the point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q13",
+    "hash": "e4fec0099ef1d7b40be8ad87cebbf868973d0ae55469daadc9dc4d2c8ac3ca08",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "O0 states exactly what is done (選択式 tallied) and not done (自由記述), with a report promise; O1 false, O2 pushes work to boss, O3 reversed. Picture (tall/short piles, boss in doorway) consistent. Furigana (選択式, 自由記述, 集計) fine. Different from d1-q47/d4-q62.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q14",
+    "hash": "6aa08a66b8eaa14d7e6a1ff1eb0070366be6c20809666653019ece7cefffc108",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Meeting 2:00–~5:00, you must leave 3:30: O0 (reason + 中座させていただく + よろしいでしょうか) correct; O1 pushes rescheduling on boss, O2 欠席なさいます is sonkeigo for self, O3 orders boss. Ruby {4時|よじ}{3時半|さんじはん} correct. Different from d2-q12/d5-q46. Suggestion: explanation.correct 'Buổi họp kéo dài 2 giờ đến khoảng 5 giờ' can be misread as 'lasts 2 hours'; write 'Buổi họp từ 2 giờ đến khoảng 5 giờ'.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q15",
+    "hash": "92c2ee84930b5898fda73553c7a218df86e424203f5690b0c31b63dc7063c47d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "O0 reassures and proposes both sides turn cameras off (no blame, soft いかがでしょうか); O1 blames partner, O2 ends meeting unilaterally, O3 has the keigo error お切りしていただいて. Hina (headset allowed for Hina) alone, 1 person. Different from d4-q11/d5-q11.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q16",
+    "hash": "bac1fc3ee94e31d7b6526c81d0a073962a8ee094736b7bb306758866fb996629",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Normal rule eat after duty (after 1:00) but Tuesday training at 1:00, so Tuesday only 11:30: O1 correct; 12時/1時/12時半 wrong as explained. All 時 inside ruby with digit. Picture neutral (grid sheet, no numbers). Note (style): q16 and q17 both hinge on 'Tuesday afternoon training' in consecutive questions; consider changing one day.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q17",
+    "hash": "9f6cf2b0ec886951cfa2a58f29dd55694fe550e99d50e976666dfb703d2aed36",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tue PM out (woman's training), Thu out (man's trip), both free Wed AM, plus Fri PM added: O2 correct; others include Tue or Thu. Picture (island desks, planner grid, no text) consistent. Furigana fine (一日|いちにち, 二人|ふたり, 二つ|ふたつ).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q18",
+    "hash": "fa689e3977a56fedbc23e6b4354e10bd5188c697df85531346fd789da4fe01f5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Man's plan (today evening) is stopped; chief will finish reading by evening; submit corrected version tomorrow morning: O1 correct, others clearly wrong. {一か所|いっかしょ} correct. Scene sticky notes/red pen matches. Different from d6-q10/d1-q54.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q19",
+    "hash": "d9bc0ef5b4e173087bad8a1d4abfe659bd699c52ee3907e285bbaaffc9afe168",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Fix = keeps stopping; new system = 6 months, too late before spring; cloud = 2 months and 1/5 initial cost, fits budget: O2 correct. {五分|ごぶん}の{一|いち}, {二か月|にかげつ} correct. Different from d5-q16 (A/B quotes). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q20",
+    "hash": "281a3b74adacf76dfc6d2c78c8969036ed759bef667ee6a335de6e07474fd43d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Old PC collected at 3:00, move files first; mail is automatic; printer after moving files: O3 correct. Scene (two laptops, empty box, IT woman) matches. Different from d1-q42/d3-q02.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q21",
+    "hash": "b9c89f1dfe2112d84b3b0586f84e6a622ac0a0320f1840ce161c78158cfebc3b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Added: minutes shared on the day (当日のうちに = 会議が終わった日のうちに); Wednesday rule deferred; O0 reverses draft; O3 is the current practice criticised. Furigana fine. Different from d5-q18/d2-q79.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q22",
+    "hash": "c81b6ab115fc46a5adfd5757270a3b42e4528ed588e3ea099be110cbecace0d6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "3 boxes x 1,500 = 4,500; combined ~15 kg at the up-to-20 kg rate = 2,000, delay OK, man chooses combining: O2 correct; 3,000 never mentioned. Numbers consistent; 円 after digits is regular reading. Picture (3 boxes on cart, blank scale) consistent. Different point from d1-q34 (table lookup).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q23",
+    "hash": "521c0578684bb37de10bed5b52bf421bb11b61b14fa959c9898db9feb0f5e980",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Agreed: 3-year contract, price fixed year 1, annual review from year 2, max +5% per review: O1 correct; O0/O2/O3 each contradict one term. Furigana (据え置き, 上げ幅, 上限) fine. Different from d2-q14/d1-q59.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q24",
+    "hash": "21b3c082973b6b4c5686442737f0abf5ecf476b9d0aee7698e5b72ba81f0cfb3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "+15% in CM areas vs +10% elsewhere, effect ~5%, not judged yet, spring CM split into air/no-air areas then decide: O0 correct; O1/O2 premature decisions, O3 removes the comparison. Picture (map with shaded regions, no numbers) consistent. Different from d2-q33/d3-q37/d6-q50.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q25",
+    "hash": "b54015913654c4a5c0ce754749f5ffeff1347ea879494c2a624b72d1bb72cc3d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Quiz kept, personal questions replaced, skip allowed announced first: O0 correct; O1 cancels quiz, O2 keeps personal questions, O3 changes who answers. Furigana fine. Different from d4-q23/d5-q24.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q26",
+    "hash": "03c89aaa5be19407ef5039160a3c42ecd7e683486f0ea87d30f1c8907a101802",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Man asks Mori (in charge, ordering tomorrow morning) to add three of the same tape to the order: O2 correct; buying at shop, lending, ordering today all clearly wrong. Picture (order form, catalog, nearly empty tape dispenser) supports the answer. Different from d1-q16/d2-q32.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q27",
+    "hash": "57c76a3e79b735d9c2910788bb8a3a7f195932e841b63a127a14e912e5caf4ca",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New 8,000, current 6,000 (still too high), budget up to 5,000: O3 correct; 3,000 never said. Kanji numerals fully in ruby (八千円|はっせんえん etc.) correct. Picture consistent (catalog without numbers). Different from d1-q14 (how to ask) and d5-q25.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q28",
+    "hash": "6a6b64be39ecf43eeff6573aa28a95c212bc4d8115f606594b16bf03d0436e24",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Man's idea (move to upper shelf) rejected; asks for a small stand near entrance during campaign, stand prepared by own company: O0 correct; O1 rejected idea, O2 wrong preparer, O3 not mentioned. Picture (bottom shelf, Ouka crouching) consistent. Note: same frame as d3-q29 (rep asks store for promo placement, 状況把握 '何を頼みますか'), but the request and the twist differ, so pass; keep distractors distinct from d3-q29's (they are).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q29",
+    "hash": "f0ea019f64bcba88294538ef2761f6df9c6f093c784afdd8dd669b9f0db72ea1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Decided: stop sales, recall all, announce tomorrow morning; undecided: exchange vs refund (after asking factory): O3 correct, O0–O2 are explicit decisions. Cast hina+kaito+extra-senior = 3, 'man of image 3' correct. Note: dialogue skeleton is very close to d5-q27 (N complaints, no injuries, stop sales, recall, announce tomorrow on homepage, defective item held up in the picture); tested point differs (what is still undecided) so pass, but consider varying the facts (e.g. no newspaper/homepage line, different announcement channel) to reduce the echo.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q30",
+    "hash": "0e6a610ce284a6aca72083fde7842c120cb8d2468f082f99ffa6e0b3f30bf796",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Overseas material plant stopped by heavy rain; supplier brings same-spec sensor from another plant and asks buyer to verify performance: O2 correct; O0/O1/O3 not requested (O1 contradicted by 予定どおりお納めできます). Picture (two identical black parts, Rin apologetic, extra-senior examining) supports. Different from d5-q28 (delay notice) and d7-q65.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q05",
+    "hash": "9ba77eaf9d9b0113892825a1a0395bd00fc2f852808fefa2b4f4cf282b6a68c7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Re-checked seat positions: scene.vi and prompt agree (Hina in AISLE seat typing on open laptop on tray table, empty WINDOW seat with folded beige coat, nothing on rack, no food, 1 person, cast hina defined). Picture uniquely supports option 2 (通路側の席で作業, 隣の席にコート); 0 (窓側/閉じたまま/眺め), 1 (standing, rack), 3 (neighbour/bento) each contradicted by the scene. Furigana correct (窓側|まどがわ, 通路側|つうろがわ, 載|の, 眺|なが). Explanations accurate. Situation trip-on-the-road peers d1-q05 (platform) and d2-q04 (hotel) are different frames.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q07",
+    "hash": "ea342cc154f8d8dbcac8f3c6c2adebab1ce2050ebb9f12a0205df39eac68a495",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Audio now contains the newcomer's line (はじめまして…林と申します。よろしくお願いします), so こちらこそ、よろしくお願いします has something to answer; answer 1 correct; 0 farewell, 2 leaving first, 3 end-of-work greeting all clearly wrong. J4-appropriate. Furigana correct. Scene: Hina (new hire, bows) + Rin (you=中村, stands, bows back), 2 people, consistent with vi. Peers d4-q03/d5-q03 are 場面把握 photo descriptions and j4-q09 is a fill-in; different tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q10",
+    "hash": "8e84ce59a92c16b2a0a9fcd9d7ffa4aea51fcc6d1e062a7fbd8785a1e561dd4b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Premise now differs from d5-q06 (d5: customer hands a feedback card after phone explanation, tests ご意見ありがとうございます; d7: manual unclear from p.3, tests humble ご説明いたします vs role-reversed ご説明なさってください). Answer 0 correct; 1 honorific on customer (role reversed), 2 read again despite having read many times, 3 push to video - all clearly wrong. Furigana correct (3ページ目 regular reading, 私|わたくし). Scene/prompt consistent (customer=extra-woman image 2, booklet without text, white device, both sit, 2 people). Minor style: narration says 窓口 while the scene is a showroom consultation desk; acceptable, could say 相談窓口 or カウンター.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q12",
+    "hash": "6c8bd54a784192d441e10859781c205658894265e775556462f63c1b7b42779d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tested point is now touching products (お手を触れないでいただけますでしょうか), not the photo/video ban of d7-q38 - no longer a repeat. vs d4-q08 (same walkway type, tests ご覧ください) the point differs and the pose differs (visitor reaching over railing). Answer 1 correct; 0 humble いたします makes the guide the subject, 2 casual/rude 勝手に…くれますか, 3 invites touching against the rule. Furigana 触|ふれ / 触|さわ correct. Scene: Sora with helmet over headband, no headphones; extra-man image 2; 2 people; consistent with vi. Minor: audio says 部品, narration 製品 - fine.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q14",
+    "hash": "f452a6c4f04d1df149597e35c4ca6bf72bfe11d9f80b8a06f390173f2cd04311",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (state reason, 中座させていただく at 3:30, ask よろしいでしょうか) uniquely appropriate; 1 pushes rescheduling to boss, 2 欠席なさいます honorific on self + flat refusal, 3 orders boss. Times consistent (2-5pm meeting, leave at 3:30 for 4:00 visit). Furigana {2時|にじ},{5時|ごじ},{4時|よじ},{3時半|さんじはん},中座|ちゅうざ correct. Scene: Ouka (部長) stands with closed tablet, Kaito sits with phone calendar grid without text; consistent; 2 people. Different point from d2-q12/d5-q46 (request to reschedule). Vietnamese explanation now reads well. Style suggestion: options[2] 'là tôn kính ngữ dùng cho hành động của chính mình' could be clearer as 'là tôn kính ngữ nhưng lại dùng cho hành động của chính mình'; optionally '3時半で中座' -> '3時半に中座' or '途中、3時半で失礼させていただく'.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q17",
+    "hash": "470c5bee17cb30c3a0d23e3a3a6c430a4abdc07f9cf5f28066f60fb4aef6ff3c",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Logic and furigana otherwise fine and the Tuesday overlap with q16 is gone (now Mon PM visitor / Thu business trip). Problem: explanation.correct says 'Hai người cùng đi được vào sáng thứ Tư và chiều thứ Sáu', but the audio never says the man is free Friday afternoon; his line 二人で行くなら水曜日の午前ですね。でも、一つだけだと先方も選びにくいから、金曜日の午後も書いておいてください implies only Wed AM works for both and Fri PM is added as an extra option. Invented/contradicted fact in the explanation. Fix (either): (a) explanation.correct -> 'Chiều thứ Hai người nữ có khách; thứ Năm người nam đi công tác cả ngày. Người nam chọn sáng thứ Tư để hai người cùng đi, và vì chỉ một ngày thì khách khó chọn nên ghi thêm chiều thứ Sáu.' or (b) change the man's line to 僕も金曜日の午後なら空いています。二人とも大丈夫なのは水曜日の午前と金曜日の午後ですね。両方書いておいてください。 Scene/prompt consistent (Rin + extra-man, island desks, planner without text, 2 people).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q29",
+    "hash": "80249e847e9170bcfcb30b92c4d1333ef36b60a73e2d79555609b4e89e633bd5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Facts no longer mirror d5-q27: different product and cause (frozen gyoza label missing 卵, batch of the 10th only), and the question is inverted (what is NOT decided: newspaper notice, decided tomorrow after counting sales) vs d5-q27 'what was decided: recall + homepage notice'. Options 0 (range = 10th only), 1 (today), 2 (refund) explicitly decided; 3 correct. Furigana correct ({十日|とおか}, {何袋|なんふくろ}, 今日中|きょうじゅう, 売り場|うりば). Scene: 3 people (Hina, Kaito, extra-senior image 3), plain bags, magnifier, clipboard without text; consistent with vi. Note: recall theme also appears in d7-q44/q76/q77 with different facts - acceptable but dense.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d7-q17",
+    "hash": "901fd6673e641b9779952322b60aee13e2aa20cf1c157ae1e9e06a203e2aea0e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-2 issue fixed: explanation.correct now only says Mon PM = her visitor, Thu = his all-day trip, Wed AM chosen so both can go, Fri PM added because one slot is hard for the client to choose; it no longer claims both are free Fri PM, and every fact is in the audio. Answer 2 (Wed AM + Fri PM) is the only option matching the man's instruction and the woman's 'その二つ'; A (Mon PM conflict), B and D (Thu trip) are clearly wrong; per-option explanations correct. Japanese natural J3 business register (来社される, 先方, 返信). Furigana correct, counters wrapped ({二人|ふたり}, {一日|いちにち}, {二|ふた}つ, {一|ひと}つ). Scene vi and prompt match (Rin = purple hair, round glasses, purple blazer; extra-man = brown hair, navy suit; both seated; Exactly 2 people; planner grid has no text/numbers; laptop screen turned away); nothing forbidden; picture not needed to answer, fine for 総合聴解. No overlap with d7-q16 any more: q16 is a lunch phone-duty rota (Tuesday 11:30), q17 is meeting-date candidates for a client email with no Tuesday or training. Compared with de-1..7 and levels: d5-q10 (choose reply wording), d5-q22 (health-check slot), d5-q36 (table of visit dates), j3-q04 (phone reschedule) test different points/frames; no duplicate.",
+    "date": "2026-12-14"
   }
 ]
