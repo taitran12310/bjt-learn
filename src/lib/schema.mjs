@@ -2,6 +2,9 @@
 // Quy tắc lấy từ SPEC-1: AC-1-2, AC-1-3, AC-1-4, AC-1-6.
 import { itemHash, canonicalJson } from './canonical.mjs';
 import { scaleErrors } from './scale.mjs';
+import { validateChatKg, chatReviewNodes, chatItemHash } from './chat-kg.mjs';
+
+export { validateChatKg };
 import { hasBrokenRuby, plain } from './html.mjs';
 import { SCENE_KEYS, SCENES, CHARACTERS, scenePath, sceneShas, HERO_PATH } from './art.mjs';
 import { ICON_NAMES } from '../assets/js/icons.mjs';
@@ -125,7 +128,7 @@ export function validateVocab(v, where = v?.id ?? 'vocab') {
 }
 
 /** Kiểm kết quả kiểm định 2 reviewer gắn với hash nội dung (AC-1-3, AC-1-6). */
-export function validateReview(item, reports, where = item?.id ?? 'item', shas = {}) {
+export function validateReview(item, reports, where = item?.id ?? 'item', shas = {}, hashOf = (it) => itemHash(it, shas)) {
   const errors = [];
   const r = item?.review;
   if (!r || typeof r !== 'object') return [`${where}.review: chưa được kiểm định`];
@@ -135,7 +138,7 @@ export function validateReview(item, reports, where = item?.id ?? 'item', shas =
   if (r.by.includes(item.author)) errors.push(`${where}.review.by: reviewer không được là người soạn`);
   if (!isStr(r.date) || !DATE_RE.test(r.date)) errors.push(`${where}.review.date: dạng YYYY-MM-DD`);
   let hash;
-  try { hash = itemHash(item, shas); } catch (e) { return [...errors, `${where}: ${e.message}`]; }
+  try { hash = hashOf(item); } catch (e) { return [...errors, `${where}: ${e.message}`]; }
   if (r.hash !== hash) errors.push(`${where}.review.hash: nội dung đã đổi sau khi duyệt, cần duyệt lại`);
   for (const reviewer of r.by) {
     const row = latestRow(reports?.[reviewer], item.id);
@@ -283,7 +286,7 @@ export function validateImages(images, manifest) {
 }
 
 export function validateContent(
-  { site, facts, levels, mock, reports = {}, images, manifest, sets = [], scale },
+  { site, facts, levels, mock, reports = {}, images, manifest, sets = [], scale, chat },
   { requireReview = true, draft = false, pendingScenes = [] } = {},
 ) {
   const errors = [];
@@ -310,11 +313,17 @@ export function validateContent(
   }));
   // SPEC-7 (1a): chỉ khi loader đưa dữ liệu quy mô (test đơn vị không truyền thì bỏ qua).
   if (scale) errors.push(...scaleErrors(usedSets, scale, { practice: (levels || []).flatMap((l) => l.questions || []) }));
+  // SPEC-3: Knowledge Graph hội thoại (loader đưa vào khi có src/content/chat/bjt-kg.json).
+  if (chat) {
+    errors.push(...validateChatKg(chat));
+    for (const n of chatReviewNodes(chat)) if (seen.has(n.id)) errors.push(`id "${n.id}" bị trùng (chat)`);
+  }
 
   if (requireReview) {
     for (const [reviewer, rows] of Object.entries(reports)) errors.push(...validateReport(reviewer, rows));
     const shas = sceneShas(images);
     for (const item of reviewableItems(levels || [])) errors.push(...validateReview(item, reports, item?.id, shas));
+    if (chat) for (const n of chatReviewNodes(chat)) errors.push(...validateReview(n, reports, n.id, shas, (x) => chatItemHash(chat, x)));
   }
   return errors;
 }

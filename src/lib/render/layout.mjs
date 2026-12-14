@@ -15,6 +15,7 @@ export const NAV = Object.freeze([
   { page: 'bjt-la-gi/', label: 'BJT là gì' },
   { page: 'chien-luoc/', label: 'Chiến lược' },
   { page: 'thi-thu/', label: 'Thi thử' },
+  { page: 'hoi-thoai/', label: 'Hội thoại' },
   { page: 'lich-su/', label: 'Lịch sử' },
 ]);
 
@@ -34,6 +35,8 @@ export function issueUrl(site) {
 export const HOME_CSS_RE = /class="(?:[^"]* )?(?:hero-banner|level-grid|score-scale|donut|review-cards|stat-grid)[" ]/;
 /** Màn thi thử (v16, AC-1-34) có CSS riêng, chỉ trang thi thử tải. */
 export const MOCK_CSS_RE = / data-mock[ >]/;
+/** Trang hội thoại (SPEC-3) có CSS riêng. */
+export const CHAT_CSS_RE = / data-chat[ >]/;
 
 export function layout(ctx, { page, title, description, body, hero = '', jsonLd = [], accent, levels = [], noindex = false }) {
   const { site, urls, version } = ctx;
@@ -61,6 +64,7 @@ ${metaTags({ title, description, canonical, image: urls.abs('assets/og.png'), si
 <link rel="stylesheet" href="${urls.path('assets/style.css')}">
 ${HOME_CSS_RE.test(hero + body) ? `<link rel="stylesheet" href="${urls.path('assets/home.css')}">
 ` : ''}${MOCK_CSS_RE.test(body) ? `<link rel="stylesheet" href="${urls.path('assets/mock.css')}">
+` : ''}${CHAT_CSS_RE.test(body) ? `<link rel="stylesheet" href="${urls.path('assets/chat.css')}">
 ` : ''}<link rel="alternate" type="text/plain" title="llms.txt" href="${urls.path('llms.txt')}">
 ${jsonLd.map(jsonLdScript).join('\n')}
 <script type="module" src="${urls.path('assets/js/app.mjs')}"></script>

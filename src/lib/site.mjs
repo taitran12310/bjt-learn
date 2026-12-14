@@ -3,8 +3,9 @@ import { createUrls } from './url.mjs';
 import { layout } from './render/layout.mjs';
 import { homeHero, homeMain, aboutMain, strategyMain, levelMain, mockMain, setMain, historyMain, privacyMain, notFoundMain } from './render/pages.mjs';
 import { setIconBase } from '../assets/js/icons.mjs';
+import { chatMain, CHAT_PAGE } from './render/chat.mjs';
 import {
-  websiteLd, breadcrumbLd, courseLd, quizLd, faqLd, articleLd, sitemapXml, robotsTxt, llmsTxt, llmsFullTxt,
+  websiteLd, breadcrumbLd, courseLd, quizLd, faqLd, articleLd, learningResourceLd, sitemapXml, robotsTxt, llmsTxt, llmsFullTxt,
 } from './seo.mjs';
 import { LEVEL_IDS, isFullRelease } from './schema.mjs';
 
@@ -96,6 +97,15 @@ export function buildSite(content, { siteUrl } = {}) {
       crumbs: [MOCK_CRUMB, { name: set.name, page: `thi-thu/${set.id}/` }],
       jsonLd: [quizLd({ name: set.title, description: set.metaDescription, page: `thi-thu/${set.id}/`, questions: set.questions, educationalLevel: 'J5–J1+' }, site, urls)],
     })),
+    // SPEC-3: luyện hội thoại (khi có Knowledge Graph).
+    ...(content.chat ? [{
+      page: CHAT_PAGE,
+      title: `Luyện hội thoại kính ngữ BJT theo vai vế | ${site.name}`,
+      description: 'Luyện hội thoại tiếng Nhật thương mại cho BJT: chọn hoặc tự gõ câu từng lượt, chấm theo vai vế và kính ngữ, giải thích lỗi bằng tiếng Việt.',
+      main: chatMain(ctx, content.chat),
+      crumb: 'Hội thoại',
+      jsonLd: [learningResourceLd({ name: 'Luyện hội thoại kính ngữ BJT', description: 'Tình huống hội thoại thương mại tiếng Nhật, chấm theo vai vế người nghe và loại kính ngữ (尊敬語, 謙譲語, 丁寧語).', page: CHAT_PAGE, teaches: ['尊敬語', '謙譲語', '丁寧語', 'ビジネス会話'] }, site, urls)],
+    }] : []),
     {
       page: 'lich-su/',
       title: `Lịch sử thi thử của bạn | ${site.name}`,

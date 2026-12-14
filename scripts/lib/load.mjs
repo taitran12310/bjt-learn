@@ -78,6 +78,8 @@ export function loadContent(root) {
     images: loadImages(root),
     sets,
     scale,
+    // SPEC-3: Knowledge Graph hội thoại.
+    chat: opt(join(contentDir, 'chat', 'bjt-kg.json'), null),
     mockScenes: MOCK_SCENES,
     manifest,
     // Khoá có prompt nhưng chưa có ảnh: chỉ bản nháp nhận (SPEC-5, schema `pendingScenes`).

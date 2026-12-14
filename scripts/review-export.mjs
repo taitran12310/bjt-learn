@@ -5,6 +5,8 @@
 //   node scripts/review-export.mjs --set de-1 --batch 2   lô thứ 2 (mỗi lô ≤ 20 câu, SPEC-5)
 //   node scripts/review-export.mjs --prepass --set de-1   câu có hình chờ ảnh của bộ: duyệt trước chữ + prompt cảnh (SPEC-7 AC-7-12),
 //                                                          hash = prepassHash; kết quả ghi vào docs/content-review/prepass-<a|b>.json
+//   node scripts/review-export.mjs --chat            mục của Knowledge Graph hội thoại (SPEC-3): Situation/Expression/Mistake/Role/KeigoType,
+//                                                          hash = chatItemHash (node + cạnh gắn với nó)
 // Ngoài --prepass, câu trỏ khoá chờ ảnh (chưa có ảnh) không có hash nên không xuất: duyệt chính thức cùng ảnh thật (SPEC-5).
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +15,7 @@ import { loadContent } from './lib/load.mjs';
 import { itemHash, pendingScene } from '../src/lib/canonical.mjs';
 import { sceneShas } from '../src/lib/art.mjs';
 import { prepassHash } from '../src/lib/scale.mjs';
+import { chatReviewNodes, chatHashContent, chatItemHash } from '../src/lib/chat-kg.mjs';
 
 const BATCH_SIZE = 20;
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,7 +23,7 @@ const args = process.argv.slice(2);
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined);
 const onlySet = opt('--set');
 const batch = Number(opt('--batch')) || 0;
-const { levels, images, sets, mockScenes } = loadContent(root);
+const { levels, images, sets, mockScenes, chat } = loadContent(root);
 const shas = sceneShas(images);
 const entry = (kind, item, where) => {
   const { review, ...content } = item;
@@ -47,7 +50,10 @@ const prepassItems = setQs.filter(([, q]) => pendingScene(q, shas)).map(([st, q]
   const prompt = mockScenes[q.scene.art];
   return { itemId: q.id, hash: prepassHash(q, prompt), set: st.id, kind: 'prepass', item: content, prompt: prompt ?? null };
 });
-const queue = prepass ? prepassItems : [...practice, ...setItems];
+const chatItems = args.includes('--chat') && chat
+  ? chatReviewNodes(chat).map((n) => ({ itemId: n.id, hash: chatItemHash(chat, n), kind: `chat-${n.type}`, item: chatHashContent(chat, n) }))
+  : null;
+const queue = chatItems ?? (prepass ? prepassItems : [...practice, ...setItems]);
 const dir = join(root, 'docs', 'content-review');
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, '_queue.json'), `${JSON.stringify(queue, null, 2)}\n`);

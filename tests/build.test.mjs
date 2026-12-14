@@ -11,7 +11,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SUB = 'https://example.github.io/bjt-learn/';
 const ROOT_URL = 'https://bjt.example.org/';
 const PAGES = ['index.html', 'bjt-la-gi/index.html', 'chien-luoc/index.html', 'thi-thu/index.html',
-  'j4/index.html', 'j3/index.html', 'j2/index.html', 'j1/index.html', 'j1-plus/index.html', 'quyen-rieng-tu/index.html'];
+  'j4/index.html', 'j3/index.html', 'j2/index.html', 'j1/index.html', 'j1-plus/index.html', 'quyen-rieng-tu/index.html',
+  'hoi-thoai/index.html'];
 const NOINDEX = ['lich-su/index.html'];
 // Lệnh build; tests/.draft-build.test.mjs thay thành ['build.mjs', '--draft'] (sed) để chạy cùng test ở chế độ nháp.
 const BUILD_ARGS = ['build.mjs'];
@@ -174,6 +175,9 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
     if (html.includes('data-speak=')) { files.push('assets/js/player.mjs', 'assets/player.css'); seenSpeak = true; }
     if (/class="(?:[^"]* )?quiz[ "]| data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/study.mjs');
     if (/ data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/sets.mjs');
+    // SPEC-3 AC-3-8: trang hội thoại tính cả phần tải lười (giao diện, engine, CSS riêng, trình phát của nút Nghe)
+    if (/ data-chat[ >]/.test(html)) files.push('assets/js/chat-ui.mjs', 'assets/js/chat.mjs', 'assets/chat.css', 'assets/js/player.mjs', 'assets/player.css');
+    else assert.ok(!html.includes('assets/chat.css'), `${relative(dir, f)} không có [data-chat] mà tải chat.css`);
     const size = files.reduce((n, p) => n + bytes(p), 0);
     assert.ok(size < 60 * 1024, `${relative(dir, f)}: ${size} bytes`);
   }
@@ -649,4 +653,65 @@ test('trang bộ đề: SEO/GEO, sitemap, llms.txt, HTML ≤ 400 KB, CSS+JS < 61
     assert.ok(size < 60 * 1024, `${page}: ${size} byte CSS+JS`);
     for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) assert.ok(m[1].startsWith('/bjt-learn/'), m[1]);
   }
+});
+
+/* ---------------- SPEC-3: trang luyện hội thoại ---------------- */
+
+test('AC-3-5: /hoi-thoai/ trong NAV, sitemap, llms.txt; HTML tĩnh 2 tình huống; LearningResource; KG nhúng không có review', () => {
+  const html = read(dir, 'hoi-thoai/index.html');
+  for (const p of PAGES) assert.ok(read(dir, p).includes('<a href="/bjt-learn/hoi-thoai/"'), `NAV ở ${p}`);
+  assert.match(html, /<a href="\/bjt-learn\/hoi-thoai\/" aria-current="page">Hội thoại<\/a>/);
+  assert.ok(read(dir, 'sitemap.xml').includes(`<loc>${SUB}hoi-thoai/</loc>`));
+  assert.ok(read(dir, 'llms.txt').includes(`(${SUB}hoi-thoai/)`));
+  const t = text(html);
+  const tj = t.replace(/\s+/g, '');
+  for (const s of ['納期遅延の報告', '上司への丁寧な断り']) assert.ok(tj.includes(s), s);
+  for (const s of ['Báo trễ hạn giao hàng', 'Từ chối khéo cấp trên', 'Khách hàng', 'Trưởng phòng', '3 lượt']) assert.ok(t.includes(s), s);
+  assert.ok(/<p class="lead answer">[^<]*chấm theo vai vế/.test(html), 'giới thiệu trả lời "luyện gì, chấm thế nào"');
+  const ld = jsonLd(html).find((d) => d['@type'] === 'LearningResource');
+  assert.ok(ld && ld.url === `${SUB}hoi-thoai/` && ld.isAccessibleForFree === true);
+  const kg = JSON.parse(html.match(/<script type="application\/json" id="chat-kg">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(kg.nodes.filter((n) => n.type === 'Situation').length, 2);
+  assert.ok(!/"review"|"author"/.test(JSON.stringify(kg)));
+  assert.equal((html.match(/data-chat-start="/g) || []).length, 2);
+  assert.ok(html.includes('<noscript>'));
+});
+
+test('AC-3-5: chat-ui.mjs chỉ tải ở trang có [data-chat]; chat.mjs chỉ import trong xử lý nút Bắt đầu', () => {
+  for (const f of walk(dir).filter((x) => x.endsWith('.html'))) {
+    const html = readFileSync(f, 'utf8');
+    assert.equal(/ data-chat[ >]/.test(html), relative(dir, f) === join('hoi-thoai', 'index.html'), relative(dir, f));
+  }
+  const appSrc = readFileSync(join(root, 'src/assets/js/app.mjs'), 'utf8');
+  const hook = appSrc.split('\n').filter((l) => l.includes('chat'));
+  assert.deepEqual(hook, ["if (document.querySelector('[data-chat]')) import('./chat-ui.mjs').catch(() => {});"], 'móc chỉ một dòng');
+  const ui = readFileSync(join(root, 'src/assets/js/chat-ui.mjs'), 'utf8');
+  assert.ok(!/^import .*chat\.mjs/m.test(ui), 'không import tĩnh engine');
+  const at = [...ui.matchAll(/import\('\.\/chat\.mjs'\)/g)];
+  assert.equal(at.length, 1);
+  const handler = ui.slice(ui.indexOf("const start = e.target.closest('[data-chat-start]')"));
+  assert.ok(handler.indexOf("import('./chat.mjs')") > 0 && handler.indexOf("import('./chat.mjs')") < handler.indexOf('return begin('), 'import nằm trong nhánh nút Bắt đầu');
+});
+
+test('AC-3-6: markup giao diện, khoá bjt-learn:chat ở Quyền riêng tư, miễn trừ AI nhắc hội thoại', () => {
+  const ui = readFileSync(join(root, 'src/assets/js/chat-ui.mjs'), 'utf8');
+  for (const s of ['Chọn câu', 'Tự gõ', 'Gợi ý mẫu câu', 'Bỏ qua', 'Lượt tiếp', 'Làm lại', 'Nghĩa: ', 'live.textContent = ', '<label for="chat-input">',
+    "icon('check')", "icon('cross')", 'data-speak=', "const STORE_KEY = 'chat'", 'role="tablist"']) assert.ok(ui.includes(s), s);
+  // vùng aria-live cố định nằm trong HTML tĩnh của trang (gate #312), không bị khung vẽ lại thay thế
+  assert.match(read(dir, 'hoi-thoai/index.html'), /data-chat-box hidden><\/div>\s*<p data-live aria-live="polite"/);
+  const engine = readFileSync(join(root, 'src/assets/js/chat.mjs'), 'utf8');
+  for (const s of ['Sai vai vế', 'Sai kính ngữ', 'Quá suồng sã']) assert.ok(engine.includes(s), s);
+  assert.ok(!/localStorage\s*[.[]|storage\.(?:get|set)Item/.test(engine), 'engine không đọc localStorage');
+  const privacy = text(read(dir, 'quyen-rieng-tu/index.html'));
+  assert.ok(privacy.includes('bjt-learn:chat'));
+  assert.ok(/nội dung luyện hội thoại \(câu mẫu, câu sai, giải thích\)[^.]*do AI soạn/.test(privacy));
+});
+
+test('AC-3-8: không emoji, không ảnh nhân vật ở /hoi-thoai/; chat.css chỉ ở trang hội thoại', () => {
+  const html = read(dir, 'hoi-thoai/index.html');
+  assert.ok(!/\p{Extended_Pictographic}/u.test(text(html)));
+  assert.ok(!/img\/(?:char|scene)\//.test(html));
+  assert.ok(html.includes('assets/chat.css"'));
+  const ui = readFileSync(join(root, 'src/assets/js/chat-ui.mjs'), 'utf8');
+  assert.ok(!/<img(?![^>]*class="icon)/.test(ui), 'chỉ dùng icon, không ảnh khác');
 });

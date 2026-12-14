@@ -1,0 +1,3360 @@
+{
+  "_note": "Câu sai/suồng sã do reviewer-a/reviewer-b viết khi duyệt nội dung vòng 3 (2026-12-13) vòng 4 và vòng 5 (2026-12-14); không câu nào được chấm correct (SPEC-3 AC-3-4 v5/v6); vòng 10 (2026-12-14).",
+  "items": [
+    {
+      "turn": "s-delay-t1",
+      "text": "お疲れさまです。ABC商事の田中です。いつもお世話になっております。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "あ、山田さん、お疲れさまです。田中です。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "お疲れ様です。田中です。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "おつかれさまです、田中です",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中だよ。お世話になります。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中だけど、お世話になってます",
+      "expected": "too-casual/unknown"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中です。お世話になってるね",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ない、納品が遅れるよ。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ないけど、納品が遅れちゃうよ。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ないんだけど、納品が遅れるんだ。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ないけれど、納品が遅れます。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れちゃいます",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品いたします。いかがいたしますか。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にお届けになります。いかがでしょうか。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品されます。よろしいでしょうか。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品するけど、いかがでしょうか",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日に納品します。それでいいですか",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日です。よろしかったでしょうか",
+      "expected": "unknown"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長が申し上げた資料ですね。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長が申していた資料ですね。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長の申された資料ですね",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "うん、資料ですね",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "うん、明日の資料ね",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、資料ですね。わかった。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長がおまとめになる資料ですね",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長が申されていた資料ですね",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ない、今日は難しい",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないんだけど、今日は難しいかな",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないけれど、今日は難しいです",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は難しいよ",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は難しいね",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は無理そうです",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、見積書をお仕上げになるので難しいです",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、見積書を作成なさるので難しいです",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は見積書をお作りになるので難しいです",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "大変恐縮ではございますが、今回は見送らせていただきます",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げますけど、よろしいでしょうか",
+      "expected": "too-casual/unknown"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもよろしいでございますか",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもよろしいでございましょうか",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもらえないでしょうか",
+      "expected": "wrong meaning"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "部長が明日までに仕上げてくださいますでしょうか",
+      "expected": "wrong meaning"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてくれないでしょうか",
+      "expected": "too-casual/wrong"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもよろしかったでしょうか",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにお仕上げになってもよろしいでしょうか",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるけど、いいでしょうか",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げればいいかな、でしょうか",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げられますでしょうか",
+      "expected": "wrong meaning"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げますので、ご検討のほどよろしくお願いいたします",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文いたした部品の納品が遅れます。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れるんですよ。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ないです。納品が遅れます。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "すみません、申し訳ございません、遅れます",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "お疲れさまでございます。ABC商事の田中でございます。お世話になっております",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ご苦労様です。ABC商事の田中です。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中さんです。お世話になっております",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げていただけないでしょうか",
+      "expected": "wrong meaning"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "山田さん、お疲れさまです。ABC商事の田中です。いつもお世話になっております。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "お疲れ様です。いつもお世話になっております。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中だけど、いつもお世話になってるね。",
+      "expected": "too-casual or unknown"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中さんです。お世話になっております。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "おつかれさまです、田中です。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。いつもお世話様です。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ないんだけど、納品が遅れる。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ないね、部品が遅れそう。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "すみません、納品が遅れます。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ありません、納品が遅れちゃいます。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品いたします。ご都合はいかがいたしますか。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品します。それでいいですか。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜に届けるけど、いかがでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "うん、資料だね。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長が申された資料ですね。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "うん、明日の資料ですね。",
+      "expected": "too-casual or unknown"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね、わかった。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、いつもお世話になっております。資料ですね。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、資料をおまとめになるんですね。",
+      "expected": "wrong-keigo or unknown"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないけど、今日は難しいね。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないけれど、今日は難しいよ。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ない、今日は難しいんだ。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、無理です。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "無理です。今日は忙しいので。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は見積書をお作りになるので、難しいです。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないっす、今日はちょっと難しいかな。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、会議の前までに仕上げる形でもよろしいでございますか。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもらえないでしょうか。",
+      "expected": "wrong-role/meaning (not correct)"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "部長が仕上げてくださらないでしょうか。",
+      "expected": "wrong-role/meaning (not correct)"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもいい？",
+      "expected": "too-casual or unknown"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるね、どうでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにお仕上げになってもよろしいでしょうか。",
+      "expected": "wrong-keigo or unknown"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げますので、ご検討のほどよろしくお願い申し上げます。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "おつかれさまです。山田商事の田中でございます。いつもお世話になっております。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "お世話様です、田中です",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中です。お世話になってます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "お疲れ様です。ABC商事の田中です。いつもお世話になっております。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でいらっしゃいます。いつもお世話になっております。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "もしもし、田中っす。お世話になってます",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ご苦労様です。ABC商事の田中です。いつもお世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中と申されます。お世話になっております。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中様でございます。いつもお世話になっております。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "すみません、部品の納品が遅れそうです。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ないんだけど、納品が遅れるよ",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品、遅れるかも",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れるみたい",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れるっす",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れちまう",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅延しちゃいます",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅延してるんで",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品するけど、いいかな",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品されますが、よろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日になっちゃうんですけど、いかがでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けてあげますが、よろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品してあげますが、いかがでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品してやりますが、いかがでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品していただけますが、よろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "わかった、資料ですね",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、資料っすね",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長が言った資料ですね",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長が言ってた資料ですね",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないんだけど、今日は難しいね",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "今日は難しいよ",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は難しいかなと思います",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないっす、今日は難しいっす",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるけど、いいかな",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げてもらえますか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げればよろしかったでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、会議の前までにお仕上げになってもよろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてあげてもよろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げて差し上げますが、よろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お世話になってます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "お疲れ様です、ABC商事の田中です。",
+      "expected": "mi-delay-1a"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中さまでございます。いつもお世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でございます。いつもお世話しております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でございます。いつもお世話をしております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でございます。いつもお世話になっておられます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文された部品の納品が遅れることになりました。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文された部品の納品が遅延する見込みです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅延されます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文の部品の納品が遅延されることになりました。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品できますが、よろしかったでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品されますが、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "了解しました。明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料ね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料っすね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長が言った資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないけど、今日は難しいかな。",
+      "expected": "mi-decline-2d"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないっす、今日は難しいっす。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもいいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもよろしかったでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げていただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ない、納品が遅れるよ。よろしくお願いします。",
+      "expected": "too-casual (nhiều câu, SPEC-3 v8)"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れるよ。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れるね。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅延するよ。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お疲れ様です。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "お世話になっております。ABC商事の田中でいらっしゃいます。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でございます。いつもお世話様です。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中だけど、お世話になってる。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "どうも、田中っす。お世話になってます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。いつもご苦労様です。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でーす。お世話になりまーす",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れちゃいます。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れることをお伝えになりたくてお電話しました。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れるんです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れるみたいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文された部品の納品が遅れます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅延されることになりました。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れるよ",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れてるんで",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れるかも",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございませんけど、納品が遅れます",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にお届けになりますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日に納品されますが、いかがでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日に届けてあげますが、よろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日なら届けられるから、いかがでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けるよ",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日に届けますけど、いかがでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日までお待ちしていただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日までお待ちしていただけないでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日まで待ってもらえるかな",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日でよろしかったでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けてやりますが、いかがでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にお届けして差し上げますが、よろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、いつもお世話になっております。明日の会議の資料でございますね。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "わかった、資料ね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "了解です。明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長がおまとめになる資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、部長が言ってた資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "うん、明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "いいよ、明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料だよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "大変恐縮ではございますが、今回は見送らせていただきます。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないけど、今日はちょっと難しいかな",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は厳しいんだよね",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は見積書があるので難しいっす",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は見積書をお仕上げになるので難しいです",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありませんが、今日は見積書を作るので、できません。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は厳しいね",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、見積書があるんですけど、難しいです",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日中は厳しいかな",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日中は難しいんだけど",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるけど、よろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるから、いいかな",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でよろしかったでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、部長が仕上げていただけますでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにお仕上げになる形でよろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめてあげる形でよろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめるね",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめるんで、よろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめてもらえないでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、部長におまとめになっていただく形でよろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめるかな、よろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、仕上げたものを拝見してもよろしいでしょうか",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料かな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料だよね？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は取引先への見積書を仕上げなければならず、今日中は難しそうだね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は見積書を仕上げなきゃいけないから、今日中は難しいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、会議の前までに仕上げる形でもいい？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文いただいた部品の納品が、予定より遅れることになったよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。部品の納品が遅れることになった。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れそうなんだ",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れるんだよね",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日には納品できる見込みです。ご都合はどう？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日には納品できる見込みだ。ご都合はいかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、会議の前までにまとめる形でもいい？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文の部品の納品が遅延する見込みだよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文の部品の納品が遅延しそうなんだ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は取引先への見積書を仕上げなければならないので、今日中は厳しいかと思うよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中様です。いつもお世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中と申されます。いつもお世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中だけど、いつもお世話になってるね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。ご苦労様です。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中っす。お世話になってまーす。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ないです。納品が遅れるんです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文いたした部品が遅れます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。部品の納品が遅延されます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れるみたいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れますよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れそうですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れるね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません、納品が遅れますね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品されますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にお届けになりますが、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日になるけど、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けてあげますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けるよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品して差し上げますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ね、わかった。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料ですね。了解です。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料っすね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料をおまとめになるんですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料だよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は見積書を作成なさるので難しいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないんだけど、今日は難しいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は見積書があるので、今日中は難しいですよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日中は難しいですよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。見積書を仕上げるので今日中は難しいっす。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないです。今日は見積書を仕上げるので厳しいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるけど、いいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてあげてもよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるから、それでいいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げていただけないでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめるね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "部長、明日の朝までにまとめてくれないでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめる形でよろしかったでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中だけど、いつもお世話になってる。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中さんでいらっしゃいます。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。いつもお世話しております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "いつもお世話になっておられます。田中でございます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中っす。いつもお世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お世話になっておりますよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中だよ。お世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お世話になりまーす。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れることを、お伝えになりたくてお電話しました。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになった。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れるんです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れそうだ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れちゃいました。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅延されます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、ご注文された部品が遅れます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れますね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れるよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れるんだ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになったんだ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れてる。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れたんだよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れそうなんですよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになったの。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日はどうでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜に納品する見込みだけど、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日にお届けになります。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日まで待ってもらえますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日まで待ってくれませんでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日に納品してあげますが、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日まで、お待ちしていただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日に納品していただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日の予定だ。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日でいいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日には届くから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品できるから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品するね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "わかった、明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "了解です、明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料ね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料かな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "部長がおまとめになる資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "オッケー、明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "OK、明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は難しいんですよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は厳しいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、見積書を仕上げなきゃいけないので難しいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日中は難しそうだね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日中は難しいと思うよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日中は難しいんだけど。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないです、今日中は難しい。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないです、今日は見積書があるから難しい。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日中は厳しいっすね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日中は難しいですよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日はちょっと厳しいね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げていいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるけど、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもらえますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げるんで、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げるから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてあげますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でよろしかったでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてくれないでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもいいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げちゃってもよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめるかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもいい。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもいい。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅延するんだ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅延してる。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れる。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れた。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅延する。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日には届くから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に間に合うから、お待ちいただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "OK、明日の会議の資料でしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "オッケーです、資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないです、今日中は厳しい。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないです、今日中は難しいかと思う。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめちゃってもよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "お疲れさまです、田中です。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中です。いつもお世話してます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でございます。お世話になっておられます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お世話様です。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お世話になりますよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お世話になってまーす。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ご苦労様です。田中です。いつもお世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中っす。お世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れるんです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。ご注文された部品の納品が遅れます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ありません、納品が遅れるみたいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れてしまいました。ご了承してください。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れそう。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れてしまう。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れるの。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れてて。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。部品の納品が遅れる見込みだ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品してあげます。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日に納品されます。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日にお届けになります。よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日になるから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日に納品できる見込みだ。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品していただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にはお届けできますが、よろしかったでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にお届けいただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にご納品いただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品いただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ね。わかった。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "了解です。資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料っすね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "いいよ、資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の資料だよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料のことかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は難しいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は厳しいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。見積書を仕上げなきゃいけないので、難しいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。見積書があるんですけど、難しいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は難しいですよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は難しいっす。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は厳しいよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は厳しいね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は厳しいんだよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "すみません、今日は難しいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないんだけど、今日は厳しいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は見積書をお仕上げになるので難しいです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は厳しそうだね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもよろしいでございますか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてくださいますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げるのでもいいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げられますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもよろしかったでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝にお仕上げになってもよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げたいんだけど、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お世話になってるね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABCの田中っす。お世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中様でございます。お世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お世話になっております。どうも。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。お世話になっております。山田さんいる？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でございます。お世話になっております。ちょっといい？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でございます。お世話になっておりまーす",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中さんでいらっしゃいます。お世話になっております。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "山田さん、お疲れ様です。田中です。お世話になっております。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中です。お世話になってる。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中でございます。お世話になっておりますよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れるかもしれないので。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになりましたよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ない。納品が遅れます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品遅れます、ごめんね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届くから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けてあげます。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にはお届けいただけますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日まで納品いただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日になるよ。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜の見込みだ。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に間に合うと思う。よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日はどう？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けに行くからいかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "OK、資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "おっけーです。資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、資料ですね。了解です。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料ですね。わかった。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。いいよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料ですね。やっとく。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料ですね。やっとく、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料ですね。まかせて、部長！",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "明日の会議の資料だね、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないです。今日中は難しい、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないです。見積書があるから難しい、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。見積書があって今日中は難しいです。ごめん、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は難しいです。見積書やらなきゃ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません、今日は見積書があるので難しいですよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は難しいです。見積書があるし。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中はちょっと難しいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しいです。見積書を仕上げなきゃいけないんで。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、仕上げちゃっていいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝にまとめちゃうのはいかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げるのでいいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げるね。よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝でもいい？仕上げるでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、仕上げとくよ、部長。よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもよろしいでしょうか。だめなら言って、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめる形でもよろしいでしょうか。頑張るよ部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中だ。いつもお世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。いつもお世話になってるよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中だよ。いつもお世話になってるね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。いつもお世話になっておりますよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中。いつもお世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "どうも、ABC商事の田中っす。お世話になってます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "山田さん、お疲れ様です。田中です。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。いつもお世話になってますね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "もしもし、田中だけど。お世話になっております。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中です。いつもお世話になってるかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中です。いつもお世話になっております。OK。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。部品の納品が遅れるんだよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れるかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れます。ごめんね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになりましたよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品、遅延しそう。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届くと思うから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日には納品できる見込みだ。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日に届くよ。よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日になります。どうかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日になります。いかがでしょうかね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けてあげるから、それでよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日になります。それでよろしいでしょうか。OK？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日まで待ってくれる？よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "オッケーです。明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料ですね。OK。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料ですね。いいよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料ですね。まとめるよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料ですね。了解っす。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料ですね。うーん。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の会議の資料ですね。おーけーです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しいよ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。見積書があるんで、難しいです。でも頑張るね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は難しい。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しいんだよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しいです。ごめん。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は厳しいっすね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中はちょっと難しいですわ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもいいですか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめちゃうけど、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめちゃいますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてもいいかな。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもよろしいでしょうか。OK？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにお仕上げになる形でもよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもよろしいでしょうかね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる。よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げちゃいますので、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめちゃいましょうか。よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "オーケーです。明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、ＯＫです。明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "Okay、明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。ご注文の部品の納品が遅れることになりましたね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもよろしいでしょうかよね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございませんね。納品が遅れることになりました。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅延する見込みでしたね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日まで待っていただけますね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、オーケーです。明日の会議の資料でしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "オーケー、資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "おーけーです、明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "うん、資料ね、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。まかせて、部長！",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。すぐやる、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。今日中にまとめる、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。まとめとく部長！",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。いいよ部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。わかったよ部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。了解っす。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。OKです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、資料ですね。やるね、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料ですね。いいかな部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ないけど、今日は難しいね、部長。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。見積書があるので無理です部長。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は難しいんだ、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は見積書を仕上げなきゃ、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は厳しいよ部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "ごめん、今日は難しい、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日は難しそう、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しいと思う、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、仕上げちゃいますがよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げちゃいます。よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げちゃいますね、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるね、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げてもいい、部長？",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げるけど、いいかな部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる、部長。それでよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝仕上げとく、部長。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてあげます。よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ありませんね。納品が遅れます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れることになりましたね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "納品が遅れることになりました。申し訳ございませんね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れそうでしたね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございませんね、納品が遅れます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ないけど、納品遅れます。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れちゃいます。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになったんです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "納品が遅れますね。申し訳ございません。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "納品が遅れる見込みですね。大変申し訳ございません。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "遅延しますね。大変申し訳ございません。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "納品が遅れてしまいますね、申し訳ございません。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届くから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に着くから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日なら間に合うから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日まで待つから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に持って行くから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日になると思うから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に届けていただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に納品します。それでいいですか。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日です。いかがいたしますか。",
+      "expected": "wrong-keigo"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に届けるよ。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に伺うから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "部品が揃うから、水曜日でよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に届けに向かうから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に渡すから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日に出すから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜日は空くから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "遅れることになりますね。大変申し訳ございません。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "遅延する見込みですね。大変申し訳ございません。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れますので、ご了承くださいね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅延しますので、ご了承くださいね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れるでしょうね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになりますね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "もうしわけございませんね。のうひんがおくれることになりました。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございませんねぇ。納品が遅れることになりました。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございませんねー。納品が遅れます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになりましたねー。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。遅延する見込みでしたねぇ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません、納品が遅れることになりましたね",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになりました ね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございませんネ。納品が遅れることになりました。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになりましたネ。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れることになったんですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "あ、山田さん、お疲れ様です。田中です。",
+      "expected": "wrong-role"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "ABC商事の田中だよ。お世話になってる。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t1",
+      "text": "田中っす。お世話になってます。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にとどくから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にトドクから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日には出すから、ご都合はいかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に渡すから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に出すから、お待ちいただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に急ぐから、お待ちいただけますでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日には届くだろうから、ご都合はいかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日なら大丈夫だから、ご都合はいかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品できそうだから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "水曜に納品するんで、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に間に合うから、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に着くと思うから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に送るから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品できる見込みだから、いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品するよ。いかがでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "資料だね、部長。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、明日の資料だよ、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "オーケイです。明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "ＯＫです。明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "Okです。資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "オーケーです。明日の資料でしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "りょ。明日の会議の資料ですね。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "うん、資料でしょうか部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "はい、資料っすね、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t1",
+      "text": "わかった、資料でしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しい、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しいね、部長。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は無理です、部長。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ない、部長。今日中は難しそうです。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しいかな、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t2",
+      "text": "申し訳ありません。今日中は難しいよ部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げちゃいますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げチャイますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめちゃいたいのですが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げちゃおうと思いますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめちゃおうと思いますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめちゃお、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げちゃえばよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げちまいますが、よろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げとく形でもよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめといてもよろしいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるので、いいでしょうか。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもいいですか、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でよろしいかな、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げる形でもいい、部長。",
+      "expected": "not correct"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。遅れるっぽいです。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れてしまいます。OKですか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れてしまいます。オッケーですか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅れとります。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "申し訳ございません。納品が遅れてるってことです。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅延します。OKですか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅延しとります。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品が遅延しそうです。ってことでお願いします。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t2",
+      "text": "大変申し訳ございません。納品遅延です。了解ですか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日には届くんで、いかがでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日にはお届けできますね。いかがでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けますね。いかがでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日かもです。いかがでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日になるっぽいです。いかがでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週水曜日になっちゃいますが、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に間に合うんで、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日には納品できますんで、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日になりますね。よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日には届けられるし、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に送っとくので、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品しちゃいますね。いかがでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に届けときます。いかがでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品しちゃいます。よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品しときます。よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日に納品しますね。よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日まで待っといていただけますでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-delay-t3",
+      "text": "来週の水曜日まで我慢していただけますでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げますね。よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げますんで、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げるってことでよろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝、仕上げるかもです。よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめますね。いかがでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめるし、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめるけれど、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げてやりますが、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までに仕上げるし、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝に仕上げるじゃだめでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめますよ、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめるよ、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめておくね、よろしいでしょうか。",
+      "expected": "too-casual"
+    },
+    {
+      "turn": "s-decline-t3",
+      "text": "明日の朝までにまとめますから、よろしいでしょうか。",
+      "expected": "too-casual"
+    }
+  ]
+}

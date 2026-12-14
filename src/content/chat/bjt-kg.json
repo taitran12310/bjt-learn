@@ -1,0 +1,2190 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "role-client",
+      "type": "Role",
+      "label": "Khách hàng (người ngoài công ty)",
+      "relation": "outside",
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "d5ebbfa76398154a753977b6a2c1bd261bb47120a14c5986b2328b6c6c9b50ec"
+      }
+    },
+    {
+      "id": "role-boss",
+      "type": "Role",
+      "label": "Trưởng phòng (cấp trên trong công ty)",
+      "relation": "superior",
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "73acd34a19b7ae8d20b50fb9e0c87d4632eaf274f6a16b8c1a7cad402b36cd7c"
+      }
+    },
+    {
+      "id": "keigo-sonkei",
+      "type": "KeigoType",
+      "ja": "尊敬語",
+      "label": "Tôn kính ngữ: nâng hành động của người nghe hoặc người được nói tới",
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "701eebcc7b6e0a1dc18f3da81f163383ae8f24915c6f00a15338c12b4a533120"
+      }
+    },
+    {
+      "id": "keigo-kenjo",
+      "type": "KeigoType",
+      "ja": "謙譲語",
+      "label": "Khiêm nhường ngữ: hạ hành động của mình hoặc người phía mình",
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "c1c23add92c18ab3ee262bb67e65ee5509517f386bdbe28aaa2833e2d0e73f1e"
+      }
+    },
+    {
+      "id": "keigo-teinei",
+      "type": "KeigoType",
+      "ja": "丁寧語",
+      "label": "Lịch sự ngữ: です・ます, ございます",
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "5d29925de37d8495419fce611c34858ea178a434ba6369436ca6fb61ca003b43"
+      }
+    },
+    {
+      "id": "s-delay",
+      "type": "Situation",
+      "title": "{納期|のうき}{遅延|ちえん}の{報告|ほうこく}",
+      "titleVi": "Báo trễ hạn giao hàng",
+      "context": "Bạn là Tanaka, nhân viên kinh doanh của công ty ABC商事. Bạn gọi điện cho anh Yamada, phụ trách mua hàng của khách hàng さくら物産, để báo đơn linh kiện sẽ giao trễ.",
+      "turns": [
+        {
+          "id": "s-delay-t1",
+          "goal": "Xưng tên công ty và tên mình, chào theo cách nói với khách hàng.",
+          "partner": "はい、さくら{物産|ぶっさん}{購買部|こうばいぶ}の{山田|やまだ}でございます。",
+          "partnerVi": "Vâng, Yamada, phòng mua hàng công ty Sakura xin nghe.",
+          "polite": {
+            "stems": [
+              "です",
+              "ます",
+              "ません",
+              "ました",
+              "でした",
+              "ましょう",
+              "でしょう",
+              "ください",
+              "下さい",
+              "ませ",
+              "はい",
+              "いいえ",
+              "ええ"
+            ],
+            "particles": [
+              "か",
+              "ね",
+              "が",
+              "ので",
+              "けれども"
+            ]
+          }
+        },
+        {
+          "id": "s-delay-t2",
+          "goal": "Báo hàng sẽ giao trễ và xin lỗi trang trọng.",
+          "partner": "{田中|たなか}さん、お{世話|せわ}になっております。どうされましたか。",
+          "partnerVi": "Chào anh Tanaka. Có chuyện gì vậy anh?",
+          "polite": {
+            "stems": [
+              "です",
+              "ます",
+              "ません",
+              "ました",
+              "でした",
+              "ましょう",
+              "でしょう",
+              "ください",
+              "下さい",
+              "ませ",
+              "はい",
+              "いいえ",
+              "ええ"
+            ],
+            "particles": [
+              "か",
+              "ね",
+              "が",
+              "ので",
+              "けれども"
+            ]
+          }
+        },
+        {
+          "id": "s-delay-t3",
+          "goal": "Đưa ra ngày giao mới và hỏi xem khách có chấp nhận được không.",
+          "partner": "そうですか。いつごろになりそうですか。",
+          "partnerVi": "Vậy à. Khoảng khi nào thì giao được?",
+          "polite": {
+            "stems": [
+              "です",
+              "ます",
+              "ません",
+              "ました",
+              "でした",
+              "ましょう",
+              "でしょう",
+              "ください",
+              "下さい",
+              "ませ",
+              "はい",
+              "いいえ",
+              "ええ"
+            ],
+            "particles": [
+              "か",
+              "ね",
+              "が",
+              "ので",
+              "けれども"
+            ]
+          }
+        }
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "469063f5897f05ba23671e9b6576dff4fb0afe4502d560b718280b40b64ca6bc"
+      }
+    },
+    {
+      "id": "ex-delay-1",
+      "type": "Expression",
+      "ja": "ABC{商事|しょうじ}の{田中|たなか}でございます。いつもお{世話|せわ}になっております。",
+      "vi": "Tôi là Tanaka của công ty ABC. Cảm ơn anh đã luôn giúp đỡ chúng tôi.",
+      "note": "Với khách ngoài công ty: tự xưng bằng 「〜でございます」 (hoặc 「〜と申します」) và chào bằng câu cố định 「いつもお世話になっております」 (lần đầu liên lạc có thể nói 「お世話になります」).",
+      "requiredKeywords": [
+        "お世話にな"
+      ],
+      "forbiddenKeywords": [
+        "だけど",
+        "になってる",
+        "お疲れさま",
+        "おつかれ",
+        "だよ",
+        "なってます",
+        "田中様",
+        "田中さま",
+        "お世話して",
+        "お世話をして",
+        "なっておられ",
+        "ご苦労",
+        "ごくろう",
+        "申され",
+        "っす",
+        "てまー",
+        "まーす",
+        "ますよ$"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "a5938ec52dc55bb9a7b03e0f333e8626bbab1a61313762efc519caf114ae4640"
+      }
+    },
+    {
+      "id": "mi-delay-1a",
+      "type": "Mistake",
+      "kind": "wrong-role",
+      "ja": "あ、{山田|やまだ}さん、お{疲|つか}れ{様|さま}です。{田中|たなか}です。",
+      "vi": "À, anh Yamada, anh vất vả rồi. Tanaka đây.",
+      "explain": "「お疲れさまです」 là câu chào giữa người trong cùng công ty. Đúng ngữ pháp nhưng sai quan hệ: với khách hàng ngoài công ty phải chào 「いつもお世話になっております」.",
+      "forbiddenKeywords": [
+        "お疲れ様"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "9afa1a64d2a8828c5ba02eab6e26d54aab04b0df6c8c0ebceb7c821fbed76fb6"
+      }
+    },
+    {
+      "id": "mi-delay-1b",
+      "type": "Mistake",
+      "kind": "wrong-keigo",
+      "ja": "ABC{商事|しょうじ}の{田中|たなか}さんでいらっしゃいます。",
+      "vi": "(Tôi) là \"ngài Tanaka\" của công ty ABC. (Sai: tự thêm 「さん」 và dùng tôn kính ngữ cho chính mình.)",
+      "explain": "「いらっしゃる」 là tôn kính ngữ, chỉ dùng cho người khác; tự giới thiệu phải dùng 「でございます」 hoặc 「と申します」, và không thêm 「さん」 vào tên mình.",
+      "forbiddenKeywords": [
+        "いらっしゃいます",
+        "田中さん"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "04196d8b7bf36e20fe74a963a5d7b525cbf7051e5a90cc2ff85e86f19e673318"
+      }
+    },
+    {
+      "id": "mi-delay-1c",
+      "type": "Mistake",
+      "kind": "wrong-role",
+      "ja": "ABC{商事|しょうじ}の{田中|たなか}です。いつもお{世話様|せわさま}です。",
+      "vi": "Tanaka của công ty ABC đây. Cảm ơn anh lúc nào cũng giúp nhé.",
+      "explain": "「お世話様です」 là cách nói với người ngang hàng hoặc dưới mình (ví dụ cảm ơn người giao hàng). Đúng ngữ pháp nhưng nói với khách hàng là thất lễ; phải nói 「いつもお世話になっております」.",
+      "forbiddenKeywords": [
+        "お世話様"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "b28042a05162ab0d34c7de7202703e8b355f753120fa001d45c928a843300300"
+      }
+    },
+    {
+      "id": "ex-delay-2",
+      "type": "Expression",
+      "ja": "{大変|たいへん}{申|もう}し{訳|わけ}ございません。ご{注文|ちゅうもん}いただいた{部品|ぶひん}の{納品|のうひん}が、{予定|よてい}より{遅|おく}れることになりました。",
+      "vi": "Tôi thành thật xin lỗi. Linh kiện quý công ty đã đặt sẽ được giao trễ hơn dự kiến.",
+      "note": "Mở đầu bằng 「大変申し訳ございません」 (lời xin lỗi trang trọng nhất trong kinh doanh); 「ご注文いただいた」 là khiêm nhường ngữ: phía mình \"được nhận\" đơn hàng của khách.",
+      "requiredKeywords": [
+        "申し訳",
+        "遅れ"
+      ],
+      "forbiddenKeywords": [
+        "申し訳ない",
+        "けど",
+        "ないけれど",
+        "いけれど",
+        "だけれど",
+        "るんです",
+        "たんです",
+        "なんです",
+        "いんです",
+        "るんで",
+        "だよ",
+        "だね",
+        "ちゃう",
+        "ちゃい",
+        "ちゃっ",
+        "ちゃお",
+        "ちゃえ",
+        "ちま",
+        "かも",
+        "みたい",
+        "っす",
+        "てるんで",
+        "ご了承して",
+        "ご注文いたし",
+        "ご注文され",
+        "遅延され",
+        "るよ$",
+        "るね$",
+        "よね$",
+        "ますよ$",
+        "ですよ$",
+        "ございませんね",
+        "しまいますね",
+        "遅れますね",
+        "遅延しますね",
+        "ことになりますね",
+        "ますね$",
+        "くださいね$",
+        "でしょうね$",
+        "ませんね$",
+        "ましたね$",
+        "でしたね$",
+        "ですね$",
+        "たよ$",
+        "なった$",
+        "なんだ",
+        "そうだ$",
+        "っぽい",
+        "okです",
+        "okで",
+        "ok$",
+        "おっけ",
+        "おーけ",
+        "了解",
+        "ってこと",
+        "れてる",
+        "してる",
+        "いてる",
+        "ってる",
+        "てるん"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "d5a0e9f8216b1fb3e3bbd1179dd97f2ca8bbe30c58c868dc40a9ec48ce47501d"
+      }
+    },
+    {
+      "id": "ex-delay-2b",
+      "type": "Expression",
+      "ja": "{大変|たいへん}{申|もう}し{訳|わけ}ございません。ご{注文|ちゅうもん}の{部品|ぶひん}の{納品|のうひん}が{遅延|ちえん}する{見込|みこ}みです。",
+      "vi": "Tôi thành thật xin lỗi. Việc giao linh kiện quý công ty đặt dự kiến sẽ bị chậm trễ.",
+      "note": "「遅延する」 là cách nói trang trọng của 「遅れる」, hay dùng trong thông báo công việc; vẫn mở đầu bằng lời xin lỗi trang trọng.",
+      "requiredKeywords": [
+        "申し訳",
+        "遅延"
+      ],
+      "forbiddenKeywords": [
+        "申し訳ない",
+        "けど",
+        "ないけれど",
+        "いけれど",
+        "だけれど",
+        "るんです",
+        "たんです",
+        "なんです",
+        "いんです",
+        "るんで",
+        "だよ",
+        "だね",
+        "ちゃう",
+        "ちゃい",
+        "ちゃっ",
+        "ちゃお",
+        "ちゃえ",
+        "ちま",
+        "かも",
+        "みたい",
+        "っす",
+        "てるんで",
+        "ご了承して",
+        "ご注文いたし",
+        "ご注文され",
+        "遅延され",
+        "るよ$",
+        "るね$",
+        "よね$",
+        "ますよ$",
+        "ですよ$",
+        "ございませんね",
+        "しまいますね",
+        "遅れますね",
+        "遅延しますね",
+        "ことになりますね",
+        "ますね$",
+        "くださいね$",
+        "でしょうね$",
+        "ませんね$",
+        "ましたね$",
+        "でしたね$",
+        "ですね$",
+        "たよ$",
+        "なった$",
+        "なんだ",
+        "そうだ$",
+        "っぽい",
+        "okです",
+        "okで",
+        "ok$",
+        "おっけ",
+        "おーけ",
+        "了解",
+        "ってこと",
+        "れてる",
+        "してる",
+        "いてる",
+        "ってる",
+        "てるん"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "332e3beccf096acdae21eb8a88330440ae414c171c341300673cb5781817ab45"
+      }
+    },
+    {
+      "id": "mi-delay-2a",
+      "type": "Mistake",
+      "kind": "wrong-role",
+      "ja": "すみません、{部品|ぶひん}の{納品|のうひん}が{遅|おく}れそうです。",
+      "vi": "Xin lỗi nhé, việc giao linh kiện có vẻ sẽ bị trễ.",
+      "explain": "「すみません」 và câu ngắn kiểu này hợp khi báo với đồng nghiệp; báo trễ hạn với khách hàng cần lời xin lỗi trang trọng 「大変申し訳ございません」 và nói rõ đơn hàng của khách.",
+      "forbiddenKeywords": [
+        "すみません"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "1c4d860c77cd3627f82c7b3f60cb61b0c5227c1331498797d64e8abe63b4bad2"
+      }
+    },
+    {
+      "id": "mi-delay-2b",
+      "type": "Mistake",
+      "kind": "wrong-keigo",
+      "ja": "{大変|たいへん}{申|もう}し{訳|わけ}ございません。{納品|のうひん}が{遅|おく}れることを、お{伝|つた}えになりたくてお{電話|でんわ}しました。",
+      "vi": "Tôi thành thật xin lỗi. Tôi gọi vì muốn \"ngài báo\" việc giao hàng sẽ trễ. (Sai: tôn kính ngữ 「お伝えになる」 cho hành động của mình.)",
+      "explain": "「お〜になる」 là tôn kính ngữ, không dùng cho việc mình làm. Việc mình báo cho khách phải dùng khiêm nhường ngữ: 「お伝えしたく」.",
+      "forbiddenKeywords": [
+        "お伝えにな"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "406bda94d857333fb609881d1ec6e849b0d9ee4df70778861c3186e585b8f88c"
+      }
+    },
+    {
+      "id": "mi-delay-2c",
+      "type": "Mistake",
+      "kind": "too-casual",
+      "ja": "{申|もう}し{訳|わけ}ないけど、{納品|のうひん}が{遅|おく}れちゃうよ。",
+      "vi": "Xin lỗi nhé, hàng sẽ giao trễ đó.",
+      "explain": "「申し訳ないけど」, 「〜ちゃう」, 「〜よ」 là cách nói thân mật; với khách hàng phải dùng 「大変申し訳ございません」 và です・ます.",
+      "forbiddenKeywords": [
+        "申し訳ないけど",
+        "遅れちゃ"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "ee9f10b920f0087ad1cfa81f26d6273b01663d5532d7da4d433b4e21e950af58"
+      }
+    },
+    {
+      "id": "ex-delay-3",
+      "type": "Expression",
+      "ja": "{来週|らいしゅう}の{水曜日|すいようび}には{納品|のうひん}できる{見込|みこ}みです。ご{都合|つごう}はいかがでしょうか。",
+      "vi": "Dự kiến thứ Tư tuần sau có thể giao hàng. Không biết như vậy có tiện cho anh không ạ?",
+      "note": "「ご都合はいかがでしょうか」 hỏi ý khách một cách lịch sự (「ご都合」 nói về phía khách); 「見込みです」 nói mềm, không hứa chắc chắn.",
+      "requiredKeywords": [
+        "いかがでしょうか"
+      ],
+      "forbiddenKeywords": [
+        "お届けにな",
+        "納品され",
+        "けど",
+        "てあげ",
+        "てやり",
+        "てやる",
+        "てさしあげ",
+        "て差し上げ",
+        "お待ちしていただけ",
+        "納品していただけ",
+        "届けていただけ",
+        "るから",
+        "るよ$",
+        "るね$",
+        "はどう$",
+        "はどうかな",
+        "はどうですか",
+        "見込みだ",
+        "予定だ",
+        "届くから",
+        "着くから",
+        "合うから",
+        "待つから",
+        "行くから",
+        "思うから",
+        "伺うから",
+        "揃うから",
+        "向かうから",
+        "空くから",
+        "渡すから",
+        "出すから",
+        "戻すから",
+        "返すから",
+        "直すから",
+        "急ぐから",
+        "だから",
+        "だろうから",
+        "とどくから",
+        "まにあうから",
+        "つくから",
+        "るんでいかが",
+        "るんでよろしい",
+        "るんでお待ち",
+        "お届けいただけ",
+        "納品いただけ",
+        "ちゃ",
+        "ちま",
+        "けとく",
+        "っとく",
+        "しとく",
+        "とくね",
+        "といて",
+        "げとき",
+        "めとき",
+        "けとき",
+        "っとき",
+        "しとき",
+        "ますね",
+        "かも",
+        "っぽい",
+        "るしいかが",
+        "るしよろし",
+        "るしお待",
+        "ますし",
+        "我慢",
+        "くんで",
+        "うんで",
+        "ますんで",
+        "つんで",
+        "すんで",
+        "ぶんで",
+        "むんで",
+        "ぐんで",
+        "了解",
+        "okです",
+        "okで",
+        "ok$",
+        "おっけ",
+        "おーけ",
+        "ってこと"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "3611088ea46c6b781b6365c844c966d7ceb4c3d73d864e7631e93e5cb4991a25"
+      }
+    },
+    {
+      "id": "ex-delay-3b",
+      "type": "Expression",
+      "ja": "{来週|らいしゅう}の{水曜日|すいようび}にはお{届|とど}けできる{見込|みこ}みですが、よろしいでしょうか。",
+      "vi": "Dự kiến thứ Tư tuần sau có thể giao tới quý công ty, như vậy có được không ạ?",
+      "note": "「よろしいでしょうか」 xin khách chấp nhận ngày giao mới một cách lịch sự; 「お届けできる」 là khiêm nhường ngữ cho việc mình giao hàng.",
+      "requiredKeywords": [
+        "よろしいでしょうか"
+      ],
+      "forbiddenKeywords": [
+        "お届けにな",
+        "納品され",
+        "けど",
+        "てあげ",
+        "てやり",
+        "てやる",
+        "てさしあげ",
+        "て差し上げ",
+        "お待ちしていただけ",
+        "納品していただけ",
+        "届けていただけ",
+        "るから",
+        "るよ$",
+        "るね$",
+        "はどう$",
+        "はどうかな",
+        "はどうですか",
+        "見込みだ",
+        "予定だ",
+        "届くから",
+        "着くから",
+        "合うから",
+        "待つから",
+        "行くから",
+        "思うから",
+        "伺うから",
+        "揃うから",
+        "向かうから",
+        "空くから",
+        "渡すから",
+        "出すから",
+        "戻すから",
+        "返すから",
+        "直すから",
+        "急ぐから",
+        "だから",
+        "だろうから",
+        "とどくから",
+        "まにあうから",
+        "つくから",
+        "るんでいかが",
+        "るんでよろしい",
+        "るんでお待ち",
+        "お届けいただけ",
+        "納品いただけ",
+        "ちゃ",
+        "ちま",
+        "けとく",
+        "っとく",
+        "しとく",
+        "とくね",
+        "といて",
+        "げとき",
+        "めとき",
+        "けとき",
+        "っとき",
+        "しとき",
+        "ますね",
+        "かも",
+        "っぽい",
+        "るしいかが",
+        "るしよろし",
+        "るしお待",
+        "ますし",
+        "我慢",
+        "くんで",
+        "うんで",
+        "ますんで",
+        "つんで",
+        "すんで",
+        "ぶんで",
+        "むんで",
+        "ぐんで",
+        "了解",
+        "okです",
+        "okで",
+        "ok$",
+        "おっけ",
+        "おーけ",
+        "ってこと"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "ab169aa80c7de6c4475e94690ca4d95d02dd11d297bfb88d7a8dfd805efd32a0"
+      }
+    },
+    {
+      "id": "ex-delay-3c",
+      "type": "Expression",
+      "ja": "{大変|たいへん}{恐|おそ}れ{入|い}りますが、{来週|らいしゅう}の{水曜日|すいようび}までお{待|ま}ちいただけますでしょうか。",
+      "vi": "Thật ngại quá, quý công ty có thể chờ đến thứ Tư tuần sau được không ạ?",
+      "note": "「お待ちいただけますでしょうか」 nhờ khách chờ bằng khiêm nhường ngữ 「お〜いただく」 và hỏi mềm 「〜でしょうか」; 「恐れ入りますが」 làm nhẹ lời nhờ.",
+      "requiredKeywords": [
+        "いただ",
+        "でしょうか"
+      ],
+      "forbiddenKeywords": [
+        "お届けにな",
+        "納品され",
+        "けど",
+        "てあげ",
+        "てやり",
+        "てやる",
+        "てさしあげ",
+        "て差し上げ",
+        "お待ちしていただけ",
+        "納品していただけ",
+        "届けていただけ",
+        "るから",
+        "るよ$",
+        "るね$",
+        "はどう$",
+        "はどうかな",
+        "はどうですか",
+        "見込みだ",
+        "予定だ",
+        "届くから",
+        "着くから",
+        "合うから",
+        "待つから",
+        "行くから",
+        "思うから",
+        "伺うから",
+        "揃うから",
+        "向かうから",
+        "空くから",
+        "渡すから",
+        "出すから",
+        "戻すから",
+        "返すから",
+        "直すから",
+        "急ぐから",
+        "だから",
+        "だろうから",
+        "とどくから",
+        "まにあうから",
+        "つくから",
+        "るんでいかが",
+        "るんでよろしい",
+        "るんでお待ち",
+        "お届けいただけ",
+        "納品いただけ",
+        "ちゃ",
+        "ちま",
+        "けとく",
+        "っとく",
+        "しとく",
+        "とくね",
+        "といて",
+        "げとき",
+        "めとき",
+        "けとき",
+        "っとき",
+        "しとき",
+        "ますね",
+        "かも",
+        "っぽい",
+        "るしいかが",
+        "るしよろし",
+        "るしお待",
+        "ますし",
+        "我慢",
+        "くんで",
+        "うんで",
+        "ますんで",
+        "つんで",
+        "すんで",
+        "ぶんで",
+        "むんで",
+        "ぐんで",
+        "了解",
+        "okです",
+        "okで",
+        "ok$",
+        "おっけ",
+        "おーけ",
+        "ってこと"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "f777ed446d60f1a095a43fd30adcd875cc34d4ff915b0a0e669da1851a31b7e2"
+      }
+    },
+    {
+      "id": "mi-delay-3a",
+      "type": "Mistake",
+      "kind": "wrong-role",
+      "ja": "{来週|らいしゅう}の{水曜日|すいようび}に{納品|のうひん}します。それでいいですか。",
+      "vi": "Thứ Tư tuần sau sẽ giao. Vậy được chứ?",
+      "explain": "Có です・ます nên đúng ngữ pháp, nhưng 「それでいいですか」 là cách hỏi thẳng giữa đồng nghiệp; với khách hàng nên hỏi 「ご都合はいかがでしょうか」.",
+      "forbiddenKeywords": [
+        "いいですか"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "6419e2e6e8a1470bccd8776cd327c062c7ae90d62bc3e5634125da1b47acf61d"
+      }
+    },
+    {
+      "id": "mi-delay-3b",
+      "type": "Mistake",
+      "kind": "wrong-keigo",
+      "ja": "{来週|らいしゅう}の{水曜日|すいようび}に{納品|のうひん}いたします。ご{都合|つごう}はいかがいたしますか。",
+      "vi": "Thứ Tư tuần sau chúng tôi sẽ giao hàng. Ngày giờ của anh thì \"tôi xin làm\" thế nào ạ? (Sai: khiêm nhường ngữ 「いたす」 khi hỏi về phía khách.)",
+      "explain": "「いたす」 là khiêm nhường ngữ, chỉ dùng cho hành động của mình (「納品いたします」 đúng). Hỏi ý khách phải dùng 「いかがでしょうか」 hoặc 「よろしいでしょうか」.",
+      "forbiddenKeywords": [
+        "いかがいたしますか"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "4923b09c553749883e7bf9567250b67fa824dfdcbd5c02790ea29db1c20cbaa4"
+      }
+    },
+    {
+      "id": "s-decline",
+      "type": "Situation",
+      "title": "{上司|じょうし}への{丁寧|ていねい}な{断|ことわ}り",
+      "titleVi": "Từ chối khéo cấp trên",
+      "context": "Trưởng phòng Suzuki nhờ bạn (Tanaka) tổng hợp tài liệu cho cuộc họp ngày mai ngay trong hôm nay, nhưng hôm nay bạn phải hoàn thành bản báo giá gửi khách hàng. Hãy từ chối khéo và đề xuất cách khác.",
+      "turns": [
+        {
+          "id": "s-decline-t1",
+          "goal": "Đáp lời trưởng phòng và nhắc lại việc được nhờ để xác nhận.",
+          "partner": "{田中|たなか}さん、ちょっといいかな。{明日|あした}の{会議|かいぎ}の{資料|しりょう}、{今日中|きょうじゅう}にまとめてもらえる？",
+          "partnerVi": "Tanaka này, có chút việc. Em tổng hợp tài liệu cho cuộc họp ngày mai trong hôm nay được không?",
+          "polite": {
+            "stems": [
+              "です",
+              "ます",
+              "ません",
+              "ました",
+              "でした",
+              "ましょう",
+              "でしょう",
+              "ください",
+              "下さい",
+              "ませ",
+              "はい",
+              "いいえ",
+              "ええ",
+              "です部長",
+              "ます部長",
+              "ません部長",
+              "ました部長",
+              "でした部長",
+              "ましょう部長",
+              "でしょう部長",
+              "ください部長",
+              "下さい部長",
+              "ませ部長",
+              "はい部長",
+              "いいえ部長",
+              "ええ部長",
+              "ですか部長",
+              "ですね部長",
+              "ですが部長",
+              "ですので部長",
+              "ですけれども部長",
+              "ですよね部長",
+              "ますか部長",
+              "ますね部長",
+              "ますが部長",
+              "ますので部長",
+              "ますけれども部長",
+              "ますよね部長",
+              "ませんか部長",
+              "ませんね部長",
+              "ませんが部長",
+              "ませんので部長",
+              "ませんけれども部長",
+              "ませんよね部長",
+              "ましたか部長",
+              "ましたね部長",
+              "ましたが部長",
+              "ましたので部長",
+              "ましたけれども部長",
+              "ましたよね部長",
+              "でしたか部長",
+              "でしたね部長",
+              "でしたが部長",
+              "でしたので部長",
+              "でしたけれども部長",
+              "でしたよね部長",
+              "ましょうか部長",
+              "ましょうね部長",
+              "ましょうが部長",
+              "ましょうので部長",
+              "ましょうけれども部長",
+              "ましょうよね部長",
+              "でしょうか部長",
+              "でしょうね部長",
+              "でしょうが部長",
+              "でしょうので部長",
+              "でしょうけれども部長",
+              "でしょうよね部長",
+              "くださいか部長",
+              "くださいね部長",
+              "くださいが部長",
+              "くださいので部長",
+              "くださいけれども部長",
+              "くださいよね部長",
+              "下さいか部長",
+              "下さいね部長",
+              "下さいが部長",
+              "下さいので部長",
+              "下さいけれども部長",
+              "下さいよね部長",
+              "ませか部長",
+              "ませね部長",
+              "ませが部長",
+              "ませので部長",
+              "ませけれども部長",
+              "ませよね部長",
+              "はいか部長",
+              "はいね部長",
+              "はいが部長",
+              "はいので部長",
+              "はいけれども部長",
+              "はいよね部長",
+              "いいえか部長",
+              "いいえね部長",
+              "いいえが部長",
+              "いいえので部長",
+              "いいえけれども部長",
+              "いいえよね部長",
+              "ええか部長",
+              "ええね部長",
+              "ええが部長",
+              "ええので部長",
+              "ええけれども部長",
+              "ええよね部長"
+            ],
+            "particles": [
+              "か",
+              "ね",
+              "が",
+              "ので",
+              "けれども",
+              "よね"
+            ]
+          }
+        },
+        {
+          "id": "s-decline-t2",
+          "goal": "Từ chối khéo: xin lỗi trước, nói lý do (hôm nay phải hoàn thành báo giá gửi khách).",
+          "partner": "{急|きゅう}で{悪|わる}いんだけど、お{願|ねが}いできるかな。",
+          "partnerVi": "Gấp quá nên ngại, nhưng nhờ em được không?",
+          "polite": {
+            "stems": [
+              "です",
+              "ます",
+              "ません",
+              "ました",
+              "でした",
+              "ましょう",
+              "でしょう",
+              "ください",
+              "下さい",
+              "ませ",
+              "はい",
+              "いいえ",
+              "ええ",
+              "です部長",
+              "ます部長",
+              "ません部長",
+              "ました部長",
+              "でした部長",
+              "ましょう部長",
+              "でしょう部長",
+              "ください部長",
+              "下さい部長",
+              "ませ部長",
+              "はい部長",
+              "いいえ部長",
+              "ええ部長",
+              "ですか部長",
+              "ですね部長",
+              "ですが部長",
+              "ですので部長",
+              "ですけれども部長",
+              "ですよね部長",
+              "ますか部長",
+              "ますね部長",
+              "ますが部長",
+              "ますので部長",
+              "ますけれども部長",
+              "ますよね部長",
+              "ませんか部長",
+              "ませんね部長",
+              "ませんが部長",
+              "ませんので部長",
+              "ませんけれども部長",
+              "ませんよね部長",
+              "ましたか部長",
+              "ましたね部長",
+              "ましたが部長",
+              "ましたので部長",
+              "ましたけれども部長",
+              "ましたよね部長",
+              "でしたか部長",
+              "でしたね部長",
+              "でしたが部長",
+              "でしたので部長",
+              "でしたけれども部長",
+              "でしたよね部長",
+              "ましょうか部長",
+              "ましょうね部長",
+              "ましょうが部長",
+              "ましょうので部長",
+              "ましょうけれども部長",
+              "ましょうよね部長",
+              "でしょうか部長",
+              "でしょうね部長",
+              "でしょうが部長",
+              "でしょうので部長",
+              "でしょうけれども部長",
+              "でしょうよね部長",
+              "くださいか部長",
+              "くださいね部長",
+              "くださいが部長",
+              "くださいので部長",
+              "くださいけれども部長",
+              "くださいよね部長",
+              "下さいか部長",
+              "下さいね部長",
+              "下さいが部長",
+              "下さいので部長",
+              "下さいけれども部長",
+              "下さいよね部長",
+              "ませか部長",
+              "ませね部長",
+              "ませが部長",
+              "ませので部長",
+              "ませけれども部長",
+              "ませよね部長",
+              "はいか部長",
+              "はいね部長",
+              "はいが部長",
+              "はいので部長",
+              "はいけれども部長",
+              "はいよね部長",
+              "いいえか部長",
+              "いいえね部長",
+              "いいえが部長",
+              "いいえので部長",
+              "いいえけれども部長",
+              "いいえよね部長",
+              "ええか部長",
+              "ええね部長",
+              "ええが部長",
+              "ええので部長",
+              "ええけれども部長",
+              "ええよね部長"
+            ],
+            "particles": [
+              "か",
+              "ね",
+              "が",
+              "ので",
+              "けれども",
+              "よね"
+            ]
+          }
+        },
+        {
+          "id": "s-decline-t3",
+          "goal": "Đề xuất cách khác (hoàn thành trước giờ họp sáng mai) và hỏi ý trưởng phòng.",
+          "partner": "そうか…。{困|こま}ったな。",
+          "partnerVi": "Vậy à… Khó nhỉ.",
+          "polite": {
+            "stems": [
+              "です",
+              "ます",
+              "ません",
+              "ました",
+              "でした",
+              "ましょう",
+              "でしょう",
+              "ください",
+              "下さい",
+              "ませ",
+              "はい",
+              "いいえ",
+              "ええ",
+              "です部長",
+              "ます部長",
+              "ません部長",
+              "ました部長",
+              "でした部長",
+              "ましょう部長",
+              "でしょう部長",
+              "ください部長",
+              "下さい部長",
+              "ませ部長",
+              "はい部長",
+              "いいえ部長",
+              "ええ部長",
+              "ですか部長",
+              "ですね部長",
+              "ですが部長",
+              "ですので部長",
+              "ですけれども部長",
+              "ですよね部長",
+              "ますか部長",
+              "ますね部長",
+              "ますが部長",
+              "ますので部長",
+              "ますけれども部長",
+              "ますよね部長",
+              "ませんか部長",
+              "ませんね部長",
+              "ませんが部長",
+              "ませんので部長",
+              "ませんけれども部長",
+              "ませんよね部長",
+              "ましたか部長",
+              "ましたね部長",
+              "ましたが部長",
+              "ましたので部長",
+              "ましたけれども部長",
+              "ましたよね部長",
+              "でしたか部長",
+              "でしたね部長",
+              "でしたが部長",
+              "でしたので部長",
+              "でしたけれども部長",
+              "でしたよね部長",
+              "ましょうか部長",
+              "ましょうね部長",
+              "ましょうが部長",
+              "ましょうので部長",
+              "ましょうけれども部長",
+              "ましょうよね部長",
+              "でしょうか部長",
+              "でしょうね部長",
+              "でしょうが部長",
+              "でしょうので部長",
+              "でしょうけれども部長",
+              "でしょうよね部長",
+              "くださいか部長",
+              "くださいね部長",
+              "くださいが部長",
+              "くださいので部長",
+              "くださいけれども部長",
+              "くださいよね部長",
+              "下さいか部長",
+              "下さいね部長",
+              "下さいが部長",
+              "下さいので部長",
+              "下さいけれども部長",
+              "下さいよね部長",
+              "ませか部長",
+              "ませね部長",
+              "ませが部長",
+              "ませので部長",
+              "ませけれども部長",
+              "ませよね部長",
+              "はいか部長",
+              "はいね部長",
+              "はいが部長",
+              "はいので部長",
+              "はいけれども部長",
+              "はいよね部長",
+              "いいえか部長",
+              "いいえね部長",
+              "いいえが部長",
+              "いいえので部長",
+              "いいえけれども部長",
+              "いいえよね部長",
+              "ええか部長",
+              "ええね部長",
+              "ええが部長",
+              "ええので部長",
+              "ええけれども部長",
+              "ええよね部長"
+            ],
+            "particles": [
+              "か",
+              "ね",
+              "が",
+              "ので",
+              "けれども",
+              "よね"
+            ]
+          }
+        }
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "0ce422c130d92a4481be00d26761c4e94f05adc5ba3687dd431c146da418a17c"
+      }
+    },
+    {
+      "id": "ex-decline-1",
+      "type": "Expression",
+      "ja": "はい、{明日|あした}の{会議|かいぎ}の{資料|しりょう}ですね。",
+      "vi": "Vâng, là tài liệu cho cuộc họp ngày mai phải không ạ.",
+      "note": "Đáp 「はい」 rồi nhắc lại nội dung để xác nhận; với cấp trên trong công ty, です・ます là đủ lịch sự.",
+      "requiredKeywords": [
+        "資料",
+        "ですね"
+      ],
+      "forbiddenKeywords": [
+        "うん",
+        "おまとめにな",
+        "わかった",
+        "了解",
+        "資料ね",
+        "っす",
+        "が言った",
+        "言ってた",
+        "いいよ",
+        "だよね",
+        "かな$",
+        "おっけ",
+        "ok",
+        "おーけ"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "b594ee09a3ec2ac987e225001cb6677cae9449df4b2f619f21addbd3a66b9a03"
+      }
+    },
+    {
+      "id": "ex-decline-1b",
+      "type": "Expression",
+      "ja": "はい、{明日|あした}の{会議|かいぎ}の{資料|しりょう}でしょうか。",
+      "vi": "Vâng, là tài liệu cho cuộc họp ngày mai ạ?",
+      "note": "Nhắc lại việc được nhờ dưới dạng câu hỏi xác nhận 「〜でしょうか」, lịch sự với cấp trên.",
+      "requiredKeywords": [
+        "資料",
+        "でしょうか"
+      ],
+      "forbiddenKeywords": [
+        "うん",
+        "おまとめにな",
+        "わかった",
+        "了解",
+        "資料ね",
+        "っす",
+        "が言った",
+        "言ってた",
+        "いいよ",
+        "だよね",
+        "かな$",
+        "おっけ",
+        "ok",
+        "おーけ"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "65886bfbcd493820c0211687627820f6b8007d1540dbb6d1fe778a393faddbf2"
+      }
+    },
+    {
+      "id": "mi-decline-1a",
+      "type": "Mistake",
+      "kind": "wrong-role",
+      "ja": "はい、いつもお{世話|せわ}になっております。{明日|あした}の{会議|かいぎ}の{資料|しりょう}でございますね。",
+      "vi": "Vâng, cảm ơn anh đã luôn giúp đỡ. Là tài liệu cho cuộc họp ngày mai ạ.",
+      "explain": "「いつもお世話になっております」 là câu chào dành cho khách ngoài công ty. Nói với trưởng phòng của mình thì đúng ngữ pháp nhưng sai quan hệ (ウチ/ソト).",
+      "forbiddenKeywords": [
+        "お世話になっております"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "2ed5ecb6295d7e6b084b74cd7c25a28dc48101c241667dda474bfcd62a5538a9"
+      }
+    },
+    {
+      "id": "mi-decline-1b",
+      "type": "Mistake",
+      "kind": "wrong-keigo",
+      "ja": "はい、{部長|ぶちょう}が{申|もう}された{資料|しりょう}ですね。",
+      "vi": "Vâng, là tài liệu mà trưởng phòng \"thưa\" ạ. (Sai: khiêm nhường ngữ 「申す」 cho lời của trưởng phòng.)",
+      "explain": "「申す」 là khiêm nhường ngữ, chỉ dùng cho lời của mình; thêm 「れる」 thành 「申された」 cũng không thành tôn kính. Lời của cấp trên phải dùng 「おっしゃった」.",
+      "forbiddenKeywords": [
+        "申された",
+        "部長が申"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "f69d9edb3c631b01a1fa720add30cd2fed9c41402b7e5b846b8d48b791cfbfcc"
+      }
+    },
+    {
+      "id": "mi-decline-1c",
+      "type": "Mistake",
+      "kind": "too-casual",
+      "ja": "うん、{資料|しりょう}だね。",
+      "vi": "Ừ, tài liệu hả.",
+      "explain": "「うん」 và 「〜だね」 là cách nói thân mật với bạn bè; với cấp trên cần 「はい」 và です・ます.",
+      "forbiddenKeywords": [
+        "資料だね"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "f168888d1a3973605406bb6c40d21950502c3c71ba2cc4ce12fcf2368fa79b26"
+      }
+    },
+    {
+      "id": "ex-decline-2",
+      "type": "Expression",
+      "ja": "{申|もう}し{訳|わけ}ありません。{今日|きょう}は{取引先|とりひきさき}への{見積書|みつもりしょ}を{仕上|しあ}げなければならず、{今日中|きょうじゅう}は{難|むずか}しそうです。",
+      "vi": "Em xin lỗi. Hôm nay em phải hoàn thành bản báo giá gửi đối tác, nên trong hôm nay e là khó ạ.",
+      "note": "Xin lỗi trước bằng 「申し訳ありません」, nêu lý do cụ thể, rồi nói mềm 「難しそうです」 thay vì 「できません」.",
+      "requiredKeywords": [
+        "申し訳",
+        "難し",
+        "です"
+      ],
+      "forbiddenKeywords": [
+        "なさる",
+        "お作りにな",
+        "ないけれど",
+        "いけれど",
+        "だけれど",
+        "んだけど",
+        "難しいよ",
+        "難しいかな",
+        "しいかな",
+        "いいかな",
+        "っす",
+        "お仕上げにな",
+        "難しいんだ",
+        "んですけど",
+        "んですよ",
+        "ですよ$",
+        "よね$",
+        "うよ$",
+        "だね$",
+        "なきゃ",
+        "そうだね"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "4280548c756333900155ebc85d4acf9f1f0598de1010e06786e9cf08fe04b360"
+      }
+    },
+    {
+      "id": "ex-decline-2b",
+      "type": "Expression",
+      "ja": "{申|もう}し{訳|わけ}ありません。{今日|きょう}は{取引先|とりひきさき}への{見積書|みつもりしょ}を{仕上|しあ}げなければならないので、{今日中|きょうじゅう}は{難|むずか}しいかと{思|おも}います。",
+      "vi": "Em xin lỗi. Hôm nay em phải hoàn thành bản báo giá gửi đối tác, nên em nghĩ trong hôm nay sẽ khó ạ.",
+      "note": "「〜かと思います」 nói mềm ý \"khó\", không khẳng định thẳng; vẫn xin lỗi trước và nêu lý do.",
+      "requiredKeywords": [
+        "申し訳",
+        "難し",
+        "思います"
+      ],
+      "forbiddenKeywords": [
+        "なさる",
+        "お作りにな",
+        "ないけれど",
+        "いけれど",
+        "だけれど",
+        "んだけど",
+        "難しいよ",
+        "難しいかな",
+        "しいかな",
+        "いいかな",
+        "っす",
+        "お仕上げにな",
+        "難しいんだ",
+        "んですけど",
+        "んですよ",
+        "ですよ$",
+        "よね$",
+        "うよ$",
+        "だね$",
+        "なきゃ",
+        "そうだね"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "6f08424bf4b7fd2edf0bf45f4fe125db36fcb527599c6bc7fe6e3672421002ec"
+      }
+    },
+    {
+      "id": "ex-decline-2c",
+      "type": "Expression",
+      "ja": "{申|もう}し{訳|わけ}ありません。{今日|きょう}は{取引先|とりひきさき}への{見積書|みつもりしょ}を{仕上|しあ}げなければならず、{今日中|きょうじゅう}は{少|すこ}し{厳|きび}しいです。",
+      "vi": "Em xin lỗi. Hôm nay em phải hoàn thành bản báo giá gửi đối tác, nên trong hôm nay hơi khó ạ.",
+      "note": "「厳しいです」 cũng là cách nói mềm, hay dùng trong công việc để nói \"khó làm kịp\"; vẫn xin lỗi trước và nêu lý do.",
+      "requiredKeywords": [
+        "申し訳",
+        "厳し",
+        "です"
+      ],
+      "forbiddenKeywords": [
+        "なさる",
+        "お作りにな",
+        "ないけれど",
+        "いけれど",
+        "だけれど",
+        "んだけど",
+        "難しいよ",
+        "難しいかな",
+        "しいかな",
+        "いいかな",
+        "っす",
+        "お仕上げにな",
+        "難しいんだ",
+        "んですけど",
+        "んですよ",
+        "ですよ$",
+        "よね$",
+        "うよ$",
+        "だね$",
+        "なきゃ",
+        "そうだね",
+        "厳しいよ",
+        "厳しいね",
+        "厳しいかな",
+        "厳しいんだ"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "8595cd2f02a94f10191a3c552d37b50540a711988496c8b3eff70ce8fd17b497"
+      }
+    },
+    {
+      "id": "ex-decline-2d",
+      "type": "Expression",
+      "ja": "{申|もう}し{訳|わけ}ありません。{今日|きょう}は{取引先|とりひきさき}への{見積書|みつもりしょ}を{仕上|しあ}げなければならないので、{今日中|きょうじゅう}は{厳|きび}しいかと{思|おも}います。",
+      "vi": "Em xin lỗi. Hôm nay em phải hoàn thành bản báo giá gửi đối tác, nên em nghĩ trong hôm nay sẽ khó kịp ạ.",
+      "note": "「厳しいかと思います」 nói mềm ý \"khó làm kịp\", rất hay dùng trong công việc; vẫn xin lỗi trước và nêu lý do.",
+      "requiredKeywords": [
+        "申し訳",
+        "厳し",
+        "思います"
+      ],
+      "forbiddenKeywords": [
+        "なさる",
+        "お作りにな",
+        "ないけれど",
+        "いけれど",
+        "だけれど",
+        "んだけど",
+        "難しいよ",
+        "難しいかな",
+        "しいかな",
+        "いいかな",
+        "っす",
+        "お仕上げにな",
+        "難しいんだ",
+        "んですけど",
+        "んですよ",
+        "ですよ$",
+        "よね$",
+        "うよ$",
+        "だね$",
+        "なきゃ",
+        "そうだね",
+        "厳しいよ",
+        "厳しいね",
+        "厳しいかな",
+        "厳しいんだ"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "4517ae70a42e2413163a3c5f6ef621064fccb18b05de007182f3fd60374f949e"
+      }
+    },
+    {
+      "id": "mi-decline-2a",
+      "type": "Mistake",
+      "kind": "wrong-role",
+      "ja": "{大変|たいへん}{恐縮|きょうしゅく}ではございますが、{今回|こんかい}は{見送|みおく}らせていただきます。",
+      "vi": "Vô cùng lấy làm tiếc, nhưng lần này chúng tôi xin phép không nhận.",
+      "explain": "Đây là cách từ chối một đề nghị của đối tác bên ngoài (ví dụ từ chối hợp đồng). Đúng ngữ pháp nhưng dùng với trưởng phòng thì thành xa cách, như từ chối khách hàng.",
+      "forbiddenKeywords": [
+        "見送らせていただきます"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "731653fa0827efb6a7cb0439e339585f6aa1e9e71b8de65310d53f795f80e582"
+      }
+    },
+    {
+      "id": "mi-decline-2b",
+      "type": "Mistake",
+      "kind": "wrong-keigo",
+      "ja": "{申|もう}し{訳|わけ}ありません。{今日|きょう}は{見積書|みつもりしょ}をお{作|つく}りになるので、{難|むずか}しいです。",
+      "vi": "Em xin lỗi. Hôm nay \"ngài\" làm báo giá nên khó ạ. (Sai: tôn kính ngữ 「お作りになる」 cho việc của mình.)",
+      "explain": "「お〜になる」 là tôn kính ngữ; việc mình làm báo giá phải nói 「見積書を作らなければならないので」 hoặc khiêm nhường 「お作りしなければならないので」.",
+      "forbiddenKeywords": [
+        "お作りにな"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "dc0ffd77bbeb402deb861a2592ff0f55fab47180e9effc9f3894d1fc88fe4720"
+      }
+    },
+    {
+      "id": "mi-decline-2c",
+      "type": "Mistake",
+      "kind": "too-casual",
+      "ja": "{無理|むり}です。{今日|きょう}は{忙|いそが}しいので。",
+      "vi": "Không được đâu. Hôm nay bận.",
+      "explain": "「無理」 nghe thẳng và cộc, kể cả khi đã xin lỗi trước; với cấp trên nên nói mềm 「難しそうです」.",
+      "forbiddenKeywords": [
+        "無理"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "ab240571d0b7a29a91e75e9bfba759fc64edb46f8e3a64292b8a3c0ed9258345"
+      }
+    },
+    {
+      "id": "mi-decline-2d",
+      "type": "Mistake",
+      "kind": "too-casual",
+      "ja": "{申|もう}し{訳|わけ}ないけど、{今日|きょう}は{難|むずか}しいね。",
+      "vi": "Xin lỗi nha, hôm nay khó đó.",
+      "explain": "「申し訳ないけど」 và 「〜ね」 là cách nói thân mật giữa bạn bè; với cấp trên dùng 「申し訳ありません」 và です・ます: 「難しそうです」.",
+      "forbiddenKeywords": [
+        "申し訳ないけど",
+        "難しいね"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "fc8d883f49b07664804be06f79631687be3d185ee5de826cf8781e5ef0a63f0e"
+      }
+    },
+    {
+      "id": "ex-decline-3",
+      "type": "Expression",
+      "ja": "{明日|あした}の{朝|あさ}、{会議|かいぎ}の{前|まえ}までに{仕上|しあ}げる{形|かたち}でもよろしいでしょうか。",
+      "vi": "Em hoàn thành trước giờ họp sáng mai thì có được không ạ?",
+      "note": "Đưa phương án thay thế rồi hỏi ý bằng 「〜でしょうか」 (「よろしいでしょうか」, 「いかがでしょうか」), lịch sự hơn 「いいですか」.",
+      "requiredKeywords": [
+        "仕上げ",
+        "でしょうか"
+      ],
+      "forbiddenKeywords": [
+        "げていただけ",
+        "拝見",
+        "よろしかった",
+        "お仕上げにな",
+        "けど",
+        "いいでしょうか",
+        "もらえ",
+        "げてくださ",
+        "くれな",
+        "るかな",
+        "しいかな",
+        "いいかな",
+        "るね",
+        "げますでしょう",
+        "めますでしょう",
+        "ですでしょう",
+        "げられますでしょう",
+        "められますでしょう",
+        "ちゃっ",
+        "ちゃう",
+        "ちゃい",
+        "ちゃお",
+        "ちゃえ",
+        "ちま",
+        "げとく",
+        "げといて",
+        "めとく",
+        "めといて",
+        "てあげ",
+        "てさしあげ",
+        "て差し上げ",
+        "げるでしょうか",
+        "るんで",
+        "るから",
+        "でもいい$",
+        "ていい$",
+        "ますね",
+        "るよよろし",
+        "ますよよろし",
+        "るよいかが",
+        "ますよいかが",
+        "てやり",
+        "てやる",
+        "るしいかが",
+        "るしよろし",
+        "ってこと",
+        "じゃだめ",
+        "ておくね",
+        "とくね",
+        "るけれど",
+        "ますんで",
+        "かも",
+        "ますから"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "40008adb202e2a3ff5735ab4f9b7c436cdad04badb055875bc9bee94184471eb"
+      }
+    },
+    {
+      "id": "ex-decline-3b",
+      "type": "Expression",
+      "ja": "{明日|あした}の{朝|あさ}、{会議|かいぎ}の{前|まえ}までにまとめる{形|かたち}でもよろしいでしょうか。",
+      "vi": "Em tổng hợp xong trước giờ họp sáng mai thì có được không ạ?",
+      "note": "Dùng lại động từ 「まとめる」 của trưởng phòng, đưa phương án thay thế rồi hỏi ý bằng 「よろしいでしょうか」.",
+      "requiredKeywords": [
+        "まとめ",
+        "でしょうか"
+      ],
+      "forbiddenKeywords": [
+        "げていただけ",
+        "拝見",
+        "よろしかった",
+        "お仕上げにな",
+        "けど",
+        "いいでしょうか",
+        "もらえ",
+        "げてくださ",
+        "くれな",
+        "るかな",
+        "しいかな",
+        "いいかな",
+        "るね",
+        "げますでしょう",
+        "めますでしょう",
+        "ですでしょう",
+        "げられますでしょう",
+        "められますでしょう",
+        "ちゃっ",
+        "ちゃう",
+        "ちゃい",
+        "ちゃお",
+        "ちゃえ",
+        "ちま",
+        "げとく",
+        "げといて",
+        "めとく",
+        "めといて",
+        "てあげ",
+        "てさしあげ",
+        "て差し上げ",
+        "げるでしょうか",
+        "るんで",
+        "るから",
+        "でもいい$",
+        "ていい$",
+        "おまとめにな",
+        "ますね",
+        "るよよろし",
+        "ますよよろし",
+        "るよいかが",
+        "ますよいかが",
+        "てやり",
+        "てやる",
+        "るしいかが",
+        "るしよろし",
+        "ってこと",
+        "じゃだめ",
+        "ておくね",
+        "とくね",
+        "るけれど",
+        "ますんで",
+        "かも",
+        "ますから"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-14",
+        "hash": "db7ff8bf02e3d335cbda4bbb23f769d55a13f9f3d9bd0cbbc5e2ca6ac9d95959"
+      }
+    },
+    {
+      "id": "mi-decline-3a",
+      "type": "Mistake",
+      "kind": "wrong-role",
+      "ja": "{明日|あした}の{朝|あさ}までに{仕上|しあ}げますので、ご{検討|けんとう}のほどよろしくお{願|ねが}い{申|もう}し{上|あ}げます。",
+      "vi": "Chúng tôi sẽ hoàn thành trước sáng mai, kính mong quý vị xem xét.",
+      "explain": "「ご検討のほどよろしくお願い申し上げます」 là văn phong thư gửi đối tác bên ngoài; nói với trưởng phòng ngay tại chỗ thì đúng ngữ pháp nhưng sai quan hệ và quá xa cách.",
+      "forbiddenKeywords": [
+        "ご検討のほど"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "d4b34389e2036197481047987d832b12c2912e8b63987c7236aa97e449a8fe7f"
+      }
+    },
+    {
+      "id": "mi-decline-3b",
+      "type": "Mistake",
+      "kind": "wrong-keigo",
+      "ja": "{明日|あした}の{朝|あさ}、{会議|かいぎ}の{前|まえ}までに{仕上|しあ}げる{形|かたち}でもよろしいでございますか。",
+      "vi": "Em hoàn thành trước giờ họp sáng mai có được không ạ. (Sai: ghép 「よろしい」 với 「でございます」.)",
+      "explain": "Tính từ 「よろしい」 không đi với 「でございます」; nói với cấp trên dùng 「よろしいでしょうか」 (dạng 「よろしゅうございますか」 rất trang trọng, ít dùng trong công ty).",
+      "forbiddenKeywords": [
+        "よろしいでございま"
+      ],
+      "author": "chat-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-13",
+        "hash": "8a7ffe7d97468db56063652683c298bfd4306101eba59fc162b665ef114cdfa5"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "s-delay",
+      "type": "suitable_for_role",
+      "to": "role-client"
+    },
+    {
+      "from": "s-delay-t1",
+      "type": "requires_keigo",
+      "to": "keigo-teinei"
+    },
+    {
+      "from": "s-delay-t1",
+      "type": "requires_keigo",
+      "to": "keigo-kenjo"
+    },
+    {
+      "from": "s-delay-t1",
+      "type": "has_valid_expression",
+      "to": "ex-delay-1"
+    },
+    {
+      "from": "s-delay-t1",
+      "type": "triggers_mistake",
+      "to": "mi-delay-1a"
+    },
+    {
+      "from": "mi-delay-1a",
+      "type": "better_alternative",
+      "to": "ex-delay-1"
+    },
+    {
+      "from": "s-delay-t1",
+      "type": "triggers_mistake",
+      "to": "mi-delay-1b"
+    },
+    {
+      "from": "mi-delay-1b",
+      "type": "better_alternative",
+      "to": "ex-delay-1"
+    },
+    {
+      "from": "s-delay-t1",
+      "type": "triggers_mistake",
+      "to": "mi-delay-1c"
+    },
+    {
+      "from": "mi-delay-1c",
+      "type": "better_alternative",
+      "to": "ex-delay-1"
+    },
+    {
+      "from": "s-delay-t1",
+      "type": "next_step",
+      "to": "s-delay-t2"
+    },
+    {
+      "from": "s-delay-t2",
+      "type": "requires_keigo",
+      "to": "keigo-kenjo"
+    },
+    {
+      "from": "s-delay-t2",
+      "type": "requires_keigo",
+      "to": "keigo-teinei"
+    },
+    {
+      "from": "s-delay-t2",
+      "type": "has_valid_expression",
+      "to": "ex-delay-2"
+    },
+    {
+      "from": "s-delay-t2",
+      "type": "has_valid_expression",
+      "to": "ex-delay-2b"
+    },
+    {
+      "from": "s-delay-t2",
+      "type": "triggers_mistake",
+      "to": "mi-delay-2a"
+    },
+    {
+      "from": "mi-delay-2a",
+      "type": "better_alternative",
+      "to": "ex-delay-2"
+    },
+    {
+      "from": "s-delay-t2",
+      "type": "triggers_mistake",
+      "to": "mi-delay-2b"
+    },
+    {
+      "from": "mi-delay-2b",
+      "type": "better_alternative",
+      "to": "ex-delay-2"
+    },
+    {
+      "from": "s-delay-t2",
+      "type": "triggers_mistake",
+      "to": "mi-delay-2c"
+    },
+    {
+      "from": "mi-delay-2c",
+      "type": "better_alternative",
+      "to": "ex-delay-2"
+    },
+    {
+      "from": "s-delay-t2",
+      "type": "next_step",
+      "to": "s-delay-t3"
+    },
+    {
+      "from": "s-delay-t3",
+      "type": "requires_keigo",
+      "to": "keigo-sonkei"
+    },
+    {
+      "from": "s-delay-t3",
+      "type": "requires_keigo",
+      "to": "keigo-kenjo"
+    },
+    {
+      "from": "s-delay-t3",
+      "type": "requires_keigo",
+      "to": "keigo-teinei"
+    },
+    {
+      "from": "s-delay-t3",
+      "type": "has_valid_expression",
+      "to": "ex-delay-3"
+    },
+    {
+      "from": "s-delay-t3",
+      "type": "has_valid_expression",
+      "to": "ex-delay-3b"
+    },
+    {
+      "from": "s-delay-t3",
+      "type": "has_valid_expression",
+      "to": "ex-delay-3c"
+    },
+    {
+      "from": "s-delay-t3",
+      "type": "triggers_mistake",
+      "to": "mi-delay-3a"
+    },
+    {
+      "from": "mi-delay-3a",
+      "type": "better_alternative",
+      "to": "ex-delay-3"
+    },
+    {
+      "from": "s-delay-t3",
+      "type": "triggers_mistake",
+      "to": "mi-delay-3b"
+    },
+    {
+      "from": "mi-delay-3b",
+      "type": "better_alternative",
+      "to": "ex-delay-3"
+    },
+    {
+      "from": "s-decline",
+      "type": "suitable_for_role",
+      "to": "role-boss"
+    },
+    {
+      "from": "s-decline-t1",
+      "type": "requires_keigo",
+      "to": "keigo-teinei"
+    },
+    {
+      "from": "s-decline-t1",
+      "type": "has_valid_expression",
+      "to": "ex-decline-1"
+    },
+    {
+      "from": "s-decline-t1",
+      "type": "has_valid_expression",
+      "to": "ex-decline-1b"
+    },
+    {
+      "from": "s-decline-t1",
+      "type": "triggers_mistake",
+      "to": "mi-decline-1a"
+    },
+    {
+      "from": "mi-decline-1a",
+      "type": "better_alternative",
+      "to": "ex-decline-1"
+    },
+    {
+      "from": "s-decline-t1",
+      "type": "triggers_mistake",
+      "to": "mi-decline-1b"
+    },
+    {
+      "from": "mi-decline-1b",
+      "type": "better_alternative",
+      "to": "ex-decline-1"
+    },
+    {
+      "from": "s-decline-t1",
+      "type": "triggers_mistake",
+      "to": "mi-decline-1c"
+    },
+    {
+      "from": "mi-decline-1c",
+      "type": "better_alternative",
+      "to": "ex-decline-1"
+    },
+    {
+      "from": "s-decline-t1",
+      "type": "next_step",
+      "to": "s-decline-t2"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "requires_keigo",
+      "to": "keigo-teinei"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "has_valid_expression",
+      "to": "ex-decline-2"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "has_valid_expression",
+      "to": "ex-decline-2b"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "has_valid_expression",
+      "to": "ex-decline-2c"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "has_valid_expression",
+      "to": "ex-decline-2d"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "triggers_mistake",
+      "to": "mi-decline-2a"
+    },
+    {
+      "from": "mi-decline-2a",
+      "type": "better_alternative",
+      "to": "ex-decline-2"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "triggers_mistake",
+      "to": "mi-decline-2b"
+    },
+    {
+      "from": "mi-decline-2b",
+      "type": "better_alternative",
+      "to": "ex-decline-2"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "triggers_mistake",
+      "to": "mi-decline-2c"
+    },
+    {
+      "from": "mi-decline-2c",
+      "type": "better_alternative",
+      "to": "ex-decline-2"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "triggers_mistake",
+      "to": "mi-decline-2d"
+    },
+    {
+      "from": "mi-decline-2d",
+      "type": "better_alternative",
+      "to": "ex-decline-2"
+    },
+    {
+      "from": "s-decline-t2",
+      "type": "next_step",
+      "to": "s-decline-t3"
+    },
+    {
+      "from": "s-decline-t3",
+      "type": "requires_keigo",
+      "to": "keigo-teinei"
+    },
+    {
+      "from": "s-decline-t3",
+      "type": "has_valid_expression",
+      "to": "ex-decline-3"
+    },
+    {
+      "from": "s-decline-t3",
+      "type": "has_valid_expression",
+      "to": "ex-decline-3b"
+    },
+    {
+      "from": "s-decline-t3",
+      "type": "triggers_mistake",
+      "to": "mi-decline-3a"
+    },
+    {
+      "from": "mi-decline-3a",
+      "type": "better_alternative",
+      "to": "ex-decline-3"
+    },
+    {
+      "from": "s-decline-t3",
+      "type": "triggers_mistake",
+      "to": "mi-decline-3b"
+    },
+    {
+      "from": "mi-decline-3b",
+      "type": "better_alternative",
+      "to": "ex-decline-3"
+    }
+  ]
+}

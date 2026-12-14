@@ -374,6 +374,7 @@ export const STORAGE_KEYS = Object.freeze([
   { key: 'streak', what: 'chuỗi ngày học (số ngày liên tiếp và ngày học gần nhất)' },
   { key: 'best:<level>', what: 'kết quả tốt nhất của từng level (số câu đúng, số sao)' },
   { key: HISTORY_KEY, what: `lịch sử thi thử (tối đa ${HISTORY_MAX} lần gần nhất)` },
+  { key: 'chat', what: 'điểm cao nhất của từng tình huống luyện hội thoại' },
 ]);
 
 export const GITHUB_PRIVACY_URL = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
@@ -401,7 +402,7 @@ export function privacyMain(ctx) {
 </ul></section>
 <section aria-labelledby="pv-d"><h2 id="pv-d">Miễn trừ trách nhiệm</h2>
 <ul class="facts-list">
-  <li>Câu hỏi, từ vựng và giải thích <b>do AI soạn và tổng hợp</b>, đã qua 2 lượt kiểm định AI độc lập nhưng chưa qua giáo viên bản xứ, nên có thể còn sai sót.</li>
+  <li>Câu hỏi, từ vựng, nội dung luyện hội thoại (câu mẫu, câu sai, giải thích) và giải thích <b>do AI soạn và tổng hợp</b>, đã qua 2 lượt kiểm định AI độc lập nhưng chưa qua giáo viên bản xứ, nên có thể còn sai sót.</li>
   <li>Nội dung chỉ để tham khảo khi ôn luyện; ${esc(site.name)} không chịu trách nhiệm về kết quả thi hay quyết định dựa trên nội dung này.</li>
   <li>Thông tin thi (lệ phí, lịch thi, quy định, mốc điểm cho thủ tục lưu trú) có thể thay đổi; hãy đối chiếu trang chính thức.</li>
   <li>Đây không phải đề thi chính thức; ${esc(site.name)} không liên quan tới 日本漢字能力検定協会.</li>

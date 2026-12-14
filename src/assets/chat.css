@@ -1,0 +1,35 @@
+/* Trang luyện hội thoại (SPEC-3): chỉ trang có [data-chat] tải file này. */
+.chat-list { list-style: none; padding: 0; display: grid; gap: 16px; }
+.chat-sit { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 20px; box-shadow: var(--sh-1); }
+.chat-sit h3 { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.chat-sit h3 .vi { font-size: .9em; color: var(--muted); font-weight: 600; }
+.chat-meta { color: var(--muted); margin: 0 0 8px; }
+.chat-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 20px; box-shadow: var(--sh-1); }
+.chat-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.chat-head h3 { margin: 0; }
+.chat-head .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.chat-log { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; }
+.bubble { max-width: min(100%, 40em); padding: 10px 14px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--panel); overflow-wrap: anywhere; }
+.bubble.me { justify-self: end; background: var(--sel); }
+.bubble .who { display: block; font-size: .85em; font-weight: 700; color: var(--muted); }
+.bubble .vi, .chat-fb .vi { display: none; color: var(--muted); margin: 4px 0 0; }
+.show-vi .bubble .vi, .show-vi .chat-fb .vi { display: block; }
+.bubble .listen-row { margin-top: 6px; }
+.chat-goal { font-weight: 700; margin: 8px 0 4px; }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); margin: 2px 4px 2px 0; }
+.chat-tabs { display: flex; gap: 8px; margin: 12px 0 8px; flex-wrap: wrap; }
+.chat-tabs [aria-selected="true"] { background: var(--sel); border-color: var(--accent); }
+.chat-opts { display: grid; gap: 8px; }
+.chat-opts .opt { text-align: left; }
+.chat-type label { display: block; font-weight: 700; margin-bottom: 4px; }
+.chat-type textarea { width: 100%; min-height: 88px; box-sizing: border-box; padding: 10px 12px; border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--card); color: var(--ink); font: inherit; resize: vertical; }
+.chat-type textarea:focus { border-color: var(--accent); }
+.chat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chat-fb { margin-top: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--panel-2); }
+.chat-fb:empty { display: none; }
+.chat-fb.ok { border-color: var(--right); background: var(--right-bg); color: var(--right-ink); }
+.chat-fb.no { border-color: var(--wrong); background: var(--wrong-bg); color: var(--wrong-ink); }
+.chat-fb .res { display: flex; gap: 6px; align-items: center; font-weight: 800; margin: 0 0 4px; }
+.chat-fb p { margin: 4px 0; }
+.chat-end { font-size: 1.15em; font-weight: 800; }
+.chat [hidden] { display: none; }

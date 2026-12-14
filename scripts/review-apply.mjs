@@ -8,9 +8,10 @@ import { loadContent } from './lib/load.mjs';
 import { itemHash, pendingScene } from '../src/lib/canonical.mjs';
 import { sceneShas } from '../src/lib/art.mjs';
 import { latestRow } from '../src/lib/schema.mjs';
+import { chatReviewNodes, chatItemHash } from '../src/lib/chat-kg.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { reports, images } = loadContent(root);
+const { reports, images, chat } = loadContent(root);
 const shas = sceneShas(images);
 const reviewers = Object.keys(reports).sort();
 const levelDir = join(root, 'src', 'content', 'levels');
@@ -23,11 +24,20 @@ const files = [
 let verified = 0;
 let pending = 0;
 const blocked = [];
-for (const path of files) {
-  const level = JSON.parse(readFileSync(path, 'utf8'));
-  for (const item of [...(level.vocab || []), ...level.questions]) {
+// Knowledge Graph hội thoại (SPEC-3): hash của node gồm cạnh gắn với nó; ghi vào cùng file.
+const chatPath = join(root, 'src', 'content', 'chat', 'bjt-kg.json');
+const targets = files.map((path) => {
+  const doc = JSON.parse(readFileSync(path, 'utf8'));
+  return { path, doc, items: [...(doc.vocab || []), ...(doc.questions || [])], hashOf: (it) => itemHash(it, shas) };
+});
+if (chat && existsSync(chatPath)) {
+  const doc = JSON.parse(readFileSync(chatPath, 'utf8'));
+  targets.push({ path: chatPath, doc, items: chatReviewNodes(doc), hashOf: (it) => chatItemHash(doc, it) });
+}
+for (const { path, doc: level, items, hashOf } of targets) {
+  for (const item of items) {
     if (pendingScene(item, shas)) { pending += 1; delete item.review; continue; }
-    const hash = itemHash(item, shas);
+    const hash = hashOf(item);
     const rows = reviewers
       .filter((r) => r !== item.author)
       .map((r) => latestRow(reports[r], item.id))

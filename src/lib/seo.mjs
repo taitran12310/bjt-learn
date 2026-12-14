@@ -119,6 +119,23 @@ export function articleLd({ title, description, page, dateModified }, site, urls
   };
 }
 
+/** Tài nguyên học tương tác (SPEC-3, trang /hoi-thoai/). */
+export function learningResourceLd({ name, description, page, teaches }, site, urls) {
+  return {
+    '@context': CONTEXT,
+    '@type': 'LearningResource',
+    name,
+    description,
+    url: urls.abs(page),
+    inLanguage: ['vi', 'ja'],
+    learningResourceType: 'Interactive exercise',
+    educationalUse: 'practice',
+    isAccessibleForFree: true,
+    teaches,
+    provider: publisher(site, urls),
+  };
+}
+
 export function sitemapXml(pages, urls, lastmod) {
   const rows = pages.map((p) => `  <url><loc>${esc(urls.abs(p.page))}</loc><lastmod>${esc(lastmod)}</lastmod></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`;

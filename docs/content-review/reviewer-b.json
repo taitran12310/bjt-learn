@@ -3124,5 +3124,1281 @@
     "result": "pass",
     "notes": "Mori is on duty Wed (first day) and Fri. First-day staff prepare the booth from 4pm the day before, i.e. Tuesday afternoon, so answer=1 is correct and unique. Explanation lines match the swapped order: [0] Thursday is Hashimoto/Abe (Sai), [1] Đúng, Tuesday prep, [2] jacket handed out at the venue (Sai), [3] Mori does not work Thursday, so not 3 days in a row (Sai). correct text matches.",
     "date": "2026-12-13"
+  },
+  {
+    "itemId": "role-client",
+    "hash": "d5ebbfa76398154a753977b6a2c1bd261bb47120a14c5986b2328b6c6c9b50ec",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nhãn vi đúng, relation outside đúng với khách ngoài công ty.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "role-boss",
+    "hash": "73acd34a19b7ae8d20b50fb9e0c87d4632eaf274f6a16b8c1a7cad402b36cd7c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nhãn vi đúng, relation superior; khớp 部長 dùng trong s-decline.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "keigo-sonkei",
+    "hash": "701eebcc7b6e0a1dc18f3da81f163383ae8f24915c6f00a15338c12b4a533120",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "ja 尊敬語 và nhãn vi đúng định nghĩa.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "keigo-kenjo",
+    "hash": "c1c23add92c18ab3ee262bb67e65ee5509517f386bdbe28aaa2833e2d0e73f1e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "ja 謙譲語 và nhãn vi đúng (hạ mình/người phía mình).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "keigo-teinei",
+    "hash": "5d29925de37d8495419fce611c34858ea178a434ba6369436ca6fb61ca003b43",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "ja 丁寧語, nhãn です・ます/ございます đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "s-delay",
+    "hash": "c3b86dcc71ca0c4b7c041104ad00559d97b88819fe5b8f074a8deb2fa9f44cff",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tiêu đề 納期遅延の報告 + furigana đúng; titleVi, context, partner/partnerVi 3 lượt tự nhiên, dịch đúng; furigana 物産/購買部/世話 đúng. Cạnh: suitable_for_role -> role-client đúng; requires_keigo t1 kenjo+teinei (おります/でございます), t2 kenjo+teinei (いただいた), t3 sonkei+teinei (ご都合) hợp lý; câu đúng/sai thuộc đúng lượt; next_step t1->t2->t3.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-1",
+    "hash": "b16649f909d68bd0419850645cc6cb21b37f457a03f53334e8f193432f8427bc",
+    "reviewer": "reviewer-b",
+    "result": "unclear",
+    "notes": "Câu đúng, tự nhiên, kính ngữ đúng với khách; note đúng. Từ khoá: \"ABC商事の田中と申します。いつもお世話になっております。\" và \"お世話になっております。ABC商事の田中です。\" -> correct. Nhưng (1) \"お世話になります。ABC商事の田中と申します。\" (cách chào qua điện thoại rất phổ biến) -> unknown vì required là cả cụm お世話になっております; đề xuất requiredKeywords [\"お世話にな\"]. (2) Dice nhận \"ABC商事の田中でございます。いつもお世話様です。\" là correct, trong khi 「お世話様です」 không nên dùng với khách (nghe kẻ cả); forbiddenKeywords của Expression không chặn được bước Dice, nên cân nhắc thêm một Mistake (wrong-role/too-casual) có forbidden \"お世話様\".",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-1a",
+    "hash": "8fb43c0b2d9aced4a3f67d38164bd8e2cea6e6527ca2c8f1f96c489785200b0f",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu sai vai đúng loại wrong-role (お疲れさまです là chào nội bộ), vi/explain đúng. Lỗi chấm: người học gõ bằng IME thường ra 「お疲れ様です」 (chữ 様); \"お疲れ様です。田中です。\" -> unknown thay vì wrong-role (chỉ câu dài gần y câu mẫu mới bắt nhờ Dice). Đề xuất forbiddenKeywords [\"お疲れ\"] (chuỗi con của ja, ≥2 ký tự, bắt được cả さま/様).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-1b",
+    "hash": "f752ff0b3069b8d9c2bb570c6f9b78e728544059aac73a03ac2a7b73f343ab1a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng loại wrong-keigo (いらっしゃる tôn kính cho bản thân + tự thêm さん); explain đúng; gõ lại bị bắt. Góp ý: vi là mô tả lỗi chứ không phải bản dịch, có thể thêm nghĩa (\"Tôi là ngài Tanaka-san của ABC\" kèm (Sai)).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "8f1f93af1be125e1bbddaf056bb21c4cdf0634e013dd7bf2408877aa65b93907",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu tiếng Nhật đúng, tự nhiên; ご注文いただいた là khiêm nhường đúng; vi/note đúng. Từ khoá quá chặt: \"大変申し訳ありません。ご注文の部品の納品が遅れることになりました。\" -> unknown (申し訳ありません vẫn đúng với khách); \"大変申し訳ございません。部品の納品が遅延する見込みです。\" và \"...納期に間に合わなくなりました。\" -> unknown (thiếu 遅れ). Đề xuất requiredKeywords [\"申し訳\", \"遅れ\"] và thêm một Expression thứ hai dùng 「遅延」 (vd 「大変申し訳ございません。ご注文の部品の納品が遅延する見込みです。」, required [\"申し訳\",\"遅延\"]). Câu đúng khác: \"誠に申し訳ございません。ご注文いただいた部品ですが、納品が遅れる見込みとなりました。\" -> correct.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-2a",
+    "hash": "1c4d860c77cd3627f82c7b3f60cb61b0c5227c1331498797d64e8abe63b4bad2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-role hợp lý (すみません + câu ngắn kiểu nội bộ với khách); vi/explain đúng; \"すいません...\" và \"すみません、遅れます。\" đều bị bắt wrong-role.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-2b",
+    "hash": "d4b1fcd9d7e208b2826265e0cf735f16c6933025c81a68ecf1be29004acf488c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-keigo đúng loại (お〜になる tôn kính cho hành động mình); explain đúng, đề xuất お伝えしたく đúng; furigana đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "26cb17545f3db94b875be91952c3183888b63ec880c635c546e05597edccb1ef",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu đúng, ご都合 là tôn kính phía khách, 見込み nói mềm; vi/note đúng. Từ khoá quá chặt: \"来週水曜日の納品となりますが、よろしいでしょうか。\" và \"来週の水曜日にお届けできる見込みです。よろしいでしょうか。\" -> unknown (chỉ nhận いかがでしょうか, trong khi よろしいでしょうか là cách xin xác nhận phổ biến nhất). Đề xuất requiredKeywords [\"でしょうか\"] (Mistake 3a/3b vẫn bị bắt trước ở bước 2). Câu đúng khác \"来週水曜日に納品させていただきたいのですが、いかがでしょうか。\" -> correct. Góp ý: với ý \"khách có chấp nhận ngày mới không\", 「ご都合はいかがでしょうか」 hơi lệch nghĩa (hỏi lịch tiện), 「よろしいでしょうか」 sát hơn.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-3a",
+    "hash": "6419e2e6e8a1470bccd8776cd327c062c7ae90d62bc3e5634125da1b47acf61d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-role chấp nhận được (それでいいですか: có です nhưng hỏi thẳng kiểu đồng nghiệp); explain đúng; \"来週の水曜日でいいですか。\" bị bắt. Góp ý: \"大丈夫ですか\" -> unknown, có thể thêm Mistake khác nếu muốn.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-3b",
+    "hash": "8f813eac875d961e1bee535007c71149cc52f4fc6b8c2f24db58fb8f501f16f0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-keigo đúng loại (いたす khiêm nhường dùng cho phía khách, lỗi hay gặp kiểu いかがいたしますか); explain đúng, gợi ý いかがなさいますか đúng. Góp ý: 「ご都合はいかがいたしますか」 hơi gượng về nghĩa nhưng vẫn minh hoạ đúng lỗi.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "s-decline",
+    "hash": "b76ba0d513044f11520ef48baee24290df45721819bb7ecb1101ae54e9210e73",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tiêu đề 上司への丁寧な断り + furigana đúng (断 ことわ); titleVi/context đúng; partner t1-t3 là giọng cấp trên tự nhiên (〜かな, もらえる？), partnerVi đúng. suitable_for_role -> role-boss; requires_keigo teinei cho cả 3 lượt hợp lý (với cấp trên nội bộ です・ます là đủ); cạnh câu đúng/sai và next_step đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-decline-1",
+    "hash": "108d392acfa26809248c5820f671ba3224ca0fde095398bd6d9d7b0ea39e0d2b",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu đúng, tự nhiên, note đúng. Từ khoá quá chặt: cách nhắc lại phổ biến \"はい、明日の会議資料を今日中にまとめるということですね。\" và \"はい、何でしょうか。会議の資料の件ですね。\" -> unknown (không chứa nguyên chuỗi 資料ですね). Đề xuất requiredKeywords [\"資料\", \"ですね\"] (cả hai là chuỗi con của ja; Mistake 1a/1b/1c vẫn bị bắt trước ở bước 2). Câu đúng khác \"はい、明日の会議用の資料ですね。\" -> correct. Góp ý: Dice nhận \"はい、明日の会議の資料でございますね。\" là correct dù でございます với cấp trên hơi quá trang trọng (lỗi nhẹ, chấp nhận được).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-1a",
+    "hash": "2ed5ecb6295d7e6b084b74cd7c25a28dc48101c241667dda474bfcd62a5538a9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-role đúng (お世話になっております + でございますね là cách nói với người ngoài, dùng với trưởng phòng sai ウチ/ソト); vi/explain đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-1b",
+    "hash": "c6eb9e67d40919c2f005a565d1815b2a7910b3590d7a0a81a7d5ec50faeebf0c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-keigo đúng loại (申す khiêm nhường cho lời cấp trên; 申される là lỗi điển hình); gợi ý おっしゃった đúng; \"はい、部長が申された件ですね。\" bị bắt. Góp ý nhỏ: explain ghi \"thêm 「される」\" — chính xác là 申さ + 「れる」 (申される).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-1c",
+    "hash": "f168888d1a3973605406bb6c40d21950502c3c71ba2cc4ce12fcf2368fa79b26",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "too-casual đúng (うん, 〜だね); vi/explain đúng. Góp ý: \"うん、わかった。\" -> unknown, không bị báo suồng sã (chấp nhận được).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-decline-2",
+    "hash": "a675b064bc9054b59923957649f6a9bab0811fd289a1349f3e49897a34dd6858",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu đúng, tự nhiên, lý do cụ thể, 難しそうです nói mềm; vi/note đúng. Từ khoá quá chặt: \"申し訳ございません。本日は見積書の作成があり、今日中は難しそうです。\" -> unknown (申し訳ございません còn lịch sự hơn, chắc chắn đúng với cấp trên); \"大変申し訳ないのですが、…今日中は難しそうです。\" -> unknown; \"すみません…今日中は厳しいです。\" -> unknown (すみません/厳しい là cách nói thường dùng với cấp trên). Đề xuất requiredKeywords [\"申し訳\", \"難し\"]; cân nhắc thêm Expression với 「厳しい」. Câu đúng khác \"申し訳ありません。今日は取引先に出す見積書を仕上げなければならないので、今日中は難しいです。\" -> correct.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-2a",
+    "hash": "731653fa0827efb6a7cb0439e339585f6aa1e9e71b8de65310d53f795f80e582",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-role hợp lý (恐縮ではございますが…見送らせていただきます là từ chối đối tác bên ngoài, với trưởng phòng thành xa cách); vi/explain đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-2b",
+    "hash": "dcb0d656e0e8de8701bdee78aff00d8c72dc15edbbca82bd052c3648e20c16ae",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-keigo đúng loại (お作りになる tôn kính cho việc của mình); explain và cách sửa đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-2c",
+    "hash": "1234411c7d1e32c477b50e27f9249075056bd260e79faf69fe82bfd4bcdaefc1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu và nghĩa đúng; explain đúng. Góp ý: 「無理です」 có です nên đúng hơn là \"thẳng thừng/thiếu tế nhị\" hơn là suồng sã, nhưng 無理 là từ khẩu ngữ nên nhãn too-casual chấp nhận được. \"無理。今日は忙しい。\" -> unknown (không bị bắt vì thiếu です) — có thể thêm forbidden \"無理\" nếu muốn.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "14526f1eeec658a33ce7791a7ce33443cbe63f69aae6107a2996f73e381bbd12",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu đúng, lịch sự với cấp trên; vi/note đúng. Từ khoá quá chặt: \"明日の朝一番に仕上げてお渡しするのはいかがでしょうか。\", \"明日の朝、会議前までにまとめるのではいかがでしょうか。\" và \"明日の朝までに仕上げてもよろしいですか。\" -> unknown, dù đều là cách đề xuất đúng vai với trưởng phòng. Đề xuất requiredKeywords [\"でしょうか\"] (bắt được cả いかが/よろしい; Mistake 3a/3b vẫn bị bắt trước), hoặc [\"よろし\"] + thêm Expression dùng いかがでしょうか. Câu đúng khác \"明日の朝、会議の前までに仕上げてもよろしいでしょうか。\" -> correct. Góp ý văn phong: 「仕上げる形でもよろしいでしょうか」 tự nhiên hơn 「仕上げるのでも」.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-3a",
+    "hash": "d4b34389e2036197481047987d832b12c2912e8b63987c7236aa97e449a8fe7f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-role đúng (ご検討のほどよろしくお願い申し上げます là văn phong thư gửi đối tác); vi/explain đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-3b",
+    "hash": "6b993377833484f09161ed5928f592c07c866317267f6d3fee07de2159f91844",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-keigo hợp lý (よろしい + でございます sai dạng; đúng là よろしゅうございますか/よろしいでしょうか); explain đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "s-delay",
+    "hash": "e696f6cb1fd4e9da85417287a184fb3704a7df40d2a1c8feaded038afd2a4f45",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Bối cảnh, 3 lượt, partner/partnerVi tự nhiên, furigana đúng (納期遅延 のうき・ちえん, 購買部 こうばいぶ). Cạnh đúng (3 lượt next_step, Expression/Mistake mới ex-delay-2b, ex-delay-3b, mi-delay-1c đã gắn). Góp ý: s-delay-t3 chỉ requires keigo-sonkei + teinei, nhưng câu mẫu dùng khiêm nhường (お届けできる, 納品いたします) — có thể thêm keigo-kenjo.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-1",
+    "hash": "ca56e4d79c132155305435fdc43637d52f1e48094d0cadc19917f0d7d00da9db",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tiếng Nhật chuẩn, vi đúng. Từ khoá お世話にな nhận cả 「お世話になります」, 「〜と申します」, 「山田様、…」 (probe đúng). Lọt nhỏ: 「田中だけど、お世話になってるね」 → correct (câu suồng sã, ít gặp, chấp nhận được với engine từ khoá).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-1a",
+    "hash": "9407bbc7eaa4003cf14a286826681702a720ef283fdfc6d5e6cd2348b1ab5ad8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "wrong-role đúng (お疲れさまです là chào nội bộ). Probe 「お疲れ様です、ABC商事の田中です」 → wrong-role. Góp ý: cấm 「お疲れ」 cũng bắt cả 「お疲れのところ恐れ入ります」 (câu lịch sự dùng được với khách) → wrong-role; hiếm ở câu mở đầu cuộc gọi nên không tính lỗi, có thể đổi sang 「お疲れ様」/「お疲れさま」.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-1b",
+    "hash": "04196d8b7bf36e20fe74a963a5d7b525cbf7051e5a90cc2ff85e86f19e673318",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lỗi tự tôn mình bằng いらっしゃる + さん đúng loại wrong-keigo; vi kèm ghi chú lỗi rõ; explain đúng. Từ khoá cấm hợp lý.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-1c",
+    "hash": "b28042a05162ab0d34c7de7202703e8b355f753120fa001d45c928a843300300",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「お世話様です」 dùng với người ngang/dưới, nói với khách là thất lễ — wrong-role hợp lý; furigana お{世話様|せわさま} đúng. Probe 「いつもお世話様になっております」 → wrong-role đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "70f39d85e99fb0a609864656de4c3796ab0accd868e5055c49274f73da312b1a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tiếng Nhật chuẩn, ご注文いただいた là khiêm nhường đúng, vi đúng. Probe biến thể đúng (お待たせして申し訳ございません…遅れる見込み) → correct. Rủi ro trung bình: 「申し訳ないけど、納品が遅れるよ」 (suồng sã với khách) → correct vì đủ 申し訳+遅れ; không có Mistake too-casual cho lượt này. Câu đúng 「納期に間に合わなくなってしまいました」 → unknown (gợi ý thiếu 遅れ) — chấp nhận được.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "6c9fa58c941e7484f666cc534dbf9a11b9e16987e1e498923730b161fe9542b4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「遅延する見込みです」 tự nhiên, furigana 遅延 ちえん / 見込 みこ đúng, vi đúng. Probe 「ご注文の部品の納品が遅延いたします」 → correct (ex-delay-2b).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-2b",
+    "hash": "406bda94d857333fb609881d1ec6e849b0d9ee4df70778861c3186e585b8f88c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「お伝えになりたくて」 sai tôn kính cho hành động mình — wrong-keigo đúng; explain đề xuất 「お伝えしたく」 đúng. Probe biến thể 「お伝えになります」 → wrong-keigo.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "26cb17545f3db94b875be91952c3183888b63ec880c635c546e05597edccb1ef",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「ご都合はいかがでしょうか」 lịch sự, 「見込みです」 đúng sắc thái; vi đúng. Probe 「…納品可能ですが、いかがでしょうか」 → correct. Câu đúng 「いかがでございましょうか」 và 「よろしいですか」 → unknown (chỉ gợi ý, không chấm sai) — chấp nhận.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "c202c5c4e9e911e2aaa94e9b6ff1ba5ec2a56be298f516b24495f83e53bf167d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu tự nhiên, お届けできる khiêm nhường đúng, vi đúng. Probe 「来週の水曜日になりますが、よろしいでしょうか」 → correct. 「よろしかったでしょうか」 (dạng バイト敬語 bị phê phán) → unknown, không bị chấm đúng — tốt.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-3b",
+    "hash": "aace35c058fcd5a813e96f81c253dbb060ee093f50ae116e72d11a1282528d5c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「ご都合はいかがいたしますか」 dùng いたす cho phía khách — wrong-keigo đúng; explain đúng (いかがでしょうか / いかがなさいますか). Từ khoá cấm hẹp vừa đủ (không bắt nhầm 「いかがいたしましょうか」 vốn đúng). Biến thể 「いかがいたしますでしょうか」 → unknown, chấp nhận.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-decline-1",
+    "hash": "e482c7292009f4e0008bc8309d56afe18244cb19d14cb3f43698ebf9405a85b8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu đúng, vi đúng; 資料+ですね nhận cả 「〜ということですね」 và 「資料でございますね」. Lọt nhỏ: 「うん、資料ですね」 → correct (trộn suồng sã), 「資料をおまとめになるんですね」 (tự tôn kính) → correct — ít gặp, ghi nhận. Lỗi lọt 「部長が申した資料ですね」 thuộc về mi-decline-1b (xem mục đó).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-1b",
+    "hash": "59ce1d8d019c74826f29845730d6db502bf7570dac0e256d5632b856122ebfe7",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Tiếng Nhật/giải thích đúng (申す + れる), nhưng từ khoá cấm chỉ 「申された」 quá hẹp: probe 「はい、部長が申した資料ですね」 — cùng lỗi dùng khiêm nhường 申す cho lời của trưởng phòng, biến thể rất phổ biến — được chấm CORRECT (ex-decline-1). Đề xuất forbiddenKeywords [\"申された\",\"部長が申\"] (hoặc thêm \"申した\"; ở lượt t1 không có 申し訳 nên không đụng câu đúng).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-decline-2",
+    "hash": "b3a56342c864e174096a9fe890dc0605c04fcd61c56fca7859a4bb7d10aebdb7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu đúng, 「仕上げなければならず」「難しそうです」 tự nhiên với cấp trên; vi đúng. Probe 「本日中は難しいかと存じます」 → correct. Rủi ro trung bình: 「申し訳ないけど、今日は難しいね」 (suồng sã với trưởng phòng) → correct. Câu đúng nội bộ 「すみません、…難しいです」 → unknown (gợi ý 申し訳) — chấp nhận.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-2b",
+    "hash": "dc0ffd77bbeb402deb861a2592ff0f55fab47180e9effc9f3894d1fc88fe4720",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「お作りになる」 tự tôn kính — wrong-keigo đúng; explain đúng. Lọt nhỏ 「作成なさるので」 → correct (hiếm).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-2c",
+    "hash": "ac8e8ba2f590cbf9b9e6227aeb9790fdb9531948014683d7a0afed0ae44acc87",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「無理です」 cộc với cấp trên, too-casual chấp nhận được. Góp ý: cấm 「無理」 bắt cả 「申し訳ありませんが、今日中はちょっと無理そうです」 → too-casual trong khi explain nói 「…mà không xin lỗi」 — lệch nhẹ; nên sửa explain thành \"kể cả khi đã xin lỗi, 「無理」 vẫn nghe thẳng; nên nói 「難しそうです」\".",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "c9eea8b3f3a79f7e8aca101ef9f06610ac261d5d92f249758b2210c536cb203b",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu tiếng Nhật, vi, note đúng. Nhưng từ khoá bắt buộc chỉ [\"でしょうか\"] quá lỏng: mọi câu hỏi lịch sự đều correct bất kể nội dung/kính ngữ. Probe: 「今日中にできないでしょうか」 (lạc mục tiêu, không đề xuất sáng mai) → correct; 「明日の朝に拝見していただけますでしょうか」 (lỗi kính ngữ kinh điển 拝見していただく) → correct; 「明日の朝まででもよろしいでございますでしょうか」 (đúng lỗi của mi-decline-3b) → correct; 「よろしかったでしょうか」 → correct. Đề xuất requiredKeywords [\"朝\",\"でしょうか\"] (nhận 明日の朝/明朝/朝一 mà vẫn chặn câu lạc đề), và sửa mi-decline-3b như dưới.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-3b",
+    "hash": "d4053286e5f74268f62be68c67b4f5c8f1c96a9e2787217943dee38ed5b4a4c7",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Tiếng Nhật/giải thích đúng (よろしゅうございますか). Từ khoá cấm 「よろしいでございますか」 quá hẹp: biến thể cùng lỗi 「よろしいでございますでしょうか」 không bị bắt và được chấm CORRECT qua ex-decline-3. Đề xuất forbiddenKeywords [\"よろしいでございま\"].",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "s-delay",
+    "hash": "210ae396dea9b98be1713be23d0b9c9ba0f28c14ab5a0c928de158c5edcedff2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Bối cảnh, mục tiêu 3 lượt, lời đối tác và furigana (納期/遅延/報告/物産/購買部) đúng. Cạnh mới s-delay-t2→mi-delay-2c và s-delay-t3 requires_keigo 謙譲語 (納品いたします/お届けする) hợp lý.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-1",
+    "hash": "c7c353948bf92510dc5b675116a4e8ab9ae1e0458d42b591882e5cb50272b81d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu mẫu đúng. Probe: でございます/と申します + お世話にな → correct; 「田中だけど…お世話になってる」 → không còn correct (unknown). Ghi chú: 「田中です。お世話になってます。」 vẫn correct (い抜き, hơi suồng sã với khách) – chấp nhận được nhưng nên cân nhắc cấm \"なってます\". Lỗi お疲れさま lọt correct thuộc mi-delay-1a.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-1a",
+    "hash": "9afa1a64d2a8828c5ba02eab6e26d54aab04b0df6c8c0ebceb7c821fbed76fb6",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Từ khoá cấm chỉ có \"お疲れ様\" (kanji 様), trong khi chính explain viết 「お疲れさまです」 và normalize không đổi 様↔さま. Probe: 「山田さん、お疲れさまです。ABC商事の田中です。いつもお世話になっております。」 → correct:ex-delay-1 (câu sai vai vế lọt thành đúng); 「おつかれさまです、田中です。」 → unknown thay vì wrong-role. Đề nghị cấm thêm \"お疲れさま\", \"おつかれさま\" (và có thể \"お疲れです\").",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "fa90af7169a1a814b3f4d06e7a563b0916a1127cf408009626f82c85dbd40a3e",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu mẫu và note đúng, nhưng forbiddenKeywords rỗng nên câu suồng sã có 申し訳+遅れ đều thành correct. Probe: 「申し訳ない、納品が遅れるよ。」, 「申し訳ないんだけど、納品が遅れる。」, 「申し訳ないけれど、納品が遅れます。」, 「申し訳ないね、部品が遅れそう。」 → tất cả correct:ex-delay-2. Đề nghị: cấm trong ex-delay-2/mi-delay-2c các mẫu thân mật như \"申し訳ない\" (với khách nên là ございません/ありません), \"けれど\", \"んだけど\", \"遅れる。/遅れるよ\" (hoặc \"るよ\").",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-2c",
+    "hash": "ee9f10b920f0087ad1cfa81f26d6273b01663d5532d7da4d433b4e21e950af58",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu sai, loại too-casual, explain, furigana và cạnh đúng; bắt được đúng câu của nó và 「遅れちゃいます」. Nhưng phạm vi từ khoá quá hẹp nên mục đích chặn câu suồng sã chưa đạt: 「申し訳ないけれど…」, 「申し訳ないんだけど…」, 「申し訳ない、…遅れるよ」 đều lọt correct (xem ex-delay-2). Đề nghị mở rộng cấm, ví dụ \"申し訳ない\" (khi nói với khách), \"けれど\", \"んだけど\".",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-delay-3b",
+    "hash": "4923b09c553749883e7bf9567250b67fa824dfdcbd5c02790ea29db1c20cbaa4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「ご都合はいかがいたしますか」 đúng là dùng khiêm nhường ngữ cho phía khách; explain (いたす chỉ cho hành động của mình, khuyên いかがでしょうか/よろしいでしょうか) chính xác; probe câu gốc → wrong-keigo, 「納品いたしますが、いかがでしょうか」 → correct. (Ngoài hàng đợi: ex-delay-3 vẫn chấm 「来週水曜に届けるけど、いかがでしょうか。」 là correct – nên cấm \"けど\".)",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "s-decline",
+    "hash": "5300126b823909262b3a1f3a1969b7c6e16539363689ed244e83efe9be8cf587",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Bối cảnh, lượt, lời trưởng phòng (thân mật, hợp vai cấp trên) và furigana (上司/丁寧/断/今日中/急/悪/困) đúng. Cạnh mới s-decline-t2→mi-decline-2d hợp lý; chỉ requires 丁寧語 với cấp trên trong công ty là chấp nhận được.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-decline-1",
+    "hash": "64242f5e85821dbcffc661a3fd7848594e729b4e26c939c1545db3848e578908",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Cấm \"うん\"/\"おまとめにな\" hoạt động (「うん、明日の資料ですね」 → unknown; 「おまとめになる」 → unknown). Nhưng 「資料ですね、わかった。」 → correct:ex-decline-1: 「わかった」 với cấp trên là suồng sã. Đề nghị cấm thêm \"わかった\" (và có thể \"了解\"). Các câu đúng phổ biến (おっしゃった資料ですね) vẫn correct.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-1b",
+    "hash": "f69d9edb3c631b01a1fa720add30cd2fed9c41402b7e5b846b8d48b791cfbfcc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「部長が申された」 sai kính ngữ, explain đúng (申す khiêm nhường; phải dùng おっしゃった). Cấm \"部長が申\" bắt thêm 「部長が申し上げた」 → wrong-keigo; 「部長がおっしゃった資料ですね」 vẫn correct.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-decline-2",
+    "hash": "26b7e498d65188506e0cf4a0f25eb1016714603242b4ac78c017d089625d3da1",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu mẫu/note đúng; cấm \"なさる\",\"お作りにな\" hoạt động (お作りになる → wrong-keigo). Nhưng câu suồng sã vẫn lọt correct: 「申し訳ないけれど、今日は難しいよ。」, 「申し訳ない、今日は難しいんだ。」, 「申し訳ないっす、今日はちょっと難しいかな。」 → correct:ex-decline-2. Đề nghị cấm thêm \"けれど\",\"んだけど\",\"難しいよ\",\"難しいんだ\",\"っす\",\"かな\" (hoặc mở rộng mi-decline-2d).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-2c",
+    "hash": "ab240571d0b7a29a91e75e9bfba759fc64edb46f8e3a64292b8a3c0ed9258345",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「無理です。今日は忙しいので。」 là too-casual hợp lý; explain mới đúng; probe 「申し訳ありません、無理です。」 → too-casual (nhất quán với explain). Furigana 無理/忙 đúng.",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-2d",
+    "hash": "fc8d883f49b07664804be06f79631687be3d185ee5de826cf8781e5ef0a63f0e",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu sai, loại, explain, furigana, cạnh đúng; bắt được 「申し訳ないけど、今日は難しいね。」. Nhưng biến thể gần như cùng mức suồng sã lọt correct: 「申し訳ないけれど、今日は難しいよ。」, 「申し訳ない、今日は難しいんだ。」 (xem ex-decline-2). Từ khoá cấm quá hẹp: nên thêm \"申し訳ないけれど\",\"申し訳ないんだ\",\"難しいよ\",\"難しいんだ\".",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "5b29fd04038736d8217232061b333f907838ae728dbe3cfc098ed9de53b8f655",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu mẫu đúng; cấm けど/いいでしょうか/よろしかった/いただけ/お仕上げにな hoạt động. Nhưng câu sai nghĩa và suồng sã vẫn correct: 「明日の朝までに仕上げてもらえないでしょうか。」 và 「部長が仕上げてくださらないでしょうか。」 (nhờ trưởng phòng hoàn thành – sai nghĩa, sai vai) → correct; 「明日の朝までに仕上げるね、どうでしょうか。」 (「るね」 thân mật) → correct. Đề nghị cấm thêm \"もらえ\",\"くださ\",\"るね\".",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "mi-decline-3b",
+    "hash": "8a7ffe7d97468db56063652683c298bfd4306101eba59fc162b665ef114cdfa5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「よろしいでございますか」 là ghép sai; explain đúng (khuyên よろしいでしょうか; よろしゅうございますか rất trang trọng). Probe câu gốc → wrong-keigo; 「よろしゅうございますか」 → unknown (chấp nhận theo quy ước).",
+    "date": "2026-12-13"
+  },
+  {
+    "itemId": "ex-delay-1",
+    "hash": "6c89af52109d7baa51ba9fceea830a2540ecfe75ed22d55b8307803c8c693f77",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Tiếng Nhật/nghĩa/note/furigana đúng. Lỗi từ khoá: (1) tự gắn kính ngữ cho tên mình 「ABC商事の田中様でございます。いつもお世話になっております。」 và 「田中さまでございます…」 → correct (mi-delay-1b chỉ cấm 田中さん). (2) Đảo nghĩa 「いつもお世話しております」/「お世話をしております」 (= tôi chăm sóc quý khách) → correct qua Dice. (3) Tôn kính ngữ cho hành động của mình 「お世話になっておられます」 → correct. Đề xuất: thêm 田中様, 田中さま vào forbiddenKeywords của mi-delay-1b (wrong-keigo); thêm お世話して, お世話をして, なっておられ vào forbiddenKeywords của ex-delay-1. Góp ý: 「お世話になりました」 làm câu mở đầu cuộc gọi (không có 先日は) nghe như lời chào kết thúc nhưng vẫn correct; chỉ là góp ý vì cấm sẽ chặn 「先日はお世話になりました」.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "cae54d562cbd17a03782b952901f8ec03ec6b206a6e1d3faf313d03d972d28f2",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu, nghĩa, note đúng. Lỗi từ khoá: 「大変申し訳ございません。ご注文された部品の納品が遅れることになりました。」 → correct. 「ご〜される」 là lỗi kính ngữ phổ biến (trộn khiêm nhường ご〜する với られる; 敬語の指針 coi là không phù hợp); đúng là ご注文いただいた/ご注文くださった/ご注文になった (đều correct). Đề xuất: thêm ご注文され vào forbiddenKeywords của ex-delay-2 và ex-delay-2b (hoặc tạo Mistake wrong-keigo riêng với từ khoá ご注文され). Góp ý: 「…遅れることになりましたので、よろしく。」 kết bằng よろしく suồng sã vẫn correct (ít gặp).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "e870735021f5b762f93b1c1da74f39ee059cae00034e063243b95ba3f59b14e5",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu, nghĩa, note (遅延する trang trọng) đúng. Lỗi từ khoá: 「大変申し訳ございません。納品が遅延されます。」 và 「…納品が遅延されることになりました。」 → correct; 遅延 là tự động từ, 遅延される dùng られる (tôn kính/bị động) cho việc của phía mình là sai. Cùng lỗi 「ご注文された部品の納品が遅延する見込みです。」 → correct. Đề xuất: thêm 遅延され và ご注文され vào forbiddenKeywords của ex-delay-2b (遅延され không chặn 遅延しております/遅延いたします).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "7389ddb45b2353f81463ad7f10a392a94af2bb59d5ac3ef3f7a6d69eee33d831",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu tự nhiên, note đúng (ご都合 chỉ phía khách, 見込み nói mềm). 5 câu đúng khác đều correct; お届けにな/納品され/けど/いいですか/いかがいたしますか không correct. Góp ý: 「ご都合はいかがですか」 lịch sự nhưng ra unknown (không phải lỗi).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "c27146ecc0073fdcccd49ea3dec13134aaefa449314c0821f302ee66f0668225",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu tự nhiên; お届けできる khiêm nhường đúng. よろしいでしょうか các biến thể correct; よろしかったでしょうか, よろしいでございますか, お届けになります không correct. Góp ý: 「…見込みです。よろしいですか。」 chấp nhận được nhưng ra unknown.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1",
+    "hash": "0c853a7503c8c97457a6357c55c6d1994aaaa55551fae49b2e92b7b7e2de8bde",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu, nghĩa, note đúng. Lỗi từ khoá (câu suồng sã/sai kính ngữ với trưởng phòng ra correct qua Dice hoặc đủ từ khoá): 「はい、明日の会議の資料ね。」 → correct; 「はい、明日の会議の資料っすね。」 → correct; 「はい、部長が言った資料ですね。」 → correct (hành động của cấp trên phải dùng おっしゃった). Đề xuất: thêm 資料ね, っす vào forbiddenKeywords của mi-decline-1c (too-casual) hoặc ex-decline-1; thêm が言った vào forbiddenKeywords của mi-decline-1b (wrong-keigo) hoặc ex-decline-1. 「部長がおっしゃった資料ですね」 vẫn correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2",
+    "hash": "15f304139347e2497aeab3e4bb72aee0263a43453b8b14c57bc5fbb5a9456b2c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu, nghĩa, note, furigana (今日中|きょうじゅう) đúng; 5 câu đúng khác: 4 correct. Các câu suồng sã (ないけど, かな, っす, んだよね, 無理) và お作りになる/仕上げなさる không correct. Góp ý: 「…難しいかと思います」 (lịch sự, phổ biến) ra unknown vì bắt buộc です; 「見積書を作られるので」 (tôn kính られる cho mình) ra correct nhưng 作られる/仕上げられる trùng thể khả năng nên không nên cấm — chỉ góp ý.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "6b4e3d8cb0c9232f41d830c7793d146332f5c338e0a9056bb5a78a2676159a91",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu tự nhiên, note đúng. 5 câu đúng khác correct (kể cả 仕上げさせていただいてもよろしいでしょうか); いいでしょうか, よろしかった, もらえ, くれない, ますでしょうか, お仕上げにな, よろしいでございますか, ご検討のほど không correct. Góp ý: 「仕上げてもよろしいですか」 ra unknown.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "mi-delay-1a",
+    "hash": "9afa1a64d2a8828c5ba02eab6e26d54aab04b0df6c8c0ebceb7c821fbed76fb6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu, nghĩa, furigana お{疲|つか}れ{様|さま}, explain và loại wrong-role đúng. お疲れ様… → mi-delay-1a; お疲れさま/おつかれ → unknown (forbidden), đúng quyết định có chủ ý.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "mi-delay-2c",
+    "hash": "ee9f10b920f0087ad1cfa81f26d6273b01663d5532d7da4d433b4e21e950af58",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu thân mật đúng kiểu lỗi too-casual; nghĩa, furigana, explain đúng. 申し訳ないけど…/…遅れちゃいます → mi-delay-2c.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "mi-decline-2d",
+    "hash": "fc8d883f49b07664804be06f79631687be3d185ee5de826cf8781e5ef0a63f0e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu thân mật đúng kiểu too-casual; nghĩa, explain đúng. 申し訳ないけど…ね/かな/です → mi-decline-2d.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-1",
+    "hash": "a91b72af0c2a0cc1b3f8595e82c693a9d96f6e3a7b577d6328075fffab8895fe",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL: câu suồng sã vẫn correct: 「田中っす。いつもお世話になっております。」, 「田中です。お世話になってまーす。」 (長音 ー lách được từ cấm 「なってます」). Đề xuất thêm forbiddenKeywords 「っす」, 「てまー」 (hoặc 「まーす」). Tiếng Nhật/nghĩa/note/furigana đúng. Góp ý: 「お世話になりました」 (quá khứ, dùng khi kết thúc việc) và 「田中だ。」 hiếm nên vẫn correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "8424dfc064b3e614a4c9a1369e3d6d02ad82e2e7fa99ac5b77eeea77533f191d",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL: (1) lời xin lỗi trang trọng + đuôi thân mật vẫn correct: 「大変申し訳ございません。納品が遅れるよ。」, 「…遅れるね。」. (2) Từ cấm 「んです」 khớp xuyên câu sau khi bỏ dấu câu nên chặn câu đúng 「大変申し訳ございません。ですが、納品が遅れる見込みです。」 (→ unknown forbidden). Đề xuất: thay 「んです」 bằng 「るんです」「たんです」「なんです」「いんです」; thêm 「るね」「だね」「だよ」「るんで」; 「遅れるよ」 không cấm được bằng chuỗi vì trùng 「遅れるようです」 (câu đúng) → nên thêm kiểm tra đuôi câu (mỗi câu phải kết bằng です/ます/ございます/ません…) ở engine. Nội dung tiếng Nhật, nghĩa, note, furigana đúng. Góp ý: 「納品が遅くなってしまいます」 (rất phổ biến) ra unknown vì thiếu 「遅れ」.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "65c18442b350d31889b4d6890004761c52d77b9cdb7b192569bec3298b2a3d71",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL: cùng danh sách cấm với ex-delay-2 nên cùng lỗi: 「大変申し訳ございません。納品が遅延するよ。」, 「…遅延するんで。」, 「…遅延だね。」 đều correct; 「大変申し訳ございません。ですが、納品が遅延する見込みです。」 bị chặn bởi 「んです」. Đề xuất như ex-delay-2. Tiếng Nhật 「遅延する見込みです」, nghĩa, note, furigana 遅延(ちえん)/見込(みこ) đúng.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "e32a3616773132ca0b3a28647c5e2554c9c42611d8b652c96b6f08934fe8538d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "pass: câu đúng/tự nhiên; furigana đúng; 6 biến thể đúng correct, các câu てあげ/差し上げ/お届けになる/納品される/けど/いいですか/いかがいたしますか đều không correct. Góp ý: 「ご了承いただけますでしょうか」 hợp ngữ cảnh nhưng ra unknown (thiếu từ khoá); 「納品するから、いかがでしょうか」 hiếm vẫn correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "a442d777f01585d2ee04fe346dbea4d825a1cdde644fe5f69f8507e13d4e8210",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "pass: 「お届けできる見込みですが、よろしいでしょうか」 đúng, khiêm nhường ngữ 「お届けできる」 chuẩn; note đúng. 「よろしかったでしょうか」, 「よろしいですか」, 「いいでしょうか」 không correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "s-decline",
+    "hash": "094dc00b163a62065e2ae0855ca815f725ff1b2929884c5878b942e489e8682b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "pass: tiêu đề 上司への丁寧な断り (じょうし/ていねい/ことわ) đúng; lời trưởng phòng 「ちょっといいかな」「まとめてもらえる？」「急で悪いんだけど、お願いできるかな」「そうか…。困ったな。」 tự nhiên với cấp dưới; partnerVi, goal, context khớp; vai role-boss đúng.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1",
+    "hash": "54bf63bd46a503a03ac143852ee8be115eca8b246d45841f1ba570ab57dfd8fc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "pass: câu xác nhận tự nhiên, です・ます đủ với cấp trên; うん/了解/っす/言ってた/おまとめになる/申された đều không correct. Góp ý: câu đúng kèm đuôi 「いいよ」 vẫn correct (hiếm).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1b",
+    "hash": "25bc1d095bf8711b2b63e839e607ec412da111809c102dc065c1448c1d4d8e92",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "pass: 「〜でしょうか」 xác nhận lịch sự, nghĩa đúng; 「会議資料でしょうか」, 「〜ということでしょうか」 correct; 「資料でしょ」 không correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2",
+    "hash": "3c559065a5a16232a2705d539f188708c06dc2218b0e2aa5c1e19f885e29643c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "pass: câu, nghĩa, note, furigana (見積書 みつもりしょ, 仕上 しあ, 取引先 とりひきさき) đúng; 「いかな」 không chặn câu lịch sự phổ biến (chỉ chặn 「〜わけにはいかない」, hiếm). Góp ý: 「難しいんですよ」 (hơi đẩy trách nhiệm với cấp trên) vẫn correct; 「申し訳ありませんけれども」 bị chặn bởi 「けれど」.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2b",
+    "hash": "98575cd9c3a6f17ff2fe85436bf9a0b746d75e4eb5881f949bf3c5012cf42677",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "pass: 「難しいかと思います」 mềm, đúng; 「難しいと思います」 cũng correct; 「難しいかな」「難しいっす」 không correct. Góp ý: 「難しいかと存じます」 ra unknown (thiếu 「思います」), hơi quá khiêm nhường với trưởng phòng nên chấp nhận được.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2c",
+    "hash": "554c7ad37644e75f0fd56de7656fa15b07aa212a71e597a900f015c6bde63d37",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL: biến thể phổ biến nhất của 「厳しい」 trong công việc là 「厳しいと思います」/「厳しいかと思います」 nhưng ra unknown, vì ex-decline-2c đòi 「です」 còn ex-decline-2b đòi 「難し」: 「申し訳ありません。見積書の締め切りが今日なので、今日中は厳しいと思います。」, 「申し訳ありません。今日は見積書があるので、今日中は厳しいかと思います。」. Đề xuất thêm Expression (vd ex-decline-2d 「…今日中は厳しいかと思います。」 requiredKeywords [\"申し訳\",\"厳し\",\"思います\"], cùng forbiddenKeywords của 2c). Phần câu, nghĩa, note, furigana 厳(きび) đúng; các đuôi 厳しいよ/ね/かな/っす bị chặn đúng.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "a7b463012f9abfd1fac5a844acc44c952aaeaf3915b86812e96cc162aed45541",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "pass: đề xuất thay thế + 「よろしいでしょうか」 tự nhiên; 「るかな」「いかな」「るね」「てあげ」 không chặn câu lịch sự nào trong thử (いかがでしょうか không bị 「いかな」 khớp). Câu sai (いいでしょうか, けど, ていただけ, てあげ, お仕上げになる, よろしかった, ますでしょうか, ご検討のほど, よろしいでございます) đều không correct. Góp ý: 「仕上げるから、よろしいでしょうか」 hiếm vẫn correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3b",
+    "hash": "cfcb22567773efc97593a5006547c8d19ecae22d764413d63f50baa0c29da167",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "pass: dùng lại 「まとめる」 tự nhiên; 「おまとめになって」, 「まとめて差し上げて」 bị chặn đúng. Góp ý: 「まとめるんで、よろしいでしょうか」 (んで thân mật) vẫn correct — có thể thêm 「るんで」.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "s-delay",
+    "hash": "591850c6b549970ad59f8a9cdd673001be75316905f94012010cca4aca8b819c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ngữ cảnh, lời đối tác (「〜でございます」「どうされましたか」), goal và furigana tiêu đề đúng, tự nhiên. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-1",
+    "hash": "ea5f2b7c7bbc406923deea6550fc2d66833c40291ec9090d73eb3df0334d3713",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu, nghĩa, note, furigana đúng. 6 câu đúng khác (と申します, đảo thứ tự, お世話になります…) đều correct; 10 câu sai bị chặn. Góp ý: 「…お世話になっておりますよ。」 vẫn correct (hiếm) – có thể thêm 「ますよ$」.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "d5985ec5ae48d45388439e009012829f4468bbef2fbe47e869b443f5fcdce1dc",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-delay-t2, danh sách từ khoá cấm dùng chung ex-delay-2/2b): đuôi よ/ね sau です・ます vẫn correct: 「大変申し訳ございません。納品が遅れますよ。」, 「…納品が遅れますね。」, 「…納品が遅れそうですね。」 → correct:ex-delay-2. Báo trễ hàng cho khách mà kết bằng よ/ね là thiếu lịch sự/như chuyện của người khác. Đề xuất: thêm 「ますよ$」「ですよ$」「ますね$」「ですね$」 vào forbiddenKeywords của ex-delay-2 và ex-delay-2b (đã thử: 3 câu thành unknown, mọi câu đúng thử vẫn correct). Góp ý: 「遅れるかもしれません」 bị chặn bởi 「かも」 – chấp nhận được vì báo trễ nên nói rõ 見込み.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "fc2cc43b3e05dd6e3eba4176cfc2f1097cc97c0ef0dad370be9769d012fd3381",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-delay-t2, danh sách từ khoá cấm dùng chung ex-delay-2/2b): đuôi よ/ね sau です・ます vẫn correct: 「大変申し訳ございません。納品が遅れますよ。」, 「…納品が遅れますね。」, 「…納品が遅れそうですね。」 → correct:ex-delay-2. Báo trễ hàng cho khách mà kết bằng よ/ね là thiếu lịch sự/như chuyện của người khác. Đề xuất: thêm 「ますよ$」「ですよ$」「ますね$」「ですね$」 vào forbiddenKeywords của ex-delay-2 và ex-delay-2b (đã thử: 3 câu thành unknown, mọi câu đúng thử vẫn correct). Góp ý: 「遅れるかもしれません」 bị chặn bởi 「かも」 – chấp nhận được vì báo trễ nên nói rõ 見込み.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "cad535acb9b8ab57e55b85ed94794b07e53a483ab3c8b678f642d73ef6b08843",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-delay-t3): từ khoá cấm 「ていただけます」 (có trong cả ex-delay-3/3b/3c) chặn câu đúng rất phổ biến 「来週の水曜日まで待っていただけますでしょうか。」 → unknown (forbidden); ngoài ra requiredKeywords 「お待ちいただけ」 của ex-delay-3c chỉ nhận dạng お〜いただく. Đề xuất: bỏ 「ていただけます」 khỏi 3 danh sách, thay bằng từ khoá cụ thể 「お待ちしていただけ」「納品していただけ」「届けていただけ」; đổi requiredKeywords ex-delay-3c thành [\"いただけ\",\"でしょうか\"] (đã thử: 「待っていただけますでしょうか」, 「ご了承いただけますでしょうか」 → correct; 「お待ちしていただけますでしょうか」, 「納品していただけますでしょうか」 vẫn không correct). Góp ý: 「届くから、いかがでしょうか」 thoát vì chỉ cấm 「るから」 (hiếm). Bản thân câu, nghĩa, note, furigana của ex-delay-3 đúng.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "918d182ec6a7ccd1d0b7dcc917f1b1becb0f2ca6a5498d1ffae5f3e76de2946f",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-delay-t3): từ khoá cấm 「ていただけます」 (có trong cả ex-delay-3/3b/3c) chặn câu đúng rất phổ biến 「来週の水曜日まで待っていただけますでしょうか。」 → unknown (forbidden); ngoài ra requiredKeywords 「お待ちいただけ」 của ex-delay-3c chỉ nhận dạng お〜いただく. Đề xuất: bỏ 「ていただけます」 khỏi 3 danh sách, thay bằng từ khoá cụ thể 「お待ちしていただけ」「納品していただけ」「届けていただけ」; đổi requiredKeywords ex-delay-3c thành [\"いただけ\",\"でしょうか\"] (đã thử: 「待っていただけますでしょうか」, 「ご了承いただけますでしょうか」 → correct; 「お待ちしていただけますでしょうか」, 「納品していただけますでしょうか」 vẫn không correct). Góp ý: 「届くから、いかがでしょうか」 thoát vì chỉ cấm 「るから」 (hiếm). Bản thân câu, nghĩa, note, furigana của ex-delay-3b đúng.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3c",
+    "hash": "46908854c0f84d50bce1f9617e6eb31d182c65c059b4986fc77393d73a04b903",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-delay-t3): từ khoá cấm 「ていただけます」 (có trong cả ex-delay-3/3b/3c) chặn câu đúng rất phổ biến 「来週の水曜日まで待っていただけますでしょうか。」 → unknown (forbidden); ngoài ra requiredKeywords 「お待ちいただけ」 của ex-delay-3c chỉ nhận dạng お〜いただく. Đề xuất: bỏ 「ていただけます」 khỏi 3 danh sách, thay bằng từ khoá cụ thể 「お待ちしていただけ」「納品していただけ」「届けていただけ」; đổi requiredKeywords ex-delay-3c thành [\"いただけ\",\"でしょうか\"] (đã thử: 「待っていただけますでしょうか」, 「ご了承いただけますでしょうか」 → correct; 「お待ちしていただけますでしょうか」, 「納品していただけますでしょうか」 vẫn không correct). Góp ý: 「届くから、いかがでしょうか」 thoát vì chỉ cấm 「るから」 (hiếm). Câu mẫu 「大変恐れ入りますが、来週の水曜日までお待ちいただけますでしょうか。」, nghĩa, note, furigana (恐|おそ, 入|い, 待|ま) đúng, tự nhiên.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "s-decline",
+    "hash": "539ec8a1cbe64762be638c689034ea02e6e6a3ed875cd2909597deed8101b524",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ngữ cảnh, lời trưởng phòng (「ちょっといいかな」「急で悪いんだけど」), goal, furigana tiêu đề đúng. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1",
+    "hash": "def0fc8d0e794b05f5a9131399c5316b1ab67aa472a0f99d8571417c7e6a0180",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng, tự nhiên. 4 câu đúng khác (承知しました, 件ですね, かしこまりました) correct; 9 câu sai (うん, 了解, 言ってた, っす, いいよ, おまとめにな, だよね…) không correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1b",
+    "hash": "0e2b8e2796f7f2765b69e7d6df3a7f8789adca90b55a2133a9f686403274b3e0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng, tự nhiên; 「〜資料でしょうか」, 「〜ということでしょうか」 correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2",
+    "hash": "312afc0e7071c72335bf49e6c94e1f6f5ee895ac99ddfe80a3d98eea2f69fd1a",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-decline-t2, danh sách cấm dùng chung ex-decline-2/2b/2c/2d): 「申し訳ありません。…今日中は難しいですよ。」 và 「申し訳ありません、今日中は難しいですよね。」 → correct. Từ chối cấp trên mà kết よ/よね là ép/đòi đồng tình, không lịch sự. Đề xuất: thêm 「ですよ$」「よね$」 vào forbiddenKeywords của cả 4 Expression (đã thử: chặn đúng, các câu đúng vẫn correct). Góp ý: 「厳しいですね」「難しいんです」 vẫn correct (chấp nhận được trong nói chuyện nội bộ); 「難しいかなと思います」 bị 「しいかな」 chặn (thiết kế cố ý, có thể nới).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2b",
+    "hash": "bdf8fa7f74b675c6fbcbf701823ce9d8aa52954f6650becb0f978df4dbffb029",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-decline-t2, danh sách cấm dùng chung ex-decline-2/2b/2c/2d): 「申し訳ありません。…今日中は難しいですよ。」 và 「申し訳ありません、今日中は難しいですよね。」 → correct. Từ chối cấp trên mà kết よ/よね là ép/đòi đồng tình, không lịch sự. Đề xuất: thêm 「ですよ$」「よね$」 vào forbiddenKeywords của cả 4 Expression (đã thử: chặn đúng, các câu đúng vẫn correct). Góp ý: 「厳しいですね」「難しいんです」 vẫn correct (chấp nhận được trong nói chuyện nội bộ); 「難しいかなと思います」 bị 「しいかな」 chặn (thiết kế cố ý, có thể nới).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2c",
+    "hash": "b157e8651c8c67fbe5ddd680814f8f91ef2369ae3ccb893f447cb452d3e856ab",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-decline-t2, danh sách cấm dùng chung ex-decline-2/2b/2c/2d): 「申し訳ありません。…今日中は難しいですよ。」 và 「申し訳ありません、今日中は難しいですよね。」 → correct. Từ chối cấp trên mà kết よ/よね là ép/đòi đồng tình, không lịch sự. Đề xuất: thêm 「ですよ$」「よね$」 vào forbiddenKeywords của cả 4 Expression (đã thử: chặn đúng, các câu đúng vẫn correct). Góp ý: 「厳しいですね」「難しいんです」 vẫn correct (chấp nhận được trong nói chuyện nội bộ); 「難しいかなと思います」 bị 「しいかな」 chặn (thiết kế cố ý, có thể nới).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2d",
+    "hash": "307b9fc212299d61d681910ad216309521057600a6793c0cba0481113dc70de8",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-decline-t2, danh sách cấm dùng chung ex-decline-2/2b/2c/2d): 「申し訳ありません。…今日中は難しいですよ。」 và 「申し訳ありません、今日中は難しいですよね。」 → correct. Từ chối cấp trên mà kết よ/よね là ép/đòi đồng tình, không lịch sự. Đề xuất: thêm 「ですよ$」「よね$」 vào forbiddenKeywords của cả 4 Expression (đã thử: chặn đúng, các câu đúng vẫn correct). Góp ý: 「厳しいですね」「難しいんです」 vẫn correct (chấp nhận được trong nói chuyện nội bộ); 「難しいかなと思います」 bị 「しいかな」 chặn (thiết kế cố ý, có thể nới). Câu mới ex-decline-2d (厳しいかと思います), nghĩa, note, furigana (厳|きび) đúng, tự nhiên.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "fee68a339173a18150520856e4b7e57ff42b9c8f5a805cda52977e201bfbcd76",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-decline-t3, ex-decline-3/3b): từ khoá cấm 「ますでしょう」 chặn 「明日の朝の会議前までに必ず仕上げますので、お待ちいただけますでしょうか。」 → unknown (forbidden), trong khi chính bộ dữ liệu dạy 「お待ちいただけますでしょうか」 là câu mẫu ở ex-delay-3c (người học dùng lại sẽ bị chặn, không có phản hồi). 〜ますでしょうか đã được chấp nhận rộng rãi trong kinh doanh. Đề xuất: bỏ 「ますでしょう」, thay bằng 「ですでしょう」「げますでしょう」「めますでしょう」 (đã thử: câu trên thành correct, các câu sai thử vẫn không correct). Góp ý: 「仕上げてもよろしいですか」 ra unknown (cũng lịch sự); 「よろしいでしょうかね」 thoát (hiếm).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3b",
+    "hash": "b0b9b741d9fa4f3f8b37f92412af7c728a75dfa783a6587acdc287d75394acf1",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi thật (lượt s-decline-t3, ex-decline-3/3b): từ khoá cấm 「ますでしょう」 chặn 「明日の朝の会議前までに必ず仕上げますので、お待ちいただけますでしょうか。」 → unknown (forbidden), trong khi chính bộ dữ liệu dạy 「お待ちいただけますでしょうか」 là câu mẫu ở ex-delay-3c (người học dùng lại sẽ bị chặn, không có phản hồi). 〜ますでしょうか đã được chấp nhận rộng rãi trong kinh doanh. Đề xuất: bỏ 「ますでしょう」, thay bằng 「ですでしょう」「げますでしょう」「めますでしょう」 (đã thử: câu trên thành correct, các câu sai thử vẫn không correct). Góp ý: 「仕上げてもよろしいですか」 ra unknown (cũng lịch sự); 「よろしいでしょうかね」 thoát (hiếm).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-1",
+    "hash": "a5938ec52dc55bb9a7b03e0f333e8626bbab1a61313762efc519caf114ae4640",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 8 câu đúng (でございます/と申します/です + いつもお世話になっております/お世話になります, đảo thứ tự, 平素より) correct. Từ khoá cấm mới (ますよ$, まーす, てまー, っす, ご苦労, 申され, なっておられ...) chặn đúng các câu sai, không chặn nhầm. Góp ý: 「お世話になっています」 vẫn correct (chấp nhận được ở mức 丁寧語).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "aa477c781a3fabbe71dd4eb75a0364f4dcd6340ba60953cd6313abfe3dd19fbe",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL: sau lời xin lỗi trang trọng, mệnh đề chính kết thúc thể thường vẫn correct: 「申し訳ございません。納品が遅れる。」「…遅れそう。」「…遅れてしまう。」「…遅れるの。」「…遅れてる。」「…遅れてて。」「…遅れる見込みだ。」 (lượt t3 đã cấm 見込みだ/予定だ). Đề xuất thêm forbidden (cho cả ex-delay-2 và 2b): 「る$」「う$」「の$」「てる」「てて$」「だ$」 (hoặc cụ thể: 遅れる$, 遅延する$, そう$, しまう$, るの$, 見込みだ, 予定だ). Đã kiểm các câu đúng trong probes đều kết thúc bằng です/ます/ございます/ません, không bị chặn nhầm. Câu đúng (10 câu) đều correct; từ khoá cấm mới không chặn nhầm.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "ca113b7fd5dcb44fc402733e3f3a26abdde0635e997faab1e37ef0785492f7a1",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL: cùng lỗ hổng với ex-delay-2 (dùng chung forbidden): 「申し訳ございません。納品が遅延する。」 → correct:ex-delay-2b. Đề xuất như ex-delay-2: thêm 「る$」「う$」「の$」「てる」「てて$」「だ$」 (hoặc 遅延する$, 遅れる$...). Các câu đúng với 遅延する見込みです / 遅延いたします đều correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "ca9ecb262ea10f6a621be5e458965a48d5b19062dc35f32e73c2487c18b230c2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Câu đúng (いかがでしょうか, させていただきたいのですが, かと存じますが...) correct; るから/見込みだ/けど/てあげ/納品され/はどう chặn đúng. Góp ý: 「来週の水曜日になるけれど、いかがでしょうか」 vẫn correct (けれど hơi thân mật, có thể thêm 「るけれど」).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "9844487ddd5e140706d41442ccab8d533a5f5d7c0dec3cfb31d82fce072e6c03",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. よろしいでしょうか các biến thể correct; お届けにな/てやり/よろしかった... không correct. Góp ý: 「…よろしいでしょうかね」 correct (ね cuối hơi suồng sã, hiếm); 「よろしいですか」 ra unknown.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3c",
+    "hash": "3cc9abcb1e99759fc3d4c1c20bbd7d5e6148906b9f9c1003a77b25ee2bd3ad4e",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL: nhờ KHÁCH giao hàng (sai hướng hành động, cùng loại lỗi với 届けていただけ/納品していただけ đã cấm) vẫn correct: 「来週の水曜日にお届けいただけますでしょうか。」「…ご納品いただけますでしょうか。」「…納品いただけますでしょうか。」. Đề xuất thêm forbidden (chung cho t3): 「お届けいただけ」「納品いただけ」 (khớp cả ご納品いただけ); không ảnh hưởng 「お待ちいただけますでしょうか」. Góp ý: 「お待ちいただけますか」 (lịch sự, phổ biến) ra unknown vì thiếu でしょうか — có thể chấp nhận.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1",
+    "hash": "326926bf186590ad1f7ea9aeb9deebc61f383965107ed6cde1daa43b90844cc6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Câu đúng (ですね, ということですね, 承知しました…ですね, おっしゃった) correct; うん/了解/わかった/言った/言ってた/っす/いいよ/だよね/かな$/おまとめにな chặn đúng.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1b",
+    "hash": "3f5a6b2be8a83c685c06798e597966967281010190fa2e76ab1b2a10aa9dc294",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 「…資料でしょうか」「…資料のことでしょうか」 correct; không bị từ khoá cấm chặn nhầm.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2",
+    "hash": "4280548c756333900155ebc85d4acf9f1f0598de1010e06786e9cf08fe04b360",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 難しそうです/難しいです/ちょっと難しいです/〜必要があり correct; なきゃ/んですけど/んですよ/ですよ$/よね$/難しいんだ/っす chặn đúng. Góp ý: 「今日は難しいかもです」 correct (かもです là khẩu ngữ, nên cấm 「かもです」); 「〜手一杯なんで厳しいです」 correct (なんで khẩu ngữ, có thể cấm 「なんで」 ngoài nghĩa 'tại sao' — cân nhắc).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2b",
+    "hash": "6f08424bf4b7fd2edf0bf45f4fe125db36fcb527599c6bc7fe6e3672421002ec",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 難しいかと思います/難しいと思います correct; 難しいかな, しいかな chặn đúng; 「難しいと思う。」 unknown (đúng).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2c",
+    "hash": "8595cd2f02a94f10191a3c552d37b50540a711988496c8b3eff70ce8fd17b497",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Từ khoá mới 厳しいよ/厳しいね/厳しいかな/厳しいんだ chặn đúng; 「厳しいです」「厳しい状況です」「今日中は厳しいです」 correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2d",
+    "hash": "4517ae70a42e2413163a3c5f6ef621064fccb18b05de007182f3fd60374f949e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 「少し厳しいかと思います」 correct; 「厳しいと思うよ」「厳しいかな」 không correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "1f4ad1e9c05de9a533ecddeff3943f38bc8b13af4a9d0de18e6356c416494ee1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 10 câu đúng (形でもよろしいでしょうか, てもよろしいでしょうか, のではいかがでしょうか, させていただいても…) correct; 12+ câu sai (いいでしょうか, もらえ, くださ, ますでしょうか, られますでしょうか, るでしょうか, から/けど/んで, よろしかった, 拝見, お仕上げにな, ていただけ) không correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3b",
+    "hash": "ca71b6e657c30c4e51a46745b1d1175a39ceab2319f1fedb0c77f6a9099dbb76",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. まとめる/まとめても大丈夫でしょうか/まとめさせていただいても correct; めますでしょう, おまとめにな, るのでいいでしょうか chặn đúng.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "s-delay",
+    "hash": "469063f5897f05ba23671e9b6576dff4fb0afe4502d560b718280b40b64ca6bc",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Luật đuôi lịch sự: s-delay-t2 có trợ từ 「ね」 nên câu xin lỗi/báo trễ với khách kết thúc bằng ね vẫn được chấm correct: 「申し訳ございませんね。納品が遅れることになりました。」→correct:ex-delay-2; 「大変申し訳ございません。納品が遅延する見込みでしたね。」→correct:ex-delay-2b; 「…遅れることになりましたね。」→correct (forbidden ますね$/ですね$ của ex-delay-2 không bắt ましたね/でしたね, và $ chỉ xét cuối cả đoạn nên không bắt 「ませんね。」 ở câu giữa). Đề xuất: bỏ 「ね」 khỏi polite.particles của s-delay-t2 (lượt này không cần 「そうですね」). Góp ý: s-delay-t3 cũng cho 「来週の水曜日になりますね。よろしいでしょうか。」 / 「…見込みですね。いかがでしょうか。」 correct — hơi lạ với khách nhưng t3 có thể mở bằng 「そうですね。」 nên cân nhắc giữ; s-delay-t1 「いつもお世話になっておりますね。」/「…おりますが。」 correct (hiếm). Câu kết thúc bằng 「山田様。」 bị chặn (hiếm, góp ý). Còn lại: danh sách gốc/trợ từ đủ các đuôi phổ biến (ございます, 申します, おります, 存じます, いたしました, でしょうか, ませんでしょうか, けれども…), các câu thể thường/だ/よ/かな/っす/OK đều không correct; 「済ます」 (động từ thường kết thúc bằng ます) lọt luật — hiếm, góp ý.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "aa477c781a3fabbe71dd4eb75a0364f4dcd6340ba60953cd6313abfe3dd19fbe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "8/8 câu đúng diễn đạt khác correct; Mistake 2a/2b/2c bắt đúng; だ/んだ/よ/かな/ごめんね/よね/thể thường đều không correct. Lỗ 「…ましたね」/「ませんね。」 xử lý ở luật đuôi của s-delay (xem s-delay).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "ca113b7fd5dcb44fc402733e3f3a26abdde0635e997faab1e37ef0785492f7a1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「…遅延する見込みでございます。」 correct; 「納品、遅延しそう。」 bị chặn. Lỗ 「…見込みでしたね。」 → correct thuộc luật đuôi s-delay-t2 (xem s-delay).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "5ffa1af058aba5712a6518c501cf88be4a3023633aac4c295dea9582a2969937",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Từ khoá cấm mới くから/うから/つから chặn 「届くから」「思うから」. Góp ý: 「うから」/「くから」 chặn nhầm câu đúng có 「こちらのほうから改めてご連絡いたします」「私のほうから…」「朝早くから」 (→ unknown forbidden); cân nhắc dùng dạng cụ thể hơn (届くから, なるから, 思うから, 行くから, 待つから…) hoặc loại trừ ほうから.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "ade780a6aa3a3f3198a4ba53a38c1d694fea3d77ae6bc6da35703519cc562d8a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「お届けできる見込みですが、よろしいでしょうか」 và biến thể correct; お届けいただけ/納品いただけ chặn đúng câu nhờ khách giao; 差し上げ/あげる/くれる/OK/どうかな/でしょうかね không correct. Góp ý về うから/くから như ex-delay-3.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3c",
+    "hash": "f311df062b5b760d4986a8cac5d699c4479e5e7fa8497d27aa99a10ff9df86e9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「お待ちいただけますでしょうか」「お待ちいただけませんでしょうか」 correct; 「お届けいただけますでしょうか」「納品いただけますでしょうか」 bị chặn đúng.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "s-decline",
+    "hash": "61c9853b06c1efd8775dfccead555e11fd51ef10ec196a569b4d8dd986f6f699",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Luật đuôi với trưởng phòng: 「…ですね、部長。」「申し訳ありません、部長。」「…ですよね。」「…でしょうか部長」 correct; thể thường, よ, かな, だよね, っす, ですわ, ごめん, いいよ, OK đều không correct; 「でしょうかよね」 bị chặn. Không thấy mục nào làm câu thân mật thoả luật.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1",
+    "hash": "8036d6a65a73cfae270e1db6afa68b55b49a91fc3caf0cd0637925a7e5d8f4e2",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Từ khoá おっけ/ok bắt OK, ＯＫ, Okay, オッケー nhưng không bắt cách viết katakana 「オーケー」 (chuẩn hoá thành おーけー): 「オーケーです。明日の会議の資料ですね。」→correct:ex-decline-1; 「はい、明日の会議の資料ですね。おーけーです。」→correct. Đề xuất thêm 「おーけ」 vào forbiddenKeywords của ex-decline-1 và ex-decline-1b. Góp ý: 「りょうかいです」 viết hiragana lọt (了解 chỉ khớp kanji) và 「おけです」 (tiếng lóng) lọt — hiếm.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1b",
+    "hash": "a574c4118200b73137f648106da72297d267b0107ccc0492b581727d574a0400",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Cùng lỗ với ex-decline-1: 「はい、オーケーです。明日の会議の資料でしょうか。」→correct:ex-decline-1b. Đề xuất thêm 「おーけ」 (và tuỳ chọn 「りょうかい」).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2",
+    "hash": "4280548c756333900155ebc85d4acf9f1f0598de1010e06786e9cf08fe04b360",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "8/8 câu từ chối khéo khác correct (gồm 部長 ở cuối, 難しい状況です, 難しいかと思います); よ/かな/んで…ね/thể thường/なきゃ/んだよね/ごめん/っす/ですわ không correct; Mistake 2a–2d bắt đúng.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-2c",
+    "hash": "8595cd2f02a94f10191a3c552d37b50540a711988496c8b3eff70ce8fd17b497",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "「今日中は少し厳しいです」「厳しいです」 correct; 「厳しいっすね」 bị chặn.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "372cb4fd3432a9f245f090560b15a6e8822fe7f9f88605f81726312beed2dd01",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Từ khoá mới ちゃっ/ちゃう không bắt dạng 「ちゃい」 (〜ちゃいます, 〜ちゃいましょう), vẫn suồng sã với trưởng phòng: 「明日の朝までに仕上げちゃいますので、よろしいでしょうか。」→correct:ex-decline-3. Đề xuất thêm 「ちゃい」 vào forbiddenKeywords của ex-decline-3 và ex-decline-3b (không dùng 「ちゃ」 trơn vì sẽ chặn 「ちゃんと」 — đã thử 「ちゃんと仕上げる形でもよろしいでしょうか」 correct).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3b",
+    "hash": "e570cb85f32bac9514e96e410178cc4bd2771b66d339f6c1703dd8e67a425aa9",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Cùng lỗ 「ちゃい」: 「明日の朝までにまとめちゃいますが、よろしいでしょうか。」→correct:ex-decline-3b; 「明日の朝までにまとめちゃいましょうか。よろしいでしょうか。」→correct. Đề xuất thêm 「ちゃい」. Các câu ちゃって/ちゃう, もらえ, いただけ, いいですか, いいかな, でしょうかね, あげます đều không correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "s-delay",
+    "hash": "469063f5897f05ba23671e9b6576dff4fb0afe4502d560b718280b40b64ca6bc",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail ở s-delay-t2 vì (b) chưa đủ và gây chặn nhầm. (1) Lỗ còn lại: 「ね」 vẫn là trợ từ, mà 「ますね$」「ですね$」 chỉ xét cuối cả đoạn, nên các câu sau vẫn correct: 「遅れることになりますね。大変申し訳ございません。」 (ex-delay-2), 「遅延する見込みですね。大変申し訳ございません。」 (ex-delay-2b), 「…遅れますので、ご了承くださいね。」, 「…遅延しますので、ご了承くださいね。」, 「申し訳ございません。納品が遅れるでしょうね。」. (2) Chặn nhầm: ませんね/ましたね khớp qua ranh giới câu sau khi bỏ dấu câu, nên câu đúng 「大変申し訳ございません。ネジの納品が遅れることになりました。」「…。ねじの納品が…」「…ございません、ねじの…」「…なりました。ねじは予定通りです。」「申し訳ございません。ねんのため申し上げますと、…」 ra unknown (forbidden). 「ネジ」 là linh kiện rất hay gặp. Đề xuất: bỏ 「ね」 khỏi polite.particles của s-delay-t2 (luật đuôi theo từng câu sẽ chặn mọi câu …ね。 ở bất kỳ vị trí nào, gồm ますね/ですね/くださいね/でしょうね), rồi gỡ ませんね/ましたね/でしたね khỏi forbiddenKeywords của ex-delay-2/2b vì từ khoá không-$ khớp trên cả đoạn đã bỏ dấu câu, nên chặn nhầm câu sau bắt đầu bằng ね (ネジ, ねじ, ねんのため). t1/t3: không có thay đổi, câu đúng/sai vẫn chấm đúng. Góp ý: 「部長ね」「部長か」 ở s-decline (xem s-decline).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "66bd95e675b280351a221a92d60982a61050b0c6463b6f65f06f23e752c594ac",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu đúng diễn đạt khác (誠に申し訳ございません…, …遅れる見込みでございます, …遅れてしまいます, 申し訳ございませんが、…, 工場のトラブルで…) đều correct; Mistake 2a/2b/2c bắt đúng; các biến thể ね của (b) (ねぇ/ねー/ネ/có khoảng trắng/không dấu câu) bị chặn. Fail vì từ khoá mới ませんね/ましたね chặn nhầm 「大変申し訳ございません。ネジの納品が遅れることになりました。」 (unknown forbidden), và còn lọt 「遅れることになりますね。大変申し訳ございません。」「…ご了承くださいね。」「…遅れるでしょうね。」 → correct. Đề xuất: bỏ 「ね」 khỏi polite.particles của s-delay-t2 (luật đuôi theo từng câu sẽ chặn mọi câu …ね。 ở bất kỳ vị trí nào, gồm ますね/ですね/くださいね/でしょうね), rồi gỡ ませんね/ましたね/でしたね khỏi forbiddenKeywords của ex-delay-2/2b vì từ khoá không-$ khớp trên cả đoạn đã bỏ dấu câu, nên chặn nhầm câu sau bắt đầu bằng ね (ネジ, ねじ, ねんのため). Góp ý: viết toàn hiragana 「もうしわけございません…おくれる…」 ra unknown (thiếu từ khoá).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "2bd51f312170ffe5ce12f169beb4f1b4b1dea7c182b2a7979634161e8b77c1f8",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "「…遅延いたします。」「納品の遅延が生じる見込みです。」 correct. Fail: 「大変申し訳ございません。ネジの納品が遅延する見込みです。」 bị chặn nhầm (unknown forbidden); 「遅延する見込みですね。大変申し訳ございません。」 và 「…遅延しますので、ご了承くださいね。」 → correct. Đề xuất: bỏ 「ね」 khỏi polite.particles của s-delay-t2 (luật đuôi theo từng câu sẽ chặn mọi câu …ね。 ở bất kỳ vị trí nào, gồm ますね/ですね/くださいね/でしょうね), rồi gỡ ませんね/ましたね/でしたね khỏi forbiddenKeywords của ex-delay-2/2b vì từ khoá không-$ khớp trên cả đoạn đã bỏ dấu câu, nên chặn nhầm câu sau bắt đầu bằng ね (ネジ, ねじ, ねんのため).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "0ebfe3964008f4068db0b2a09862c464bd873b017fe06d95c109cacaf3a7f227",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail. (d) đạt mục tiêu: 「こちらのほうから改めてご連絡いたしますが、…いかがでしょうか」, 「私のほうから手配いたしますので、…お待ちいただけますでしょうか」, 「弊社のほうから直接…」, 「朝早くからお届けできる見込みですが、よろしいでしょうか」 đều correct; 届くから/着くと思うから/間に合うから/送るから/見込みだから bị chặn. Nhưng các cách viết khác của cùng lỗi (thể thường + から với khách) lọt và ra correct: 「来週の水曜日にとどくから、いかがでしょうか。」 (hiragana; trước đây くから bắt được), 「…トドクから…」, 「…出すから、ご都合はいかがでしょうか。」, 「…渡すから、よろしいでしょうか。」, 「…急ぐから、お待ちいただけますでしょうか。」, 「…出すから、お待ちいただけますでしょうか。」, 「…届くだろうから、ご都合はいかがでしょうか。」 (trước đây うから bắt được), 「…水曜日なら大丈夫だから、…」, 「…納品できそうだから、…」, 「水曜に納品するんで、いかがでしょうか。」. Đề xuất cho forbiddenKeywords chung của ex-delay-3/3b/3c: thêm 'だから' (không trùng 'ですから'), 'だろうから', 'とどくから' (dạng hiragana; katakana トドク được chuẩn hoá về đây), 'まにあうから', 'つくから', và dạng cụ thể thay cho 'すから' (không dùng được vì chặn 'しますから'): '出すから', '渡すから', '戻すから', '返すから', '直すから'; thêm '急ぐから', 'るんで' (đã có ở ex-delay-2).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "b8e770b8f5478d8b67940fb98b59244c3f9acd89babc88c37e5ed7ee1d58e255",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail (dùng chung danh sách từ khoá cấm với ex-delay-3). Câu đúng 「…納品させていただく形で、よろしいでしょうか」「弊社のほうから直接お届けいたします。…でよろしいでしょうか」「朝早くからお届けできる見込みですが、よろしいでしょうか」 correct; lọt: 「来週の水曜日に渡すから、よろしいでしょうか。」 → correct:ex-delay-3b. Đề xuất cho forbiddenKeywords chung của ex-delay-3/3b/3c: thêm 'だから' (không trùng 'ですから'), 'だろうから', 'とどくから' (dạng hiragana; katakana トドク được chuẩn hoá về đây), 'まにあうから', 'つくから', và dạng cụ thể thay cho 'すから' (không dùng được vì chặn 'しますから'): '出すから', '渡すから', '戻すから', '返すから', '直すから'; thêm '急ぐから', 'るんで' (đã có ở ex-delay-2).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3c",
+    "hash": "73828299834637dac80b6a593b21fa0a03167a0978d60db6d044b4a68512d14d",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail (dùng chung danh sách). 「恐れ入りますが、…お待ちいただけませんでしょうか」「私のほうから手配いたしますので、…お待ちいただけますでしょうか」 correct; 「お届けいただけますでしょうか」 bị chặn đúng; lọt: 「来週の水曜日に急ぐから、お待ちいただけますでしょうか。」「…出すから、お待ちいただけますでしょうか。」 → correct:ex-delay-3c. Đề xuất cho forbiddenKeywords chung của ex-delay-3/3b/3c: thêm 'だから' (không trùng 'ですから'), 'だろうから', 'とどくから' (dạng hiragana; katakana トドク được chuẩn hoá về đây), 'まにあうから', 'つくから', và dạng cụ thể thay cho 'すから' (không dùng được vì chặn 'しますから'): '出すから', '渡すから', '戻すから', '返すから', '直すから'; thêm '急ぐから', 'るんで' (đã có ở ex-delay-2).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "s-decline",
+    "hash": "0ce422c130d92a4481be00d26761c4e94f05adc5ba3687dd431c146da418a17c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": [
+      "Pass. (a) đạt: bỏ gốc 部長 đứng riêng nên 「申し訳ありません。今日中は難しい、部長。」「…難しいよ部長。」「…仕上げる形でもいい、部長。」「…よろしいかな、部長。」「はい、明日の資料だよ、部長。」 không correct; 「資料だね、部長。」→mi-decline-1c; 「…難しいね、部長。」→mi-decline-2d; 「…無理です、部長。」→mi-decline-2c; câu đúng có 「…ですね、部長。」「…でしょうか、部長。」「…難しいです、部長。」「かしこまりました、部長。」 vẫn correct. Góp ý: gốc ghép vẫn nhận thêm trợ từ sau 部長 nên 「…資料ですね、部長ね。」「…よろしいでしょうか、部長ね。」「…部長か。」 → correct (câu rất lạ, hiếm); có thể không áp particles sau gốc kết thúc bằng 部長. 「部長さん」「ぶちょう」 bị chặn (hiếm)."
+    ],
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1",
+    "hash": "b594ee09a3ec2ac987e225001cb6677cae9449df4b2f619f21addbd3a66b9a03",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": [
+      "Pass. (c) đạt: オーケーです/おーけーです/オーケイです/オッケーです/ＯＫです/Okです đều bị chặn; 了解です/りょ/うん/っす/言ってた bị chặn; câu đúng 「かしこまりました、部長。明日の会議の資料ですね。」「はい、部長。明日の会議でお使いになる資料ですね。」「…会議用の資料ですね。」「はい、部長がおっしゃった資料ですね。」 correct. Góp ý: 「おk、資料ですね。」 (gõ nhầm IME) → correct, hiếm; 「…資料ですよね、部長。」 ra unknown (thiếu ですね), chấp nhận được."
+    ],
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-1b",
+    "hash": "65886bfbcd493820c0211687627820f6b8007d1540dbb6d1fe778a393faddbf2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 「明日の会議でお使いになる資料でしょうか、部長。」「はい、どの資料でしょうか。」「…資料のことでしょうか。」 correct; オーケーです/了解しました/うん/わかった/でしょうかね bị chặn.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "89e7f878eaaf44caa35eeac4335b216837319b6a503d2349b2befdd958684efb",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail. (c) 'ちゃい' bắt được 「仕上げちゃいますが」「仕上げチャイますが」; câu đúng có 「朝早くから取りかかって…」「…仕上げてお渡しする形でも」「…仕上げることでも」「…でしょうか、部長。」 correct (るから không chặn nhầm 朝早くから). Nhưng các dạng khác của cùng lỗi ちゃう vẫn correct: 「明日の朝までに仕上げちゃおうと思いますが、よろしいでしょうか。」, 「明日の朝までに仕上げちゃえばよろしいでしょうか。」, 「仕上げちまいますが、よろしいでしょうか。」; cùng loại 縮約形: 「仕上げとく形でもよろしいでしょうか。」 → correct. Đề xuất: thêm 'ちゃお', 'ちゃえ', 'ちま' (như ex-delay-2) vào forbiddenKeywords của ex-decline-3/3b; cân nhắc thêm 'げとく', 'げといて', 'めとく', 'めといて' (縮約形 ておく→とく với trưởng phòng).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3b",
+    "hash": "3cea82ed45a118cf0a4b3d9e6e8e8944a52890872c67fb67bf0de54f649f3e07",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail (dùng chung danh sách). 「…資料をまとめておく形でもよろしいでしょうか。」 correct; 「まとめちゃいたいのですが」 bị chặn; lọt: 「明日の朝までにまとめちゃおうと思いますが、よろしいでしょうか。」「まとめちゃお、よろしいでしょうか。」「明日の朝までにまとめといてもよろしいでしょうか。」 → correct:ex-decline-3b. Đề xuất: thêm 'ちゃお', 'ちゃえ', 'ちま' (như ex-delay-2) vào forbiddenKeywords của ex-decline-3/3b; cân nhắc thêm 'げとく', 'げといて', 'めとく', 'めといて' (縮約形 ておく→とく với trưởng phòng).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "s-delay",
+    "hash": "469063f5897f05ba23671e9b6576dff4fb0afe4502d560b718280b40b64ca6bc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "1aeeba54ccceeeb22ec8f82ea227a8e676af2bfe5b0018e34cfcfaab2ba27491",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung JP/furigana/nghĩa đúng. Lọt correct (khách hàng ngoài công ty): 「大変申し訳ございません。納品が遅れてしまいます。OKですか。」, 「…遅れます。オッケーですか。」 (OK/オッケー không bị cấm ở t2), 「大変申し訳ございません。納品が遅れとります。」 (〜とる thân mật/phương ngữ), 「申し訳ございません。納品が遅れてるってことです。」 (〜てる + ってこと). Gợi ý thêm từ khoá cấm: OK/オッケー/了解ですか, とります/とる, てる, ってこと. Chặn nhầm (nhẹ): 「大変申し訳ございません。ご注文の部品ですが、納期に間に合わなくなってしまいました。」 (thiếu 遅れ) → unknown. Ghi nhận: 「遅れるかもしれません」 bị chặn do かも — chấp nhận được vì có 「可能性がございます」 qua.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "19ab3ff4cb316595b3827b047bff289dc4afb1c9119ebeff2c2cf66444a455cd",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung JP/furigana/nghĩa đúng. Dùng chung danh sách cấm với ex-delay-2 nên cùng lỗ hổng, lọt correct qua ex-delay-2b: 「大変申し訳ございません。納品が遅延します。OKですか。」, 「大変申し訳ございません。部品の納品が遅延しとります。」, 「…遅延しそうです。ってことでお願いします。」, 「大変申し訳ございません。納品遅延です。了解ですか。」 (了解ですか với khách là thất lễ). Cần cấm OK/オッケー/了解, とります, ってこと.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "70d9e8b59f01746ba5650ab3d976a949afe92a2a30e7c66c41707fbedfed52a6",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung JP/furigana/nghĩa đúng. Lượt t3 không cấm ちゃ/とく (t2 thì có), lọt correct: 「来週の水曜日に納品しちゃいますね。いかがでしょうか。」, 「来週の水曜日に届けときます。いかがでしょうか。」. Cần thêm ちゃ/ちま, とき/とく/といて và ますね$ (như t2). Đúng mà bị chặn ở lượt này: 「来週の水曜日でもよろしいですか。」, 「来週の水曜日のお届けで問題ございませんでしょうか。」 → unknown (chỉ nhận よろしいでしょうか/いかがでしょうか).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "0cbc0e36c708ab31861cbb24b913db47267a9c305fab80d312176555c983f042",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung đúng. Dùng chung danh sách cấm, lọt correct qua ex-delay-3b: 「来週の水曜日に納品しちゃいます。よろしいでしょうか。」 (〜ちゃう), 「来週の水曜日に納品しときます。よろしいでしょうか。」 (〜とく), 「来週の水曜日に納品しますね。よろしいでしょうか。」 (〜ね ở câu giữa với khách; t2 cấm ますね$ nhưng t3 không). Chặn nhầm: 「来週の水曜日でもよろしいですか。」 → unknown.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3c",
+    "hash": "6bb0c9834383655a13afffc96a52e02540e3abeb16fc958323110f754dbea2b9",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung đúng (お待ちいただけますでしょうか, 恐れ入りますが). Lọt correct: 「来週の水曜日まで待っといていただけますでしょうか。」 (〜とく + いただく, thiếu cấm といて), 「来週の水曜日まで我慢していただけますでしょうか。」 (bảo khách \"chịu đựng\" là thất lễ). Chặn nhầm câu đúng phổ biến: 「来週の水曜日までお待ちいただくことは可能でしょうか。」 và 「来週の水曜日まで待っていただくことはできますでしょうか。」 → unknown (requiredKeywords いただけ quá hẹp; nên nhận cả いただく/いただき).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "32799afb5c8f06e85fd7b322970d70e29738946afb940ebc5376cda058666e90",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung JP/furigana/nghĩa đúng, hợp vai trưởng phòng. Lọt correct: 「明日の朝までに仕上げますね。よろしいでしょうか。」 (〜ね ở câu giữa kết thúc bằng 。, không phải dạng 、 hiếm), 「明日の朝までに仕上げてやりますが、よろしいでしょうか。」 (てやる bề trên — chỉ cấm てあげ), 「明日の朝までに仕上げるし、よろしいでしょうか。」, 「明日の朝に仕上げるってことでよろしいでしょうか。」 (ってこと suồng sã), 「明日の朝までに仕上げるじゃだめでしょうか。」 (じゃだめ). Cần cấm thêm ますね$/ますね (câu giữa), てやり/てやる, るし, ってこと, じゃだめ.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3b",
+    "hash": "5c7cf76720bff9a13bf373ef41ef93171ad3bd23e3ba94b4c91cf2ffdd8821a9",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung đúng. Dùng chung danh sách cấm, lọt correct qua ex-decline-3b: 「明日の朝までにまとめますよ、よろしいでしょうか。」 và 「明日の朝までにまとめるよ、よろしいでしょうか。」 (〜よ nối bằng 、 — không thuộc ngoại lệ dạng ね hiếm; cấm るよ/ますよ trong câu), 「明日の朝までにまとめておくね、よろしいでしょうか。」 (おくね). Ngoài ra cùng lỗ hổng てやる/ってこと/じゃだめ như ex-decline-3.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "3cdedca551b54d57cd5cc069cc8f914cb9ae89c4f222d184b69cdca1dd3ba802",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung (tiếng Nhật, kính ngữ, vai vế, furigana, nghĩa/ghi chú tiếng Việt) đúng. Chặn nhầm (lượt s-delay-t2): 「とりま」 chặn câu nghiệp vụ phổ biến 「メーカーに確認をとりましたところ、納品が遅れることになりました」, 「先方と連絡をとりまして…」 (確認/連絡をとる viết hiragana rất hay gặp) -> bỏ 「とりま」 (và 「とります」 cũng chặn 「連絡をとります」), thay bằng 「とりま$」 hoặc 「とりあえず」. 「ちゃ」 chặn 「ちゃんとした日程は…」 (nhẹ). Lọt thành correct (item ex-delay-2): 「納品が遅れてます。」 (bỏ い; có 「てる」 nhưng thiếu 「てます」/「てまし」), 「納品が遅れられることになりました」 và 「納品がお遅れになります」 (tôn kính ngữ cho việc phía mình), 「納品を遅れさせていただきます」, 「遅れますので我慢してください」 (lượt t3 có 我慢, t2 chưa có), 「遅れます。よろしくです。」, 「申し訳ねえ、納品が遅れます」, 「納品が遅れるです」. Gợi ý thêm: てます, てまし, 遅れられ, お遅れにな, 遅れさせていただ, 我慢, 辛抱, よろしくです, 申し訳ねえ, 申し訳ねぇ, るです$.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "8cc31159305035b3ab1bdfb7aa7e1264985360f6975b33ea7ca86b247c9074a3",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung (tiếng Nhật, kính ngữ, vai vế, furigana, nghĩa/ghi chú tiếng Việt) đúng. Lọt thành correct (item ex-delay-2b): 「納品が遅延してます」 (thiếu てます), 「納品が遅延なさいます」 / 「納品がご遅延になります」 (tôn kính ngữ cho việc phía mình), 「納品が遅延いたされます」 (いたす + れる sai), 「遅延させてやります」, 「遅延するので待ってください」 (ra lệnh/nhờ thẳng khách, góp ý). Gợi ý thêm: てます, 遅延なさ, ご遅延にな, いたされ, てやり (t2 chưa có). Phụ: 「ok」 khớp chuỗi con Latin (「tokyo工場…」 bị chặn) — rủi ro thấp.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "7a52cfb861028e9a15f27b4406ed09dc17d20e4f89222bb87cf59091ad85baf2",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung (tiếng Nhật, kính ngữ, vai vế, furigana, nghĩa/ghi chú tiếng Việt) đúng. Chặn nhầm (s-delay-t3): 「はどう」 chặn 「納品はどうしても来週水曜日になってしまいますが、いかがでしょうか」 (rất tự nhiên) -> thay bằng 「はどうでしょう」, 「はどうですか」, 「はどうかな」, 「はどう$」; 「るし」 chặn 「来週の水曜日にお届けするしかない状況です。いかがでしょうか」 -> thay bằng mẫu ghép như るんで: 「るしいかが」, 「るしよろし」, 「るしお待ち」. Lọt (item ex-delay-3), câu một vế nối 、 với đuôi thân mật khác ね: 「来週水曜には届くじゃん、いかがでしょうか」, 「…届くわ、いかがでしょうか」, 「来週水曜日でしょ、いかがでしょうか」, 「…届くよね、いかがでしょうか」. Gợi ý: じゃん, よねいかが, わいかが (hoặc るわいかが/くわいかが), でしょいかが, でしょよろし, でしょお待ち.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "5f8cea792a4e7af83df95a161a8263bec8a5008f69a285b1e6a3b37427f4761d",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung (tiếng Nhật, kính ngữ, vai vế, furigana, nghĩa/ghi chú tiếng Việt) đúng. Chặn nhầm (s-delay-t3): 「とき」 chặn 「そのときは改めてご連絡いたしますが、よろしいでしょうか」; 「とく」 chặn 「とくに問題がなければ、来週水曜日にお届けしたいのですが、よろしいでしょうか」 -> thay 「とく/とき」 bằng dạng gắn với te-form rút gọn: けとく, っとく, しとく, めとく, げとく, けとき, っとき, しとき, ときま. Lọt (item ex-delay-3b): 「水曜でいいっしょ、よろしいでしょうか」, 「来週の水曜日にお届けいたしますですが、よろしいでしょうか」 (ます+です thừa). Gợi ý: っしょ, ますです.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3c",
+    "hash": "f11fb8c6e3c43b3ba2e141a51f7a7235f330e9fae6cbf84c62fac9077c39463b",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung (tiếng Nhật, kính ngữ, vai vế, furigana, nghĩa/ghi chú tiếng Việt) đúng. Lọt (item ex-delay-3c): 「来週水曜日まで辛抱していただけますでしょうか」 (cùng loại với 我慢 đã cấm — bảo khách chịu đựng), 「来週の水曜日まで待ってていただけますでしょうか」 (てて rút gọn thân mật), 「来週水曜日まで待たせていただけますでしょうか」 (sai hướng; nên 「お待たせしてしまいますが」/「お待ちいただけ」), 「お待ちいただけねえでしょうか」. Gợi ý: 辛抱, ててい, 待たせていただ, けねえ. 「待ってもらえますでしょうか」 ra unknown (không lọt). Câu đúng (恐縮ではございますが…, 今しばらくお待ちいただけませんでしょうか, ご猶予をいただけますでしょうか, お待ちいただくことは可能でしょうか) đều correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "7de76aa7806eb368dd721b9bc1d7a68f02006f19ac760514d0ef7834cc4a10d1",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung (tiếng Nhật, kính ngữ, vai vế, furigana, nghĩa/ghi chú tiếng Việt) đúng. Chặn nhầm (s-decline-t3): 「るし」 chặn 「明日の朝に仕上げるしかないのですが、よろしいでしょうか」 -> dùng 「るしよろし」, 「るしいかが」 thay 「るし」. Lọt (item ex-decline-3): 「明日の朝、仕上げときますが、よろしいでしょうか」 (có げとく/げといて nhưng thiếu げとき), 「明日の朝に仕上げるのってどうでしょうか」 (のって thân mật), 「明日の朝に仕上げればいいでしょ、よろしいでしょうか」. Gợi ý: げとき, めとき, のって, でしょよろし, でしょいかが.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3b",
+    "hash": "87633bde6c3342ba355911026b603afe94e7d21c96907abc3804953eb4b3d7be",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Nội dung (tiếng Nhật, kính ngữ, vai vế, furigana, nghĩa/ghi chú tiếng Việt) đúng. Lọt (item ex-decline-3b), nặng nhất là nhờ ngược cấp trên: 「明日の朝までに部長にまとめていただけますでしょうか」 (chỉ có げていただけ, thiếu めていただけ), 「部長が明日までにまとめてくださいませんでしょうか」 (thiếu めてくださ), 「部長、まとめてくれませんでしょうか」 (くれな không khớp くれませ). Thân mật: 「明日の朝、まとめときますが…」 (thiếu めとき), 「まとめるって形でよろしいでしょうか」, 「まとめるわ、よろしいでしょうか」, 「まとめるっす、…」, 「まとめまっす、…」, 「まとめるじゃん、…」, 「まとめるっけ、…」, 「まとめるってば、…」. Gợi ý: めていただけ, めてくださ, くれませ, めとき, るって, るわよろし, るわいかが, っす, じゃん, っけ, ってば (các từ này không thấy chặn nhầm câu đúng trong lượt).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2",
+    "hash": "d5a0e9f8216b1fb3e3bbd1179dd97f2ca8bbe30c58c868dc40a9ec48ce47501d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Câu đúng ngữ pháp, tự nhiên khi báo trễ với khách: 大変申し訳ございません + ご注文いただいた (khiêm nhường, phía mình nhận đơn của khách) + 遅れることになりました (cách nói khách quan, mềm). Furigana đúng (大変 たいへん, 申 もう, 訳 わけ, 注文 ちゅうもん, 部品 ぶひん, 納品 のうひん, 予定 よてい, 遅 おく). vi và note đúng. requiredKeywords 申し訳/遅れ có trong câu; không forbiddenKeyword nào khớp câu mẫu. Góp ý (không bắt buộc): có thể thêm lời gọi tên đơn/ngày giao cũ cho cụ thể hơn.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-2b",
+    "hash": "332e3beccf096acdae21eb8a88330440ae414c171c341300673cb5781817ab45",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng ngữ pháp, kính ngữ hợp với khách hàng. ご注文の部品 (ご + danh từ phía khách) đúng; 遅延する見込みです trang trọng, đúng văn phong thông báo. Furigana đúng (遅延 ちえん, 見込 みこ). vi và note đúng. requiredKeywords 申し訳/遅延 có trong câu; không forbiddenKeyword nào khớp.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3",
+    "hash": "3611088ea46c6b781b6365c844c966d7ceb4c3d73d864e7631e93e5cb4991a25",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng ngữ pháp, hợp lượt: đưa ngày mới (来週の水曜日には納品できる見込みです) và hỏi ý khách bằng ご都合はいかがでしょうか. Furigana đúng (来週 らいしゅう, 水曜日 すいようび, 都合 つごう). vi đúng (xưng anh hợp vì nói với anh Yamada). Note đúng. requiredKeywords いかがでしょうか có; không forbiddenKeyword nào khớp. Góp ý văn phong: có thể dùng 納品いたします/お届けできる để khiêm nhường hơn, nhưng できる見込みです đã đủ lịch sự.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3b",
+    "hash": "ab169aa80c7de6c4475e94690ca4d95d02dd11d297bfb88d7a8dfd805efd32a0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng ngữ pháp và kính ngữ: お届けできる là dạng khả năng của khiêm nhường ngữ お届けする, dùng cho hành động phía mình là đúng; 〜見込みですが、よろしいでしょうか xin khách chấp nhận lịch sự. Furigana đúng (届 とど, 見込 みこ). vi và note đúng. requiredKeywords có; không forbiddenKeyword nào khớp.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-delay-3c",
+    "hash": "f777ed446d60f1a095a43fd30adcd875cc34d4ff915b0a0e669da1851a31b7e2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng ngữ pháp, tự nhiên trong kinh doanh: 大変恐れ入りますが + お待ちいただけますでしょうか (いただけますでしょうか là dạng nhờ vả rất phổ biến trong business, chấp nhận được dù có người coi là hơi thừa kính). Vẫn đáp ứng mục tiêu lượt (nêu ngày mới thứ Tư tuần sau và hỏi khách có chấp nhận chờ không). Furigana đúng (恐 おそ, 入 い, 待 ま). vi đúng ý (恐れ入りますが ~ \"thật ngại quá/xin phép\"). Note đúng. requiredKeywords いただ/でしょうか có; không forbiddenKeyword nào khớp.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3",
+    "hash": "40008adb202e2a3ff5735ab4f9b7c436cdad04badb055875bc9bee94184471eb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng ngữ pháp, kính ngữ phù hợp nói với trưởng phòng (teineigo + よろしいでしょうか, không quá xa cách). 〜形でもよろしいでしょうか là cách đề xuất phương án thay thế tự nhiên. Furigana đúng (明日 あした, 朝 あさ, 会議 かいぎ, 前 まえ, 仕上 しあ, 形 かたち). vi (xưng em) và note đúng. requiredKeywords 仕上げ/でしょうか có; không forbiddenKeyword nào khớp.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "ex-decline-3b",
+    "hash": "db7ff8bf02e3d335cbda4bbb23f769d55a13f9f3d9bd0cbbc5e2ca6ac9d95959",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng ngữ pháp, hợp vai (với cấp trên), dùng lại động từ まとめる mà trưởng phòng đã dùng (まとめてもらえる？) nên note đúng. Furigana đúng. vi đúng. requiredKeywords まとめ/でしょうか có; không forbiddenKeyword nào khớp.",
+    "date": "2026-12-14"
   }
 ]

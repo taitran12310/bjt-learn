@@ -162,6 +162,7 @@ function stopSpeech() { playerMod?.stopSpeech(); }
 window.addEventListener('pagehide', stopSpeech);
 
 /* ---------- trang level, thi thử, lịch sử: tải lười study.mjs (AC-1-18; trang chủ không tải) ---------- */
+if (document.querySelector('[data-chat]')) import('./chat-ui.mjs').catch(() => {});
 if (document.querySelector('.quiz, [data-mock], [data-history]')) {
   import('./study.mjs').then((m) => m.init({ store, $$, el, txt, stopSpeech, touchStreak, synth })).catch(() => {});
 }
