@@ -2598,5 +2598,277 @@
     "result": "pass",
     "notes": "Round-1 issue fixed: prompt.text and scene.vi both say she places the SIXTH and LAST handout, holds no others, EXACTLY SIX handouts on table, two far-end chairs empty, 8 chairs; matches 六部 copied / 八人 attending. Prompt identical to scripts/art-prompts.mjs d9-handouts-short; cast hina + extra-man match scene.vi descriptions (green sprout clip, green blazer; navy suit, grey tie); Exactly 2 people correct; no text needed, nothing forbidden. Japanese natural J4 (casual boss / polite junior); furigana correct incl. {六部|ろくぶ}, {二部|にぶ}, {二人|ふたり}, {八人|はちにん}, {15分|じゅうごふん}. Answer index 2 (あと二部コピーする) uniquely correct; distractors clearly wrong (6 people, recopy all, delay meeting). Explanations accurate and cite only audio/scene facts. No overlap: d9-q36 tests pages per copy, d8-q17 copy timing, d3-q27 meeting-prep request; nothing similar in levels. Style only: 並べています could be 並べているところです, optional.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q01",
+    "hash": "c2c4b73748256094b2baaaf67d1fc4bb0a240294ee2cb84efc788fa93b258885",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/furigana, single answer (phone to ear + onigiri, laptop closed, alone), explanations, VI/prompt match, 1 person = cast. Different action from d7-q04 (same situation id). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q02",
+    "hash": "4046cf7ef74591f8e6d32f90e80d79d76da3e32dd623bb16d2d5976eb28544ca",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin alone, closed suitcase, pile of envelopes/papers; O0 correct, O1-O3 contradicted by picture. Furigana OK. Not same as d1-q09/d3-q09 (suitcase packing only appears as a distractor here).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q03",
+    "hash": "1b0eb7064f8ee5564fccee0e18f80a1e55831a5332fceb3496f8a765a04e4435",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Too close to d2-q03 (same frame: one person standing writing on a whiteboard, two seated people listening/taking notes). d2-q03 already has the distractor \"女の人が立ってホワイトボードに書きながら、二人に説明しています\", which is almost verbatim this item's correct answer, and this item's O0 (男の人が立って…) re-tests the same gender swap. Fix: change the scene and tested point (e.g. no whiteboard: Ouka hands out documents / points at a projected chart while one listener raises a hand), and rewrite options so none mirrors d2-q03.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q04",
+    "hash": "81fa404116ea702163e2093748feeb4ae806c1a24d7dbb687f7690f457ec1366",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina, invoice in left hand, red sticker on wall calendar; O1 correct, others contradicted (no copier/envelope/phone). Differs from d4-q04/d5-q01. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q05",
+    "hash": "a8c480db86cdc80150bf8452454784fbc177afc0cad8a31546b38e5d2419df12",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito stamps order form, Rin waits; O0 correct, O1 role swap clearly wrong in picture, O2/O3 excluded. Hanko only a distractor in d5-q04, different frame. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q06",
+    "hash": "bd2661ebc6e2246561b7aadc4281e2d94e2ec64b26e5f0fec99175097831915c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Keigo/attitude OK; O1 only appropriate. Note (style): close in idea to d7-q10 (apologise + offer to re-explain) but different frame (phone, own explanation) and different distractor logic; acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q07",
+    "hash": "94ec7909a179eed25670d698d961686941acd0be396205693155e0ff3d700075",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Scene contradicts the stem: stem and all options say 2 bottles were cracked (ひびの入った瓶が2本), but item.scene.vi and prompt.text show only ONE cracked bottle (\"one bottle has a clearly visible crack\"). Fix: prompt/vi \"two of the bottles have a clearly visible crack\" (hai chai có vết nứt rõ). Language, answer (O3) and explanations otherwise OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q08",
+    "hash": "11bd73e6650f8baa8f9cda0b442048f092279316fd07fc8048bae3862e910e61",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "お持ちください correct; お持ちして ください (humble misuse), 一部だけ (contradicts stock), 勝手に (rude) clearly wrong. Picture matches. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q09",
+    "hash": "d5cec32b029bd71617bd6dc34f37771cddf3a0fec85e1873e8aae1529badf21d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O2 (理由+差し替えていただけますか) the only request matching the task; O1 is an offer not a request. Picture OK. Minor style: O2 \"…あって、…いただけますか\" could be \"…ありまして、…\" but acceptable spoken.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q10",
+    "hash": "e1227a7860b5f54596d4cc807bc74491cf1b1de9c263e78990ee90943a1b9331",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Humble お持ちいたします vs honorific/give-receive misuses: single answer, explanations correct. Different from d5-q12 (which tests なさいます in asking preference). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q11",
+    "hash": "6d2438c0fce632dc8eb5476aee9d5b237b4007226ff99560532f724e63397158",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Uchi/soto on phone: O1 only correct (no さん/様, 異動いたしました, おつなぎしてもよろしいでしょうか). Furigana OK. Not duplicating d3-q30/d9-q43 (successor visit) tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q12",
+    "hash": "d57f3b204789db97f818e557409e8347a3e3d8ba8595e2e34c0468e28a165708",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O0 states facts plainly; O1 blames system, O2 postpones, O3 minimises. Distinct from d2-q30/d7-q50 (wrong recipient/attachment) frames. Kaito as 部長 described in vi; prompt fine. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q13",
+    "hash": "f9099c22400fadcd91baa579e848ddd9d0261d67e71179c24570b0bedc9379c8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Numbers consistent (2,150 > 2,000; minus 300 = 1,850 < 2,000); O2 only factual report. Furigana of amounts correct. Picture neutral. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q14",
+    "hash": "0b54e9262b2f8ec82e4372228bf26ca93eb304783c671166e48b8aa69944af0a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O3 matches stated intent with soft proposal; others clearly contradict. {2割|にわり},{1本|いっぽん} OK. Topic near d2-q23 (capacity) but different type/tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q15",
+    "hash": "a9a0ba56feca1cb985e3f974e5875ae9c91b34854e19ead7a0f2ee7134b6d538",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O2 only acceptable. Style suggestion: in O2 \"今のパソコン\" is ambiguous (the narration calls it 古いパソコン); consider \"古いパソコンから印刷させていただけないでしょうか\" to match the stem. Related theme to d10-q76 (install only after approval) but different tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q16",
+    "hash": "9e5112b5b2c00a29244bd1588fb013990dd03e84fdc17b4c69d410a0fe590d92",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "25-22=3h, man agrees; 4h distractor from audio. Furigana OK. Style note: picture shows the man tapping a card reader at the entrance in the evening (looks like clocking out) although he stays for overtime; consider having him at his desk or Rin tapping out instead.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q17",
+    "hash": "8fb2bfe2907639bf15fbcf33f222f011f9a0dc8382c15d0966ad382520ac7f2a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O1 matches; 早退/欠席 contradicted, 保健師 only conditional. {30分|さんじゅっぷん},{3階|さんがい} OK. Different from d4-q18 (early-leave form).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q18",
+    "hash": "a55f9f39dffd251973ec8024be7b6363456f1640482eb1d039f1a6c905ec80aa",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Key fact is ambiguous: \"速達便は、そこに600円がかかります\" is unnatural and can be heard as \"express costs 600 yen\", which makes distractor O2 (600円) defensible. Fix: \"翌日に着く速達便は、通常の料金に600円が加わります（プラス600円です）。\" Explanations/answer 1,600円 otherwise consistent; note overlap in situation with d7-q22 is acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q19",
+    "hash": "1726c9bfee11f5e4e432f12a84b78d572cf1c612c53040d7b82d4caab7b403bf",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Explanation.correct quotes a line that is not in the audio: 「2か月なら、社内で説明できます。それでお願いします」 — the audio ends \"では、その期間で進めましょう\". Fix the quote to 「2か月なら、社内で説明できます。では、その期間で進めましょう」. Dialogue, furigana and answer (O3) otherwise OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q20",
+    "hash": "77d3a2fcf9c134da74be92538e403be6746fe8a071c2982213c26828320635f2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Decision = keep 2x with ≥3,000円 condition; O2 only. Distractors contradicted. Different from d7-q24/d2-q33. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q21",
+    "hash": "65c571fccb7c5557ee090542439bc7a798357a011bdfb34ae42167a873936be5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O0 per 課長 instruction; O1/O2/O3 contradicted. Home-entrance scene matches. Different from d6-q14 (発言聴解 late notice). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q22",
+    "hash": "6aa840f134fc4d6cee62d7250dd76a2f6401bc02a54f0219fff12844d78a889e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O2 correct; O1 reverses direction of money; others contradicted. 寄せ書き furigana {寄|よ}せ{書|が}き OK. Different from d8-q44.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q23",
+    "hash": "f0168299721f178fe7742efbc8dde4eb5640071e50473c84f176c8e5d06759dd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O1 (備考) correct; others contradicted. Setup sentence resembles d5-q59 stem (展示会の名刺を今週中に顧客リストへ登録) but tested point differs; acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q24",
+    "hash": "7b36f78600bc0650b8d1e2134aae051f9fedd6ac373a8f7d3967f6e6d3e7a66f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Bring B and C, proposal B only: O2 unique. Picture neutral (3 identical boxes). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q25",
+    "hash": "ee6b8cc97ce9cda4abd22232a5742dc354ee49cefc8d04d82973644e85e78ec3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Decision (free parts, repair at store, 使用中止 in first notice) = O2. Different from d3-q25 (recall vs individual) and d5-q27/d7-q29. Minor plausibility: 高齢のお客様 for a children's step stool is OK (buyers may be grandparents).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q26",
+    "hash": "bbce53cee7491f35fa97b4a60a718579e02c39c6821a336623275a8016cc6c9d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O1 (order earlier) unique; others contradicted. {二日|ふつか},{三日前|みっかまえ} OK. Paper-bag supplier appears in d8-q48 but different tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q27",
+    "hash": "055dbf2ff61ef1f1f4e1bf4f666773ef398b2c1362720fe6bccbcd7380b63348",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Declines 2nd venue to fix materials: O2. Different from d1-q13 (how to decline). Picture OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q28",
+    "hash": "47b900b283b901ede91a6a1f8a42a41fba21e3e418787c1b3dbf37bd185110b7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "O3 correct; O0/O1/O2 contradicted. Similar \"web only\" setup as d5-q30 but different action (print 受講票). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q29",
+    "hash": "f144c13914c04a4d8c03ab0d2c36c7b8aa46e6a5306bd419cae1148056333825",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Lunch outing chosen; flowers rejected; O2/O3 not mentioned. Picture OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q30",
+    "hash": "444d3d340a08ce9805b47113137e5f08d4fed00b195c8e79df7c7fbaeaa08033",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cannot apply, will judge: O2 unique; O3 voting not mentioned. {五日|いつか} OK. Different from d4-q75/d7-q34.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q03",
+    "hash": "3a18a38fd777a8931d82e5b380275a3b1a89bf70b397e234f44a95964d552867",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-2 recheck. New scene (standing handshake in front of a shelf of jam jars) is not close to d2-q03 or any old composition: handshake appears only as a distractor in d1-q02, d5-q04, j1p-q01, never as the tested/correct picture. Same situation id side-job-talent as d5-q02 (extra-senior + shelf of craft goods), but d5-q02 tests seated reading/PC; tested point differs; fits situation loosely (small business owner greeting a partner). Japanese natural, furigana complete ({二人|ふたり} ok). Exactly one correct (B); A (no one holds a jar), C (standing, no PC), D (no papers) clearly excluded by the scene; vi and prompt match, cast ouka + extra-senior = 2 people, no text needed. Explanations accurate. Style note only: distractor phrasing echoes d5-q02 options (shelf item / documents) - acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q07",
+    "hash": "a4946cecc50c15aa87ec87a5b9c9471d94f35494cd78d72cc2a7cfb48fb67cb3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-2 recheck: prompt and vi now both show exactly two cracked bottles, matching 2本. Japanese/keigo correct; furigana ok ({2本|にほん}, {出荷|しゅっか}{前|まえ}). Only D is appropriate (fact + permission to check other boxes); A misuses 〜てあげる toward superior, B misuses ご覧に入れる as a request, C draws an unfounded conclusion. Explanations accurate. Fits defect-response (report to superior); not close to d1-q21, d6-q26, d9-q13 (different speaker role/task). Cast hina (green blazer, sprout clip) + extra-senior = 2 people, nothing forbidden.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q18",
+    "hash": "b2f97f0addc9552ea6ca9aca54f821cf06e1c1d30b7433d787b1e4ba0b586453",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-2 recheck: line now 「通常の料金に600円が加わります」 - unambiguous surcharge, so 1,600円 is the only answer (3:30 < 4:00 deadline, meeting tomorrow morning needs express). Furigana ok ({1,000円|せんえん}, {二日|ふつか}, {4時|よじ}, {3時|さんじ}{半|はん}; 4キロ regular). Explanations cite only audio facts. Not close to d1-q34 (table, two boxes) or d7-q22 (bundling into one box). Scene (Sora at desk with laptop + label printer, extra-man holding box, wall clock) consistent with vi, 2 people, no text needed; Sora has no headset. Minor style: 2,000円 distractor has no source in audio (weak but clearly wrong).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q19",
+    "hash": "1f1f7f89c8eb1d9625e96f9fa4fdbd27b839c3c1b48d7241c1a3baabb1e64194",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-2 recheck: explanation.correct quote 「2か月なら、社内で説明できます。では、その期間で進めましょう」 is verbatim from the audio; other explanation claims (1か月ですと弊社も困ります; 3か月 is current clause and woman's wish; nobody mentions 半年) all match the audio. Japanese and furigana correct ({第8条|だいはちじょう}, {3か月前|さんかげつまえ}, {1か月前|いっかげつまえ}, {2か月|にかげつ}, {半年前|はんとしまえ}). Single answer D. Not close to d2-q14 (payment terms, reply strategy), d7-q23 (price review cap) or d3-q49 (auto-renewal risk). Scene neutral, consistent vi/prompt, rin + extra-senior = 2 people, no tablet/calculator, nothing forbidden.",
+    "date": "2026-12-14"
   }
 ]

@@ -2598,5 +2598,277 @@
     "result": "pass",
     "notes": "Round-1 issue fixed: prompt.text and scene.vi both state the SIXTH and LAST handout, EXACTLY SIX on the table incl. the one being placed, she holds no others, two far-end chairs empty of 8 -> image matches 六部 and supports あと二部. Japanese natural J4 (plain speech boss->junior, polite junior). Furigana complete; counters wrapped ({六部|ろくぶ},{二部|にぶ},{二人|ふたり},{八人|はちにん},{15分|じゅうごふん},{六人|ろくにん}). answer=2 correct; distractors clearly wrong (no change to 6 people, no full re-copy, no delay - only まだ15分ある). Explanations factual, Vietnamese accurate. Cast hina + extra-man = Exactly 2 people; descriptions match (green blazer/sprout clip; navy suit grey tie); no text needed in image, nothing forbidden. No overlap with levels or de-1..8 (d8-q17 is copy timing, d9-q36 is sheet count - different tested points).",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q01",
+    "hash": "c2c4b73748256094b2baaaf67d1fc4bb0a240294ee2cb84efc788fa93b258885",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked furigana, J4 wording, key B (handset at ear + onigiri in other hand) matches scene/prompt; A (eating, typing on closed laptop), C, D contradicted by scene. 1 person, Kaito only. No overlap with d7-q04/d2-q43 (same situation id, different point).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q02",
+    "hash": "4046cf7ef74591f8e6d32f90e80d79d76da3e32dd623bb16d2d5976eb28544ca",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key A (looking at accumulated letters/papers) matches scene; B (packing closed suitcase), C (no colleague/souvenir), D (no phone) clearly wrong. Rin only, 1 person. Different from d1-q09/d3-q09/d7-q39.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q03",
+    "hash": "1b0eb7064f8ee5564fccee0e18f80a1e55831a5332fceb3496f8a765a04e4435",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d2-q03 (same whiteboard frame, same tested point = who stands at the whiteboard writing/explaining to two seated people, gender swap). d10-q03 key \"女の人が立って…ホワイトボードに図を書きながら、座っている二人に説明しています\" is almost verbatim d2-q03 distractor B, and d10 distractor A mirrors d2 key. Fix: change frame/tested point (e.g. different meeting action such as erasing the board, photographing it, pointing at a printout), or at least do not test whiteboard writer gender again. Language/furigana/explanations otherwise OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q04",
+    "hash": "81fa404116ea702163e2093748feeb4ae806c1a24d7dbb687f7690f457ec1366",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key B (looking at invoice while marking wall calendar with sticker) matches scene; no copier/envelope/phone so A,C,D clearly wrong. Grid calendar has no numbers; nothing needs reading. Hina 1 person. Style: 印をつける for a sticker is acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q05",
+    "hash": "a8c480db86cdc80150bf8452454784fbc177afc0cad8a31546b38e5d2419df12",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key A (man stamps order form, woman waits); B swaps roles, C (no fax/phone), D (no envelope) wrong. Kaito+Rin = 2. Not same frame as d5-q04 (woman stamping contract alone was distractor there; here man stamping). Style: fairly easy for J2.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q06",
+    "hash": "bd2661ebc6e2246561b7aadc4281e2d94e2ec64b26e5f0fec99175097831915c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key B apologises and offers re-explanation in simpler words; A shifts burden, C dismisses, D wrong role (ご説明いただき). Keigo/furigana OK. Related trigger to d5-q06 (customer found phone explanation hard) but different response tested; acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q07",
+    "hash": "94ec7909a179eed25670d698d961686941acd0be396205693155e0ff3d700075",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Picture/stem mismatch: narration says 2 cracked bottles (ひびの入った瓶が2本), but scene.vi and prompt show only ONE cracked bottle (\"one bottle has a clearly visible crack\" / \"trong đó một chai có vết nứt rõ\"). Fix: prompt+vi \"two of the bottles have clearly visible cracks\". Language OK: key D correct; A (てあげて), B (ご覧に入れてください misuse), C (self-judging) wrong; explanations accurate; {2本|にほん} correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q08",
+    "hash": "11bd73e6650f8baa8f9cda0b442048f092279316fd07fc8048bae3862e910e61",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key B お持ちください correct honorific for customer action; A お持ちして (humble misuse), C refuses although stock plentiful, D 勝手に rude. Furigana {何部|なんぶ},{一人様|ひとりさま},{一部|いちぶ} OK. Scene matches. Not same point as d3-q03/d5-q45.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q09",
+    "hash": "d5cec32b029bd71617bd6dc34f37771cddf3a0fec85e1873e8aae1529badf21d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key C thanks, gives reason, requests 差し替えていただけますか; A/B/D clearly wrong. Explanations OK (minor: calling 差し上げる \"not used with colleague\" is slightly strong; it is more that B is an offer, not a request). Style: 間違いがありまして would be smoother than 間違いがあって in C.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q10",
+    "hash": "e1227a7860b5f54596d4cc807bc74491cf1b1de9c263e78990ee90943a1b9331",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key A お持ちいたします (humble for own action); B/C/D honorific/role errors clearly wrong. Scene: visitor with empty cup + Sora = 2. Same situation id as d1-q02/d5-q12 but different tested point (humble form). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q11",
+    "hash": "6d2438c0fce632dc8eb5476aee9d5b237b4007226ff99560532f724e63397158",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Uchi/soto keigo: key B (山田/鈴木 bare, 異動いたしました, おつなぎしてもよろしいでしょうか); A,C,D clearly wrong. Furigana OK. Picture neutral, Hina 1 person. No overlap with d1-q43/d3-q43/d7-q49.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q12",
+    "hash": "d57f3b204789db97f818e557409e8347a3e3d8ba8595e2e34c0468e28a165708",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key A states what happened and what was exposed; B blames system, C delays, D minimises. Scene Kaito (as 部長)+Hina = 2, consistent. Related to d2-q30/d7-q50 (mis-sent mail reported to boss) but different type and tested point (CC exposure, how to report). Suggestion: key lacks an apology phrase; adding 申し訳ございません would make it clearly best; explanation \"nhận lỗi\" relies on てしまい.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q13",
+    "hash": "f9099c22400fadcd91baa579e848ddd9d0261d67e71179c24570b0bedc9379c8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Facts: target 2,000万, actual 2,150万, minus 300万 = 1,850万 < target. Key C states both; A omits caveat, B/D say target not reached (false). Explanation numbers correct. Furigana for 万円 amounts OK. 3 people matches cast+extras.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q14",
+    "hash": "0b54e9262b2f8ec82e4372228bf26ca93eb304783c671166e48b8aa69944af0a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key D gives reason (demand uncertain) and proposes two-shift first, then review new line, softly; A/B/C clearly wrong. Furigana {2割|にわり},{1本|いっぽん},{二交代|にこうたい} OK. Theme near d2-q23 (capacity increase) but different type/answer. Kaito+Rin = 2.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q15",
+    "hash": "a9a0ba56feca1cb985e3f974e5875ae9c91b34854e19ead7a0f2ee7134b6d538",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key C: reason + ask to expedite approval or print from current PC; A gives up, B bypasses approval, D blames/demands. Suggestion: in C use 古いパソコン instead of 今のパソコン (the new PC is now in her hands; 今の could be misread) to remove any ambiguity. Hina+extra-man = 2.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q16",
+    "hash": "9e5112b5b2c00a29244bd1588fb013990dd03e84fdc17b4c69d410a0fe590d92",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "25-22 = 3 hours; key D. Distractors 4 (original plan), 1, 2 wrong. Counters in ruby OK. Scene minor: card reader at evening entrance with bag may read as leaving, but not answer-relevant. No same fact pattern in earlier sets (d1-q35, d7-q54 differ).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q17",
+    "hash": "8fb2bfe2907639bf15fbcf33f222f011f9a0dc8382c15d0966ad382520ac7f2a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key B (rest 30 min in 3F medical room); A contradicted by 帰るほどではない, C,D wrong. {30分|さんじゅっぷん},{3階|さんがい} OK. Similar sick-at-work frame to d3-q19/d4-q18 but different facts and answer.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q18",
+    "hash": "a55f9f39dffd251973ec8024be7b6363456f1640482eb1d039f1a6c905ec80aa",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Ambiguous price line: 「翌日に着く速達便は、そこに600円がかかります」 does not clearly mean +600 on top of 1,000; it can be heard as express costs 600円 (distractor C), so the key 1,600円 is not uniquely supported. Fix: 「翌日に着く速達便は、それに600円が加わります」 or 「通常の料金にプラス600円かかります」. Rest OK (3:30 < 4:00 deadline, furigana, scene 2 people). Note same situation id as d1-q34/d7-q22 (branch shipping fee, ~4kg boxes) - acceptable since tested point differs.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q19",
+    "hash": "1726c9bfee11f5e4e432f12a84b78d572cf1c612c53040d7b82d4caab7b403bf",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Explanation.correct quotes a line not in the audio: 「2か月なら、社内で説明できます。それでお願いします」 - audio says 「2か月なら、社内で説明できます。では、その期間で進めましょう。」 Fix the quote. Dialogue, key D (2か月前), distractors, furigana OK; Rin+extra-senior = 2.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q20",
+    "hash": "77d3a2fcf9c134da74be92538e403be6746fe8a071c2982213c26828320635f2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Visitors +12%, sales +3%, decide to keep 2x points only for purchases >= 3,000円 next month; key C. A/B contradicted, D not mentioned. Furigana OK. Ouka+extra-man = 2.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q21",
+    "hash": "65c571fccb7c5557ee090542439bc7a798357a011bdfb34ae42167a873936be5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key A (contact 課長 again after hospital). B contradicted by 午後は出社, C Hayashi covers call, D already emailed. Scene home entrance, Kaito alone, OK. Note: frame close to d6-q14 (morning at home, 10時 meeting delegated to colleague, call 課長) but tested point differs; consider changing the 10時 meeting detail.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q22",
+    "hash": "6aa840f134fc4d6cee62d7250dd76a2f6401bc02a54f0219fff12844d78a889e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key C (give 500円 to Kobayashi, write a line on card); B reverses direction, A/D wrong. Scene consistent (card, pen, purse). Distinct from d8-q44 (寄せ書き message check).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q23",
+    "hash": "f0168299721f178fe7742efbc8dde4eb5640071e50473c84f176c8e5d06759dd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key B (write in 備考 field). A, C, D clearly wrong. Furigana OK. Minor scene note: dialogue has the man registering cards while picture shows Rin (the instructing woman) typing; not answer-relevant but could swap who types. No overlap with d2-q55/d5-q59/d7-q62 (grammar items).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q24",
+    "hash": "7b36f78600bc0650b8d1e2134aae051f9fedd6ac373a8f7d3967f6e6d3e7a66f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "A excluded (room temp), bring B+C, proposal lists only B; key C. A,B,D clearly wrong. Scene boxes have no text; right box apart does not reveal answer. Ouka+extra-man = 2.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q25",
+    "hash": "ee6b8cc97ce9cda4abd22232a5742dc354ee49cefc8d04d82973644e85e78ec3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Decision: free parts, repair for those unable, notice must include stop-use call; key C. A,B,D contradicted. {6件|ろっけん},{2件|にけん} OK. Recall theme shared with d3-q25/d5-q27/d7-q77 and d10-q39 but facts/decision differ.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q26",
+    "hash": "bbce53cee7491f35fa97b4a60a718579e02c39c6821a336623275a8016cc6c9d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "2-day lead time vs ordering the day before -> order 3 days ahead; key B (order earlier). A,C,D clearly wrong. Furigana {二日|ふつか},{三日前|みっかまえ} OK. Scene 2 people, no text.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q27",
+    "hash": "055dbf2ff61ef1f1f4e1bf4f666773ef398b2c1362720fe6bccbcd7380b63348",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key C (return to office to fix materials). A,B,D wrong. Scene 2 people, no writing. Note: same situation and similar picture composition as d1-q13 (declining client invitation after long meeting, man with bag apologetic) but tested point differs (状況把握 decision vs how to decline).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q28",
+    "hash": "47b900b283b901ede91a6a1f8a42a41fba21e3e418787c1b3dbf37bd185110b7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Key D (fill web form, print displayed ticket). A (phone not accepted), B (ticket required), C (not mailed) wrong. Rin at home, 1 person, screen unreadable. Different from d5-q30/d7-q32.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q29",
+    "hash": "f144c13914c04a4d8c03ab0d2c36c7b8aa46e6a5306bd419cae1148056333825",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Flowers rejected (hay fever), lunch together agreed; key B. C,D not mentioned. Sora+extra-man = 2. Distinct from d4-q28.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q30",
+    "hash": "444d3d340a08ce9805b47113137e5f08d4fed00b195c8e79df7c7fbaeaa08033",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Dev dept cannot apply; he becomes judge; key C. A,B,D wrong. {五日|いつか} OK. Kaito+extra-woman = 2. Different from d4-q75/d7-q34.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q03",
+    "hash": "3a18a38fd777a8931d82e5b380275a3b1a89bf70b397e234f44a95964d552867",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Fixed scene checked: handshake in a small company office with a shelf of jam jars (Ouka + extra-senior, 2 people, nothing held). Fits side-job-talent (small business meeting a partner) loosely but acceptably for 場面把握. Not close to old compositions: d5-q02 (same situation) is a seated document/laptop scene in a pottery workshop; 握手 appears only as a distractor in d1-q02, d5-q04, j1p-q01; d2-q03 whiteboard scene not reused. Options: only option 2 matches; bottle hand-over, seated laptop, document explanation clearly contradicted by the scene. Furigana ({二人|ふたり}, {一|ひと}つ, {手渡|てわた}し) correct; vi and prompt agree; explanations accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q07",
+    "hash": "a4946cecc50c15aa87ec87a5b9c9471d94f35494cd78d72cc2a7cfb48fb67cb3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 issue fixed: vi and prompt both show a row of bottles with exactly two cracked, matching 2本. Keigo: option 0 〜てあげてください (wrong to a superior), option 1 ご覧に入れてください (misused humble form), option 2 guesses the cause and skips checking the other boxes; option 3 states the fact and asks permission politely, so it is the only correct one. Furigana {2本|にほん}, {出荷|しゅっか}{前|まえ} correct. Explanations accurate. defect-response (report to a superior) fits; not close to d2-q20 (jam lids, phone call), d1-q21 or d7-q77.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q18",
+    "hash": "b2f97f0addc9552ea6ca9aca54f821cf06e1c1d30b7433d787b1e4ba0b586453",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 ambiguity fixed: 「通常の料金に600円が加わります」 makes express = 1,000+600 = 1,600 clear; man needs it for tomorrow morning's meeting, 3:30 < 4:00 cutoff, agrees to 速達 -> answer 0 correct, other options clearly wrong. Furigana correct ({一箱|ひとはこ}, {二日|ふつか}, {4時|よじ}, {3時|さんじ}{半|はん}, {1,000円|せんえん}, {600円|ろっぴゃくえん}); 4キロ is a regular reading outside ruby. Explanation facts all in the audio. Scene vi = prompt, 2 people, no numbers needed. Compared with d7-q22/d1-q34 (same situation): different logic (express surcharge + cutoff vs consolidating boxes) and different frame (Sora seated with label printer vs Hina behind counter with scale). Style suggestion only: 「明日に届きません」 -> 「明日には届きません」 reads more naturally.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d10-q19",
+    "hash": "1f1f7f89c8eb1d9625e96f9fa4fdbd27b839c3c1b48d7241c1a3baabb1e64194",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Explanation quote 「2か月なら、社内で説明できます。では、その期間で進めましょう」 is verbatim from the audio (round-1 issue fixed); the other explanation claims (1か月ですと弊社も困ります, 3か月 in clause 8 and wanted by the woman, the man finds it long, no 半年) all match the audio. Answer 3 (2か月前まで) unique. Keigo (弊社/当社, いただきたいのですが, いかがでしょうか) natural; furigana ({第8条|だいはちじょう}, {3か月前|さんかげつまえ}, {1か月|いっかげつ}, {2か月|にかげつ}) correct. Scene vi = prompt (Rin + extra-senior, closed folder, no tablet/calculator), 2 people, no text needed. Not close to d2-q14 (payment-terms clause, pointing at draft) or d7-q23 (price review with tablet chart).",
+    "date": "2026-12-14"
   }
 ]
