@@ -2350,5 +2350,253 @@
     "result": "pass",
     "notes": "Checked J1+ JP/furigana ({何社|なんしゃ}, {面談|めんだん}); answer 0 matches 何社か持ち続けている人が多い + 今と同じだけ持つのは無理; 1 contradicts というわけでもない, 2 contradicts 来月の面談まで, 3 contradicts 無理; explanations accurate. Scene: rin + extra-senior (image 2), Exactly 2, high stools at window counter, paper cups; vi = prompt. Round-1 overlap with d6-q21 (career talk with Ouka, qualification vs experience) resolved: different people, topic (promotion to management) and facts; d6-q25 interview differs.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q01",
+    "hash": "fd578d9285c1f4a35ff279bf7ec05cb99c58149c8718d882c2c8715e405ebb31",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Japanese/furigana OK; answer 3 unique (only centre woman raises hand; interviewer seated, nobody writes, door closed). Cast/extras order matches image numbers (man=2 left, woman=3 right, senior=4 interviewer); 4 people consistent VI/prompt. Explanations accurate. Not close to d4-q02/d6-q25 (different tested point).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q02",
+    "hash": "113650102ed3cb70432708b78633a210ea89229525d252b072f89d4b7422bc3f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 unique (handset at ear + looking at hair dryer); no PC, seated, nobody else rule out 0/1/3. VI=prompt, 1 person. Furigana OK. Differs from d4-q06/d6-q03 tested points.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q03",
+    "hash": "01c31f200151113db791b18c03d4516342c1e916fa7a90522f179543cf44ac65",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (holds door open, guest stepping in; 通す correct). No elevator, she stands still, nobody sits rule out 1-3. Sora with headband, no headset; 2 people match. Furigana OK. Differs from d4-q12 (guide phrase).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q04",
+    "hash": "f85ae541dc18d9246ea5a626615666f8a82822779aac5fcd046bcf00aa888da7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 unique (sheet placed on open scanner); no printer/envelope/phone stated. VI=prompt, 1 person. Furigana OK (閉じる=とじる). No similar scanner item in sets/levels.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q05",
+    "hash": "5c3752ab90c688c8abcc8826f56935bd9ce8efda8c5e4ba096e478c8fb7dda16",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 unique (shows chart to woman on video screen); 1-3 ruled out by scene (she is only on screen, no phone/copier, laptop open). Exactly 2 counting on-screen Ouka is stated clearly. Note only: the schedule chart (horizontal bars, lowest red bar longer) repeats the d6-q30 whiteboard prop, but frame and tested point differ - acceptable; could vary the chart if desired.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q06",
+    "hash": "091b179882ea3c96be86f31c13b25731e94cad2c662928ed8a5ed258d2fc3c36",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 unique: reports box fell + nobody hurt. 0 wrong fact, 2 request not report, 3 'about to fall'. 下ろす=おろす correct. Scene matches (nobody hurt, chief approaching). J4 appropriate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q07",
+    "hash": "9125b4e7aaccf5dff1ac17e00a4abb37d062cc7befc1fc3fe1c15c725eccea59",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (一緒に運びましょうか = offer to help). Distractors clearly wrong (refuse, '軽そう', thanks in past). Scene VI=prompt, 2 people, no cart. d7-q35 has 二人で持ちましょうか only inside audio with a different tested point - OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q08",
+    "hash": "640c0c1cfbf392ae9f87e0998c273795334195bc55fb02eb912bf8103dc3b000",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 unique: reason + proposes next issue. 0/2 promise Friday contrary to no time; 3 asks requester to write instead. Keigo/register fine for colleague. Scene consistent (Kaito with bag). Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q09",
+    "hash": "ed384ff2572ccd8002f64004d8a55470a6479d5719b13044eb6ac56ba1df8b70",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 unique (easy to hold, cap a bit hard to open, ただ). Distractors invert facts. Scene: Hina twisting cap, Ouka with second identical bottle; 2 people. Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q10",
+    "hash": "6da86ef962284b2749146119f4bf4398b92e0b2fe1bd6387452d44682c2b98a8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 unique (私でよければ + asks duration). 0 past tense for future shoot, 1 declines, 2 contradicts accepting to appear. Scene consistent (camera lens cap on, nobody filming). Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q11",
+    "hash": "11b8e8a3b8081dbf0cd69c1796a8ec25b7773e06a79741e169c4b0d11970fcf6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 unique: humble お話しします + そのつど訳していただけますか. 0 contradicts chunking, 2 wrong keigo (お話しになる/さしあげてください), 3 drops interpreter. Woman = interpreter relaying the request, plausible. 3 people/3 glasses consistent. Differs from d4-q48/d5-q38.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q12",
+    "hash": "39bcf98e449aa777ac29207745b298c04d583d88a1f06d3fa1f8a9e782ccc785",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (喜んでお受けいたします). 0 delays, 1 declines, 2 honorific misuse. Natural HR call wording. Scene 1 person, consistent. Differs from d4-q32/d6-q40 (document tasks).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q13",
+    "hash": "c1b854911673f5b3155b5685346650a4ee2868de12703fb7f8df9105452de40d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (保管していただけますか). 1 させていただけますか wrong subject, 2 dispose, 3 broken keigo. 二台 ruby OK. Scene consistent (unopened lamp box, 1 person). Differs from d4-q36/d6-q26.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q14",
+    "hash": "dfece6081b28930ce76a6028bbc41f8b7873f55849172b6a617321257d89e847",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 unique: receives, gives name with 申します, あいにく切らしておりまして, promises next time. 0 returns card, 2 お切らしになる misuse + odd request, 3 plain and rude. Scene (empty card case) consistent, 2 people. Style only: could add 申し訳ございません before あいにく. Differs from d7-q01/d4-q39.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q15",
+    "hash": "2a8af0bb9871372cb33c1e7fc6f4e686104e49d23cecd697ca055df6446543bf",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 unique (states real cause + asks cooperation with booking, お願いできないでしょうか). 0 blames partner drivers, 1 over-promise without request, 2 broken keigo. Scene 1 person, no text on shutters. J1+ level fits. Differs from d2-q28/d3-q47.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q16",
+    "hash": "30e4bb8b81621c38e0da95f62f484508c045464a378840050de296d752b62841",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (Tuesday morning). Distractors mix the original Sunday noon and wrong combos; each clearly wrong. No dates, so no weekday/calendar issue. Scene neutral, 2 people. Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q17",
+    "hash": "f35ddb3c7b72db233c457a1bb73670990fe4a961c33e52ab3a054d679e436cee",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 unique (tape then box in front of 総務課). Other 3 are wrong combinations. Scene (3 colored bins, no labels) not needed for answer. Furigana OK. Differs from d3-q31/d6-q45.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q18",
+    "hash": "b486118e05697f6731cd913dc7b83736f3f13d81e7ad826f4d8ae77db189e28d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 (tomorrow 8:00). Times 4/6/5:30/8 consistent across audio, options, explanation; time rubies digit-inside ({4時|よじ},{5時半|ごじはん}). Scene: no truck, consistent. Same situation as d4-q19 (truck delay by traffic) but facts and question differ - OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q19",
+    "hash": "29becd86944db550081e5ea178127bb8a0d6eeaaf0846b87aa5ee01afe0bc243",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 (Wednesday): Mon meeting, Tue line stopped, Thu plant manager away. No dates. Scene consistent (car, 2 people, seat belts). Furigana OK. Differs from d2-q17.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q20",
+    "hash": "17488be03d67df4c4772bf8ab1455b6433a805ba670f3ab89fc23a0a791d7c2c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (first ask the chief's permission). 1 must come after permission email, 2 not said she pays, 3 not said. Scene neutral, 2 people. Furigana OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q21",
+    "hash": "909b460a7c3f879ae17d5205975d5dd502575407ca54ede223aa94f7cb950ce6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 unique (print route-search screen). 0 no receipt, 1 IC history not needed, 2 no shinkansen. Explanations accurate. Note (not a fail - different part/frame and different answer): facts overlap with d8-q74 reading (IC card no receipt; shinkansen needs receipt). Suggest changing the exception (e.g. taxi or limited express) to reduce overlap.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q22",
+    "hash": "8260fd87e6ce7f6a9d49370775200d00f6f625c1beddc59a910eb6f889092a5c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 (Sunday evening, back warehouse). Dialogue logic consistent; 0/1/3 each ruled out by audio. Times {9時|くじ}/{10時|じゅうじ} OK. Scene (shop before opening, Sora with apron, 1 person) consistent. d7-q80 暗証番号 unrelated.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q23",
+    "hash": "34d3d9af7250af27ae65412e559a556dbbd4c35f475ca2d8b9997c179f1b413b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (supplier QC staff to our plant for a week; 一緒に見直す ~ 指導 acceptable). 0 supplier's request rejected, 1 monthly not weekly, 2 not mentioned. Scene consistent. Differs from d4-q07/d5-q43/d7-q11.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q24",
+    "hash": "6a1f18c1d3b3709361aa1be759734426a446e5019d680dc00b5beed78caa61b5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (move trial line 3 to mass production). 1 overtime limit, 2 new partner too slow, 3 not mentioned. d5-q08 had 'run Saturdays' as answer, here rejected - different tested point. Furigana OK (三万個, 再来月).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q25",
+    "hash": "fa3b3725e1abf75a172a869f34fb25f783f00424b16dad580177aa69fe4be8cf",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 unique (respondents mostly existing customers, result only reference). 0/1/3 contradict the manager. Scene (pie chart, no text) consistent. J1+ fits. Differs from d1-q47/d7-q13.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q26",
+    "hash": "b2a4dab53ef4eb03e6cf0bb01b2fda0519533681755b6248778e0969a68d8f6a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (ask Tanaka). Others not said. Scene (Ouka calm, Kaito apologetic, no phone) consistent; 2 people. {2時|にじ} OK. Differs from d2-q12/d5-q46/d7-q14 (those test the employee's reply).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q27",
+    "hash": "eb8349b3804754fd26d4213a8eab3a91fa682f8d4dede011fcd716cf59faa25a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 (copy two more). Numbers consistent (6 copied, 8 people, 2 empty seats). Style suggestion: prompt says she is placing one handout AND six chairs have one each - to avoid the generator drawing 7, write 'she is placing the sixth handout; six chairs have one each including the one she is placing'. Differs from d3-q27/d8-q17.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q28",
+    "hash": "e76e4180c4e07be50aefca14e6d61fb71deb481f963773531fc75600c5a4a1c7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (in meeting, will call back). 1 not out, 2 wrong caller direction, 3 not said. Kaito headset allowed; Sora explicitly no headphones (rule respected). Scene consistent. {30分|さんじゅっぷん} OK. Differs from d6-q68/d8-q08.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q29",
+    "hash": "7bc0009ed2f91bfba176a0739f4ebd5c3ff6a2465abb9e1c062a1077b48a8b71",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 (move conclusion to the start, then submit). 0 tables fine as is, 2 contradicts 直してから, 3 not advised. Scene (pen tapping top of first page) consistent. Differs from d1-q10/d4-q65 (requesting review).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q30",
+    "hash": "83f3c3e38f7483b4771cb04de0ced060668c608fcdca2ed5ed52e9dcdc179301",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (take ID card to 3F counter). 1 she cannot wait 30 min, 2/3 not said. Keigo (お持ちになって, お越しください, 参ります) correct. Scene consistent (lock icon, ID card, 1 person). Differs from d2-q18/d4-q66.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q27",
+    "hash": "186cbcd338f839da9dbe39c76337a8f132e2fd2e6526e82d10f8cda3f33a7d2b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 issue fixed: prompt.text and scene.vi both state the SIXTH and LAST handout, EXACTLY SIX on the table incl. the one being placed, she holds no others, two far-end chairs empty of 8 -> image matches 六部 and supports あと二部. Japanese natural J4 (plain speech boss->junior, polite junior). Furigana complete; counters wrapped ({六部|ろくぶ},{二部|にぶ},{二人|ふたり},{八人|はちにん},{15分|じゅうごふん},{六人|ろくにん}). answer=2 correct; distractors clearly wrong (no change to 6 people, no full re-copy, no delay - only まだ15分ある). Explanations factual, Vietnamese accurate. Cast hina + extra-man = Exactly 2 people; descriptions match (green blazer/sprout clip; navy suit grey tie); no text needed in image, nothing forbidden. No overlap with levels or de-1..8 (d8-q17 is copy timing, d9-q36 is sheet count - different tested points).",
+    "date": "2026-12-14"
   }
 ]

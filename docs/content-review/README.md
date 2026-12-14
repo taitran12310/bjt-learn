@@ -39,6 +39,7 @@ hình được duyệt chính thức ở giai đoạn hình). "Vòng" = số lư
 | de-6 | đang soạn (chờ hình) | 2 | 2 / 3 | hình lặp bộ cũ (d6-q01 ≈ d1-q05), cùng điểm kiểm (d6-q10 ≈ d1-q54), lặp tình huống trong bộ (d6-q67/d6-q14), số 3 của 3階 (さんがい) để ngoài ruby (d6-q41, q74; sửa luôn d1-q18, d3-q16, d4-q50, j4-v08/q04/q07/q11), thứ ngày sai (d6-q75); câu hình fail 2 / 4 |
 | de-7 | đang soạn (chờ hình) | 3 | 3 / 0 | lặp chi tiết trong bộ (d7-q12/d7-q38 cấm chụp ảnh dây chuyền), cùng khung với bộ cũ (d7-q47 ≈ d4-q38, d7-q61 ≈ d3-q69), thiếu câu dẫn (d7-q38), lời giải nêu điều lời thoại không nói (d7-q17, thêm vòng 3); câu hình fail 1 / 2 |
 | de-8 | đang soạn (chờ hình) | 2 | 2 / 2 | hình/khung lặp bộ cũ (d8-q01 ≈ d4-q15, q04 ≈ d6-q04, q11 ≈ d2-q15, q21 ≈ d1-q25, q25 ≈ d6-q21), lặp trong bộ (q17/q43, q20/q49), lời giải nêu chức vụ không có (q32), trích sai phương án (q08); câu hình fail 4 / 6 |
+| de-9 | đang soạn (chờ hình) | 2 | 1 / 2 | cùng khung bộ cũ (d9-q31 ≈ d1-q46 loại ngày làm từ xa), lặp tình huống (d9-q72 ≈ d5-q24, d9-q35 tiệc chào mừng sếp đến muộn); sửa thêm prompt hình d9-q27 (số bộ tài liệu); câu hình fail 0 / 0 |
 
 Pre-pass câu có hình (SPEC-7 AC-7-12, 2026-12-14; `prepass-a.json` / `prepass-b.json`, hash gồm câu + prompt cảnh): Đề 1 và Đề 3 30/30 pass
 cả 2 reviewer ngay vòng 1. Đề 2 vòng 1: d2-q21 (cả 2 reviewer) furigana `週3{日|か}` → `{3日|みっか}`; d2-q09 (reviewer-b) phương án nhiễu

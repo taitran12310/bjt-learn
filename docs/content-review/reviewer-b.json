@@ -6824,5 +6824,421 @@
     "result": "pass",
     "notes": "Round-1 duplication fixed: new situation (forgot to send sample on Mon, discovered Tue via client call, 課長 orders sample first, 名刺 registration in afternoon, 課長 himself calls to apologise) differs from d8-q17 (estimate vs copies) and d8-q10/d8-q29; no matching item in de-1..7 or levels. 昨日=Monday consistent with schedule table and 火曜日の朝. Answer index 2 (send sample) unique; A (課長 makes the apology call), B (allowed in afternoon), D (Wednesday task) clearly wrong. Keigo (お送りする, 恐れ入ります, ご迷惑をおかけしました) natural J3; all kanji have correct furigana. Vietnamese explanation accurate; 'trưởng ban' for 課長 consistent with de-7.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q31",
+    "hash": "28e4a15b5591adb2ba4e93c26e9b07aacba643b73b8145462a6dd58a2999100a",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. FAIL (check 7): too close to d1-q46 — same tested point in the same frame: a WFH-rules document plus a weekly schedule, eliminate weekdays to find the WFH day; the question is almost identical (d1: 女の人は何曜日に在宅勤務をしますか / here: 何曜日に家で仕事をしますか), and the rule 前の週の金曜日までに申請 is reused. It is also the same weekday-elimination puzzle as d9-q19 in this set. Otherwise correct (Thu; Mon banned by the rule). Fix: keep the WFH document but test something else, e.g. the application deadline/channel (by which day and to whom to apply), or switch topic and frame.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q32",
+    "hash": "5bcb89fe419fd0aa3dca64febc88726de75400300aea011744a4528710d7c7f0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Signing moved 4/28 -> 5/7, Art.5 effective from 1st of the following month -> 6/1. Ruby {5月1日|ごがつついたち}, {5月7日|ごがつなのか} correct. Distractors clearly wrong.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q33",
+    "hash": "7711312d05293945a0522114c6872d81da6c222f1c322de94db8b33ceda70c3e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Ratio = release (5%), amount withheld (公表を控えさせて). Each distractor contradicts the audio. Natural press-reply keigo.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q34",
+    "hash": "b38ce4de0f25c6fe1ad3e44bcb8d322e84099c4dfb1c02fc6f7e69df40afa5bb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 11/24 Tue and 11/26 Thu match 2026. Only 休暇の種類 changes (有給 -> 特別休暇); the other fields are explicitly OK (そこだけ). {5日|いつか} correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q35",
+    "hash": "1a08f4fb5c88bce7c08b56b099db9c038c9523c15c23abee75622d2d7a9ddbfe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 12/4/2026 = Fri. 課長 7,000 yen, arrives 8:30 (> 20:00) -> half = 3,500. Distractors map to other rows. Minor style: 7,000{円|えん} has the digits outside the ruby (regular reading, OK) while q78 puts 1,000円 inside; be consistent. Note: the 'boss late from a client visit to the Friday welcome party' setting repeats in d9-q72 (flagged there).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q36",
+    "hash": "ce82c9337e8b51379eaa3e23d84205d319030b4a5a780e6071cdc1b750a673a0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 24 pages, 2in1 -> 12 faces, duplex -> 6 sheets; 48 = total for 8 sets, 12 = one setting only, 24 = none. The table matches the audio.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q37",
+    "hash": "0023dd89ef3ef20872e016ccbd45f84b871d34d3b60b4002fa72a2dd97b61c96",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Year-1 cost: Basic 126, Standard 118, Premium 132 (all 万円); Light has no English. Only Standard fits. Style: ちなみに to open the budget question is a bit odd (ちなみに introduces a side remark); consider ところで or 差し支えなければ.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q38",
+    "hash": "913a7570c141e2e881bd3a4daf21a6a2d8471b273588b6d39b534125cb9514c1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 11/20 Fri, 12/3 Thu match 2026. Imai takes 見積書; Kinoshita does 試作品 before leaving and 法務部 by email -> answer 見積書の作成 only. Distractors clearly excluded.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q39",
+    "hash": "d8719d554b56cd80f71121b94edd44118950a70d1677f38957480dd7735d89fe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Increases: A +80, B +120, C +40 (<50, unchanged) -> A 1,240, B 960, C 1,500. Each distractor maps to a specific misreading. Different tested point from d1-q40 (same raw-material theme).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q40",
+    "hash": "6165e9fe05a4e296a385eb7699b34f560ddc93ca46b14841f39b3a2aff442383",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Only かすみ物流 has multiple sites + low damage + tracking; the boss adds the company with the most sites (さざなみ便, 4). The answer 'ask both about site locations' is unique. Different tested point from d1-q49/d4-q73.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q41",
+    "hash": "e25630b7fbaccdb8a4ff6657dea403564fca565dc93ff7ba343a289fdd85aad2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 12/18/2026 = Fri. Changed to 7時, 8 people, 2F table (private room max 6). {7時|しちじ}, {8名様|はちめいさま} OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q42",
+    "hash": "2434f7e58b8be5ba4adf9e6c8e066f8ad1fc123759d4a6a4c9eae4688f98d187",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Spike in Jul (8.6) = app month, FAQ the next month = Aug (6.1), Sep = two more staff (先月). Chart values match the audio.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q43",
+    "hash": "5303b48a5417a036c6770dbdd169359aa2d5a56bb2a79242e83278fcf238b601",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 10/6, 10/13, 10/20 Tue and 10/30 Fri match 2026; 今日 = 10/6, 来週火曜 = 10/13 -> moved to the showroom day 10/20. {10月20日|じゅうがつはつか} correct. Different tested point from d3-q30/d5-q31.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q44",
+    "hash": "1d39b0c946963be8183cd57cf8c7edb1db6542441edf1217867829dffc10d067",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Teishoku runs out ~13:00, meet 5 min before = 12:55, after the meeting ends at 12:50. Ruby readings correct. Different from d2-q16/d6-q58.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q45",
+    "hash": "2b14720b2d94abd15dd9b373634775439fc0a98cb3a7ab95ed60d97180849ab0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Friday + 5 business days misses next Thursday -> 特急; Chinese back, 2 boxes. Note: the opening (colleague promoted to 課長 -> new business-card order, document with 5営業日) echoes d1-q36, but the tested point differs (form choices vs first step); consider a different trigger (e.g. transfer or new hire) to reduce déjà vu.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q46",
+    "hash": "39e614da4e00de4ef817b32a4c95e8457967441b98807b05fa4e612f1ed61603",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Rule 3 makes the companion ride Green when sitting next to the 部長 for an on-board meeting -> both Green, adjacent. Distractors contradict rules 1-3.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q47",
+    "hash": "a5ee9a922edd7919957d84113649eaf38eb5eedba5d5363c38f559c31e826c22",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. The intro covers name, department, student activity and hobby; no work goal. Doc 5 items vs audio checked.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q48",
+    "hash": "00a926d22b7c02b68ffd1dd2b416c745b1931e3971067f1ee293dfc9ca2e1718",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 690,000 − 10×8,000 = 610,000; the invoice is reissued, not offset next month. Distractors: 530k (minus 20 pairs), 450k (no shoes), 690k (old). Keigo natural.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q49",
+    "hash": "e9deceb3df9765f539964c7d53b37f9bdc7e47086b9892779292da411705f41a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Same-day redelivery cutoff 15:00, now ~16:00; tomorrow morning full; office pickup refused -> tomorrow 14-16. Table consistent. Different from d9-q18.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q50",
+    "hash": "357c33b405752fe1a7e0cb9f69f6e8d5cf125539d0f48b8bb3cdbae562f033fb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. The 2:00 ring = test piece (rule 3) -> only 1 product hit, no line stop; the supervisor overrides rule 4 (keep the rejects). Note: the structure resembles d7-q45 (line procedure doc, worker reports a count, 手順どおり), but the decisive facts differ (test-piece exclusion, discard override).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q51",
+    "hash": "04d14b1bcf5588f50f9d7e818bc2c2842b395283ff57e27da1674c17dafa7021",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 自分の目で確かめる; the other body parts are clearly wrong. J4 appropriate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q52",
+    "hash": "fd766a7d3d6780a903eb4873030cb76941f918ea838693839b8055404ca51fd9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 三人で一つずつ; だけ/しか/まで wrong (しか needs a negative). Same 'split the parallel sessions' idea as d5-q09/d7-q46, but a different frame (grammar particle).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q53",
+    "hash": "d9343f76e0937022487da50e5d97f3364066d8d7905a12922d3ed5327c007ea5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 会議の合間に; 合図/手間/間違い wrong in meaning.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q54",
+    "hash": "21b804287ba3c13cba5f4e5b73b7681d701edc0a0f481c127ce6deca33bfcdbb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 画面が固まって (intransitive); 止めて/消して/閉めて are transitive and do not take 画面が. Natural online-meeting apology.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q55",
+    "hash": "e91acb17bb429d3adbe3733ca73374693a9d620ecf3377a6c8967c059b9f8e9d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 念のため復唱いたします is the standard phone phrase; the other 復/往 compounds are clearly wrong. {5箱|ごはこ} OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q56",
+    "hash": "cd6356ba543d3e0793e81dfa844cbfeef02e20597dd6fd998a6b6fdd57926f94",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. ほかの日程の候補を下記に挙げました; {20日|はつか} correct. Different from d1-q67/d7-q17.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q57",
+    "hash": "a726ea0c4646827ad95838a95c1b83a1b9db28502417780b057ee936849761f1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. いったん差し戻しにする fits 直したら、もう一度出して. Distractors wrong.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q58",
+    "hash": "d7396791a91ddd9a5c8c91564480ee72eb78d57613b67e53645d5fe51e5f03bb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 費用を回収できる (payback); 返却/回答/収集 wrong.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q59",
+    "hash": "6c3d787c011a02c42c973275e0f8a344f4bca564d0695fa6d1244a725c604f1a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 最大で10時間を見込んでおり; 見合わせる (postpone) is wrong because the work happens. No overlap with d2-q36/d6-q70.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q60",
+    "hash": "c85992daa040d3183230259c298cf8ad2a0f5b5d00ed35e58cf6c1fd77f8b00a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. いくら～たところで…ならない; ばかりに/からには/とたんに wrong (からには needs volition/obligation, とたん doesn't take いくら). J1+ OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q61",
+    "hash": "87d0c51d3a9fec4c5e5fcf4938dc749a51abe3f5f37a21196963e9826d47bad9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 参加していただき、ありがとうございました; the others are clearly wrong. J4 OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q62",
+    "hash": "dc1407dfdf1cc27a4426a52801fc719483017c8538e05c6fd9cbf1c18a1a7f93",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. このお値段が精一杯でございます is the standard refusal; 大丈夫/結構/残念 do not fit.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q63",
+    "hash": "e52526a7c2db48cbbac1868371f31ed8792b9ac6781fe37ab491fc7ba9d2d054",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 記事で取り上げていただき; 取り消す/取り出す/取り替える wrong.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q64",
+    "hash": "a5c4e5aacd1d3e8b5e6901c1f09eebc6fbbb765cc128eec37cf30859f583d1c5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. すっかりよくなりました; ちっとも/少しも/決して need negatives.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q65",
+    "hash": "01a29927a29dc9fe920436fc3854887e026fe7a2752c481fc1286f3177768c92",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. どれを優先して進めるべきか. Note: the setting (three tasks due Friday, consult the 部長) repeats d1-q30 (状況把握), but the tested point (vocabulary 優先) and frame differ; consider changing the count/deadline.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q66",
+    "hash": "c7035de52df0d43a34932fb7bcad4b21f6f9fec207fc0f384d45e641f4d2205e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. どうぞご自愛ください; the explanations of the keigo distractors are accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q67",
+    "hash": "ac180736723882ac06dbcb27f6ccc491e8cf17c128f3948e72f9a5ed567776a1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 業者へ発注; 発送/出荷/返品 wrong for the buyer side.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q68",
+    "hash": "34465b4d55200d27120eac67844e046bf4889dad8a028c999ee08361667d5ca3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 進み具合を把握する; 確保/保存/獲得 do not collocate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q69",
+    "hash": "3872b15c9d8b799e12a53912ec94a52be28af346dfe5e2b36191b69248026324",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 貴重なお時間を割いていただき; ruby {割|さ}いて vs distractor {割|わ}って correct. Different from d2-q67/d7-q63.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q70",
+    "hash": "f211df23f97bd5650d07e18ca968d76227b6f7512434e0fcc9334c7ef3ba46c2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. 取引の停止も辞さず、厳正に対処; the other N1 patterns are clearly wrong in meaning. Different frame from d2-q80/d4-q72/d6-q76.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q71",
+    "hash": "8edf104236193d389ebea7c427335ad604ec4c9fb538761523eb044b35d7cc2f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Half delivered on schedule from stock; only HS-20 stopped; the cause is port congestion. Different from d5-q28/d7-q30.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q72",
+    "hash": "c7a2889a8341784b1b5de9b43ff4b428db96e49982b226e20c34970536184797",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. FAIL (check 7): the same situation and facts appear twice. (a) In this set, d9-q35 is also a Friday welcome party starting at 7pm where the boss arrives late (~8/8:30) because of a client appointment. (b) d5-q24 is a Friday welcome party where the 課長 arrives late, so the toast goes to someone else and the new hires give 1-minute greetings right after the toast — the same tested fact (who gives the toast instead, and when the new hires speak). Content itself is correct (answer 0). Fix: change the change being announced, e.g. a venue or format change, or a start time moved because of a client event, and test that instead; avoid 'late boss -> toast substitute -> new-hire 1-min greetings after the toast'.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q73",
+    "hash": "36715a6391a400cc9eb2153943ac4ef6d83a13c6b3b7124dc89f7f090513fc55",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Before 9:00 the main building entrance is closed -> use the materials hall entrance; the main building closes 1h earlier (not later); cutting from 9:00. {1日|ついたち} correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q74",
+    "hash": "245aad111a657ca224a8c443a2f2d8c828934a1cb5c7f6673bbb4de5708eef85",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Item 1 = reflection before results; the other options contradict items 2-4. Different from d1-q75/d3-q36.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q75",
+    "hash": "49ee2e3ebf950603b0d4b50213d7c936d421b57c23d274f67ef6ca75e0f798b6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Thai place postponed; each eats their own bento in the 7F rest room. Distractors contradict the chat. Different from d3-q26/d4-q77.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q76",
+    "hash": "7d8f59915507fb5392b854a3668588f294ce3e33caa00572baed171a12a61a3f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Key back by Mon 10:00 (item 3); deadline Thu 17:00, approval needed, A/C requires a mark. Different from d4-q78/d7-q37.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q77",
+    "hash": "0ff2ef1b5c9307a89635563becc4c5e2c4b4f7ad4b4831ea40c3831277c349e4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Online explanation possible during March; the line visit only from 2nd week of April; reply by the 20th. {20日|はつか} OK. Natural keigo (拝察いたします).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q78",
+    "hash": "1a4950558d67c5ca14f19a8a060289ab12dc763d732da91546d91e755c832f55",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Luggage kept free until 21:00 on checkout day -> OK until evening; the other options misread the noon / 15:00 rules.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q79",
+    "hash": "5550cb54f81c6c6c48e24367d211d6cd3a35e407af8223922da296b692f6b656",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Portfolio returned today, the resume is destroyed; transport paid regardless, based on the form already submitted. Same genre as d4-q79 but different facts/tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q80",
+    "hash": "0be9627d5166d5f6868a1d5c5bc13d2a6649ce9a2d995cf10d0cf1e96d8c4972",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked Japanese/keigo, furigana (all kanji ruby'd, counters inside ruby), single correct answer, answer index, VI explanations, document numbers vs audio, overlap with de-1..8, levels and rest of de-9. Pass. Main point: write what you noticed and what you'll change, not just the tasks done; each distractor contradicts a specific line. J1+ appropriate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q31",
+    "hash": "7404caefb7f0e12c283341144dfa7be369a377648767a572f256f0eec8c90dfb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Rewrite checked. J4 Japanese natural (だめなんですね / 持って帰ります). Furigana complete and correct in audio/stem/options; document has none, as content-guide line 17 says. One answer only: rule 2 needs the 持ち出しカード from 総務部 the same day the laptop goes home, and she takes it home today, so opt4 (index 3) is right. Opt1 breaks rule 1, opt2 breaks rule 3 and is not done before leaving, opt3 contradicts what she says. Explanations accurate and cite only document/audio facts. Novelty: d1-q46 (same situation id remote-work-application) tests weekday elimination under application rules. d9-q19 is a weekday-elimination schedule. This one tests equipment take-out rules, so a different point and frame. No close match in levels or de-1..9 (searched 持ち出し, ノートパソコン, 在宅; d1-q66 and d5-q40 unrelated). Minor style: she also says she will print at the office before leaving, which is not an option, so no ambiguity.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q72",
+    "hash": "b629285e9b1e403aed3dcfdb1e35cfb87e468910fd5074737220f332dba53578",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Rewrite checked. J3 chat Japanese natural, polite register right between colleagues. Furigana complete and correct, including {三十秒|さんじゅうびょう}, {二人|ふたり}, {上|あ}げる, {行|い}き{渡|わた}る, {幹事|かんじ}. No dates or weekdays to check against the calendar. One answer only: opt1 (index 0) restates 全員に飲み物が行き渡っているかを見てから始めて. Opt2 contradicts 長い話はいりません/三十秒, opt3 contradicts 進行は幹事の中島さん, opt4 contradicts お酒はない/お茶かジュース. Explanations accurate. Novelty: d5-q24 (order of the welcome party, toast reassigned because the boss is late), d9-q35 (fee table), d5-q62 (grammar), d7-q31 (toast content vs table), d3-q05 (photo) and d4-q23 (choosing the format) each test something else. This item is a lunch toast at the staff canteen, testing what the toaster must do. Not the same situation and facts. Minor style: correct option wording is close to the passage, but every distractor also paraphrases the passage, so it is not a giveaway.",
+    "date": "2026-12-14"
   }
 ]

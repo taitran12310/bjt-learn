@@ -2350,5 +2350,253 @@
     "result": "pass",
     "notes": "J1+ boss's view: many 課長代理 keep some clients, but not as many as now; you can move to the specialist track; no need to decide now → option 0 is the only match; 1, 2 and 3 are each contradicted by an explicit line. Furigana fine ({何社|なんしゃ}, {課長代理|かちょうだいり}). Scene: Rin + extra-senior (image 2) at a window counter with paper cups, 2 people; consistent. Different from d6-q21 (marketing/qualification, round table with Ouka) and d4-q47. Style: in explanation option 2, 面談 is closer to 'buổi trao đổi/gặp riêng' than 'buổi phỏng vấn'.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q01",
+    "hash": "fd578d9285c1f4a35ff279bf7ec05cb99c58149c8718d882c2c8715e405ebb31",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Interview room, 4 people (hina + 3 extras, image 4 = extra-senior) consistent; only O3 (middle woman raises hand) matches. Same situation as d4-q02 (Part 1 interview photo) but different tested action (raised hand vs seated talking); acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q02",
+    "hash": "113650102ed3cb70432708b78633a210ea89229525d252b072f89d4b7422bc3f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. 1 person; phone + holding product; O0 no PC, O1 still on phone/seated, O3 no customer. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q03",
+    "hash": "01c31f200151113db791b18c03d4516342c1e916fa7a90522f179543cf44ac65",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Sora + extra-senior, 2 people; 通す correct; elevator/corridor/sitting distractors excluded by scene. Differs from d4-q12/d6-q41.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q04",
+    "hash": "f85ae541dc18d9246ea5a626615666f8a82822779aac5fcd046bcf00aa888da7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Kaito alone with scanner; printer/envelope/phone explicitly absent. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q05",
+    "hash": "5c3752ab90c688c8abcc8826f56935bd9ce8efda8c5e4ba096e478c8fb7dda16",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Ouka only on laptop screen, 'Exactly 2 people' and vi agree. Note: the schedule-chart motif (horizontal bars, lowest red bar longer) repeats d6-q30's chart composition; overall scene and tested point differ, so pass; optional: vary the chart (e.g. one bar marked with a red X) to avoid reuse.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q06",
+    "hash": "091b179882ea3c96be86f31c13b25731e94cad2c662928ed8a5ed258d2fc3c36",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Report: fell + no injuries -> O1; O0 injured, O2 request, O3 'about to fall' wrong. {二人|ふたり} ok. Scene matches.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q07",
+    "hash": "9125b4e7aaccf5dff1ac17e00a4abb37d062cc7befc1fc3fe1c15c725eccea59",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Offer to help: 一緒に運びましょうか; others clearly wrong. Scene 2 people ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q08",
+    "hash": "640c0c1cfbf392ae9f87e0998c273795334195bc55fb02eb912bf8103dc3b000",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Decline Friday deadline, propose next issue -> O1. O0/O2 contradict no-time; O3 inappropriate. Differs from d6-q34/d2-q77 newsletter items.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q09",
+    "hash": "ed384ff2572ccd8002f64004d8a55470a6479d5719b13044eb6ac56ba1df8b70",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. 持ちやすい + ふた少し開けにくい -> O3 (ただ). Other options invert facts. Scene consistent (second identical bottle).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q10",
+    "hash": "6da86ef962284b2749146119f4bf4398b92e0b2fe1bd6387452d44682c2b98a8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Accept + ask duration (present tense) -> O3; O0 past tense wrong. Differs from d3-q63/d6-q38.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q11",
+    "hash": "11b8e8a3b8081dbf0cd69c1796a8ec25b7773e06a79741e169c4b0d11970fcf6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Speak in short segments, ask interpreter to translate each time -> O1; O2 keigo misuse (お話しになる/さしあげて). 3 people consistent. Differs from d4-q48/d5-q38.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q12",
+    "hash": "39bcf98e449aa777ac29207745b298c04d583d88a1f06d3fa1f8a9e782ccc785",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Accept offer: 喜んでお受けいたします; O2 お受けになる wrong. Hina alone on campus bench. Differs from d4-q32/d6-q40 (document items).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q13",
+    "hash": "c1b854911673f5b3155b5685346650a4ee2868de12703fb7f8df9105452de40d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Ask customer to keep goods/box: 保管していただけますか (O0); O1 させて wrong agent; O3 てさしあげて wrong. {二台|にだい} ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q14",
+    "hash": "dfece6081b28930ce76a6028bbc41f8b7873f55849172b6a617321257d89e847",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Out of cards: O1 correct (頂戴/申します/切らしておりまして/次回お渡し). Style suggestion only: adding 申し訳ございません would sound more polished at J1. No prior 名刺切らし listening item (d1-q11 is 在庫切らし).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q15",
+    "hash": "2a8af0bb9871372cb33c1e7fc6f4e686104e49d23cecd697ca055df6446543bf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Cause (same time slot) + request cooperation with reservations -> O3; O0 blames drivers, O1 over-promise, O2 keigo error. Scene 1 person OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q16",
+    "hash": "30e4bb8b81621c38e0da95f62f484508c045464a378840050de296d752b62841",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Plan changed to Tuesday morning -> O3. Distractors cover Sunday noon/Tuesday noon/Sunday morning. Weekday without date, fine.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q17",
+    "hash": "f35ddb3c7b72db233c457a1bb73670990fe4a961c33e52ab3a054d679e436cee",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Tape then collection box in front of 総務課 -> O1; 3 combos excluded. Differs from d3-q31/d6-q45 and d8-q72 (battery only mentioned there).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q18",
+    "hash": "b486118e05697f6731cd913dc7b83736f3f13d81e7ad826f4d8ae77db189e28d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Truck delayed to 6, warehouse closes 5:30 -> tomorrow 8:00 (O2). All times ruby'd correctly ({4時|よじ},{5時半|ごじはん}). Differs from d4-q19/d6-q32.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q19",
+    "hash": "29becd86944db550081e5ea178127bb8a0d6eeaaf0846b87aa5ee01afe0bc243",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Mon meeting, Tue line stopped, Thu factory head away -> Wednesday. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q20",
+    "hash": "17488be03d67df4c4772bf8ab1455b6433a805ba670f3ab89fc23a0a791d7c2c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. First step = ask 課長 permission (O0); portal comes after; fee not paid by her. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q21",
+    "hash": "909b460a7c3f879ae17d5205975d5dd502575407ca54ede223aa94f7cb950ce6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Attach printed route-search screen (O3). Note: overlaps facts with d8-q74 (IC-card fare without receipt OK; Shinkansen needs receipt) but d8-q74 is a reading/document item testing a different rule (enter stations in system); different frame and tested point, so pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q22",
+    "hash": "8260fd87e6ce7f6a9d49370775200d00f6f625c1beddc59a910eb6f889092a5c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Sunday evening into rear warehouse (O2); O0/O1/O3 excluded by dialogue. Weekday consistent (Sunday = day before Monday).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q23",
+    "hash": "34d3d9af7250af27ae65412e559a556dbbd4c35f475ca2d8b9997c179f1b413b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Decision: supplier QA person comes to own factory 1 week, then monthly visits -> O3 (指導 ~ 一緒に見直す, acceptable). O1 weekly wrong. {一|いっ}か{月|げつ} ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q24",
+    "hash": "6a1f18c1d3b3709361aa1be759734426a446e5019d680dc00b5beed78caa61b5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Use trial line 3 for mass production -> O0; Saturday/new partner rejected, O3 never mentioned. Differs from d3-q38 (which line, table) and d5-q08.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q25",
+    "hash": "fa3b3725e1abf75a172a869f34fb25f783f00424b16dad580177aa69fe4be8cf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. 部長: results mostly existing customers, can't judge effect -> O2; O3 misstates (too few new responses, not low satisfaction). 九割/八割 ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q26",
+    "hash": "b2a4dab53ef4eb03e6cf0bb01b2fda0519533681755b6248778e0969a68d8f6a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. 課長 will ask 田中さん -> O0. Others not said. Scene 2 people OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q27",
+    "hash": "eb8349b3804754fd26d4213a8eab3a91fa682f8d4dede011fcd716cf59faa25a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Copy 2 more (O2). Minor picture suggestion: 'six handouts on six chairs' plus Hina 'placing one' may render 7 handouts vs 六部 in audio; fix: 'she is placing the last of the six handouts'. Not answer-relevant. Same set d9-q36 also copies 8部 for a meeting but tests paper count with a document; different point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q28",
+    "hash": "e76e4180c4e07be50aefca14e6d61fb71deb481f963773531fc75600c5a4a1c7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Relay: in meeting, will call back after -> O0; O2 reverses who calls. {30分|さんじゅっぷん} ok. Sora no headphones stated; Kaito headset allowed.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q29",
+    "hash": "7bc0009ed2f91bfba176a0739f4ebd5c3ff6a2465abb9e1c062a1077b48a8b71",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. Rewrite with conclusion first -> O1; charts unchanged, not submitting as-is. Picture (tapping top of page) supports. Differs from d1-q10/d4-q65/d6-q69.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q30",
+    "hash": "83f3c3e38f7483b4771cb04de0ced060668c608fcdca2ed5ed52e9dcdc179301",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked JA/keigo, furigana (all kanji ruby'd, digit+counter inside ruby), single correct option, answer index, VI explanations, scene.vi vs prompt (cast/extras/image order/people count), similarity vs de-1..8, rest of de-9, levels and same-situation items. First: go to 3F counter with ID card (O0). {3階|さんがい},{10分後|じゅっぷんご} ok. Similar situation to d2-q18 (IT password, padlock screen, 'first do') but different facts (locked vs expired, ID card vs restart); pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q27",
+    "hash": "186cbcd338f839da9dbe39c76337a8f132e2fd2e6526e82d10f8cda3f33a7d2b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Round-1 issue fixed: prompt.text and scene.vi both say she places the SIXTH and LAST handout, holds no others, EXACTLY SIX handouts on table, two far-end chairs empty, 8 chairs; matches 六部 copied / 八人 attending. Prompt identical to scripts/art-prompts.mjs d9-handouts-short; cast hina + extra-man match scene.vi descriptions (green sprout clip, green blazer; navy suit, grey tie); Exactly 2 people correct; no text needed, nothing forbidden. Japanese natural J4 (casual boss / polite junior); furigana correct incl. {六部|ろくぶ}, {二部|にぶ}, {二人|ふたり}, {八人|はちにん}, {15分|じゅうごふん}. Answer index 2 (あと二部コピーする) uniquely correct; distractors clearly wrong (6 people, recopy all, delay meeting). Explanations accurate and cite only audio/scene facts. No overlap: d9-q36 tests pages per copy, d8-q17 copy timing, d3-q27 meeting-prep request; nothing similar in levels. Style only: 並べています could be 並べているところです, optional.",
+    "date": "2026-12-14"
   }
 ]

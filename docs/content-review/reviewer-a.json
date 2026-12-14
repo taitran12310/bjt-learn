@@ -6894,5 +6894,421 @@
     "result": "pass",
     "notes": "Checked: rewritten item no longer repeats d8-q17 (that was estimate-vs-copy priority; this is a missed sample shipment + apology + reprioritising). Timeline consistent: narration 火曜日の朝, 昨日(月) sample per table, 火 = business-card registration which boss moves to afternoon. Answer=2 (send sample) unique: boss himself will make the apology call (A wrong), cards deferred to afternoon (B wrong), 説明会 is Wed (D wrong). Apology keigo natural (確認不足で、ご迷惑をおかけしました; 恐れ入ります). Furigana complete and correct. Explanation 'trưởng ban' here = 課長 (established convention in the sets), name Murakami from table title and audio. Not close to d6-q43 / d3-q13 (same topic id, different situation) or any levels item.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q31",
+    "hash": "28e4a15b5591adb2ba4e93c26e9b07aacba643b73b8145462a6dd58a2999100a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rules+audio: Tue/Wed(pm)/Fri out, Mon banned by rule -> Thu unique; distractors clearly wrong; furigana OK; J4 fine. Same situation as d1-q46 (WFH day choice) but different rules/logic (earliest-day + Monday ban vs 2-day limit + visitor), not same facts.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q32",
+    "hash": "5bcb89fe419fd0aa3dca64febc88726de75400300aea011744a4528710d7c7f0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Art.5 next-month-1st after signing; signing moved 4/28->5/7 so 6/1; 5/1 distractor is the trap for the old date; date readings (ついたち, なのか) correct; keigo on phone correct. No overlap with d2-q59/d4-q54/d6-q53 (vocab items).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q33",
+    "hash": "7711312d05293945a0522114c6872d81da6c222f1c322de94db8b33ceda70c3e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Release gives 5% and contact = なないろ広報 (speaker); amount withheld (公表を控え) -> option 2 unique; keigo natural. Different from d3-q78/d5-q21/d6-q73.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q34",
+    "hash": "b38ce4de0f25c6fe1ad3e44bcb8d322e84099c4dfb1c02fc6f7e69df40afa5bb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Calendar check: 2026-11-24 Tue, 11-26 Thu correct. Only 休暇の種類 to change (そこだけ, 期間/連絡先 OK); {5日|いつか} correct. Distinct from d1-q63/d4-q70/d7-q59.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q35",
+    "hash": "1a08f4fb5c88bce7c08b56b099db9c038c9523c15c23abee75622d2d7a9ddbfe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "課長以上 7,000 halved for arrival after 20:00 (8時半) = 3,500; distractors map to clear errors; 2026-12-04 is Fri. 円 after digits is regular reading. Note: premise (Friday 7pm welcome party, boss arrives late from client) is shared with d9-q72 - see fail note there; this item itself is OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q36",
+    "hash": "ce82c9337e8b51379eaa3e23d84205d319030b4a5a780e6071cdc1b750a673a0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "24p, 2in1 + duplex -> 6 sheets/set; 12/24/48 distractors explained correctly (48 = 6x8); counters inside ruby. Different from d1-q44/d6-q74 (error codes / new printer).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q37",
+    "hash": "0023dd89ef3ef20872e016ccbd45f84b871d34d3b60b4002fa72a2dd97b61c96",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "First-year totals 126/118/132 万円 + English requirement -> スタンダード unique; numbers in table match explanation. ちなみに is slightly casual for asking budget but acceptable. Different tested point from d1-q14/d5-q25/d7-q27.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q38",
+    "hash": "913a7570c141e2e881bd3a4daf21a6a2d8471b273588b6d39b534125cb9514c1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Minutes 11/20 (Fri) and 12/3 (Thu) match 2026. Swap: Imai takes estimate only; Kinoshita does prototype before leaving and legal by email -> option 1 unique. Minor: legal deadline 12/2 is after the trip anyway, harmless. Different from d1-q73/d4-q71/d6-q75.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q39",
+    "hash": "d8719d554b56cd80f71121b94edd44118950a70d1677f38957480dd7735d89fe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "A +80->+40=1,240; B +120->+60=960; C +40 <50 kept 1,500 -> option 1; each distractor maps to one wrong rule; table matches. Different from d1-q40 (which supplier first).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q40",
+    "hash": "6165e9fe05a4e296a385eb7699b34f560ddc93ca46b14841f39b3a2aff442383",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Only かすみ meets multi-base + low breakage + tracking; most bases = さざなみ (4) -> contact both, option 1. Table consistent. Same 'compare 4 logistics vendors' frame as d1-q49 but different conditions and question (follow-up action vs choice) - acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q41",
+    "hash": "e25630b7fbaccdb8a4ff6657dea403564fca565dc93ff7ba343a289fdd85aad2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "12/18/2026 is Fri; changes 8 people, 7時, 2F table (private room max 6) -> option 2 unique; readings OK. Different from d4-q27/d5-q29/d6-q78.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q42",
+    "hash": "2434f7e58b8be5ba4adf9e6c8e066f8ad1fc123759d4a6a4c9eae4688f98d187",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Jump in Jul (app launch), FAQ next month = Aug (6.1), staff added last month = Sep; option 3 unique; readings (しちがつ, くがつ) OK. Different from d1-q38.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q43",
+    "hash": "5303b48a5417a036c6770dbdd169359aa2d5a56bb2a79242e83278fcf238b601",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "2026: 10/6 Tue, 10/13 Tue, 10/20 Tue, 10/30 Fri correct; today=10/6 so 来週の火曜日=10/13 moved to showroom day 10/20; {10月20日|はつか} OK; customer's 伺う correct. Different from d3-q30/d5-q31/d6-q80.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q44",
+    "hash": "1d39b0c946963be8183cd57cf8c7edb1db6542441edf1217867829dffc10d067",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Teishoku runs out ~13:00, meet 5 min before = 12:55, after 12:50 meeting; readings ごじゅっぷん/よんじゅっぷん OK. Different from d2-q16 etc.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q45",
+    "hash": "2b14720b2d94abd15dd9b373634775439fc0a98cb3a7ab95ed60d97180849ab0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Friday + Thursday trip: normal 5 business days = next Fri (too late), express; Chinese, 2 boxes -> option 2. {二箱|ふたはこ} OK. Same promotion->new card premise as d1-q36 but tested point differs (form choices vs first procedural step) - acceptable.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q46",
+    "hash": "39e614da4e00de4ef817b32a4c95e8457967441b98807b05fa4e612f1ed61603",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rule 3 (seat next to 部長 for in-transit meeting -> companion also Green) -> option 0; others clearly wrong. Different from d1-q17/d2-q34/d3-q32.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q47",
+    "hash": "a5ee9a922edd7919957d84113649eaf38eb5eedba5d5363c38f559c31e826c22",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Self-intro covers name, 配属先, student activity, hobby; no work goal -> option 1; closing phrase correctly identified as not a goal. Different from d4-q03/d5-q03/d7-q07 (photo/response items).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q48",
+    "hash": "00a926d22b7c02b68ffd1dd2b416c745b1931e3971067f1ee293dfc9ca2e1718",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "690,000 - 10x8,000 = 610,000; distractors 530,000 (20 pairs), 450,000 (all shoes) explained correctly; keigo (頂戴, 弊社では…ことになっておりまして) natural. Different from d1-q68/d2-q64/d6-q62 (expression items).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q49",
+    "hash": "e9deceb3df9765f539964c7d53b37f9bdc7e47086b9892779292da411705f41a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Table 11:20 不在持ち帰り, same-day redelivery till 15:00, call near 16:00; customer picks tomorrow pm -> option 2; consistent. Different from d3-q35 and d9-q18 (delay before delivery).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q50",
+    "hash": "357c33b405752fe1a7e0cb9f69f6e8d5cf125539d0f48b8bb3cdbae562f033fb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "First alarm at 2:00 = test piece (rule 3) so only 1 product reaction (<2, rule 2); keep rejects today -> option 1 unique. Different from d5-q72/d7-q45.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q51",
+    "hash": "04d14b1bcf5588f50f9d7e818bc2c2842b395283ff57e27da1674c17dafa7021",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "自分の目で確かめる; 耳/口/足 clearly wrong; J4 OK. Different from d4-q08/d5-q44/d7-q12.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q52",
+    "hash": "fd766a7d3d6780a903eb4873030cb76941f918ea838693839b8055404ca51fd9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "一つずつ (each of three); だけ contradicts 全部知りたい, しか needs negative, まで wrong. Same seminar-split situation as d5-q09/d2-q46 but tests ずつ particle - not the same point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q53",
+    "hash": "d9343f76e0937022487da50e5d97f3364066d8d7905a12922d3ed5327c007ea5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "会議の合間 correct; 合図/手間/間違い clearly wrong. Different from d4-q38/d5-q74/d7-q47.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q54",
+    "hash": "21b804287ba3c13cba5f4e5b73b7681d701edc0a0f481c127ce6deca33bfcdbb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "画面が固まる (intransitive); 止めて/消して/閉めて transitive with が -> wrong. Different from d4-q11/d5-q11/d7-q15.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q55",
+    "hash": "e91acb17bb429d3adbe3733ca73374693a9d620ecf3377a6c8967c059b9f8e9d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "念のため復唱いたします; 復習/回復/往復 wrong; {5箱|ごはこ} OK. No overlap found.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q56",
+    "hash": "cd6356ba543d3e0793e81dfa844cbfeef02e20597dd6fd998a6b6fdd57926f94",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "日程の候補を下記に挙げました correct; others clearly wrong; {20日|はつか} OK. Different from d1-q67 (connector) and d7-q17.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q57",
+    "hash": "a726ea0c4646827ad95838a95c1b83a1b9db28502417780b057ee936849761f1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "いったん差し戻しにする natural for returning a report; distractors wrong. Different from d1-q54/d6-q10/d7-q18.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q58",
+    "hash": "d7396791a91ddd9a5c8c91564480ee72eb78d57613b67e53645d5fe51e5f03bb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "費用を回収 correct; 返却/回答/収集 wrong. Different from d1-q79/d5-q16/d7-q19.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q59",
+    "hash": "6c3d787c011a02c42c973275e0f8a344f4bca564d0695fa6d1244a725c604f1a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "最大で10時間を見込んでおり correct; 見送る/見逃す/見合わせる wrong in context. Different from d2-q36/d5-q17/d6-q70.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q60",
+    "hash": "c85992daa040d3183230259c298cf8ad2a0f5b5d00ed35e58cf6c1fd77f8b00a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "いくら～たところで…ない correct; ばかりに/からには/とたんに wrong. Different tested point from d2-q79 (reading) etc.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q61",
+    "hash": "87d0c51d3a9fec4c5e5fcf4938dc749a51abe3f5f37a21196963e9826d47bad9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "参加していただき、ありがとうございました; others clearly wrong; J4 OK. Different from d2-q05/d5-q19/d7-q55.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q62",
+    "hash": "dc1407dfdf1cc27a4426a52801fc719483017c8538e05c6fd9cbf1c18a1a7f93",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "このお値段が精一杯でございます correct; 大丈夫/結構/残念 wrong. Different from d1-q48/d3-q14/d6-q72 (d4-q28 uses 精一杯頑張ります in a different item).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q63",
+    "hash": "e52526a7c2db48cbbac1868371f31ed8792b9ac6781fe37ab491fc7ba9d2d054",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "記事で取り上げていただき correct; 取り消す/取り出す/取り替える wrong. No overlap.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q64",
+    "hash": "a5c4e5aacd1d3e8b5e6901c1f09eebc6fbbb765cc128eec37cf30859f583d1c5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "すっかりよくなりました; ちっとも/少しも/決して need negation. Different from d3-q19/d7-q03/d8-q16.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q65",
+    "hash": "01a29927a29dc9fe920436fc3854887e026fe7a2752c481fc1286f3177768c92",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "どれを優先して進めるべきか correct. Premise (three Friday-deadline tasks, consult 部長) resembles d1-q30 but that item tests the purpose of the talk, here vocabulary - not the same point. Style suggestion: vary the premise slightly (e.g., two tasks + one sudden request).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q66",
+    "hash": "c7035de52df0d43a34932fb7bcad4b21f6f9fec207fc0f384d45e641f4d2205e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "ご自愛ください correct; いたします/申し上げます/になります wrong. Different from d3-q79/d5-q58/d7-q61.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q67",
+    "hash": "ac180736723882ac06dbcb27f6ccc491e8cf17c128f3948e72f9a5ed567776a1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "業者へ発注 correct; 発送/出荷/返品 wrong. Different from d1-q16/d2-q32/d7-q26.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q68",
+    "hash": "34465b4d55200d27120eac67844e046bf4889dad8a028c999ee08361667d5ca3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "進み具合を把握 correct; 確保/保存/獲得 wrong. Different from d4-q24/d5-q26/d8-q19.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q69",
+    "hash": "3872b15c9d8b799e12a53912ec94a52be28af346dfe5e2b36191b69248026324",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "お時間を割いて ({割|さ}いて correct reading); 割って/分けて/切って wrong. Different from d2-q67/d5-q60/d7-q63.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q70",
+    "hash": "f211df23f97bd5650d07e18ca968d76227b6f7512434e0fcc9334c7ef3ba46c2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "取引の停止も辞さず、厳正に対処 correct; をものともせず/をよそに/にかこつけて wrong. Different from d2-q80/d4-q72/d6-q76.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q71",
+    "hash": "8edf104236193d389ebea7c427335ad604ec4c9fb538761523eb044b35d7cc2f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Half on schedule from stock, rest ~1 week late; only HS-20 stopped; cause = port congestion -> option 3. Readings OK. Different from d1-q60/d5-q28/d7-q30.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q72",
+    "hash": "c7a2889a8341784b1b5de9b43ff4b428db96e49982b226e20c34970536184797",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "FAIL (too close to existing material). Same tested point in same frame as d5-q24: Friday welcome party, a superior cannot make the start, the toast is reassigned to someone else, and new hires each speak ~1 minute right after the toast (d5-q24: 一人一分ずつ, 乾杯のあと). Also repeats the premise of d9-q35 in this set (Friday 7pm welcome party, boss arrives late because of a customer). Content itself is correct (answer 0 unique, readings OK). Fix: change the situation and the tested change, e.g. venue/time change for rain or a 送別会 where the gift presentation order changes; do not reuse 'late boss -> toast replaced -> 1-minute intros after toast'.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q73",
+    "hash": "36715a6391a400cc9eb2153943ac4ef6d83a13c6b3b7124dc89f7f090513fc55",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Main 9-20 (was 21), materials 7-20 (was 9), main entrance closed before 9, wood cutting from 9 -> option 3 unique; option 1 'later' correctly false. {1日|ついたち} OK. Different from d1-q52/d4-q74/d6-q79.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q74",
+    "hash": "245aad111a657ca224a8c443a2f2d8c828934a1cb5c7f6673bbb4de5708eef85",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rule 1 -> option 0; others contradict rules 2-4. Different from d1-q75/d3-q36/d7-q33.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q75",
+    "hash": "49ee2e3ebf950603b0d4b50213d7c936d421b57c23d274f67ef6ca75e0f798b6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Agreed: each eats own bento in 7F break room; others contradicted. Different from d3-q26/d4-q77/d7-q36.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q76",
+    "hash": "7d8f59915507fb5392b854a3668588f294ce3e33caa00572baed171a12a61a3f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rule 3 key return by Mon 10:00 -> option 1; others contradict rules 1, 1, 4. Different from d1-q51/d4-q78/d7-q37.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q77",
+    "hash": "0ff2ef1b5c9307a89635563becc4c5e2c4b4f7ad4b4831ea40c3831277c349e4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Mid-March not possible, new line from 2nd week of April, online explanation possible in March -> option 2; reply by 20日. {3月|さんがつ}{中|ちゅう} OK. Overseas visit request like d2-q76/d5-q36/d7-q38 but different facts and point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q78",
+    "hash": "1a4950558d67c5ca14f19a8a060289ab12dc763d732da91546d91e755c832f55",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Luggage kept free till 21:00 on checkout day -> option 3; extension only till noon, delivery accepted after 15:00 (next-day shipping). Readings OK. No overlap.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q79",
+    "hash": "5550cb54f81c6c6c48e24367d211d6cd3a35e407af8223922da296b692f6b656",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Portfolio returned today, other documents destroyed -> option 2; transport paid regardless, using form already submitted. Different from d1-q69/d4-q79/d7-q06.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q80",
+    "hash": "0be9627d5166d5f6868a1d5c5bc13d2a6649ce9a2d995cf10d0cf1e96d8c4972",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Mentor wants insights/next changes, not longer logs -> option 3; distractors contradicted. Different from d4-q33/d5-q39/d7-q41.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q31",
+    "hash": "7404caefb7f0e12c283341144dfa7be369a377648767a572f256f0eec8c90dfb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rewrite checked. J4 Japanese is natural (だめなんですね / 持って帰ります). Furigana is complete and correct in the audio, stem and options; the document has no ruby, as content-guide line 17 requires. One answer only: she takes the company laptop home today, and the rule says to get the 持ち出しカード from 総務部 the same day, which she can only do before leaving. Option 1 is ruled out by 自分のパソコンは使えません, option 2 by the no-home-printing rule plus 会社で印刷してから, and option 3 by 持って帰ります. answer=3 and all VI explanations match the audio and document. Novelty: d1-q46 tests which day to work from home (application rules) and d9-q19 picks a day by elimination; this item tests an equipment take-out procedure, so there is no day elimination and the frame is different. d1-q66 only shares the word 持ち出し (grammar 際). d8-q35 (visitor card for bringing in a PC) has a different setting and tested point. Not too close. Style only: 'その日のうちに' -> '帰る前に' needs a small inference; acceptable at J4.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d9-q72",
+    "hash": "b629285e9b1e403aed3dcfdb1e35cfb87e468910fd5074737220f332dba53578",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rewrite checked. J3 chat Japanese is natural and polite. Furigana checked: {二人|ふたり} and {三十秒|さんじゅうびょう} put the numeral inside the ruby, and お{昼休|ひるやす}み, {行|い}き{渡|わた}って and {上|あ}げる are correct. One answer only: option 0 restates 全員に飲み物が行き渡っているかを見てから始めて. Option 1 is ruled out by 長い話はいりません / name + feeling, 30 s; option 2 by 進行は幹事の中島さん / 席に戻って; option 3 by お酒はない / お茶かジュース. answer=0 and the VI explanations are accurate. Novelty: d5-q24 is a Friday dinner party testing the order of the programme (late boss, toast reassigned). d9-q35 is a fee table for arriving late. d3-q05 is a photo, d5-q62 a 歓迎して blank, and d7-q31 asks who the toast mentioned. This item is a Wednesday lunch at the staff canteen with no alcohol and tests what the toaster must do, so the situation and facts are new. Not too close. Style only: the correct option echoes the passage wording almost word for word (見てから…始める); paraphrasing it (e.g. 全員が飲み物を持っているか確かめてから) would make it a little harder.",
+    "date": "2026-12-14"
   }
 ]
