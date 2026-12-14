@@ -35,9 +35,13 @@ hình được duyệt chính thức ở giai đoạn hình). "Vòng" = số lư
 | de-2 | đang soạn (chờ hình) | 3 | 4 / 2 | quá giống câu luyện hoặc bộ khác (d2-q51, d2-q55), giải thích nêu dữ kiện không có (d2-q44, d2-q76), phương án nhiễu vẫn đúng (d2-q62) |
 | de-3 | đang soạn (chờ hình) | 3 | 3 / 0 | furigana đặt sai chỗ với số đếm (d3-q72, d3-q73, d3-q76) |
 | de-4 | đang soạn (chờ hình) | 4 | 4 / 9 | quá giống bộ khác hoặc câu luyện (d4-q33, d4-q63, d4-q64 ba vòng, d4-q73, d4-q80), trùng tình huống trong bộ (d4-q77/d4-q23), giờ tàu phi thực tế (d4-q49), furigana số đếm (d4-q36, d4-q53, d4-q74, d4-q78) |
+| de-5 | đang soạn (chờ hình) | 3 | 3 / 0 | quá giống câu cùng tình huống ở bộ trước (d5-q38 hai vòng, d5-q74), lặp tình huống trong bộ (d5-q53/d5-q22) |
 
 Pre-pass câu có hình (SPEC-7 AC-7-12, 2026-12-14; `prepass-a.json` / `prepass-b.json`, hash gồm câu + prompt cảnh): Đề 1 và Đề 3 30/30 pass
 cả 2 reviewer ngay vòng 1. Đề 2 vòng 1: d2-q21 (cả 2 reviewer) furigana `週3{日|か}` → `{3日|みっか}`; d2-q09 (reviewer-b) phương án nhiễu
 "đến giờ hẹn quay lại quầy" chưa sai rõ → thay bằng "mời khách ra ngoài chờ" (trái lời dẫn ロビーで待ってもらいます). Vòng 2: 2/2 pass cả 2 reviewer.
 Đề 4 pre-pass: vòng 1 fail reviewer-a 4 / reviewer-b 2 (d4-q01 giống j3-q01, d4-q18 giống d3-q19, d4-q19 giống d2-q28, d4-q27 giải thích
 trích câu không có trong lời thoại); vòng 2 còn d4-q01 (giống d4-q05), d4-q18 (lời mở đầu sai cảnh), d4-q19 (furigana `{30分|さんじゅっぷん}`); vòng 3 pass hết.
+Đề 5 pre-pass: vòng 1 fail reviewer-a 3 / reviewer-b 9, đều do gần câu cùng mã tình huống ở Đề 1–4 (d5-q03, q12, q13, q14, q15, q20,
+q22, q26, q29); d5-q15 thêm furigana `{本日中|ほんじつちゅう}`. Vòng 2 còn d5-q13, q15, q20 (q20 sang gần d5-q71); vòng 3 pass hết. Năm câu
+đổi hẳn khung nên đổi mã tình huống trong `_topics.json` (d5-q13, q15, q22, q38, q53).

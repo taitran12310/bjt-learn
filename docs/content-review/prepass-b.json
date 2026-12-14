@@ -1038,5 +1038,349 @@
     "result": "pass",
     "notes": "Round-2 issue fixed: {30分|さんじゅっぷん} now inside the ruby. Other numbers: 10{時|じ}, 11{時|じ}{半|はん} (regular readings, OK), {1時間|いちじかん}, {一度|いちど}. Timeline consistent: 10:00 + ~1h = 11:00, 30 min unloading finishes by 11:30 lunch. Key D (index 3) = call again if later than 11:00; A (factory direct), B (after lunch), C (other truck) unsupported by audio - clearly wrong. VI explanations accurate (A's 'kho chuyển sang nhà máy' is a light but reasonable reading of 午後すぐに工場へ運ぶ). Scene: Rin (dark-purple hair, round glasses) alone at loading-dock office, corded handset + clipboard with no text, shutter closed, no truck; Exactly 1 person; vi and prompt match. Not too close to d2-q28 (gate change), d1-q27 (late due to train), d3-q47 (dock slot booking). Style note: stem repeats the audio condition '11時より遅くなりそうなとき' verbatim; acceptable at J3.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q01",
+    "hash": "bceb83bd40769b2035bf534574321be598c43a166d8a3221bfee7d7aac9f82fd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "JP natural, furigana ok, answer 2 correct; scene (both standing, man points at calendar, woman holds closed factory brochure) matches vi and rules out 0/1/3. Cast 2 = Exactly 2. Style: 3 of 5 場面把握 answers in this set (q01, q04, q05) hinge on '指さし…話す/メモ'; also d4-q05 answer is pointing at a catalog. Consider varying the key action so 'pick the pointing option' is not a pattern.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q02",
+    "hash": "3db1a2ef20b4a4b239e3361c27287a97d47c58a8d55c321c2c6a1bd6777228ea",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "JP and furigana ok; answer 2 correct; scene (both seated, man reads sheet, Rin types, cups on shelf, no boxes) excludes 0/1/3. Cast count 2 ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q03",
+    "hash": "66641cd7ea5aeafde8f1b50936d7f2ffcd6cdb949b53b7507d7e540a59b2fcdd",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d4-q03 (d4-newhire-intro): same frame (Hina as new employee introducing herself in front of colleagues, Kaito and extra-man present, 4 people) and same tested point, with mirrored distractors: d5 O1 '新入社員が自分の席に座ったまま、自己紹介' = d4 O0 '新入社員が座ったままで…あいさつ'; d5 O2 '男性が…新入社員を紹介' = d4 O2 '女性が男性を紹介'. Fix: replace with a different situation (not a new-hire introduction/morning greeting), e.g. a standing safety briefing or a stand-up checking a task board, and rewrite options accordingly. Otherwise text/furigana/answer are correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q04",
+    "hash": "ebe02aeca77caa6d1574e9564b9b08a9d2609f888fb29c380bf9b6bc052eee6e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "JP and furigana ok ({一人|ひとり}); answer 3 correct; calculator untouched, no phone, no stamp, both seated -> 0/1/2 clearly wrong. Cast 2 ok. Note pointing-pattern remark in q01.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q05",
+    "hash": "4a06ef6fb5bffbcc463ec8ab3cf3932fdd0f1e9277cdd180ea301f1389987320",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "JP natural for J2, {空|から} correct; answer 3 correct; near-empty shelf, no cart, nobody carries boxes -> distractors wrong. Cast 2 ok. Note pointing-pattern remark in q01.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q06",
+    "hash": "2d5804e4f1d47970bf52c91c6a18475bc848969a5268b67a56c80ff2f3993f33",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo ok; ご意見ありがとうございます。今後の参考にいたします is the natural response; distractors clearly wrong (arguing, どういたしまして misuse, deflecting). Scene card handover matches; no headphones. Explanations accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q07",
+    "hash": "20ba3fc8022ceee12125636516287b60ba74b5f2d4efe1a1668fbac5aa824162",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Report opening 少しよろしいですか + conclusion correct; distractors wrong (asks boss if she knows, leaving greeting, ordering boss). Level J4 slightly high (不良品/原因) but acceptable. Scene matches. Composition note: q07 (cracked grey part held up to Ouka) and q27 (Ouka holds up cracked lid) look alike; consider making one of them visually distinct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q08",
+    "hash": "9e76aed4b6d4d224f7e2d913a2d1270d79af2ae90bd7efd2a19888fe40e1245e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "{2割|にわり} ok; O0 states difficulty and proposes politely (〜てはいかがでしょうか); 1/2/3 contradict intention or are rude. Scene bar chart with last tall bar fits. Related to d2-q23 (orders up, line can't keep up) but different type and tested point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q09",
+    "hash": "16632c00011d3bb3147602e6d3dbf5bd077c43dda20dbedbaf212144410eb0eb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Furigana ok (2{時|じ} regular reading). O3 手分け proposal correct; O0 skips B, O1 impossible (simultaneous), O2 出てあげてください wrong giving/receiving. Scene matches (two doors, leaflet).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q10",
+    "hash": "a39572a949ca9155a4cce25aebceeb698248ec3db33fc28b80c8769286a0738e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Email reply: O1 accepts and proposes Thursday PM; O0 (cancel), O2 (unilateral change), O3 (refuse) wrong. Scene ok (1 person). Note: related frame to d4-q10 (rescheduling a client meeting; shared 'こちらで変更しておきました' distractor), but the direction/tested point differs (responding to the client's request).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q11",
+    "hash": "b8699e105bf4613d369289daff0e3769f59f0a90e6d0ffabe200695e98fb3df3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo ok; O1 correct, O0 wrong agent, O2 dismissive, O3 お送りになります misuse. Scene 1 person, screen hidden, no headphones. Note: same frame as d4-q11 (online meeting trouble with client, J2 発言聴解, lone person at laptop with screen turned away); tested point differs, but consider a more distinct composition.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q12",
+    "hash": "23799eeea69543354ede5fc95dda8e176a3bd085d84b4926933956beec4b90df",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d3-q10 (and j2-q10): same tested point — telling a waiting visitor that an in-company colleague will come in N minutes, using the name without さん and 参ります/お待ちいただく; d5 O2 '山口さんは…いらっしゃいます' mirrors d3-q10 O0 '長谷川部長は…いらっしゃるので'. Text itself is correct ({5分|ごふん} ok, answer 1 right). Fix: test a different point in the tea scene, e.g. only the tea-serving phrase (どうぞ／お茶をお持ちしました vs いただいてください／お持ちになりました) without the colleague-arrival uchi/soto info, or choose another situation.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q13",
+    "hash": "28b74b4269a60e7f065db336e9e012e174505e8c2e986dac0d8153662fca6eb9",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d2-q43 (phone duty, someone can't do one weekday, swap with Thursday: '僕の木曜日をお願いしてもいいですか') and d4-q13 (J2 発言聴解, can't do phone duty on a weekday, swap). d5 answer '火曜日は外しておきますね。代わりに木曜日をお願いできますか' repeats the same facts. Text/answer otherwise correct. Fix: change the situation away from 電話当番 swaps (e.g. a colleague cannot attend a session you scheduled for him, or a different shared task) and avoid the Thursday-swap answer.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q14",
+    "hash": "9817a42116869d18b71162c968c653730e8a07995cb34dba15824420b08284f9",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d2-q30: same situation and facts — you sent a document for one client to another client by mistake and report it to the 課長 (deletion request by phone). d2-q30 tests the purpose (report own mistake and get instructions), d5-q14 the report wording; same frame. Text is correct (answer 1). Fix: change the mistake (e.g. you told a client a wrong delivery date / wrong price and already corrected it) so it is not a misdirected-send report.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q15",
+    "hash": "0e1e6bb4b3c23aea2dd649d764dd917801fa04ec27a2307aa0a6e5978813524b",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "(1) Furigana: option 1 '{本日|ほんじつ}{中|じゅう}' is wrong; 本日中 reads ほんじつちゅう (Đề 1, 2, 4 all use ほんじつちゅう). Fix: {本日中|ほんじつちゅう}. (2) Too close to d1-q10: same tested point in same frame — asking a busy superior to check the report you wrote, with the 拝見 misuse as the trap (d1 '拝見してくださいませんか' vs d5 O3 '拝見していただけましたでしょうか'), opening お忙しいところ. Fix: change the request (e.g. ask the busy 部長 to approve/sign a document today or to join a client call) and use a different keigo trap. Answer 1 is otherwise correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q16",
+    "hash": "875f4605f1b892fca9afcdfa5cb23bb33cfc4a70fa22077737eae7a1b110e3d1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (make materials and show by Wednesday) correct; 0 (estimates already received), 1 (not mentioned), 2 (no decision) wrong. Scene with blue/orange brochures fits. Furigana ok (A{社|しゃ}).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q17",
+    "hash": "87a8b6ebd28859e7ca7b71620d67afd4c2d822a4e88df869e1b8b27e52ed440f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "{9時|くじ} ok; deadline moved to 月曜日の正午 -> O1; other times are maintenance start/end and the woman's plan. Scene ok. Note: frame similar to d4-q17 (情報システム部 announcement that a system is unavailable, woman asks about her need, IT gives an arrangement); facts and question differ, acceptable but medium closeness.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q18",
+    "hash": "4ec314c08b5b8e53831b215e23262f807c3704257456c9b1f21fda6c279d81b4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "{30分|さんじゅっぷん}, {会議|かいぎ}{中|ちゅう} ok; answer 1 correct (agenda + decision maker notice, files to shared folder by day before); 0/2/3 wrong. Scene (kitchen timer, laptop) ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q19",
+    "hash": "1445ffed77b4d50142110e45f6534be2bc6c41e279dd39bc424fccb2a7361c06",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Order pin -> hose -> lever stated and stressed; answer 0 correct; distractors wrong/not mentioned. Scene 3 people ok, no spraying. Composition related to d2-q05 (fire drill extinguisher) but different type and point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q20",
+    "hash": "b9ac0ec9b7985e3ce9933b8d47c14fbf0ceaa85afe3e2e79bcc465db1fc144a6",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d1-q76: same frame and tested point — investigating the cause of a mis-shipment and reporting to the boss, with the twist 'not the shelf-picking/worker error but X'. d5 distractor O0 '棚から違う商品を取り出したこと' is exactly d1-q76's real cause. Text, {二件|にけん}/{一件|いっけん} furigana and answer 2 are correct. Fix: choose a different incident (e.g. cause of damaged goods or of a late shipment) without the 'first suspected picking error' structure.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q21",
+    "hash": "0322c86f5e9259da878883a79607ea87edbde3fca26495f76efab71f1ef58e98",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Business keigo good (弊社, 承知いたしました); answer 0 (Wed 15:00 simultaneous on both sites); 1/2/3 contradicted. 3{時|じ} regular reading ok. Scene ok (two empty logo boxes, no text).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q22",
+    "hash": "1bfa3f5e48a539dfa3545fbbb5126a835dbc79b09297f301c191a318825e6158",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d3-q19 (feels ill -> goes home early, a colleague takes over a task, clinic mentioned, question = what she does first/before leaving) and also d4-q18 (fever, early leave). Third sick-early-leave 総合聴解 across sets with the same tested point. Text correct (answer 0). Fix: replace with a different situation (not illness/early leave).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q23",
+    "hash": "6a2fdcfbc802044edf69fe7e9b1c755c83ef2019b1e3dd33126b11f3cc710a45",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "{10日|とおか}, {半|なか}ば ok; decided: postpone survey report to the 10th -> O3; 0 (rejected by her), 1 (only conditional), 2 (meeting stays) wrong. Scene ok. Different from d1-q30 (workload consult, but there the solution is help from a colleague).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q24",
+    "hash": "5d719a5c74cb09cf31426ec5c867afd3fd2a631eb0780d104a289e1a48ba6cfe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Order: 部長 greeting, 田村 toast, newcomers after toast -> O3; others contradict. {一分|いっぷん} ok. Scene ok (no food yet). Different point from d4-q23 (format of 歓迎会) and d3-q05.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q25",
+    "hash": "01680089618a8faa3e9f8dabc6b38a4cb9158c949d22cfe471457cce12eb0bc4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo natural for J1+; answer 3 (two estimates) correct; 0/1/2 contradicted. {三百万円|さんびゃくまんえん} ok. Note: composition near d1-budget-ask (salesperson across table from extra-woman client, hand on chin) and opening (asking a client's undecided budget) echoes d1-q14; tested point differs. Suggest changing the client's pose/props.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q26",
+    "hash": "703d83e9e574160cb46448a44a911aa6f6a43413211a13e33037a3065b33ef89",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d4-q24: same situation and logic — this month X short of the sales target, deals in progress, secure the certain one first (already agreed to the estimate) and then push the other ('確実なほうを先に固めて、そのあと…' vs 'まず…確実にしましょう…そのあとで'). Text/furigana/answer 0 correct. Fix: change the topic. Style: scene.vi names characters (Rin) unlike Đề 1–4 — use appearance descriptions; same for q27–q30.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q27",
+    "hash": "5bb4abafdbfa54edbd7ff1835e13eb244b4be57770aceb38ac8e54d4fdf5e4fc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (recall + notice) correct; 0/1/2 wrong. {三件|さんけん}, {今日中|きょうじゅう} ok. Level J4 is a bit high for 回収. Notes: related to d3-q25 (recall decision) and d2-q20 (cracked lids) but different level/point; within Đề 5 'cracked lid' also appears in q71 and a cracked part in q07, so consider a different defect. scene.vi uses names (Ouka) - style.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q28",
+    "hash": "d8103a8598bf373568c7c0dc19e62957fbe3378de2c050731b24faacb1c1a269",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo ok; fire at supplier -> factory stops -> delivery ~10 days late -> O0; O1 (fire at own factory) is the trap, clearly wrong; 2/3 not said. {十日|とおか}, {五百台|ごひゃくだい} ok. Scene ok. Style: 'ひかり' prefix also used in q20 (ひかり文具) and q46 (ひかり銀行) of this set.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q29",
+    "hash": "e55d3010b5d3bdc74645c53ec1dc9f725b38f7c138023544147b55d37f96641f",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Too close to d4-q27: same 状況把握 frame and tested point — choosing a restaurant for a dinner with a client, based on the client executive's food preference (d4: 部長は魚が好き; d5: 社長はえびが苦手); answer is the restaurant choice in both. Keigo/uchi-soto (高橋は) correct, answer 2 right. Fix: change the purpose of the conversation (not restaurant selection), e.g. confirming the client's visit arrangements or a request about a document.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q30",
+    "hash": "77e749afe951f47dae8423d37dcfe969dc06c9265ee09fc6e37870e47962e5c9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo ok (承っております, ご登録いただけますでしょうか); answer 2 correct; 0/1/3 contradicted. {三十日|さんじゅうにち}, {五年|ごねん} ok. Scene (smartphone, receipt, no vacuum/form) fits. scene.vi uses name Rin - style only.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q03",
+    "hash": "83712f0e4f36f8d012b4d1890e755ee6fd4332e55e0f4bd066548c273212f27d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 fix verified: no longer self-introduction (d4-q03); now a seated new hire receiving a closed laptop from a standing colleague. Scene vi and prompt match (Hina + extra-woman, Exactly 2 people, both hands, no box, nobody looks at screen, nobody waters plant), so each distractor is excluded by the picture. Furigana OK ({一台|いちだい}, {二人|ふたり}). Not close to d1-q03/d3-q02/d5-q05.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q12",
+    "hash": "0218df76d95cc5d581aee48b27880d5b830d32a0e2e0069be2ab4824ff6080b8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 fix verified: no longer uchi/soto 'colleague will come' (d3-q10); now asking a waiting visitor tea or coffee -> どちらになさいますか (answer 1). いたしますか / いただきますか / お飲みしますか are humble forms for the guest's action, clearly wrong. Scene matches prompt (Sora with empty tray, extra-man seated, no cups, no headphones, Exactly 2). No other item tests なさいますか for a guest's choice. Style: J2 label is generous for this keigo point; J3 would fit.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q13",
+    "hash": "90fe2b62218a72012eb162db1f86574e21a06f5a8bd65f9581ec5624912d9553",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Round-1 problem NOT fixed: still the lunchtime 電話当番 cover request on 来週水曜日 with the same keigo point as d4-q13 (correct 〜ていただけないでしょうか / ませんか; trap 代わって/出てさしあげる; 'do it yourselves' command distractor), and the same duty-swap situation as d2-q43. Only the asker's role changed (rota maker asking everyone vs. duty holder asking a senior). Japanese, furigana, scene (Sora + Kaito + extra-woman, Exactly 3) and answer 3 are otherwise fine. Fix: move away from phone-duty substitution entirely, e.g. asking the department for volunteers for a different task (visitor reception at an event, helping move desks) and test a different point than the さしあげる trap.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q14",
+    "hash": "056403cd6ce1913177a2ae19ed10e17b0092703753828295bbdf4ad746ea0348",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 fix verified: no longer 'document sent to wrong client' (d2-q30); now reporting to 課長 that the client accepted a corrected 納品日 -> 先方にご了承いただきました (answer 1). Distractors clearly wrong: 了承いたしました (humble for client), 了承してあげる, ご了承させていただきました (wrong subject). Scene matches (Kaito as chief seated, Hina standing with closed laptop, Exactly 2). Furigana OK. Not close to d5-q10 (ご了承ください in reschedule reply) or d5-q28.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q15",
+    "hash": "a12cd3c03a1517afd0e8f7f8fc4124ecbd17d02ecabe2635f075adf101abf061",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Round-1 problem only partly fixed. Furigana fixed ({本日|ほんじつ}{4時|よじ}, no 本日中). But the item is still the same tested point in the same frame as d1-q10: request to a busy superior opening with お忙しいところ…, correct form 〜いただけないでしょうか, and the key trap is a humble form wrongly combined with くださる (d1-q10 拝見してくださいませんか -> now ご同席してくださいませんか), plus a rude/commanding distractor. Only the requested action changed (check report -> attend meeting). Scene (Sora + extra-senior at meeting room door, Exactly 2) and answer 1 are otherwise correct. Fix: change the tested point, e.g. make the key contrast about how to relay the client's wish (先方からぜひ部長にもとのご希望がございまして vs. 先方がおっしゃっていました wording / ご都合はいかがでしょうか) or about 伺う/参る, not humble+くださる. Style: J1+ label is high for this point.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q20",
+    "hash": "25f043afc9c7d92d6cdf429cbcefb41bfddb44bd2f20139664b895e5b6856d9f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 fix verified: no longer d1-q76 mis-shipment 'first guess wrong'; now broken glassware, cause = no fragile marking, question = what starts from today's shipments -> sticker + ask to stack on top (answer 2). Distractors contradicted by audio (carrier collects tomorrow, thicker cushioning arrives next week, replacement sent this morning). Not the same tested point as d2-q20 (jam breakage: manufacturer's response) or d5-q27 (recall). Scene matches (extra-woman applying icon sticker, no text; Kaito with blank clipboard; no truck; Exactly 2). Furigana OK ({出荷|しゅっか}{分|ぶん}, {二重|にじゅう}).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q22",
+    "hash": "861ba965bf257d2db206679a45ba0c04b7a8d6ab98ffd8617b1133116787a81a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 fix verified: no longer ill/leaving early (d3-q19/d4-q18); now booking an overdue health check: Tue a.m. clashes with client meeting -> Thu p.m., book by extension to 総務 today -> first action option 0. Distractors clearly wrong. Scene matches (Ouka as chief with plain envelope, extra-man scratching cheek, paper cups, Exactly 2). Furigana OK. d1-q31/d4-q32 only mention 健康診断 in documents; no other item in this frame.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q26",
+    "hash": "1b80ee7b8036603902e2290f7c654f675b0b0c24d2f1e7b5f360011eadcae63a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 fix verified: no longer deal priority for a monthly target (d4-q24); now choosing between two proposals (cheap vs with support) for a short-staffed bookstore -> topic option 0. Distractors clearly wrong. J4 level appropriate. Scene matches (Rin + extra-senior, two plain folders, no laptop/phone, Exactly 2). Furigana OK. Style: option 3 wording 提案書の値段 is slightly odd (プランの値段 would be more natural) but not an error.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q29",
+    "hash": "2dd078faae7627d6f1c7509bbe93ab841162552ac56e89b59f49a4a304698799",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-1 fix verified: no longer choosing a restaurant by the client's taste (d4-q27); restaurant is already decided, the woman confirms headcount and transport -> option 2. Distractors contradicted (still 来週, shop already 決まりました, no cancellation). Uchi reference 社長の高橋 correct; furigana OK ({三名|さんめい}, {七時|しちじ}, {何名様|なんめいさま}). Scene matches (Sora taking notes, extra-senior client speaking, lobby, no phone/table, Exactly 2). Not close to d5-q75 (parking) or d4-q22.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q13",
+    "hash": "0280225a8077a640e964accce828a3ba0e05139be4d93d9b974cb8c23d0f5676",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-2 problem fixed: no phone-duty cover request any more (not d4-q13 / d2-q43); now thanking a senior who checked the proposal that passed today. Only option 3 (見ていただいて、ありがとうございました。おかげさまで…) is correct; ご苦労さま to a senior, 'no need to look any more', and asking the senior to fix it next time are clearly wrong. Explanations accurate; furigana OK; J2 appropriate. No similar item in Đề 1-5 or practice (ご苦労さま and 見ていただいて appear nowhere else; d4-q09 thanks a customer by email, different point). Scene: extra-woman (black low ponytail, beige suit) seated turned round + Hina standing with folder, Exactly 2, matches scene.vi; nothing forbidden.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q15",
+    "hash": "3256f2eb5c1910f6a617fd393fcff69a2bd08d63297ebe3ccc69f4b280969436",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-2 problem fixed: no longer a request to a busy superior with 〜いただけないでしょうか / humble+くださる trap (d1-q10); now relaying an outside store manager's wish to one's own 部長. Option 1 (お目にかかりたいとおっしゃっています) is the only correct one; A uses 申しております for an outsider, C 会ってあげてほしい, D applies humble お目にかかる to the 部長's action. Answer 1, furigana OK, J1+ acceptable. Not close to d1-q43 (client phones to book a meeting with 部長, table schedule) or any practice item; no other uchi/soto relay item in Đề 5. Scene: extra-senior 部長 + Hina at closed elevator doors, no numbers/signs, Exactly 2, matches scene.vi. Minor suggestion: explanation of option A could rest on 申す alone; calling お会いになる wrong is debatable (it honours the store manager), though the reasoning given (the meeting is directed at the listener, so humble お目にかかる fits) is defensible.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q20",
+    "hash": "705313963718174de37a3dafb14ce3b87f941e50dbe92faf8b574f6ea659f148",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Round-2 problem fixed: no breakage in transit / stacking any more (not d5-q71, d2-q20, d1-q76); now one of ten items missing because it was out of stock and to be sent separately, but the customer was not told. Answer 2 (write the later item on the 納品書 + 営業 phones the same day) matches the woman's last line; A, B, D are never mentioned. Explanations accurate; furigana OK ({十品目|じっぴんもく}, {後日|ごじつ}, {一|ひと}つ); J2 fine. Not close to j1p-q04 (defect, write cause/measures), d1-q11 (out of stock at shop counter) or d5-q18 (new meeting rules). Scene: extra-senior 課長 with lowered smartphone + Hina with a blank-lined slip, no boxes, Exactly 2, matches scene.vi; picture not needed for answer and supports no distractor.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d5-q26",
+    "hash": "22c888b5353539a5a14bf15aa779a04b1910742c2e2780c833a675ab48402e51",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Only change since round 2 is distractor C 提案書の値段 -> プランの値段 (my earlier style suggestion); it is now natural and still clearly wrong (no one talks about lowering the price). Re-reviewed fresh: topic = which of two proposals (cheap vs with support) to send to あおば書店, answer 0; B, D clearly wrong; explanations accurate; furigana OK; J4 level fine. Not close to d4-q24 (deal priority) or j1-q06 (plan table). Within Đề 5, q25 also involves two estimate plans but a different situation and question (what the man does next). Scene: Rin + extra-senior, two plain folders, finger on the left one, no laptop/phone, Exactly 2, matches scene.vi.",
+    "date": "2026-12-14"
   }
 ]
