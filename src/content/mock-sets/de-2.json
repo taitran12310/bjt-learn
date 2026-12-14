@@ -306,7 +306,7 @@
         "かしこまりました。では、あちらのソファでお{待|ま}ちしてください。",
         "{恐|おそ}れ{入|い}りますが、あちらにおかけになって、お{待|ま}ちいただけますか。",
         "{加藤|かとう}{様|さま}はまだいらっしゃいませんので、{後|あと}でまた{来|き}てください。",
-        "お{約束|やくそく}の{時間|じかん}になりましたら、もう{一度|いちど}{受付|うけつけ}にいらしてください。"
+        "まだお{時間|じかん}がございますので、{外|そと}でお{待|ま}ちいただけますか。"
       ],
       "answer": 1,
       "explanation": {
@@ -315,7 +315,7 @@
           "Sai: お待ちする là khiêm nhường ngữ (dùng cho việc của mình), ghép với 〜てください để yêu cầu khách là sai kính ngữ.",
           "Đúng: 恐れ入りますが + おかけになって + お待ちいただけますか, tôn kính đúng với khách.",
           "Sai: gọi đồng nghiệp công ty mình là 加藤様, dùng いらっしゃる cho người nhà (sai ウチ/ソト), lại bảo khách đi rồi quay lại.",
-          "Sai: câu này chỉ dặn khách đến giờ hẹn thì quay lại quầy, không mời khách ngồi chờ ở sảnh như tình huống yêu cầu (ロビーで待ってもらいます)."
+          "Sai: kính ngữ đúng nhưng mời khách ra ngoài chờ (外でお待ちいただけますか), trái với tình huống yêu cầu mời khách chờ ở sảnh (ロビーで待ってもらいます)."
         ]
       },
       "author": "bjt-learn-author"
@@ -862,7 +862,7 @@
         },
         {
           "speaker": "男",
-          "text": "うちは{週|しゅう}3{日|か}は{出社|しゅっしゃ}してもらう{方針|ほうしん}だから、それは{厳|きび}しいね。"
+          "text": "うちは{週|しゅう}{3日|みっか}は{出社|しゅっしゃ}してもらう{方針|ほうしん}だから、それは{厳|きび}しいね。"
         },
         {
           "speaker": "女",

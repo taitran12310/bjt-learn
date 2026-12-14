@@ -1,0 +1,738 @@
+[
+  {
+    "itemId": "d1-q01",
+    "hash": "85d081228381fd548c7ffdfc7d1d0ff23cf52649e8a5623ded4d2a7f56c986c8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked JA (J5), furigana, single answer 箱を運んでいます (idx2), explanations, scene vi vs prompt (1 person, Kaito; no chair/phone/window rules out distractors). OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q02",
+    "hash": "b55c0bba1f9fa257411a64f3ab513d6c1ae9f8e874d23ab0a714d2160a635e7a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "お客さんにお茶を出しています correct (idx0); distractors ruled out by prompt (no documents, seated, no handshake, man holds nothing). Extra-senior matches 'man with glasses'; 2 people. Furigana {二人|ふたり} OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q03",
+    "hash": "947450f6ee21f94209d2671577855df5ebaed046ff44f2926f9a8b0049ff9a51",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer idx3 (2 women, 1 man facing across table). Distractors: count reversed, standing, two laptops - all excluded by prompt (only one laptop, all seated). Cast rin+sora+extra-man = 3. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q04",
+    "hash": "0fb36c7e1071ed393f22b2ac226905f5496541b521454959ee32dc637da833ee",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "在庫を確認しながら記録 (idx1) matches clipboard/pen; prompt explicitly excludes open box, truck, tools. Furigana OK. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q05",
+    "hash": "f2dcd0f8cf3d4cb0d5a7b9c2fc299e3ff245c6dde9f058812ae2bf008cd12e4f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Waiting for train (idx0): empty track, suitcase, watch; prompt excludes seats, ticket gate, other people, waving. Explanations accurate. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q06",
+    "hash": "b32e2afe0b11c7ffc0dc728560698ccd915ec02683959d06a10812f3f1dcfd15",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "ただいま戻りました -> お帰りなさい (idx1); distractors clearly wrong situational set phrases. Scene matches (Kaito returns, Hina seated, 2 people). Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q07",
+    "hash": "c0af29a4e0ee0fc335270908afdef10812823c437f9a254602dc1a8e491ea3c1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Late to meeting -> 遅れて申し訳ありません (idx3); お疲れさまでした/お邪魔しました/ごちそうさまでした clearly wrong. 3 people = sora + 2 extras. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q08",
+    "hash": "15b8b92bd99e80f1b8c47019d3da84ca22b06ffa0fd05b091d419253c79ca484",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Leave request to 課長: お休みをいただいてもよろしいでしょうか (idx0); お休みになる (sonkeigo on self), casual よろしく, inverted request all clearly wrong. {一日|いちにち} correct. Ouka as section chief matches 女 boss. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q09",
+    "hash": "0b46955460be4f00acd89c685e85d8df06c37128a590d275c46883b6d0bd0d00",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "召し上がってください (idx2) correct; いただいてください / 食べてあげて / 召し上がらせて wrong. Scene 3 people OK. Style suggestion: explanation.options[0] gloss 'hãy cho (tôi) mời ăn' is imprecise; better: 'ghép thể sai khiến với tôn kính ngữ 召し上がる thành câu sai ngữ pháp, không dùng để mời'.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q10",
+    "hash": "58c768563cbac0eec5c9b5985f38b4bd75a15e2bc4d80e6e6d25dc744e9ad1d9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "見ていただけないでしょうか (idx2) correct; 拝見してくださいませんか (kenjougo on senpai), casual 暇なとき, ご覧に入れます (no request) wrong. No length giveaway (0/2/3 similar). Scene 2 people OK. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q11",
+    "hash": "ca18413f181c97caca9278dd878034c3f4a9835e161add48c79ad7de0b85b98c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "在庫を切らしておりまして、来週の入荷 (idx0) correct; 入荷なさいます + お待ちしてください keigo errors, wrong info, casual - all clearly wrong. Scene/prompt consistent, 2 people. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q12",
+    "hash": "058277b1594d9503db4f7853a01f5c3514608c7abf475541281b4d4f4c64dc34",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "一点お伺いしてもよろしいでしょうか (idx3); さしあげます, お聞きになる, casual もらえます？ wrong. 3 people = rin + extra-senior (presenter) + extra-man. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q13",
+    "hash": "6c0b8e9e69f52f7072d5900d73848bc07eab334922d1136b3e13c42e2a154d45",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Declining with 先約がございまして、またの機会に (idx1); accepting, せっかくですから+断る, blunt 行けません clearly wrong. Scene consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q14",
+    "hash": "13b468ccd3462152462acecfb81810121cd3eace5806ae75917efa49e19b32fb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "差し支えなければ、ご予算の目安をお聞かせいただけますでしょうか (idx1); direct/command, さしあげましょうか, お教えしてください wrong. Explanations accurate. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q15",
+    "hash": "bae5668aa5e79711114b8afacc876ed33163645906b4ed22a4f99f95b70782bf",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J1+ conditional acceptance (idx3) matches narration (quality worry); idx0 contradicts concern, idx1 blunt, idx2 self-contradictory. Option lengths: 0 and 3 both long, no giveaway. Furigana {二件|にけん}/{二|ふた}つ OK. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q16",
+    "hash": "3e8fdba9230bd1558363f89e719ac7c967e3bee3254f137fbb0c4b121f539fbd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "封筒10枚とのり一つ (idx0), ボールペン declined. 10{枚|まい} digit outside ruby is regular reading (じゅうまい) - OK. Scene (Kaito with wallet, Hina seated) matches. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q17",
+    "hash": "88cf155514f577ccca28351a9655d016baf6b3eed55caa7f50fa9b91ca4ca7d7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "8:00 train, meet 20 min before = 7:40 at 中央改札 (idx2); distractors each wrong in time or place. 20{分|ぷん}/40{分|ぷん} digit outside ruby: only sokuon sound change, acceptable (not a special digit reading). Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q18",
+    "hash": "f3b7217dac8374df603fda9b41696918b88621cd20000b7628b9b67250596ed0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Woman: book 5F room + borrow projector (idx3); printing is the man's task. 3{階|がい} digit outside ruby acceptable (regular さん + rendaku counter). Scene 2 people OK. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q19",
+    "hash": "08f57bb06634daf1adc93bc304ff60ac9b6608a79a99238ef7c24544ad68fac2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "By Friday to 経理 (idx1); 25th is Saturday. Distractors wrong place/deadline. Minor: vi says 'vài tờ hoá đơn', prompt 'two receipts' - consistent enough. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q20",
+    "hash": "e6946ad1f2a6134d756871bd0311a852c156e1c21f91737b6a0f5130a45095f0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Main reason: new product launch delayed (idx0); existing sales same, visits on plan, no defects mentioned. Explanations accurate. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q21",
+    "hash": "b5de3d3b335505e4eae91bc7e26e9fe0395b9033d1d03ba92c6a7c086d4c2103",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Decision: 全数検査 until cause known + request data from supplier (idx2); others contradicted. Scene (Rin QC, extra-man) consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q22",
+    "hash": "cccbcb9d863435fc0787e42ef5f819c8ba0610a76c632b5e3e439284e5a3299f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "300 today, 200 Friday (idx1); distractors contradicted by dialogue. {段|だん}ボール{箱|ばこ}, {本日|ほんじつ}{中|ちゅう} OK. 1 person scene OK. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q23",
+    "hash": "2483d6ed68b943ed28f0843074bf1a605b3a8b38956b9322439377875b39158e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Man's concern: not enough staff to explain at booth (idx3); cost within budget, space is the goal, no opposition mentioned. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q24",
+    "hash": "b2b78f253a2026f325f1114a9521f90621b62e5f4803522c6266ec1fdc46c475",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Main message: reduce unnecessary work first (idx0). Distractors contradict interview. Scene 2 people (Ouka + extra-man interviewer) consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q25",
+    "hash": "235f257d800c1950359c6bbe7706c483427633366188eebffdc9e877e4c0c005",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Decision deferred until combined P&L reviewed (idx2); 0/1 claim decisions not made, 3 not proposed. Explanations accurate. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q26",
+    "hash": "5278178f94590f892373676119b04202388c8c2b0f3b93dfa78e0926666186db",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Talk about stationery location and checkout rule (idx2); picture shows 2nd shelf + clipboard sheet, consistent with dialogue. {二段目|にだんめ} OK. 2 people. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q27",
+    "hash": "b153d8a3dcf3d45fbd55323d0a9ebe4ab3d10ad16e6cf01019e3c32688334046",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Call to report arriving late (idx0); still makes 10:00 meeting. {三十分|さんじゅっぷん}, {十時|じゅうじ} OK. 1 person scene with clock. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q28",
+    "hash": "04a499af7791321f62def15513c7726e1c1be168f119574cfcb2d34461ed2833",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Talking about training on new machine operation (idx3); price/repair/tour not mentioned. Scene consistent (extra-senior explains, Rin listens). Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q29",
+    "hash": "40c98a195a6919fd7198d23bf3933d6032e34660f164e842d42176eeb0d2b8d2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Request: take 3 samples out of warehouse (idx0); catalog he prepares himself, no contact/accompany request. Brochure under his arm consistent with him handling catalog, does not support idx1. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q30",
+    "hash": "af42f7dfac5c3b9d7d73412afc258e2a93b5f566dcbaa53c7ce6a38991602d60",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Purpose: consult about getting help on part of work (idx2); deadline fixed, no mistake, not asking for more work. Scene (Sora with folders, extra-senior manager) consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q01",
+    "hash": "1dd2d6437998224d73c8ba7954986ee99275bf753980b089e9e959bfa723919a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked JP, furigana ({二人|ふたり} ok), answer 1 (woman loads paper, man waits behind) matches scene.vi/prompt; distractors clearly wrong (role reversal, removing prints, both at panel). Cast rin + extra-man = 2 people. OK.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q02",
+    "hash": "387a48e3daa6c3fc0518140aa9f02f4fcc4ff4438dd73e72cb0d04b426280f32",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 matches: Hina holds cart handle, man places 3rd box. Distractors contradicted by picture (2 boxes already on cart, no shelves, man not pushing). Furigana ok ({一|ひと}つ). 2 people, 3 boxes consistent.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q03",
+    "hash": "7eb44127210de37e3108f43abeebeacddf1c308b8d1673431f499be539833924",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0: man (Kaito) writes on whiteboard, two women take notes. Distractors clearly wrong. Board has no letters/numbers. Cast kaito/hina/sora = 3 people, matches vi.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q04",
+    "hash": "0b20648539e6f182cbbfbcf36206caea1854943dc6d57c755e9ea0f4ea76bdd8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2: man fills in form, suitcase beside him; O1 (already took key, heading to elevator) and O3 (role reversal) contradicted by picture. Prompt excludes elevator. kaito + extra-woman = 2. Furigana ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q05",
+    "hash": "c562c5cfa5e3049a8dd9038f6bfb38a46cd445e7aa6b06fe0c139e1c9d34b1a1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 (女性が消火器を構え、男性が指示) matches prompt; others contradicted (no storing, man empty-handed, single cone). ouka + extra-senior = 2. JP natural for J2.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q06",
+    "hash": "408e73c8e52497d7c071b907a39e48352ea2e401e2a7cae99be0a4eb2e207232",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "J5 permission request 窓を開けてもいいですか correct; distractors contradict situation (closing, cold, apology for already opening). Scene: closed window, hot, 2 people. Furigana ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q07",
+    "hash": "b1980c1c636b71c55a1a0d6c1260d019db5e7208e63d00c6b4bf2882900d62d1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "お電話が少し遠いようなのですが is the standard polite phrase; O1 blames caller + command, O2 casual, O3 pretends to understand. Scene: Kaito alone covering other ear. Level J4 slightly generous (more J3) but acceptable as estimate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q08",
+    "hash": "54922e4969228c832676ab5a4a4e2d55ed160b6269683e7ccdc3128ae2a9c7c4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (宛名が入っていない領収書でもよろしいでしょうか) correct; O0 off-purpose, O1 asks senior to write addressee (improper), O2 casual. Sora + extra-senior, Sora no headphones. Furigana ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q09",
+    "hash": "572ff4d1894c33c1508b1a4d0d5316f8ed9c3a7f9d1f296caacfca2e494dc2b1",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Keigo checks fine for O0 (お待ちしてください wrong), O1 correct, O2 (加藤様/いらっしゃる for in-group) wrong. Problem: distractor O3 「お約束の時間になりましたら、もう一度受付にいらしてください。」 is correct keigo and not contradictory to the visitor waiting in the lobby (he could wait and return to the desk); it is only \"less good\" than O1, not clearly wrong. Fix: make O3 clearly conflict with ロビーで待ってもらいます, e.g. 「まだお時間がございますので、外でお待ちいただけますか。」 (or add an explicit keigo error), and update explanation.options[3].",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q10",
+    "hash": "343aa5218558757bc0921008027aa25ccd2b7d2a90d7860812cead21bb9bfe00",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (恐れ入りますが…ご説明いただけますか) correct; O0 avoids asking, O1 casual, O2 blames trainer. Scene kaito/hina 2 people, monitor no text. Furigana ok ({後|のち}ほど).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q11",
+    "hash": "50cee302e1cc60785a5439841e5fb2e7dd44e7e35c0707181199f031866e9dc8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 correct (apology + 別便で手配いたします). O1 impossible promise, O2 お送りになります wrong honorific, O3 refuses despite option. Scene: Kaito alone on phone. Counters 50{個|こ} fine.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q12",
+    "hash": "295662ed6aca044df51251d99ba3d71d88d5add65e09825c53dfa4e69ec0ef9c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 correct polite rescheduling request. O0 cancels client visit unilaterally, O1 blunt 無理, O2 joining by phone from client site inappropriate. rin (section chief) + extra-man consistent with vi.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q13",
+    "hash": "40145d1d31b8f1d5f27c12b04c560c939f1b1b9ecadf6f2b251689d99a6b032c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 (お手数ですが…お読みいただけますか) correct; O3 拝読なさって is a keigo error; O0/O1 wrong action/blame. Sora explicitly no headset. Furigana ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q14",
+    "hash": "84c12c10c0351ed56204a88bbc3a172c0f233af77a80e2e2058bea62ab2e03ba",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 (持ち帰らせていただき…ご回答いたします) fits \"no authority, do not refuse\"; O0 accepts, O2 refuses, O3 pushes client to own legal dept. Readings {翌々月末|よくよくげつまつ}, {払|ばら}い correct. ouka + extra-senior = 2.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q15",
+    "hash": "1b38567c94387ce1ae2c0c25d5519893d4a9bbc89796e0f778edbff25ff35c35",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0: respectful disagreement with evidence; O1 blunt/exaggerated, O2/O3 evade. Keigo (いらしています, ご覧になったうえで, 存じます) correct. kaito + extra-senior, 2 people.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q16",
+    "hash": "19c00d5286d48906c8627e975980d5345434ec9351dd80755b75613c95718636",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Dialogue logic: 12時 blocked by client call, 12時半 agreed, 1時 meeting; answer 3 correct. Clock without numbers, answer from audio only. Furigana/counter readings fine.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q17",
+    "hash": "7040dcf9a8911e36d511ef18f716ce652384ea2232fb30c47913555da6e7faf0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Logic: Thursday 9:00 tour, 7:00 train + 1h car is too late, go the night before => Wednesday night (answer 1). Explanations accurate. rin + kaito 2 people. Furigana ok ({日帰|ひがえ}り, {向|む}こう).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q18",
+    "hash": "49eb8c746a6156dea5c185a982eb9370e5f5efbf9aeb541f40444140745a85f2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "First step is 再起動 (まず…); answer 0 correct; other steps ordered correctly in explanations. hina + extra-man; padlock monitor without text. {今日|きょう}{中|じゅう} correct.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q19",
+    "hash": "515fb5824bda25a177697218a7d50746b0aaba7d0da89de74c2334e8cedf43b6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Conditions 18 people / max 4,000 yen / private room => only ふじ (20-person room, 3,800 yen). Answer 2 correct; explanations accurate. Counters {四|よっ}つ, {一人|ひとり} correct. hina + kaito, tablet photos no text.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q20",
+    "hash": "c1e04350ab2a8c80ef70245a8529731dc5d9e4a627f72a73c28de480d4de64c6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (send replacements today + check packing) matches 男 lines; O1 contradicted by 着払いで返送, O0/O2 unsupported. 本 counters and {着払|ちゃくばら}い ok. Kaito alone, jar with plastic lid consistent with vi.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q21",
+    "hash": "9f30cdf6345cf78cc1a0a4aaa0ee5c98553f899390b485943b034e8bc0159d06",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Content/logic fine (Sato: full remote vs 3 office days; Watanabe: joins in 6 months; Takahashi chosen; answer 1). Furigana error in audio: 「{週|しゅう}3{日|か}は{出社|しゅっしゃ}」 - the digit 3 sits outside the ruby while 3日 has the special reading みっか. Fix: 「{週|しゅう}{3日|みっか}は{出社|しゅっしゃ}」.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q22",
+    "hash": "c6d68d3d9d22d84907846ec0105a06b92d7fde799e5e283b5687f606756445b5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Client cares about repair response time, not price; manager says focus on rapid-response maintenance => answer 0. Distractors unsupported/contradicted. ouka + kaito, catalogue with pictures only. Furigana ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q23",
+    "hash": "02718df0a8d1de666ef329bdc6e1d012400674ef5377cf745fb314979cc6847e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Night shift rejected (hiring/training >=1 month), full outsourcing rejected (quality); decided overtime + outsource only Line C => answer 0. Furigana ok ({一|いっ}か{月|げつ}, {新|あら}たに). hina + extra-senior.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q24",
+    "hash": "bf37902831ff933bf545ccccc65e03b548a00f4b6348e1135bf262c2f4bdbd91",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "一番大きかった = family members may post on behalf => answer 3; photos secondary, more prizes less effective, no new product. Rin wears studio headphones (only Sora is forbidden headphones) - OK. rin + extra-man.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q25",
+    "hash": "5792250b00df07cb4d18907b905ef2a9dd1a24ed2c88cbaaae6f8241bf162a3e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Woman: send engineers to fix process at current factory despite cost (answer 2); O0 is man's view, O1 contradicts 品質そのものは安定, O3 passive wait contradicts sending engineers. Furigana ok. ouka + extra-man.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q26",
+    "hash": "c1a7638f9644e72b43c8ee01f6bdbb5e313ecc0060139b4712c98a69d1bda865",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Receptionist confirms addressee and stamps slip => receiving parcel (answer 1). Distractors unsupported by audio/picture. sora + extra-man (delivery jacket/cap over clothes). Furigana ok ({山田|やまだ}{宛|あて}).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q27",
+    "hash": "d19cc02b0116a344fae10c3b988dbc6a7092c5cb58242bc8be7aa77423181838",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Senior lists 3 items to bring (answer 2); 研修は九時から does not imply date change. Kaito as new employee, Rin senior, 2 people. Furigana ({三|みっ}つ, {九時|くじ}) ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q28",
+    "hash": "0d562d4e2f1a7e4ddd984c5434ed9e03de2b6ba82453a9012ee5d14ce575a4d5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Call purpose: Gate 2 under repair, unload at Gate 4 => answer 2. Distractors contradicted (driver says 20 min, no quantity talk). Kaito alone with smartphone, bays without numbers. Furigana ({二十分|にじっぷん}, {四番|よんばん}) ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q29",
+    "hash": "f3f524107685dc4619daaf1e5fdd1a935a7e4b1ebab914da527dd950ba9d401b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Woman asks which prototype they would buy and asks for reasons => gathering opinions (answer 1). 3 people (hina, kaito, extra-man) consistent. Minor style note: Hina faces the men, so 右がトマト is from the listeners' viewpoint; harmless since the question does not depend on left/right.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q30",
+    "hash": "debf20cb9cf0084c22ccb75e6cf01029687892f3209ccafca045682d3cdb0c3c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Man reports mis-sent price list and asks まず何から手をつければよろしいでしょうか => report + seek instructions (answer 3). O1 contradicted (he asks whether to call). rin + kaito, email window no readable text. Furigana ({十分|じゅっぷん}, お{一人|ひとり}) ok.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q01",
+    "hash": "4e710b923786988b808f6d2101e88418248431b72491cce65e54e06c38f52b5d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Checked JA, furigana, answer 2 (man writes, woman offers badge), distractors (woman writing / badge already worn / both in front of counter) all contradicted by scene; cast sora+extra-man, 2 people, vi and prompt match. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q02",
+    "hash": "11a446d262a2c448b39a0c2c0ef4f1c2eb4195b4dcb809404be7306fddbc6d2a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 matches scene (man kneels under desk plugging cable); laptop closed rules out opt 2; nobody sits rules out opt 3. vi/prompt consistent, 2 people. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q03",
+    "hash": "cb8c3e98db552596e1c7e563e91ffb74c2c88e6e6749c98a22010fd4a54ad7a0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 correct; image refs correct (ouka=1, kaito=2, man of image 3=extra-senior with glasses as in vi); 3 people; distractors contradicted by roles/positions. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q04",
+    "hash": "8d3b91fa2d6eb5fc5d120c06591a7226c2274a969873cd61d67082b85f1b8def",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 correct; role swap in opt 1 resolved by picture (Rin clipboard at conveyor, man at control panel); helmets worn, no carton. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q05",
+    "hash": "0d49d200cf3917842f750f8df4f7b55602dd72ba1114e0010edc51d2f414a809",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 correct; image numbering (woman of image 3, man of image 4) matches cast order; 4 people. Style note: 掲げる suggests raising high while prompt says 'lifting a little' -- acceptable, could use 持ち上げています. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q06",
+    "hash": "bb8deba04a87a1d103ca5210af3c4e1e4637e8f6a4a236172daf706460fc5f1a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Keigo お聞きしてもいいですか correct for J4; distractors reverse roles or use さしあげる wrongly. Rin (glasses) as trainer matches 女 speaker and vi. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q07",
+    "hash": "afdfda32b579a3ecf04f6b8cb9f5b22219183f2d497c6f9986756c7fbc5d9c1a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 (と申します + 村上様をお願いできますか) correct; opt 0 さん/いますか, opt 2 ウチ/ソト reversed, opt 3 おる for outside person: all clearly wrong. Furigana OK. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q08",
+    "hash": "b0f533420c04482ea72cc9c61aac452a90bbb53d6754144b959c4d969ecfe4db",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 correct; opt 0 misuses 尊敬語 for self, 1 and 3 inappropriate. Scene consistent (Sora accountant, extra-man standing). Minor: opt 2 says 昼食 while stem only says 食事 -- suggest 会食 / 先日の食事 to avoid adding a fact. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q09",
+    "hash": "d04fa164e6a1c7006f8ff3223f6bfa5044a5642f953b6cad6a7f6f8d92be1499",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "{3日間|みっかかん} wraps digit correctly. Answer 0 (〜ておいてもらえますか) correct; distractors clearly wrong. Sora headband matches vi. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q10",
+    "hash": "68c5a651316699271cebbb07baa2cee3d71a426a59ffa636952c487af54da2fc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 correct ウチ/ソト + humble; opt 0 uses 部長+いらっしゃる for in-group, 1 too casual, 3 sends client away. Furigana 10{分|ぷん}/2{時|じ}: regular readings, same convention as de-1/de-2; suggest {10分|じゅっぷん} for consistency but not an error. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q11",
+    "hash": "273f7ecbb36ed9f86bde37d362ece56bfc26dd9adcc21deb54ee55c573f98968",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 0 (差し支えなければ…お聞かせいただけますか) fits '無理のない形'; others pressure or rude. Rin with glasses matches vi. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q12",
+    "hash": "03d9498ff38854c795f696c6b1cdf3f7b5a70ba296c3d828b29672c11a1fbfa2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 (ご覧いただきたい + 伺ってもよろしいでしょうか) correct; opt 0 拝見/いらっしゃる misuse, 1 online, 2 invites to own office. Ouka (white hair) + extra-senior, 2 people. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q13",
+    "hash": "3452b7b2d793072f09245f395c043d1debf85c24abbdf0045f3b0e460388a803",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 1 correct register for boss to subordinate; opt 2 over-humble from boss, 0 and 3 no constructive guidance. 3{回目|かいめ} OK. Rin as section chief with glasses matches vi. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q14",
+    "hash": "9804d89d710b12387ed05b725b5d2bba260a77373aaea0b8e77017605dbee788",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 2 correct (no discount, conveys included support); distractors contradict intent. Scene consistent, no numbers in image. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q15",
+    "hash": "9a2613295d2d5c5412ea68201bbeceda64a867512291672134feeecf2ecd355c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Answer 3 correct refusal (お答えいたしかねます) protecting relationship; others leak, accuse, or offer to check. extra-woman matches vi (low ponytail, beige suit). Style: correct option is noticeably longer (extra sentence) -- minor length cue, consider trimming. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q16",
+    "hash": "b7edcf8da760a7cd38a1e48c4a54fdca6b1f3eeca97a21db0639f95bcec8a3d8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Dialogue: 総務 on 2F -> answer 3. 3{階|がい}/2{階|かい} readings fine. Options form clean 2x2 grid. Scene has no umbrella, consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q17",
+    "hash": "8e28b58d149048f0c504716005e9bbc47396cf6c79184a0ea685376b9086ae12",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Destination: Yokohama branch moved to new building by station -> answer 2. {一日|いちにち} correct. Opt 3 not supported (station is by the branch). Scene Kaito on phone consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q18",
+    "hash": "cbc69bcc85b5662ef12756558ca825f18891e37affbc22c85835c8b0851a49d7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Traced swap: man teaches 電話応対 (week 1), woman system + email -> answer 2 correct; opt 3 wrong since email stays with woman. {三|みっ}つ, {第|だい}2{週|しゅう} OK. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q19",
+    "hash": "778530ae63c5a437779f56daea297f130368c4fd4c46514218ac3bb3d926da1a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "'先に藤田課長に話してから帰ります' -> answer 1; clinic closed, man distributes docs, not going home immediately. Scene consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q20",
+    "hash": "b5af1e6b08ffe670b4a632085165f3221b6294e772c67b6c928a8a6c592db4ca",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Decision: trial in 営業部 + short manual -> answer 1; seminar rejected, email revert deferred, opt 3 inverts. Scene consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q21",
+    "hash": "11d40541d40c9496d3e2427dc6623d40f09490ebcf71315c4e90cefeaf1ee120",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Cause: returned 12 items not entered -> answer 0; other causes explicitly ruled out in dialogue. Scene (Hina, extra-senior in warehouse) consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q22",
+    "hash": "7d623177eb41b61da940041c690591b50343736c24806f046a2a7c5f66a9a566",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "一番の理由 = ものづくり from user's view -> answer 1; training is secondary (にも), location no preference, professor not mentioned. Rin with glasses as candidate matches vi. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q23",
+    "hash": "fb3d82ca9a6f9677e3bbd265bb52cfe4ccdc42bbc45bc99b25ac24246cd1dbcd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Cut = PC replacement except broken units -> answer 3; opt 2 'including broken' contradicted by 別枠. Scene consistent, no numbers. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q24",
+    "hash": "fdffc5c0d9fec775e5ceee3942b473a74fd434041f401e55bfe6e29e5b9b5fac",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Main point = accurate info through one window -> answer 0; distractors contradict talk. 3 people (Ouka, extra-man, extra-woman) match vi. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q25",
+    "hash": "434118c7f1c3884b7e20d70a91ca0cbb695021a615a0e66ffde4ccfdba8546f9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Man argues early voluntary recall despite loss -> answer 2; opt 0 is woman's view, 1 rejected, 3 not proposed. Scene consistent (heater, 2 people). Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q26",
+    "hash": "5a5cb57df9f91453c8b7aad15c84f289c32901fded6408abca600e90a5986362",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Woman invites to lunch -> answer 2; picture (wallet, pointing at door, hands nothing) supports and excludes opt 0. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q27",
+    "hash": "3d230d6df4379bfda375cc4e2ac317645293da4aeeaf745bd742033f45eb9a86",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Requests = copies + projector setup -> answer 1 (meeting prep); time not changed, projector not broken, not presenting. {八部|はちぶ}, {二時半|にじはん} OK. Clock without numbers. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q28",
+    "hash": "49f18351837ae29eeee75c966db0156ad88238706b9426d2c40f8b2f661415b7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Date mismatch 15 vs 14 -> answer 0; {十四日|じゅうよっか} correct. Receipt not lost, deadline not passed, taxi cost not discussed. Scene consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q29",
+    "hash": "10ba39462d284c5c3e7329b63b9c8e8fb218ccd0ac4d1342c9d21bf6f50287b7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Request = put poster by register -> answer 3; distractors not mentioned. Scene (Ouka store manager, extra-man with rolled poster) consistent. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q30",
+    "hash": "58e0271019e8fd012bb0b2f1b53693d4138f2d3c541e85a1b5fa122635131c09",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Purpose = introduce successor 近藤 -> answer 2; 異動 is internal transfer (opt 0 wrong), no product, no client request. {一日付|ついたちづ}け correct. Image refs (man of image 3) correct, 3 people. Pass.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q09",
+    "hash": "2754c573b191a72ed852094d0d264a1e314c56f58579ebab5ac2df6ffa19c3c3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Fix verified: new option 3 (まだお時間がございますので、外でお待ちいただけますか。) is keigo-correct but clearly wrong because the narrator states ロビーで待ってもらいます (outside != lobby), and the picture (Sora gesturing to the lobby sofa) does not support it; explanation.options[3] cites only that audio fact. Full re-check: audio/stem natural J3 business Japanese; all kanji have readings (30{分|ぷん} follows the repo-wide convention, reading correct). Option 0 お待ちしてください = humble form used for the guest (wrong keigo); option 2 加藤様/いらっしゃいません for an in-house colleague + 後でまた来てください (uchi/soto error, rude); option 1 is the only correct one, answer=1 matches. Scene: cast sora + extra-man = Exactly 2 people, matches scene.vi (male visitor in suit checking watch, female receptionist, sofa in corner); no text needed in image. Style suggestion only: scene.vi could mention the receptionist gesturing toward the sofa so it matches prompt.text exactly; explanation.correct calls お待ちいただけますか 'tôn kính ngữ' though いただく is humble-request form (meaning is still right).",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q21",
+    "hash": "0703804da55d53afe736926ca89a6eb29afbd01f158dcfd93fb8374143592922",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Fix verified: now {週|しゅう}{3日|みっか}, digit inside ruby, reading しゅう みっか correct. Full re-check: dialogue natural J2 (中途採用, 在宅勤務を希望されています, 少なめ, 半年後 はんとしご, 二次面接); every kanji has a correct reading ({三人|さんにん}, {豊富|ほうふ}, {方針|ほうしん}, {厳|きび}しい). Logic: Sato rejected (full remote vs 週3日出社 policy), Watanabe rejected (can join only in half a year, 半年は待てない), man concludes 二次面接は高橋さんにお願いしよう -> only option 1 correct, answer=1; option 3 (Sato+Takahashi) clearly wrong. Explanations cite only audio facts; Vietnamese accurate (課長 rendered 'trưởng ban', acceptable). Scene: cast rin (purple hair, glasses) + extra-senior (middle-aged man, glasses) = Exactly 2 people, matches scene.vi; three unlabeled folders, no text needed. Style suggestion only: prompt has Rin pointing at the middle folder, which is absent from scene.vi and could be read as a faint hint toward the 2nd candidate/option; consider dropping the pointing or adding it to scene.vi.",
+    "date": "2026-12-14"
+  }
+]
