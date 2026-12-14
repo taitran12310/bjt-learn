@@ -45,3 +45,9 @@ trích câu không có trong lời thoại); vòng 2 còn d4-q01 (giống d4-q05
 Đề 5 pre-pass: vòng 1 fail reviewer-a 3 / reviewer-b 9, đều do gần câu cùng mã tình huống ở Đề 1–4 (d5-q03, q12, q13, q14, q15, q20,
 q22, q26, q29); d5-q15 thêm furigana `{本日中|ほんじつちゅう}`. Vòng 2 còn d5-q13, q15, q20 (q20 sang gần d5-q71); vòng 3 pass hết. Năm câu
 đổi hẳn khung nên đổi mã tình huống trong `_topics.json` (d5-q13, q15, q22, q38, q53).
+
+Lấy mẫu reviewer 3 đợt 1 (SPEC-7 AC-7-7, 2026-12-14; `samples.json`): hạt giống 20261214, 40/400 câu (10 %), reviewer-c fail 1 câu
+(d2-q16 furigana `30{分|ぷん}`), xác nhận là lỗi → tỉ lệ lỗi mẫu 2,5 % ≤ 5 %, đợt 1 đạt. Vì lỗi này, quy tắc furigana chốt lại: số đếm có cách
+đọc đổi (ぷん, っ, しち, く, し, ついたち, …) luôn nằm trong ruby (`{30分|さんじゅっぷん}`, `{9時|くじ}`, `{7月|しちがつ}`, `{1回|いっかい}`); quét toàn bộ
+nội dung sửa 22 câu + 1 mục từ vựng j4-v09 (Đề 1–4, câu luyện j2–j4, bộ mẫu), 2 reviewer duyệt lại 22 mục (bộ mẫu không duyệt): vòng 1 còn d3-q75
+(`{1か月|いっかげつ}`, `{7月|しちがつ}〜{8月|はちがつ}`), vòng 2 pass.

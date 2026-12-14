@@ -5352,5 +5352,125 @@
     "result": "pass",
     "notes": "Round-2 problem fixed: no longer d2-q38's hiring-budget 'filter by a rate then cheapest per hire'; now choosing a Thai interpreter by three conditions (meeting moved to the afternoon, technical field, <=8万/half day; simultaneous not needed). Only 森 (午後のみ可, 製造・技術, 7万) fits; 小川 wrong field, チャイ morning only (trap from the changed time), 石原 9万 over budget. Answer 0, explanations accurate, table matches audio. Furigana correct ({十八日|じゅうはちにち}, {八万円|はちまんえん}, {十分|じゅうぶん}); no furigana in document per guide. Japanese natural (見える, お願いできるかな). Not close to d4-q48 (agenda time doubled by consecutive interpretation, which item to postpone) or d5-q36 (visit date with an English-interpreter column); other multi-condition vendor tables (d1-q37 printing, d3-q46 booth, d1-q49 logistics) are different situations. Style note only: d5-q36/37/38 are three consecutive 'pick the row that meets the conditions' items; consider varying one if convenient.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "j2-q11",
+    "hash": "10dfe2f5667741ed7d3b24a4de47793d9799d00cc656e7cbeae86249c9ef9708",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {１日|ついたち} correct (11月1日). Other numerals regular (１０{月|がつ}, ３１{日|にち}, 内線２１５). No bare kanji, readings correct. Answer 1 matches passage; distractors clearly wrong; VI explanations accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "j3-q06",
+    "hash": "0869d29aa512baaf014b67190ae1bb5618013cc38630fc876cb762eee7307c1c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {７月|しちがつ} and {９月|くがつ} correct; ６{月|がつ}/８{月|がつ} regular readings so unwrapped is acceptable. Answer 8月 (290: drop from 380, lowest, then 360) matches chart and audio; document has no furigana (correct). Style note only: options now show mixed ruby boundaries, does not hint the answer.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "j3-q11",
+    "hash": "746db68e9dbec917e1b1be6ffc3b16424f2384b7906cd21b55544b5afee4fb0c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {１４日|じゅうよっか} correct (前の日 of 15日). Other numerals regular (１５{日|にち}, １{時|じ}, ３{時|じ}). Answer 1 correct; distractors contradict passage (afternoon, avoid meetings, Wednesday). VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "j4-q04",
+    "hash": "7488dea5a981639ed80ffe76fb6dffbb5c665ddddd0c7a07022f8daea999b39e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {１階|いっかい} correct. ３{階|がい} (さんがい) and ５{階|かい} correct. Answer 1 (11時, 3階) matches audio; distractors clearly wrong. VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "j4-q08",
+    "hash": "9f6332c1a769e2bd71f1dc9221616c7f865025ae4f314c419dc7521495e963ca",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {９時|くじ} correct. Particle に is the only correct answer; explanations accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q71",
+    "hash": "632bcaa6183c0d79e201a4369e0b0765485564ad748dddc92b74056eb057f4d4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {30分|さんじゅっぷん} x3, {1階|いっかい} x2, {9時|くじ} correct. 12{時|じ}/13{時|じ}/11{時|じ}/8{時|じ} regular; {来月|らいげつ}{1日|ついたち} correct. Answer 2 matches passage; opt0 wrong (lunch gets longer), opt1 wrong (8時), opt3 wrong. VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q73",
+    "hash": "95281c0480e57ca8af1cb8f9d5154b67cb4ec7da064a0136108f63a147c4a345",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {1課|いっか} correct; 2{課|か} (にか) regular. {下半期|しもはんき}/{上半期|かみはんき} correct. Answer 1 matches item 3; others contradict minutes. VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q65",
+    "hash": "efabdfc42550bb5860c10f784795710cbe5d5b01d54f071b5ec423934c996f99",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {4月|しがつ} correct. Keigo: 取得させていただきたく is the only correct choice; distractors clearly wrong. VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q68",
+    "hash": "4b1528e25c894b008a88b3a8f38f6c29ed63adb6e85134485b5ec6bd94917cd7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {4月|しがつ} correct; {1日|ついたち} correct. 誠に勝手ながら is the only fitting opener; VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q70",
+    "hash": "cf1704e6d38c85889bf3607b72599c7895772a4c8e71c5045b66b0c2a52e7e62",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {1株|ひとかぶ} correct: 1株につき in dividend notices is read ひとかぶにつき. 10{円|えん} regular. 誠に遺憾ながら only correct; VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q72",
+    "hash": "beb2e3a7946a6cca19fef7fa01e553617d254bd3b501bbe8a5b79ae45365b3ba",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {7月|しちがつ}, {9月|くがつ}, {1回|いっかい} x2, {10分|じゅっぷん} x2, {30分|さんじゅっぷん} x2 correct; 1{時間|じかん} (いちじかん) regular; {2人|ふたり}{1組|ひとくみ} correct. Answer 1 matches rule 3; distractors contradict. VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q75",
+    "hash": "c13a4aaccf4477d33bea3c9ca1abe1881c4f09f5fa7d3ef1e4d25d7d22d1f671",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL (furigana, check 2). New {7月|しちがつ} x2 are correct, but the same edited line still has digits with a changed reading outside the ruby: '8{月|がつ}の1か{月|げつ}' -> 1 reads いっ (いっかげつ), same case as 1回/1階 that were fixed; fix: {1か月|いっかげつ}. Also '7〜8{月|がつ}' leaves 7 (read しち, not なな) outside the ruby while 7月 elsewhere was wrapped; fix e.g. {7|しち}〜{8月|はちがつ} or rewrite as {7月|しちがつ}〜8{月|がつ}. 2か{月|げつ}, 5/6/10/11{月|がつ} regular. Content otherwise OK: answer 0 correct (2か月→1か月), distractors contradict passage, VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q78",
+    "hash": "ee3d3e9165a6b4961b25e2103201d9631e3d500ffcd8abeb3243e3e9def93c2a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {4月|しがつ} correct. 5{年|ねん}, {保険|ほけん}{会社|がいしゃ}, {購入|こうにゅう}{時|じ} correct. Answer 3 matches role split; distractors contradict. VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q75",
+    "hash": "f8171a0a2bb02f6602246e476bfe3a4ae70fa36a942a65d0fc67d7bf6cf1907a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Full check. Furigana: every digit+counter verified — {7月|しちがつ} x3 (incl. {7月|しちがつ}〜{8月|はちがつ}) correct and digit inside ruby; {1か月|いっかげつ} correct sokuon reading with digit wrapped; remaining digits outside ruby have regular readings (5{月|がつ}{末|まつ}, 6{月|がつ}, 8{月|がつ}, 10{月|がつ}, 11{月|がつ} in option 2, 2か{月|げつ} = にかげつ), so no error. All kanji carry correct readings, boundaries fine. Japanese natural J2 business memo. Answer 0 correct (量産準備 2か月→1か月); option 2 wrong (発売 stays 10月), option 3 wrong (完成 delayed to 6月末), option 4 wrong (テスト moves from 太田 to 松田). Vietnamese explanations accurate, no invented facts. Only edit vs prior verified version is furigana; item otherwise identical to repo. No overlap found with levels/*.json or Đề 1–4 (no other 量産/開発日程 item). Style suggestion only: 2か{月|げつ} could be wrapped as {2か月|にかげつ} for consistency with {1か月|いっかげつ}.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "j4-v09",
+    "hash": "edbce1be3b4e777ec90a8701bfe37d9a5265a8312af0c106ce81491e6d93189c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "受付/うけつけ đúng; nghĩa 'quầy lễ tân, quầy tiếp đón' chính xác. Ví dụ 「受付は１階にあります。」 tự nhiên. Furigana {受付|うけつけ}, {１階|いっかい} đúng: gộp số+階 vào một ruby là đúng, vì 一階 đọc biến âm thành いっかい (không phải いち+かい). Mọi kanji đều có furigana. Câu dịch 'Quầy lễ tân ở tầng 1.' chính xác.",
+    "date": "2026-12-14"
   }
 ]

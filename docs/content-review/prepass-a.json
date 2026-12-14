@@ -1382,5 +1382,69 @@
     "result": "pass",
     "notes": "Only change since round 2 (option 2 提案書の値段 -> プランの値段) verified: more natural, still clearly wrong (no one discusses lowering a price; they choose between existing plans). Fresh review: J4 Japanese natural, furigana complete ({二|ふた}つ, {少|すく}ない/{少|すこ}し, {二人|ふたり}); answer 0 (which proposal to send) correct; distractors (new customers, price cut, visit day - sending is by email) clearly wrong; explanations accurate. Not close to d4-q24 (round-1 issue stays fixed) or d5-q16 (A社/B社 estimates, 'what first' question) / d5-q25. Scene: Rin + extra-senior, two plain folders, manager's finger on one, no laptop/phone, Exactly 2; vi matches prompt.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q17",
+    "hash": "15fd2239366aa510f432419d0b68a2dd46fdd444cec3ba3a6d01c65664c39e10",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: {20分|にじゅっぷん} x2, {7時|しちじ}{40分|よんじゅっぷん} x2 correct; 8時/11時/8時半 fine. 8:00 train, meet 20 min before = 7:40 at 中央改札 -> answer 2; distractors wrong on time or place. Scene/prompt consistent (2 people, sora+kaito, no text on screen), not needed to answer. VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q09",
+    "hash": "4124dc3c6930f3b6a0eea488d16e9c9fb7aaee22e8ac2d4209e2d2fab90e08b6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: {30分|さんじゅっぷん} correct; 3時 さんじ fine. Answer 1 only correct keigo; 0 (お待ちしてください), 2 (ウチ/ソト), 3 (外で) clearly wrong. Scene/prompt consistent, 2 people (sora + extra-man), nothing forbidden. VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q12",
+    "hash": "3c4668cd7d0da8526bba22415acdb08edc07fdff5315dea3bae65231655e0c3a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: {9時|くじ} x3 correct. Answer 3 polite rescheduling request; others clearly inappropriate. Scene/prompt consistent (rin + extra-man, 2 people). VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q16",
+    "hash": "66907b8aa60cbf506044c383ccc9e6b5c5f263e113ccb577a8616635da03f379",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: {30分|さんじゅっぷん} x2 correct; 12時/12時半/1時/11時半 fine. Meet at 12:30 -> answer 3; distractors wrong. Scene: clock has no numbers, not needed to answer; 2 people. VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q17",
+    "hash": "7c9f7c644ae503757fa82db61b1a5d79a6aa7c363789afa2e66836ca3b7bb0e8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: {7時|しちじ}, {9時|くじ} x2 correct; 1{時間|じかん} いちじかん, 日帰り ひがえり fine. Go the night before Thursday = Wednesday night -> answer 1; distractors wrong. Scene/prompt consistent (rin + kaito, timetable without text). VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q10",
+    "hash": "5056375ba2234ca4565452e19a756cef0f21857662371a441eb67c62f2b9703b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: {10分|じゅっぷん} x6 correct; 2時 にじ fine. Answer 2 (ウチ name without title, humble, お待ちいただけますか); others wrong on keigo/ウチソト/sending visitor away. Scene/prompt consistent (kaito + extra-woman, 2 people). VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q18",
+    "hash": "a6151a1e8a05c4cc588b47d5014edaad50290be439054140ed98e15409593554",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: {第|だい}{1週|いっしゅう} x2 correct (だいいっしゅう; 週 here is week-of-month, not 1週間); 第2{週|しゅう} だいにしゅう fine; 三つ みっつ fine. After swap man teaches 電話応対 -> answer 2; distractors wrong. Scene/prompt consistent (hina + extra-man, sheet with blocks, no text). VI accurate.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q20",
+    "hash": "09d88d8433f83d37ed70303ba66a2e8a34c0da5204715f74a76e78ac5ea829fe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Checked: {9時|くじ} x3 correct; 一週間前 いっしゅうかんまえ fine. Decision: from one week before, video, 9pm -> answer 3; each distractor wrong in one+ element. Scene/prompt consistent (rin + extra-man, bottle photo without text). VI accurate.",
+    "date": "2026-12-14"
   }
 ]

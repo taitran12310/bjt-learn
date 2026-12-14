@@ -1382,5 +1382,69 @@
     "result": "pass",
     "notes": "Only change since round 2 is distractor C 提案書の値段 -> プランの値段 (my earlier style suggestion); it is now natural and still clearly wrong (no one talks about lowering the price). Re-reviewed fresh: topic = which of two proposals (cheap vs with support) to send to あおば書店, answer 0; B, D clearly wrong; explanations accurate; furigana OK; J4 level fine. Not close to d4-q24 (deal priority) or j1-q06 (plan table). Within Đề 5, q25 also involves two estimate plans but a different situation and question (what the man does next). Scene: Rin + extra-senior, two plain folders, finger on the left one, no laptop/phone, Exactly 2, matches scene.vi.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q17",
+    "hash": "15fd2239366aa510f432419d0b68a2dd46fdd444cec3ba3a6d01c65664c39e10",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {20分|にじゅっぷん} x2, {7時|しちじ} x2, {40分|よんじゅっぷん} x2 correct; 8{時|じ}/11{時|じ} regular. Answer 2 (7:40, 中央改札) correct; distractors clearly wrong. Scene vi = prompt (Sora+Kaito, laptop timetable no text, Kaito notebook), Exactly 2 people matches; nothing forbidden.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q09",
+    "hash": "4124dc3c6930f3b6a0eea488d16e9c9fb7aaee22e8ac2d4209e2d2fab90e08b6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {30分|さんじゅっぷん} correct; 3{時|じ} regular. Keigo: only opt1 correct (お待ちしてください wrong humble, ウチ/ソト error, 外で contradicts ロビー). Scene: Sora receptionist + extra-man visitor checking watch, Exactly 2 people; consistent.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q12",
+    "hash": "3c4668cd7d0da8526bba22415acdb08edc07fdff5315dea3bae65231655e0c3a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {9時|くじ} x3 correct. Only opt3 (apologize, reason, ask to move) is appropriate; others clearly wrong. Scene: Rin (purple hair, glasses) seated + extra-man with planner, Exactly 2; matches vi.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q16",
+    "hash": "66907b8aa60cbf506044c383ccc9e6b5c5f263e113ccb577a8616635da03f379",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {30分|さんじゅっぷん} x2 correct; 12{時|じ}, 1{時|じ}, 11{時|じ} regular. Answer 3 (12時半) correct. Scene: Sora (light-blue headband) + extra-man, clock without numbers, Exactly 2; consistent.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d2-q17",
+    "hash": "7c9f7c644ae503757fa82db61b1a5d79a6aa7c363789afa2e66836ca3b7bb0e8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {7時|しちじ}, {9時|くじ} x2 correct; 1{時間|じかん} regular. Answer 1 (水曜日の夜) correct. Scene: Rin + Kaito (suit, notebook), laptop with no text, Exactly 2; consistent.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q10",
+    "hash": "5056375ba2234ca4565452e19a756cef0f21857662371a441eb67c62f2b9703b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {10分|じゅっぷん} x6 correct; 2{時|じ} regular. Keigo: only opt2 correct (ウチ/ソト, humble おりまして). Scene: extra-woman beige suit + Kaito bowing toward sofa, Exactly 2; consistent.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d3-q18",
+    "hash": "a6151a1e8a05c4cc588b47d5014edaad50290be439054140ed98e15409593554",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {1週|いっしゅう} x2 correct (第1週 = だいいっしゅう, the first week; not 1週間). {第|だい}2{週|しゅう} regular; {三|みっ}つ correct. Answer 2 (電話応対) correct after swap; distractors wrong. Scene: Hina + extra-man, sheet with 3 colored blocks no text, Exactly 2; consistent.",
+    "date": "2026-12-14"
+  },
+  {
+    "itemId": "d4-q20",
+    "hash": "09d88d8433f83d37ed70303ba66a2e8a34c0da5204715f74a76e78ac5ea829fe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "New {9時|くじ} x3 correct; {一週間前|いっしゅうかんまえ} correct. Answer 3 correct (one week before, video, 9 p.m.). Scene: Rin (purple hair, round glasses) + extra-man (navy suit), phone with bottle photo no text, bottle on table, Exactly 2; consistent.",
+    "date": "2026-12-14"
   }
 ]
