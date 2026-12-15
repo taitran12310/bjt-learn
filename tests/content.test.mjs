@@ -125,11 +125,11 @@ test('ảnh: mỗi icon/cảnh/banner có file, dòng manifest khớp sha256, tr
 test('validateImages bắt ảnh thiếu, lệch sha256, quá dung lượng', () => {
   const broken = { ...images };
   delete broken['img/icon/clock.png'];
-  broken[scenePath('phone')] = { ...broken[scenePath('phone')], sha256: '0'.repeat(64) };
+  broken[scenePath('phone', sceneFiles)] = { ...broken[scenePath('phone', sceneFiles)], sha256: '0'.repeat(64) };
   broken[HERO_PATH] = { ...broken[HERO_PATH], bytes: 300 * 1024 };
   const errs = validateImages(broken, manifest).join('\n');
   assert.match(errs, /thiếu img\/icon\/clock\.png/);
-  assert.match(errs, /phone\.jpg: sha256 lệch/);
+  assert.match(errs, /phone\.(jpg|webp): sha256 lệch/);
   assert.match(errs, /home\.jpg: 300 KB > 260 KB/);
 });
 
@@ -179,11 +179,11 @@ test('repo: LICENSE ghi hình AI, .gitignore chặn dist/ và .env (AC-1-16, AC-
   assert.ok(readdirSync(root).includes('.env.example'));
 });
 
-test('bộ icon v2 "Đêm trăng – huy hiệu men": mọi icon giao diện tạo bằng phong cách chung (AC-1-24, v11; icon level là SVG từ v16)', () => {
+test('bộ icon v3 "Tranh 2D anime – nét Nhật": mọi icon giao diện tạo bằng phong cách chung (AC-1-24, v21; icon level là SVG từ v16)', () => {
   const icons = Object.entries(manifest).filter(([k]) => /^icon-/.test(k));
   assert.equal(icons.length, ICON_NAMES.length);
   assert.ok(!Object.keys(manifest).some((k) => k.startsWith('level-')), 'icon level không còn là ảnh trong manifest (v16)');
-  for (const [k, m] of icons) assert.ok(m.prompt.includes('collectible enamel pin'), `${k}: chưa tạo lại theo bộ v2`);
+  for (const [k, m] of icons) assert.ok(m.prompt.includes('flat 2D anime cel-shaded'), `${k}: chưa tạo lại theo bộ v3`);
 });
 
 // ---- SPEC-6: mỗi câu một hình cảnh, Kaito không áo choàng, Sora băng đô, người phụ cùng phong cách ----
@@ -211,13 +211,20 @@ test('mỗi câu một hình cảnh: 25 câu ↔ 25 khoá (AC-6-1, trạng thái
 });
 
 const BAN = (text) => text.replace(/\bno (cape|cloak|headset|headphones?)\b/gi, '');
-test('Kaito không áo choàng, Sora không tai nghe trong mô tả, alt, scene.vi và prompt (AC-6-2, AC-6-3)', () => {
+test('Kaito không áo choàng, Sora không tai nghe trong mô tả, alt, scene.vi và prompt (AC-6-2, AC-6-3)', async () => {
   assert.match(CHARACTERS.sora.look, /băng đô/);
   const vi = [...Object.values(CHARACTERS).map((c) => c.look), ...Object.values(SCENES).map((s) => s.alt), ...sceneQuestions().map((q) => q.scene.vi)].join('\n');
   assert.doesNotMatch(vi, /áo choàng|tai nghe/i);
   for (const f of ['scripts/gen-art.mjs', 'scripts/art-prompts.mjs']) {
     const src = BAN(readFileSync(join(root, f), 'utf8'));
-    assert.doesNotMatch(src, /\bcape\b|half-cape|headset|headphone|sora-plain/i, f);
+    assert.doesNotMatch(src, /\bcape\b|half-cape|sora-plain/i, f);
+    if (f.endsWith('gen-art.mjs')) assert.doesNotMatch(src, /headset|headphone/i, f);
+  }
+  // Tai nghe chỉ cấm với Sora: cảnh bộ đề có thể cho nhân vật khác đeo tai nghe (tổng đài, phỏng vấn) — SPEC-7 cảnh mới.
+  const P = await import('../scripts/art-prompts.mjs');
+  for (const [k, sc] of Object.entries({ ...P.SCENES, ...P.MOCK_SCENES })) {
+    if (!sc.cast?.includes('sora')) continue;
+    for (const sentence of BAN(sc.text).split(/(?<=[.;])\s+/)) if (/\bSora\b/.test(sentence)) assert.doesNotMatch(sentence, /headset|headphone/i, k);
   }
   assert.ok(!existsSync(join(root, 'tools', 'art', 'ref', 'sora-plain.png')) || !allNewKeysIn(), 'bỏ ảnh mẫu sora-plain khi xong');
 });
@@ -243,7 +250,7 @@ test('người phụ cùng phong cách: EXTRAS, ảnh tham chiếu ≤ 4, cảnh
     const m = manifest[`scene-${k}`];
     const fresh = m.prompt === P.scenePrompt(P.SCENES[k]);
     if (fresh) assert.deepEqual([...SCENES[k].cast].sort(), [...P.SCENES[k].cast].sort(), k);
-    if (fresh) assert.deepEqual(JSON.parse(String(m.reference).replace(/'/g, '"')), P.sceneRefs(P.SCENES[k]).map((id) => `tools/art/ref/${id}.png`), k);
+    if (fresh) assert.deepEqual(Array.isArray(m.reference) ? m.reference : JSON.parse(String(m.reference).replace(/'/g, '"')), P.sceneRefs(P.SCENES[k]).map((id) => `tools/art/ref/${id}.png`), k);
     else if (allNewKeysIn()) assert.fail(`${k}: ảnh chưa tạo lại theo prompt SPEC-6`);
   }
 });

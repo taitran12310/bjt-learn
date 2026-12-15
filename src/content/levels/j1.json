@@ -303,7 +303,7 @@
       "type": "場面把握",
       "scene": {
         "art": "chart-line",
-        "vi": "Phòng họp. Một người phụ nữ đứng cạnh màn chiếu, tay chỉ vào biểu đồ đường. Bốn người đàn ông ngồi quanh bàn nhìn màn chiếu; có người đang ghi chép."
+        "vi": "Phòng họp. Một người phụ nữ đứng cạnh màn chiếu, tay chỉ vào biểu đồ đường đi lên. Năm người đàn ông ngồi quanh bàn; ba người đang ghi chép."
       },
       "audio": [
         {
@@ -325,7 +325,7 @@
           "Sai: người phụ nữ đang đứng trình bày, không ngồi đọc tài liệu.",
           "Sai: người trình bày trước màn chiếu là phụ nữ; những người đàn ông đều đang ngồi nghe.",
           "Đúng: 画面を指しながら説明 = vừa chỉ màn hình vừa giải thích.",
-          "Sai: chỉ một người đứng, bốn người còn lại ngồi."
+          "Sai: chỉ một người đứng, năm người còn lại ngồi."
         ]
       },
       "author": "bjt-learn-author",
@@ -335,8 +335,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "0cc4a8204293cc55225d3a4b030563912409f0ce4f5d08702c892613c73f59fb"
+        "date": "2026-12-15",
+        "hash": "f1528f5bc60d8490152436c61c27d300da76ade92528fce6aece23e7f4c12713"
       }
     },
     {
@@ -344,8 +344,8 @@
       "part": 1,
       "type": "発言聴解",
       "scene": {
-        "art": "phone",
-        "vi": "Bạn là nhân viên bán hàng. Khách hàng gọi điện nhờ giao hàng sớm hơn 3 ngày, nhưng công ty bạn không thể làm kịp."
+        "art": "phone-deadline",
+        "vi": "Bạn là nhân viên bán hàng, đang ngồi một mình nghe điện thoại ở bàn làm việc, vẻ mặt khó xử; trên bàn có sổ đang mở. Khách hàng gọi điện nhờ giao hàng sớm hơn 3 ngày, nhưng công ty bạn không thể làm kịp."
       },
       "audio": [
         {
@@ -370,15 +370,24 @@
           "Đúng: 申し訳ございませんが + 対応いたしかねます = từ chối khéo, đúng kính ngữ."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-15",
+        "hash": "b9ad116cc64a34fa4c916f1bb781cfbf5c6e51df7b83c4e9fbf348ed00e7182c"
+      }
     },
     {
       "id": "j1-q03",
       "part": 1,
       "type": "発言聴解",
       "scene": {
-        "art": "phone",
-        "vi": "Bạn đang gọi điện cho người phụ trách bên công ty đối tác. Bạn muốn nhờ họ gửi tài liệu chậm nhất là thứ Sáu."
+        "art": "phone-request",
+        "vi": "Bạn đang ở bàn làm việc, gọi điện cho người phụ trách bên công ty đối tác. Bạn muốn nhờ họ gửi tài liệu chậm nhất là thứ Sáu."
       },
       "audio": [
         {
@@ -403,15 +412,24 @@
           "Sai: 拝見する là khiêm nhường ngữ cho hành động của mình, không dùng cho đối tác; nghĩa cũng sai (xem chứ không phải gửi)."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-15",
+        "hash": "099228744ebf5ddc1aff6be73d542edf22a4aff421c6ff3e809bc02b8651863d"
+      }
     },
     {
       "id": "j1-q04",
       "part": 1,
       "type": "総合聴解",
       "scene": {
-        "art": "client-meeting",
-        "vi": "Phòng họp ở công ty khách hàng. Người đàn ông là nhân viên bán hàng, người phụ nữ là người phụ trách mua hàng. Hai người đang đàm phán giá."
+        "art": "price-negotiation",
+        "vi": "Phòng họp ở công ty khách hàng. Người đàn ông là nhân viên bán hàng, người phụ nữ là người phụ trách mua hàng. Hai người ngồi đối diện nhau, người đàn ông bấm máy tính bỏ túi, giữa bàn có mấy hộp hàng mẫu; họ đang đàm phán giá."
       },
       "audio": [
         {
@@ -463,8 +481,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "8904722d74cc721c42f4da031b65c639973ce7eb823566f0fd25cc39f02a58a9"
+        "date": "2026-12-15",
+        "hash": "7d877f0c569829e0466eebeb3b6cfe6c8afc8840001e25f0a7c8d8589f08c5ba"
       }
     },
     {
@@ -509,8 +527,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "4f3c036dfa5bf6b79cda2168cb5886413bfcb54765143eaecf5630740026e45a"
+        "date": "2026-12-15",
+        "hash": "b86fffd2b378099eb3fd21d47e02d697cd2cec6d5a054ca3888a9a49cd381869"
       }
     },
     {

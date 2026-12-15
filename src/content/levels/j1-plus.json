@@ -304,7 +304,7 @@
       "type": "場面把握",
       "scene": {
         "art": "apology",
-        "vi": "Trong phòng họp của khách hàng, hai vị khách (một nữ, một nam) ngồi ở bàn. Một nhân viên nam đứng trước họ, hai tay để thẳng, cúi đầu thật sâu để xin lỗi. Trên bàn có một sản phẩm bị hỏng."
+        "vi": "Trong phòng họp của khách hàng, hai vị khách (một nữ, một nam) ngồi cạnh nhau ở bàn. Một nhân viên nam đứng cạnh bàn, hai tay buông thẳng, cúi gập người thật sâu để xin lỗi. Trên bàn có một thiết bị bị nứt vỡ."
       },
       "audio": [
         {
@@ -336,8 +336,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "098a651960cf9beb0b5e43490e25450838eacd3913c014babdabfb142d74e012"
+        "date": "2026-12-15",
+        "hash": "3456227115f437e009ffcad4e32410ca90ba5dc51dfa08d41432566cb7c74e71"
       }
     },
     {
@@ -345,8 +345,8 @@
       "part": 1,
       "type": "発言聴解",
       "scene": {
-        "art": "phone",
-        "vi": "Bạn là nhân viên bộ phận chăm sóc khách hàng. Một khách hàng gọi điện đến phàn nàn."
+        "art": "phone-complaint",
+        "vi": "Bạn là nhân viên bộ phận chăm sóc khách hàng, đang nghe điện thoại ở bàn làm việc; trên bàn có hai thùng các-tông đã mở. Một khách hàng gọi điện đến phàn nàn."
       },
       "audio": [
         {
@@ -375,15 +375,24 @@
           "Sai: 申し上げる là khiêm nhường ngữ, không dùng cho hành động của khách."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-15",
+        "hash": "73fa1a49c6a956dc56b79ded37176325e1c74ad60b18c66b653ad2921fa62dd6"
+      }
     },
     {
       "id": "j1p-q03",
       "part": 1,
       "type": "発言聴解",
       "scene": {
-        "art": "client-meeting",
-        "vi": "Bạn là nhân viên kinh doanh, vừa trình bày đề xuất tại văn phòng khách hàng. Người phụ trách bên khách nói với bạn."
+        "art": "proposal-feedback",
+        "vi": "Bạn là nhân viên kinh doanh, vừa trình bày đề xuất (laptop còn mở) tại phòng họp của khách hàng. Người phụ trách bên khách cầm tập đề xuất, vẻ ngần ngại, nói với bạn."
       },
       "audio": [
         {
@@ -419,8 +428,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "53d4ffd805176349a4314e38de3ed9555dfe6b9c41a821975f93a992c6efe380"
+        "date": "2026-12-15",
+        "hash": "c56f968e1b7db8b181352b1c521b10504e201bf4ee4b7d9c43aca3ac7566228d"
       }
     },
     {
@@ -428,8 +437,8 @@
       "part": 1,
       "type": "総合聴解",
       "scene": {
-        "art": "boss-talk",
-        "vi": "Trong văn phòng, nữ trưởng ban (課長) đang nói chuyện với nhân viên nam tên Yamamoto về sự cố hàng giao cho khách."
+        "art": "boss-report",
+        "vi": "Trong văn phòng, nhân viên nam tên Yamamoto ngồi ở bàn, ôm bìa hồ sơ báo cáo và cầm một linh kiện đưa ra, báo cáo với nữ trưởng ban (課長) cũng đang ngồi ở bàn, về sự cố hàng giao cho khách."
       },
       "audio": [
         {
@@ -485,8 +494,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "e89a8686c37b4440e05fed14e24bce44f3ba764d405fd99de8e61b055be9ceac"
+        "date": "2026-12-15",
+        "hash": "a5ebb60cb3283ffc361d151ae927769a892a9f4e427125fdfe762774f8669825"
       }
     },
     {
@@ -495,7 +504,7 @@
       "type": "状況把握",
       "scene": {
         "art": "presentation-man",
-        "vi": "Trong phòng họp, một nhân viên nam đứng trước màn chiếu trình bày; các đồng nghiệp ngồi quanh bàn, vài người đứng nghe ở hai bên."
+        "vi": "Trong phòng họp, một nhân viên nam đứng trước màn chiếu trình bày; bốn đồng nghiệp ngồi quanh bàn lắng nghe."
       },
       "audio": [
         {
@@ -531,8 +540,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "02e56f6255b8d783bd4f2b453ab88373a95e9a82f74675ce7050b09f27fdceab"
+        "date": "2026-12-15",
+        "hash": "184dbfddc9e63227424dc2b7e0687f39c7dd829f7768884966acde0190d8bc4c"
       }
     },
     {

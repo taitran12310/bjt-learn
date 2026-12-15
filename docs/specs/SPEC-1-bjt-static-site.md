@@ -1,6 +1,8 @@
 # SPEC-1: Web tĩnh học & ôn luyện BJT theo level (J4–J1+)
 
-- Trạng thái: Draft (v20 — làm rõ câu "không chữ Nhật thiếu" của test schema `cardLine`; v19 — làm rõ theo spec gate #269: URL GitHub, cùng thẻ, nội dung hàng thẻ ≤ 760 px, minify, dự phòng gần như chắc dùng; v18 — sửa theo review #386: bỏ chữ v16 mâu thuẫn, định nghĩa khối đo độ lấp, cột màn nhỏ, ngân sách có ước lượng và
+- Trạng thái: Draft (v22 — theo review #391 của người dùng: làm lại cả icon level và icon giao diện; giao diện tối thêm đĩa nền sáng mờ
+  sau icon; làm rõ test nét viền (mọi `stroke` khác `none` là `#2e1065`); mục phong cách v2 ghi là lịch sử; v21 — người dùng 2026-12-13: "các icon hiện tại vẫn chưa ổn, cần tạo lại các icons thành 2D hợp với chủ đề hiện tại của web hơn
+  (phong cách anime, japanese)": bộ icon v3 "Tranh 2D anime – nét Nhật" thay v2 cho cả icon giao diện và icon level SVG; v20 — làm rõ câu "không chữ Nhật thiếu" của test schema `cardLine`; v19 — làm rõ theo spec gate #269: URL GitHub, cùng thẻ, nội dung hàng thẻ ≤ 760 px, minify, dự phòng gần như chắc dùng; v18 — sửa theo review #386: bỏ chữ v16 mâu thuẫn, định nghĩa khối đo độ lấp, cột màn nhỏ, ngân sách có ước lượng và
   phương án dự phòng, icon GitHub ở footer; v17 — trang chủ lấp đầy từng màn theo bản thiết kế đã duyệt)
 - Task: BL-1
 - Nghiên cứu nền: `docs/research/01-bjt-chinh-thuc.md`, `02-tai-lieu-de-thi-thu.md`, `03-chien-luoc-thi.md`
@@ -243,7 +245,7 @@ tests/            node:test cho lib/ và cho dist/ sau build
   (`light`/`dark`); `theme-color` giữ màu tím thương hiệu #4c1d95 dùng chung cho cả hai (thanh trình duyệt tím trên cả nền sáng lẫn tối).
   Không có JS: trang dùng giao diện sáng, nút đổi giao diện ẩn (không có nút bấm mà không làm gì). Nút và header cố định của trang chủ chỉ bật khi `app.mjs`
   chạy được (lớp `app-ready` trên `<html>`), nên module lỗi thì trang trở về như không JS. Chữ trên nền màu (banner, nút gradient, huy hiệu, chip đang chọn)
-  dùng biến `--on-accent` (trắng ở cả hai giao diện). Ảnh (icon huy hiệu nền trong suốt, hình cảnh, banner) giữ nguyên. In ra giấy luôn dùng bảng màu sáng.
+  dùng biến `--on-accent` (trắng ở cả hai giao diện). Ảnh (icon giao diện nền trong suốt, hình cảnh, banner) giữ nguyên, riêng icon có đĩa nền sáng mờ phía sau (v22, mục "Icon riêng"). In ra giấy luôn dùng bảng màu sáng.
 - **Hình ảnh riêng, không dùng emoji/icon mặc định** (yêu cầu người dùng, v5): mọi icon giao diện, hình cảnh câu hỏi, banner trang chủ,
   logo, favicon và ảnh chia sẻ là hình làm riêng cho dự án.
 - **Nguồn hình (v9)**: người dùng thấy nhân vật SVG vẽ tay "trông chưa được tốt" và chuyển sang **ảnh tạo bằng AI qua Cloudflare Workers AI**
@@ -270,17 +272,38 @@ tests/            node:test cho lib/ và cho dist/ sau build
   nhân vật không có ảnh biểu cảm riêng, chỉ có ảnh mẫu thiết kế trong `tools/art/ref/` (mỗi người một ảnh, thêm ảnh mẫu 3 người phụ theo SPEC-6; không xuất bản).
 - **Icon riêng (v9)**: bộ icon giao diện (nghe, lửa chuỗi ngày, sao, sao rỗng, tài liệu, báo lỗi, đồng hồ, cúp, đúng, sai, lịch sử, xoá,
   mũi tên trái/phải (v12: chỉ còn trong bộ icon, liên kết và nút dùng chevron CSS), bỏ qua, cảnh báo, lấp lánh, khoá, gửi, phát) là ảnh PNG nền trong suốt, không dùng nhân vật.
-  **Phong cách bộ icon v2 "Đêm trăng – huy hiệu men" (v11)** (người dùng chê bộ v1 "đơn giản, giống ảnh có sẵn, không hài hoà"):
+  **(Lịch sử, đã thay bằng v3 ở dưới — không áp dụng nữa) Phong cách bộ icon v2 "Đêm trăng – huy hiệu men" (v11)** (người dùng chê bộ v1 "đơn giản, giống ảnh có sẵn, không hài hoà"):
   mọi icon vẽ như **huy hiệu men** (enamel pin): viền kim loại **vàng** cùng độ dày, men bóng có một đốm sáng nhỏ trên-trái, khối tròn mập,
   bóng hình rõ khi nhỏ 24 px; **chung một bảng màu với banner** (tím đậm #4c1d95, tím #7c3aed, oải hương #c4b5fd, hồng anh đào #f9a8d4,
   kem trăng #fef3c7, vàng #f5b83d) và **một họa tiết Nhật nhỏ** cho từng icon để có đặc trưng: nghe = chuông gió furin; lửa có lõi hồng;
   sao có hoa anh đào; tài liệu = giấy washi có dấu hanko; báo lỗi = bọ cánh cứng đuôi phát sáng như đom đóm; đồng hồ = đồng hồ cát khung sơn mài,
   cát hồng; cúp có hoa anh đào; đúng/sai = nét bút lông (giữ xanh/đỏ để đọc nghĩa ngay); khoá có lỗ khoá hình hoa anh đào;
   gửi = máy bay giấy origami; còn lại theo cùng bảng màu. Prompt chung nằm ở `scripts/art-prompts.mjs` (`ICON_STYLE`).
+  **Phong cách bộ icon v3 "Tranh 2D anime – nét Nhật" (v21, thay v2; bộ v2 chưa từng được tạo)** (người dùng: "cần tạo lại các icons thành 2D
+  hợp với chủ đề hiện tại của web hơn (phong cách anime, japanese)"): mọi icon là **hình minh hoạ 2D phẳng kiểu anime**: tô màu phẳng
+  **cel-shading 2 tông** (màu nền + đúng một mảng bóng cứng phía dưới-phải, một vệt sáng nhỏ trên-trái), **nét viền đều màu tím than #2e1065**
+  (không đen, không viền kim loại), không bóng men, không chuyển màu mượt, không 3D, không đổ bóng ra nền; khối tròn mập dễ thương, bóng hình rõ
+  khi nhỏ 24 px; vẫn **chung bảng màu với banner** (tím đậm #4c1d95, tím #7c3aed, oải hương #c4b5fd, hồng anh đào #f9a8d4, kem trăng #fef3c7,
+  vàng #f5b83d; đúng/sai giữ xanh #16a34a / đỏ #dc2626) và giữ **họa tiết Nhật riêng** của từng icon như v2 (chuông gió furin, giấy washi + dấu hanko,
+  đồng hồ cát khung sơn mài, máy bay giấy origami, hoa anh đào, nét bút lông...). Prompt chung (`ICON_STYLE`) chứa cụm `flat 2D anime cel-shaded`.
+  (v22, review #391: làm lại **cả** icon giao diện và icon level theo v3.) **Giao diện tối (v22)**: nét viền tím than `#2e1065` gần như chìm
+  vào nền tối, nên ở giao diện tối mọi icon có **một đĩa nền sáng mờ màu kem trăng `#fef3c7`** phía sau, ở cả ba chỗ:
+  (1) icon giao diện `img.icon` (style.css): `background: color-mix(in srgb, #fef3c7 22%, transparent)` + `border-radius: 50%`;
+  (2) khung icon level ở thẻ trang chủ `.level-art` (home.css): **phủ kem lên trên màu nhạt của level, giữ màu riêng từng level** —
+  `background: color-mix(in srgb, #fef3c7 22%, color-mix(in srgb, var(--c) 14%, var(--card)))`, giữ bo góc 18 px của khung;
+  (3) đầu trang level `.level-hero-art::before` (style.css): quầng `radial-gradient` hiện có thêm điểm màu kem ở tâm —
+  `radial-gradient(circle, color-mix(in srgb, #fef3c7 22%, transparent) 0%, color-mix(in srgb, var(--c) 22%, transparent) 45%, transparent 70%)`.
+  Độ phủ kem nằm trong khoảng **18–25 %** (giá trị chọn 22 %; dưới 18 % đĩa gần như không thấy). Mọi luật này chỉ nằm trong
+  `@media screen { :root[data-theme="dark"] … }` (giao diện tối chỉ bật bằng `data-theme` do script `<head>` đặt, v14; không có khối
+  `prefers-color-scheme` riêng), ở home.css cũng bọc `@media screen` như style.css, nên **bản in và giao diện sáng không đổi**;
+  luật `.level-art` ở lại home.css (trang không liên kết home.css không dùng lớp của nó). Đĩa dùng `background` + `border-radius` của phần tử
+  sẵn có (không thêm phần tử, không đổi `width`/`height`, không nhảy bố cục). Icon đặt trên nút màu/gradient cũng có đĩa (chấp nhận; người dùng xem ảnh chụp).
+  Nét viền của icon level: mọi nét (kể cả nét trang trí bên trong như dòng kẻ trang, sóng seigaiha, dây omamori) có `stroke` là `#2e1065`;
+  chi tiết màu khác vẽ bằng `fill`; không đặt `stroke` qua `style=` hay CSS.
   **Icon level (v11–v15, v16 thay bằng SVG học thuật — xem mục "Icon level SVG")** là **một cây bonsai lớn dần** trong **cùng một chậu gốm Nhật nông**, màu men chậu = màu level, phía sau là **đĩa trăng tròn màu kem**
   giống banner (họa tiết chung của cả bộ): J4 mầm 2 lá (xanh lá) → J3 cây non (xanh dương) → J2 bonsai non thân cong, 2 chùm lá (tím)
   → J1 bonsai thông trưởng thành, 3 tầng lá (đỏ) → J1+ bonsai anh đào nở rộ, có cánh hoa bay và lấp lánh vàng (vàng đồng).
-  Mỗi icon tạo 1 bản; trước khi tạo cả bộ thì thử 3 icon (đồng hồ, khoá, J1+) để chốt phong cách; người dùng xem bảng tổng hợp và yêu cầu tạo lại icon chưa ưng.
+  Mỗi icon tạo 1 bản; trước khi tạo cả bộ thì thử 3 icon để chốt phong cách — v22: 2 icon giao diện tạo bằng AI (đồng hồ, khoá) và icon level J1+ vẽ SVG; người dùng xem bảng tổng hợp (ảnh chụp gửi trong chat và review trên dashboard, theo dõi ở BL-6) và yêu cầu tạo lại icon chưa ưng.
 - **Banner trang chủ (v9)** theo phong cách mẫu người dùng chọn ("Welcome to Japan landing page"): nền tím, núi Phú Sĩ, trăng, chùa tháp, hoa anh đào.
   Ảnh nền **tự tạo** (không dùng file Freepik, vì giấy phép của họ), **không có chữ trong ảnh**: tiêu đề "Luyện thi BJT", đoạn giới thiệu,
   nút "Bắt đầu luyện" và "Thi thử tính giờ", menu đều là HTML phủ lên ảnh. Lớp gradient tối bên trái và nền tối mờ sau menu giữ tương phản chữ.
@@ -334,11 +357,16 @@ tests/            node:test cho lib/ và cho dist/ sau build
   **In**: không snap, không dải chấm; trước khi in, `app.mjs` mở mọi `<details>` nguồn và FAQ của trang chủ (sự kiện `beforeprint`) và đóng lại các mục nó đã mở sau khi in
   (`afterprint`), để bản in luôn có nguồn đi kèm số liệu. Không có JS thì câu đang đóng chỉ in tiêu đề (chấp nhận; nguồn đầy đủ có ở trang "BJT là gì").
 - **Icon level SVG (v16, người dùng: "theo hướng học thuật, sách tăng", "vẽ theo dạng svg chứ không tạo từ cloudflare")**: thay 5 ảnh cây bằng **SVG vẽ trong mã**
+  (v21: vẽ lại theo phong cách v3 "Tranh 2D anime – nét Nhật", vẫn là SVG trong mã như người dùng đã chọn: tô phẳng, mỗi khối một mảng bóng cel cứng
+  bằng màu đậm hơn cùng tông, nét viền đều `#2e1065` cùng độ dày, **không gradient** (bỏ `id` gradient nên không lo trùng id); giữ chủ đề học thuật
+  đồ học tập nhiều dần, thêm một họa tiết Nhật mỗi level: J4 sổ tay + bút chì + một cánh hoa anh đào (xanh lá) → J3 giáo trình bìa họa tiết sóng
+  seigaiha (xanh dương) → J2 chồng 2 sách + sổ còng có tab và dây bùa omamori (tím) → J1 chồng 4 sách gáy vàng + bút lông fude (đỏ) → J1+ sách bìa vàng
+  mở, cành hoa anh đào và 3 lấp lánh (vàng đồng). Phần mô tả v16 dưới đây giữ cho bố cục, cách nhúng và kích thước.)
   (`src/lib/level-art.mjs`), đồ học tập nhiều dần theo level, cùng nét viền đậm màu sẫm, cùng góc nhìn, một đốm sáng nhỏ trên-trái:
   J4 sổ tay gáy lò xo + bút chì (xanh lá) → J3 một cuốn giáo trình có nhãn và dải đánh dấu (xanh dương) → J2 chồng 2 sách + sổ còng có tab màu (tím)
   → J1 chồng 4 sách dày gáy viền vàng + bút máy (đỏ) → J1+ sách bìa vàng mở, quầng sáng và 3 lấp lánh (vàng đồng).
   SVG nhúng thẳng vào HTML (không tải thêm file, không tính vào ngân sách CSS + JS), `aria-hidden="true"` + `focusable="false"` (tên level luôn có chữ bên cạnh),
-  `id` gradient riêng mỗi level (`la-j4-…`) để nhiều icon trên một trang không trùng; có `width`/`height` (không nhảy bố cục).
+  (v16–v20) `id` gradient riêng mỗi level (`la-j4-…`) để nhiều icon trên một trang không trùng — v21 bỏ gradient nên không còn `id`; có `width`/`height` (không nhảy bố cục).
   Dùng ở thẻ level trang chủ và đầu trang level. Bỏ 5 file `img/icon/level/*.png` và dòng manifest của chúng.
 - **Màn thi thử khi đang làm bài (v16, AC-1-34)** theo bản vẽ:
   **thanh trạng thái** nền tím đậm, dính ngay dưới header: trái là chế độ + phần ("Thi giờ thật · Phần 1") và "Câu k / N" của phần;
@@ -455,8 +483,10 @@ Mỗi câu có `part` (1 聴解, 2 聴読解, 3 読解) và `type` thuộc 9 d�
   `width`/`height` (không nhảy bố cục); hình cảnh `loading="lazy"`. Câu hỏi dùng `scene.art` thuộc danh sách cố định; mọi mục đổi ảnh cảnh được
   2 reviewer duyệt lại theo AC-1-6. Mỗi ảnh trong `src/assets/img/` có dòng trong `tools/art/manifest.json` với `sha256` trùng file
   (test kiểm), `model`, `prompt`, ngày. Dung lượng: icon ≤ 40 KB, hình cảnh ≤ 220 KB, banner ≤ 260 KB; mỗi icon level SVG ≤ 4 KB.
-  Mọi icon giao diện thuộc bộ v2 "Đêm trăng – huy hiệu men" (mục thiết kế): `prompt` trong manifest của từng icon chứa
-  `collectible enamel pin` (test kiểm); người dùng duyệt bảng tổng hợp icon (ảnh chụp) trước khi chốt (theo dõi ở BL-6).
+  Mọi icon giao diện thuộc bộ v3 "Tranh 2D anime – nét Nhật" (v21, mục thiết kế): `prompt` trong manifest của từng icon chứa
+  `flat 2D anime cel-shaded` (test kiểm); icon level SVG (v21) không có gradient (`<linearGradient>`/`<radialGradient>`), mọi nét viền
+  dùng `#2e1065` (test kiểm, v22 làm rõ: mọi thuộc tính `stroke` có giá trị khác `none` trong SVG đều là `#2e1065`, có ≥ 1 nét viền, SVG không có `style=`); giao diện tối (v22) có đĩa nền
+  sáng mờ kem trăng `#fef3c7` độ phủ 18–25 % sau `img.icon`, `.level-art` và `.level-hero-art::before` (test kiểm luật CSS, chỉ trong `@media screen` + `[data-theme="dark"]`; ảnh chụp nền tối do người dùng duyệt); người dùng duyệt bảng tổng hợp icon (ảnh chụp, cả icon giao diện và icon level, nền sáng và tối) trước khi chốt (theo dõi ở BL-6).
   Kiểm tự động: `dist/` không có ký tự `\p{Extended_Pictographic}` hay U+FE0F; mã giao diện (`src/lib/render`, `art.mjs`, `app.mjs`,
   `core.mjs`, `icons.mjs`, `player.mjs`, `level-art.mjs`, `player.css`, `home.css`, `mock.css`) không có ký tự biểu tượng ★ ☆ ✓ ✔ ✗ ✕ ✖ ⚠ ☎ ⏱ ⏭ ⏮ ⏯ ⏸ ⏹ ← → ▶ ▷ ◀ ◁ ‖ □ ■;
   `dist/` cũng không có ▶ ▷ ◀ ◁ ‖ □ ■ ⏮ ⏯ ⏸ ⏹ (biểu tượng trình phát phải vẽ bằng CSS). Mũi tên "→" trong **văn bản giải thích** của dữ liệu (nghĩa "suy ra") là chữ, không phải icon, nên được giữ.
@@ -629,6 +659,10 @@ Mỗi câu có `part` (1 聴解, 2 聴読解, 3 読解) và `type` thuộc 9 d�
   v14: hàm thuần chọn giao diện (`resolveTheme(saved, prefersDark)`), script `<head>` (trước stylesheet) và nút giao diện có trên mọi trang, `style.css` + `home.css` + `player.css` không gõ cứng màu trắng ngoài khối biến,
   có khối biến giao diện tối trong `@media screen` với `color-scheme: dark`, trang quyền riêng tư có `bjt-learn:theme`, ngân sách 60 KB vẫn đạt;
   nút giao diện không có chữ, có `aria-label` cố định + `aria-pressed` + chú thích; nút ẩn khi thiếu lớp `app-ready`.
+  v21–v22: icon giao diện có `flat 2D anime cel-shaded` trong prompt manifest; icon level không gradient, mọi `stroke` khác `none` là `#2e1065`;
+  SVG không có `style=`; luật đĩa nền: đủ 3 chỗ (`img.icon`, `.level-art`, `.level-hero-art::before`), mỗi luật nằm trong `@media screen` và có `[data-theme="dark"]`,
+  phần trăm kem đọc từ `color-mix(in srgb, #fef3c7 N%` với 18 ≤ N ≤ 25; ngoài khối tối không luật nào của 3 bộ chọn đó chứa `#fef3c7` (giao diện sáng, bản in không đổi);
+  luật không đặt `width`/`height`/`padding`/`margin`; ngân sách AC-1-18 vẫn đạt.
   v16: AC-1-33, AC-1-34 phần build/hàm thuần (xem từng AC); icon level SVG (5 icon khác nhau, không thẻ cấm, ≤ 4 KB, id không trùng trên trang, không còn PNG level); nhãn chặng mới.
   Test chỉ kiểm được *có* đoạn trả lời trực tiếp (AC-1-12) và mô tả năng lực (AC-1-1); *đúng nghĩa* do reviewer ở gate code đối chiếu với nghiên cứu 01.
 - Kiểm sau triển khai (ghi bằng log tiến độ, không tính trong gate code): AC-1-16 lần chạy Actions đầu tiên thành công và URL Pages trả 200.
@@ -752,7 +786,11 @@ flowchart TD
 - Header dính chiếm chỗ trên màn thấp (điện thoại xoay ngang): giữ header một hàng, menu cuộn ngang; đo chiều cao trong AC-1-30.
 - Ngân sách CSS + JS 60 KB (AC-1-18; 1 KB = 1024 byte, tức 61 440 byte): sau v15 (tách `home.css`, trình phát tải lười) trang có câu nghe 52 992 byte, trang chủ 57 971 byte (đo trên bản build nháp); v17 trước khi làm: trang chủ 61 197 byte (xem AC-1-35). Thêm tính năng phải tách module/CSS theo trang; test dung lượng báo nếu vượt.
 - BL-4 (đổi ngôn ngữ) sẽ cần thêm một nút trên header: header điện thoại phải còn chỗ (giới hạn chiều cao ở AC-1-30).
-- Giao diện tối: icon huy hiệu và hình cảnh được tạo cho nền sáng; viền vàng và nền trong suốt vẫn rõ trên tím đêm, nhưng người dùng xem ảnh chụp để duyệt.
+- Giao diện tối (v22): icon v3 có nét viền tím than `#2e1065`, gần như chìm trên nền tối; đĩa kem 22 % nâng tương phản nét viền lên khoảng 2:1,
+  chưa tới 3:1 (WCAG 1.4.11) — chấp nhận vì icon luôn có nhãn chữ hoặc `aria-label` đi kèm (AC-1-24), mảng màu bên trong icon vẫn rõ, và người dùng
+  duyệt ảnh chụp nền tối; nếu chưa ưng thì tăng độ phủ trong khoảng 18–25 % hoặc đổi màu đĩa. Hình cảnh được tạo cho nền sáng, người dùng xem ảnh chụp để duyệt.
+- Ngân sách (v22): luật đĩa nền thêm khoảng 250–300 byte CSS (style.css, home.css); trang chủ còn khoảng 243 byte trước khi thêm, nên có thể vượt —
+  nếu vượt thì rút gọn luật CSS khác của trang chủ hoặc dùng phương án dự phòng của AC-1-35 (chuyển lớp chỉ-trang-chủ sang home.css); không nới ngân sách.
 - Bản quyền: "phong cách như" một anime chỉ được hiểu là phong cách chung của thể loại; nhân vật phải là thiết kế gốc (AC-1-25).
 
 ## Câu hỏi mở

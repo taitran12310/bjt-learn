@@ -80,7 +80,8 @@ test('AC-8-2: thật — hàng đợi lập từ nội dung hiện có gồm 300
   assert.equal(new Set(items.map((it) => it.key)).size, items.length);
   const practice = items.filter((it) => it.set === 'practice').map((it) => it.key);
   for (const k of practice) assert.ok(!c.manifest[`scene-${k}`], k);
-  assert.equal(items.at(-1).set, 'practice', 'câu luyện xếp sau bộ đề');
+  // Còn câu luyện chờ ảnh thì chúng xếp sau bộ đề (khi cả 9 khoá đã có ảnh thì không còn câu luyện trong hàng đợi).
+  if (practice.length) assert.equal(items.at(-1).set, 'practice', 'câu luyện xếp sau bộ đề');
 });
 
 test('AC-8-2: nextBatch — todo/rejected theo thứ tự, bỏ generated/picked và khoá rejected đã đủ 3 lần klein; --limit', () => {

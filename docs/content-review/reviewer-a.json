@@ -8158,5 +8158,253 @@
     "result": "pass",
     "notes": "Picture matches: woman seated at desk at open laptop holding a pen (confirmed by zoom); man in suit stands beside desk leaning toward her, gesturing as if asking. Extra second laptop on desk is harmless. No text/logo. Key 0 uniquely correct; catalogue done by man, no contact/visit request. Furigana ({三|みっ}つ etc.) and explanation correct.",
     "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q01",
+    "hash": "020a81f98ed32eabc6c8abe81e916b12a47c5e0868f04cbb1743942f39a66d9c",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Key and explanation say 深く頭を下げて / 'cúi đầu thật sâu', but the picture (and scene.vi itself: 'hơi cúi người') shows only a shallow bow with head lowered, so the key's decisive wording contradicts the image and the item text. Also the alt names Ouka but the white-haired woman has no golden horns, unlike Ouka in boss-report/boss-schedule/boss-talk.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q02",
+    "hash": "73fa1a49c6a956dc56b79ded37176325e1c74ad60b18c66b653ad2921fa62dd6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina alone at desk, handset to ear, worried face, two open cardboard boxes as described; background monitors show no readable text. Keigo distinctions (お教えいただけますでしょうか vs 申し上げて) are correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q03",
+    "hash": "c56f968e1b7db8b181352b1c521b10504e201bf4ee4b7d9c43aca3ac7566228d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin stands holding papers looking hesitant, Kaito sits at an open laptop with a line chart; both sweat as in alt. Note: chart axis ticks are tiny pseudo-marks (not readable) and Rin lacks her usual round glasses here - style only.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q04",
+    "hash": "a5ebb60cb3283ffc361d151ae927769a892a9f4e427125fdfe762774f8669825",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito seated left holding a blue folder and a metal gear toward Ouka (horns, clasped hands) at the same table, matching alt and scene. Dialogue and key (書面にまとめ課長に確認) are uniquely correct; background bulletin board is illegible blur.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q05",
+    "hash": "184dbfddc9e63227424dc2b7e0687f39c7dd829f7768884966acde0190d8bc4c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito stands at a blank projection screen gesturing toward it with four colleagues seated; no text on screen or papers. Key 再発防止のための対策 uniquely fits the monologue.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q01",
+    "hash": "f1528f5bc60d8490152436c61c27d300da76ade92528fce6aece23e7f4c12713",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin (glasses, purple suit) stands pointing toward the screen with a rising line arrow; five seated men, three writing, exactly as alt. Distractors (man presenting, all standing) are visibly false.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q02",
+    "hash": "b9ad116cc64a34fa4c916f1bb781cfbf5c6e51df7b83c4e9fbf348ed00e7182c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito alone at desk, frowning with handset, a spiral notebook and another open book on desk as alt says. 対応いたしかねます key is correct and unique.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q03",
+    "hash": "099228744ebf5ddc1aff6be73d542edf22a4aff421c6ff3e809bc02b8651863d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin alone smiling on phone with laptop of colour blocks, folders, clipboard and envelope, all visible. Note: clipboard header has a tiny pseudo-text squiggle, not readable.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q04",
+    "hash": "7d877f0c569829e0466eebeb3b6cfe6c8afc8840001e25f0a7c8d8589f08c5ba",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito and Rin face each other across a long table, Kaito pressing a calculator (keys unlabeled), paper in front of Rin, four small white boxes in the middle. Dialogue logic and explanation for each option are correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q05",
+    "hash": "b86fffd2b378099eb3fd21d47e02d697cd2cec6d5a054ca3888a9a49cd381869",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito alone at desk on the phone with an open document folder in front, as alt says; text lines on document are unreadable grey bars. Key 提案を断っています uniquely matches 見送らせていただく.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q01",
+    "hash": "0e425afc2153437ab20ec1b69321e854cec7b0ce96e873e06efe993beb2c8b90",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Explanation for option 2 says 'bốn người đang ngồi', but the picture, scene.vi and alt all have five people seated (4 men, 1 woman). Fix the count to 'năm người'; picture itself is fine (Rin points at the bar chart, no labels).",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q02",
+    "hash": "66d20eb5e9d4fedc3d2d569acd1e6702f86fd86b89e019fc0af53aca7784849e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora alone behind the reception counter on the phone, smiling; she wears a hairband, not a headset. ウチ/ソト keigo key 田中はただいま外出しております is correct and unique.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q03",
+    "hash": "8cd90a8dcff393c28cceb18275e80adbbd701dc6c7313f502eb8120160bca81c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito and Rin sit side by side at a round table with two coffee cups and documents in front of each; document lines are unreadable. Group check: clearly different from price-negotiation (face-to-face, calculator, boxes) and proposal-feedback (Rin standing, laptop).",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q04",
+    "hash": "886534273e353ae6b8b21ba0096d2446e9cfa1efbf35f989148545c6d127d853",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka (horns) seated typing on a laptop with colour blocks, Kaito standing writing in a notebook, as alt. Note: a small white pseudo-text squiggle sits on the laptop screen corner (not legible). Group check vs boss-talk: similar seated-left/standing-right layout, but the bright laptop and notebook-writing vs open ledger and head-scratch make them distinguishable at a glance.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q05",
+    "hash": "05d64b70c9050e59e691d44452ce34f1d1fbaefdd65c99782bd27276e46b5b14",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka seated at desk with open books, Kaito standing in front scratching the back of his head, troubled look - matches alt and 相談 key. Background wall sign has faint pseudo-kanji, not readable; group distinct from boss-report (both seated, gear).",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q01",
+    "hash": "10110990527980d442c02a6e7ef9c4e0866ed45a9d7f08a748d1a518e07425a8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora on the phone writing on a memo sheet, two laptops at both sides unused - key 電話で話しながらメモ is clear. Note: the laptops show only their lids, so the explanation's 'màn hình máy tính tối' is better phrased as 'cô không dùng máy tính'.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q02",
+    "hash": "746b42c969065285aa7701a8f107bc0438bbd810ee387759dedd6ab88410f121",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina alone on the phone smiling; the adjacent desk has an open laptop and an empty chair as scene and alt say. Keigo key and explanations are correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q03",
+    "hash": "24c97033de8e262d343b7a5c98c39acbaa07881287d861f2ebb568eb85edd4d6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin frowning, handset to ear, pen on a notepad, as alt. Background wall papers show faint pseudo-kanji marks that are not legible; でいらっしゃいますね key is correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q04",
+    "hash": "ebd06c97345bdc55c11200bc2c28b5dff5f429e79ff37fad70186fa404451205",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora alone smiling on the phone with a desk calendar on the right; calendar has blank cells and only tiny unreadable header marks, no dates. Dialogue resolves uniquely to Thursday 10:00.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q05",
+    "hash": "231a755c19418d361607e337cfa7201605299f729d8b57d6dc6367b2f1d60feb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito and Sora stand talking beside a whiteboard with an empty grid; no text. Key 研修の準備 is uniquely supported by the dialogue.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q01",
+    "hash": "2c528327c1bd99149d53f755905c8ec5f1d8c1c087d7efdde623788a420beb9d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito holds a blank card with both hands toward Hina, who receives with both hands. Minor: a desk phone/fax is visible in the background, so explanation 'không có điện thoại' would be safer as 'không ai gọi điện'.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q02",
+    "hash": "690ac7c52d85188c0c17dcc703d8a2b48739744a8363fd6a1cb04492eac9520f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina stands left holding a briefcase with both hands, four men work at laptops along a desk at sunset; five people total as alt. お先に失礼します key correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q03",
+    "hash": "5de7129b23f051bfc8d43abab2491c6438fe359b5d50ded1d9889a2acb951cc0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina's desk has paper and a mouse only, Sora's desk has paper and a large yellow pen; they face each other, matching alt and そのペン explanation. Style note: Hina wears an extra green headband here.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q04",
+    "hash": "99a8f80dcf96c6af089eac779c623c0cae0bc29e454a0e529204015fc41cdc0a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito explains with an open hand to Hina holding a green notebook; two people as alt. Whiteboard at right edge has illegible scribbles, no readable time/floor numbers.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q05",
+    "hash": "118f91f50162959aa59685cf7e705a1a6b2c8f2546a76352df55db57107b592d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Young man in navy suit stands at the counter facing Sora seated behind it; two people total, as alt. Key 木村さんに会いに来ました uniquely fits 約束があります.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q01",
+    "hash": "3456227115f437e009ffcad4e32410ca90ba5dc51dfa08d41432566cb7c74e71",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito (no cape) stands by table bowing deeply, arms straight at sides; Ouka (gold horns) + grey-haired man with glasses seated; cracked device on table. No text/logo. Key 0 unique; distractors (handshake, guest standing, meishi) false. JP/furigana OK.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q01",
+    "hash": "85a4968a6578ffc11a3daee1840c806d7915fdbd64911b37d9044d0182d95e59",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Purple-haired woman with glasses standing, pointing at bar chart (no numbers/labels); 5 seated (4M,1F) writing on notepads. Key 0 unique; distractors false. JP/furigana OK.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q01",
+    "hash": "ee9409fecc40ff844d1cdb9a375c4a5c6ba19f73bae1eab2218e2bed9fbe05af",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Image OK (Sora with hairband, not headset; receiver at ear, writing on paper; phone, paper, pen cup only; phone LCD blank). TEXT ERROR: explanation.options[0] says 'màn hình máy tính tối' but there is no computer in the picture (contradicts scene.vi/alt). Should say e.g. 'Sai: không có máy tính, cô đang viết tay lên giấy.'",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q02",
+    "hash": "c5d11356b991e503cfead9bc1f0e12a85395bb784e9d686b73424fb5a55d7670",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Text/key OK (key 1 unique: 申し訳ございません。鈴木はただいま外出しております。). Image: Hina on phone smiling, neighbour desk empty chair with laptop. FAIL: laptop lid shows a round logo-like emblem (apple-shaped mark, crop ~x600-640,y320-345) - remove the logo.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q01",
+    "hash": "c4afe8a0c9858f4b6720c495e39139092ed7017cfa9219bc42d74e549bae5660",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora (headband, long dark hair, no headset) holds handset to ear and writes on paper with pen; desk has desk phone, paper, pen cup, no computer. Phone display blank, keypad only, no readable text/logo. Key 1 uniquely correct; distractors (PC email, meeting room, reception bow) all false. Furigana and explanation correct; scene.vi and alt match.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q02",
+    "hash": "9dd98c6cb283a5f5cca15e182e2dffffec0c638584328c6cf295191843a44703",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina alone at desk on phone, smiling; adjacent desk empty with closed laptop and empty chair (supports 'boss out'). No text/logo. Key 1 (申し訳ございません。鈴木はただいま外出しております) uniquely correct keigo; distractors 0/2 wrongly honor in-group boss, 3 illogical question. Furigana and explanation correct. Minor: phone base not visible (cord runs off-frame) and a flat tablet on her own desk not in alt; not deciding.",
+    "date": "2026-12-15"
   }
 ]

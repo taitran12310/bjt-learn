@@ -8088,5 +8088,253 @@
     "result": "pass",
     "notes": "JP/furigana OK; key 0 unique (B misuses なさる/お待ちして, C wrong info, D too casual). Picture matches: female customer at counter end holding sheet with chair drawing, female clerk behind counter touching/indicating chair. Office chairs on display, no text/logo.",
     "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q05",
+    "hash": "118f91f50162959aa59685cf7e705a1a6b2c8f2546a76352df55db57107b592d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hai người đúng như alt: Sora (nữ) ngồi sau quầy, khách nam vest navy đứng trước quầy; không có chữ. Đáp án 木村さんに会いに来ました là duy nhất đúng theo 約束があります.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q04",
+    "hash": "99a8f80dcf96c6af089eac779c623c0cae0bc29e454a0e529204015fc41cdc0a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito giải thích, Hina ôm sổ tay, đúng alt; bảng trắng góc phải chỉ có nét nguệch ngoạc không đọc được. Đáp án 11時・3階 duy nhất đúng, furigana đúng.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q03",
+    "hash": "5de7129b23f051bfc8d43abab2491c6438fe359b5d50ded1d9889a2acb951cc0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hina bàn trái chỉ có giấy và chuột, Sora bàn phải có bút vàng lớn, đúng alt và scene.vi. そのペンを使ってもいいですか đúng và giải thích その/この hợp lý.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q02",
+    "hash": "690ac7c52d85188c0c17dcc703d8a2b48739744a8363fd6a1cb04492eac9520f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hina đứng cầm cặp, bốn đồng nghiệp nam ngồi ở laptop, tổng năm người, hoàng hôn, đúng alt. お先に失礼します là đáp án duy nhất.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j4-q01",
+    "hash": "2c528327c1bd99149d53f755905c8ec5f1d8c1c087d7efdde623788a420beb9d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito đưa danh thiếp bằng hai tay, Hina đưa hai tay nhận, đúng alt; danh thiếp trắng không chữ. Đáp án 名刺を渡しています đúng, もらっています bị loại rõ.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q05",
+    "hash": "231a755c19418d361607e337cfa7201605299f729d8b57d6dc6367b2f1d60feb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito và Sora đứng cạnh bảng trắng kẻ ô trống, không có chữ hay số. Đáp án 研修の準備 đúng, các lựa chọn khác không có trong hội thoại.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q04",
+    "hash": "ebd06c97345bdc55c11200bc2c28b5dff5f429e79ff37fad70186fa404451205",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Sora một mình nghe điện thoại, lịch để bàn bên phải chỉ có ô trống và vài nét không đọc được. Ghi chú: scene.vi viết \"trên bàn bên cạnh\" dễ hiểu thành bàn khác, alt nói rõ hơn là cùng bàn.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q03",
+    "hash": "24c97033de8e262d343b7a5c98c39acbaa07881287d861f2ebb568eb85edd4d6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Rin (kính tròn) nhíu mày nghe điện thoại, tay kia cầm bút trên tập giấy, đúng alt. Ghi chú: tấm giấy treo tường góc phải trên có nét giả chữ rất mờ, không đọc được; đáp án でいらっしゃいますね đúng.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q02",
+    "hash": "746b42c969065285aa7701a8f107bc0438bbd810ee387759dedd6ab88410f121",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Hình lỗi: Hina cầm HAI ống nghe điện thoại, mỗi tay một ống áp vào hai tai (thấy rõ khi phóng to vùng mặt), trong khi alt mô tả cầm một ống nghe. Cần tạo lại hình chỉ có một ống nghe; phần chữ (鈴木はただいま外出しております) đúng.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q01",
+    "hash": "10110990527980d442c02a6e7ef9c4e0866ed45a9d7f08a748d1a518e07425a8",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Hình lỗi giải phẫu: Sora có ba bàn tay — tay phải cầm ống nghe, một bàn tay khác cầm bút mọc ra từ thân, và tay trái đặt phẳng trên giấy; alt \"tay kia cầm bút\" vì vậy không khớp hình. Cần tạo lại hình chỉ hai tay (một cầm ống nghe, một viết).",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q05",
+    "hash": "05d64b70c9050e59e691d44452ce34f1d1fbaefdd65c99782bd27276e46b5b14",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ouka (sừng, tóc trắng) ngồi ở bàn có sổ mở, Kaito đứng gãi đầu vẻ băn khoăn, đúng alt; khung tranh treo tường chỉ có nét mờ không đọc được. Đáp án 上司に納期のことを相談しています duy nhất đúng.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q04",
+    "hash": "886534273e353ae6b8b21ba0096d2446e9cfa1efbf35f989148545c6d127d853",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ouka gõ laptop màn hình khối màu, Kaito đứng ghi sổ tay, đúng alt; khác boss-talk ở vật chính (laptop/sổ ghi so với sách mở/gãi đầu) và khác boss-report (cả hai ngồi, bánh răng). Ghi chú: góc phải màn hình laptop có vệt chữ trắng giả rất nhỏ, không đọc được.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q03",
+    "hash": "8cd90a8dcff393c28cceb18275e80adbbd701dc6c7313f502eb8120160bca81c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito và Rin ngồi cạnh nhau ở bàn tròn, hai tách cà phê, mỗi người có tài liệu, đúng alt; khác rõ price-negotiation (ngồi đối diện bàn dài, máy tính, hộp mẫu) và proposal-feedback (Rin đứng, laptop biểu đồ). お送りいたします là đáp án 謙譲語 duy nhất.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q02",
+    "hash": "66d20eb5e9d4fedc3d2d569acd1e6702f86fd86b89e019fc0af53aca7784849e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Sora một mình sau quầy lễ tân, áp ống nghe, mỉm cười, không đeo tai nghe, đúng alt. Đáp án 田中はただいま外出しております đúng ウチ/ソト.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q01",
+    "hash": "0e425afc2153437ab20ec1b69321e854cec7b0ce96e873e06efe993beb2c8b90",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi chữ: giải thích lựa chọn 3 viết \"bốn người đang ngồi\", nhưng hình, alt và scene.vi đều là năm người ngồi (bốn nam, một nữ). Sửa thành \"năm người đang ngồi\"; hình và đáp án グラフを見せながら説明 đúng.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q05",
+    "hash": "b86fffd2b378099eb3fd21d47e02d697cd2cec6d5a054ca3888a9a49cd381869",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito ngồi gọi điện, trước mặt tập tài liệu mở, không áo choàng, không chữ đọc được. 見送らせていただく → 断っています là đáp án duy nhất.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q04",
+    "hash": "7d877f0c569829e0466eebeb3b6cfe6c8afc8840001e25f0a7c8d8589f08c5ba",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito bấm máy tính bỏ túi (không có số trên màn), Rin có tờ giấy, giữa bàn đúng bốn hộp trắng, ngồi đối diện qua bàn dài. Đáp án 納期を延ばす代わりに単価を下げる đúng, các nhiễu bị loại rõ.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q03",
+    "hash": "099228744ebf5ddc1aff6be73d542edf22a4aff421c6ff3e809bc02b8651863d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Rin một mình gọi điện, laptop khối màu, bìa hồ sơ, bảng kẹp, phong bì trắng, đúng alt. Ghi chú: khung tranh và bảng kẹp có nét giả chữ rất nhỏ không đọc được; お送りいただけますでしょうか đúng.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q02",
+    "hash": "b9ad116cc64a34fa4c916f1bb781cfbf5c6e51df7b83c4e9fbf348ed00e7182c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito một mình, cau mày cúi đầu nghe điện thoại, hai cuốn sổ mở, đúng alt. 対応いたしかねます là đáp án duy nhất.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1-q01",
+    "hash": "f1528f5bc60d8490152436c61c27d300da76ade92528fce6aece23e7f4c12713",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Rin đứng chỉ vào biểu đồ đường đi lên, năm nam ngồi, ba người ghi chép, đúng alt; màn chiếu không có số. Đáp án 画面を指しながら説明 đúng.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q05",
+    "hash": "184dbfddc9e63227424dc2b7e0687f39c7dd829f7768884966acde0190d8bc4c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito đứng trước màn chiếu trống, tay đưa về phía màn, bốn người ngồi nghe, đúng alt. Đáp án 再発防止のための対策 duy nhất đúng.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q04",
+    "hash": "a5ebb60cb3283ffc361d151ae927769a892a9f4e427125fdfe762774f8669825",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito ngồi trái ôm bìa xanh và đưa bánh răng, Ouka ngồi phải tay đan, cùng một bàn, đúng alt; khác boss-talk/boss-schedule rõ ràng (cả hai ngồi, bánh răng). Đáp án viết văn bản rồi đưa trưởng ban xem là duy nhất.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q03",
+    "hash": "c56f968e1b7db8b181352b1c521b10504e201bf4ee4b7d9c43aca3ac7566228d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Rin đứng cầm tập giấy đổ mồ hôi, Kaito ngồi trước laptop biểu đồ đường, cửa kính nhìn ra thành phố, đúng alt và khác rõ hai hình cùng nhóm. Ghi chú: trục biểu đồ trên laptop có vạch giống số rất nhỏ, không đọc được.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q02",
+    "hash": "73fa1a49c6a956dc56b79ded37176325e1c74ad60b18c66b653ad2921fa62dd6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hina một mình nghe điện thoại vẻ lo lắng, hai thùng các-tông mở hai bên, đúng alt. Ghi chú: một cuốn sổ xanh lơ lửng trước ngực không có tay cầm, không ảnh hưởng đáp án お教えいただけますでしょうか.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q01",
+    "hash": "020a81f98ed32eabc6c8abe81e916b12a47c5e0868f04cbb1743942f39a66d9c",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Đáp án ghi 深く頭を下げて và giải thích \"cúi đầu thật sâu\", nhưng hình chỉ là cúi nhẹ (thân nghiêng ít) và chính alt/scene.vi viết \"hơi cúi người\" — chữ và hình mâu thuẫn. Sửa đáp án bỏ 深く (vd. 頭を下げて謝罪しています) hoặc tạo hình cúi sâu.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q02",
+    "hash": "c5d11356b991e503cfead9bc1f0e12a85395bb784e9d686b73424fb5a55d7670",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Japanese, furigana, key (option 2: 申し訳ございません、鈴木は…しております) and explanation are correct. The picture matches: a woman alone on the phone and an empty chair at the next desk with an open laptop. FAIL: the laptop lid has a round logo mark centred on it that looks like an Apple-style logo (crop 540,290-720,370). Remove the logo.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q01",
+    "hash": "ee9409fecc40ff844d1cdb9a375c4a5c6ba19f73bae1eab2218e2bed9fbe05af",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "The picture is fine: Sora holds a handset (no headset), writes on paper, and the desk has a desk phone and a pen cup with no computer. The phone screen is blank and the keypad is OK. The key (option 2) is unique. FAIL text error: explanation.options[0] says \"màn hình máy tính tối\" but scene.vi, alt and the picture all have no computer. It should say something like \"Sai: trên bàn không có máy tính; cô viết tay lên giấy.\"",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j2-q01",
+    "hash": "85a4968a6578ffc11a3daee1840c806d7915fdbd64911b37d9044d0182d95e59",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Rin (woman, glasses) stands and points at a bar chart with no text or numbers on the screen. Five people sit at the table (4 men, 1 woman), all with notepads or writing. Distractors 2-4 are false (she is standing, the others are seated, no one is leaving). The Japanese and explanation are correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j1p-q01",
+    "hash": "3456227115f437e009ffcad4e32410ca90ba5dc51dfa08d41432566cb7c74e71",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kaito (no cape) bows deeply with his arms down. Ouka (gold horns, by design) and a grey-haired man in glasses sit at the table, and a cracked device is on the table. There is no text or logo. No handshake, no business card, and the clients are seated, so the distractors are false. The Japanese, furigana and explanation are correct. Minor: the room is tatami/shoji style, which still fits a client meeting room.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q02",
+    "hash": "9dd98c6cb283a5f5cca15e182e2dffffec0c638584328c6cf295191843a44703",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hình khớp: Hina ngồi một mình, cầm ống nghe (không headset), bàn bên cạnh có laptop gập, ghế trống; zoom không thấy chữ/số/logo. Tiếng Nhật + furigana đúng; đáp án 2 (申し訳ございません。鈴木はただいま外出しております) duy nhất đúng; giải thích chính xác. Ghi chú nhỏ: trên bàn của Hina cũng có một thiết bị gập phẳng, alt không nhắc nhưng không ảnh hưởng.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "j3-q01",
+    "hash": "c4afe8a0c9858f4b6720c495e39139092ed7017cfa9219bc42d74e549bae5660",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hình khớp: nhân viên nữ (Sora) áp ống nghe vào tai (không headset), tay kia cầm bút viết lên giấy trắng; trên bàn chỉ có điện thoại bàn, giấy, cốc cắm bút, không máy tính. Màn hình điện thoại trống, bàn phím OK, không chữ/logo. Đáp án 2 duy nhất đúng; 3 phương án nhiễu đều sai theo hình; furigana và giải thích đúng.",
+    "date": "2026-12-15"
   }
 ]

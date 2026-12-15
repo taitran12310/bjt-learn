@@ -304,7 +304,7 @@
       "type": "場面把握",
       "scene": {
         "art": "chart-bar",
-        "vi": "Trong phòng họp, một người phụ nữ đứng cạnh màn hình có biểu đồ cột và chỉ tay vào biểu đồ. Bốn người ngồi quanh bàn, nhìn màn hình và ghi chép."
+        "vi": "Trong phòng họp, một người phụ nữ đứng cạnh màn hình có biểu đồ cột và chỉ tay vào biểu đồ. Năm người ngồi quanh bàn, nhìn màn hình và ghi chép."
       },
       "audio": [
         {
@@ -325,7 +325,7 @@
         "options": [
           "Đúng: グラフを見せながら説明する = vừa cho xem biểu đồ vừa giải thích.",
           "Sai: người phụ nữ đang đứng, không ngồi đọc tài liệu.",
-          "Sai: bốn người đang ngồi, không phải tất cả đều đứng.",
+          "Sai: năm người đang ngồi, không phải tất cả đều đứng.",
           "Sai: cuộc họp đang diễn ra, không ai rời phòng."
         ]
       },
@@ -336,8 +336,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "bca115f4b723d3b333aa21b299662e385f3496fcd72eef49ab7c6f6295587f4f"
+        "date": "2026-12-15",
+        "hash": "85a4968a6578ffc11a3daee1840c806d7915fdbd64911b37d9044d0182d95e59"
       }
     },
     {
@@ -345,8 +345,8 @@
       "part": 1,
       "type": "発言聴解",
       "scene": {
-        "art": "phone",
-        "vi": "Bạn là nhân viên công ty さくら商事. Khách của công ty khác gọi điện tìm trưởng phòng Tanaka (sếp của bạn). Trưởng phòng Tanaka đang ra ngoài."
+        "art": "phone-reception",
+        "vi": "Bạn là nhân viên lễ tân của công ty さくら商事, đang nghe điện thoại ở quầy lễ tân. Khách của công ty khác gọi điện tìm trưởng phòng Tanaka (sếp của bạn). Trưởng phòng Tanaka đang ra ngoài."
       },
       "audio": [
         {
@@ -375,7 +375,16 @@
           "Sai: vẫn gọi 部長, lại dùng thể thân mật (出かけてる), không lịch sự với khách."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-15",
+        "hash": "66d20eb5e9d4fedc3d2d569acd1e6702f86fd86b89e019fc0af53aca7784849e"
+      }
     },
     {
       "id": "j2-q03",
@@ -419,8 +428,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "c296fb66bba024fcb7e279912560bbc2d2e6dd95310884a9a8bf2d78b09f22df"
+        "date": "2026-12-15",
+        "hash": "8cd90a8dcff393c28cceb18275e80adbbd701dc6c7313f502eb8120160bca81c"
       }
     },
     {
@@ -428,8 +437,8 @@
       "part": 1,
       "type": "総合聴解",
       "scene": {
-        "art": "boss-talk",
-        "vi": "Trong văn phòng, nữ trưởng ban (課長) nói chuyện với nhân viên nam tên Sato về buổi họp với đối tác."
+        "art": "boss-schedule",
+        "vi": "Trong văn phòng, nữ trưởng ban (課長) ngồi gõ laptop, nói chuyện với nhân viên nam tên Sato đang đứng bên cạnh ghi sổ tay, về buổi họp với đối tác."
       },
       "audio": [
         {
@@ -481,8 +490,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "ee5934592fa231a127a4808412c68198d6dd4db4d78287e021555879a82abc4a"
+        "date": "2026-12-15",
+        "hash": "886534273e353ae6b8b21ba0096d2446e9cfa1efbf35f989148545c6d127d853"
       }
     },
     {
@@ -527,8 +536,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "3d9458f6fe92dbbb5bb72ba99be705c31707219dbddbff8ce3fa1285da17d861"
+        "date": "2026-12-15",
+        "hash": "05d64b70c9050e59e691d44452ce34f1d1fbaefdd65c99782bd27276e46b5b14"
       }
     },
     {

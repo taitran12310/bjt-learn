@@ -333,7 +333,16 @@
           "Sai: người đàn ông không đứng ở máy photo."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-15",
+        "hash": "2c528327c1bd99149d53f755905c8ec5f1d8c1c087d7efdde623788a420beb9d"
+      }
     },
     {
       "id": "j4-q02",
@@ -341,7 +350,7 @@
       "type": "発言聴解",
       "scene": {
         "art": "leaving",
-        "vi": "Buổi chiều tối ở văn phòng. Bạn đã làm xong việc và cầm túi chuẩn bị về. Ba đồng nghiệp vẫn đang ngồi làm việc ở máy tính."
+        "vi": "Buổi chiều tối ở văn phòng. Bạn đã làm xong việc, cầm cặp đứng chuẩn bị về. Bốn đồng nghiệp nam vẫn đang ngồi làm việc ở máy tính."
       },
       "audio": [
         {
@@ -373,8 +382,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "4aa4d2cfe970be974077a0f7436007aaa2b6077ea19e0377afac93cca176c769"
+        "date": "2026-12-15",
+        "hash": "690ac7c52d85188c0c17dcc703d8a2b48739744a8363fd6a1cb04492eac9520f"
       }
     },
     {
@@ -383,7 +392,7 @@
       "type": "発言聴解",
       "scene": {
         "art": "desk-pen",
-        "vi": "Bạn đang ở văn phòng và cần viết nhưng không có bút. Trên bàn của chị Suzuki (đồng nghiệp ngồi cạnh) có một cây bút."
+        "vi": "Bạn đang ngồi ở bàn trong văn phòng và cần viết nhưng trên bàn mình không có bút. Trên bàn của chị Suzuki (đồng nghiệp ngồi bàn bên cạnh) có một cây bút vàng. Hai người đang quay sang nhìn nhau."
       },
       "audio": [
         {
@@ -408,7 +417,16 @@
           "Sai: hỏi giá là câu ở cửa hàng, không hợp tình huống."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-15",
+        "hash": "5de7129b23f051bfc8d43abab2491c6438fe359b5d50ded1d9889a2acb951cc0"
+      }
     },
     {
       "id": "j4-q04",
@@ -464,8 +482,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-14",
-        "hash": "65ec50a7312be6dc1a1633eb02c1226ae83de468ae917e97837e157e693b7958"
+        "date": "2026-12-15",
+        "hash": "99a8f80dcf96c6af089eac779c623c0cae0bc29e454a0e529204015fc41cdc0a"
       }
     },
     {
@@ -474,7 +492,7 @@
       "type": "状況把握",
       "scene": {
         "art": "reception",
-        "vi": "Ở quầy lễ tân tầng 1 của một công ty. Một người đàn ông mặc vest vừa bước vào và nói chuyện với nhân viên lễ tân nữ."
+        "vi": "Ở quầy lễ tân tầng 1 của một công ty. Một người đàn ông mặc vest vừa bước vào, đứng trước quầy nói chuyện với nhân viên lễ tân nữ ngồi sau quầy."
       },
       "audio": [
         {
@@ -514,8 +532,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "2e6479d67df2939c78426c032d21d3b61f6dca57f4a01c74f79595f9ecd6ca52"
+        "date": "2026-12-15",
+        "hash": "118f91f50162959aa59685cf7e705a1a6b2c8f2546a76352df55db57107b592d"
       }
     },
     {

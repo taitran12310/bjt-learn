@@ -303,7 +303,7 @@
       "type": "場面把握",
       "scene": {
         "art": "phone-memo",
-        "vi": "Hình: một nhân viên nữ ngồi ở bàn làm việc. Tay phải cô cầm ống nghe điện thoại áp vào tai, tay trái đang viết lên tờ giấy ghi lời nhắn. Máy tính xách tay trên bàn mở nhưng màn hình tối."
+        "vi": "Hình: một nhân viên nữ ngồi ở bàn làm việc. Một tay cô cầm ống nghe điện thoại áp vào tai, tay kia đang viết lên tờ giấy ghi lời nhắn. Trên bàn chỉ có điện thoại bàn, tờ giấy và cốc cắm bút, không có máy tính."
       },
       "audio": [
         {
@@ -322,7 +322,7 @@
       "explanation": {
         "correct": "Cô ấy vừa nghe điện thoại vừa ghi lời nhắn, đúng với hình.",
         "options": [
-          "Sai: màn hình máy tính tối, cô không gõ email mà đang viết tay lên giấy.",
+          "Sai: trên bàn không có máy tính, cô không gõ email mà đang viết tay lên giấy.",
           "Đúng: vừa nói chuyện điện thoại vừa viết giấy nhắn.",
           "Sai: cô ngồi ở bàn làm việc, không phát tài liệu trong phòng họp.",
           "Sai: cô không ở quầy lễ tân và không cúi chào khách."
@@ -335,8 +335,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "feece27daf42bbd5460ad48eb5f9c2ee8b088c3adf1cdb255e9968a31364412b"
+        "date": "2026-12-15",
+        "hash": "c4afe8a0c9858f4b6720c495e39139092ed7017cfa9219bc42d74e549bae5660"
       }
     },
     {
@@ -345,7 +345,7 @@
       "type": "発言聴解",
       "scene": {
         "art": "phone",
-        "vi": "Bạn là nhân viên phòng kinh doanh của công ty さくら商事. Bạn nghe điện thoại của khách bên ngoài. Trưởng phòng Suzuki (sếp của bạn) đang ra ngoài."
+        "vi": "Bạn là nhân viên phòng kinh doanh của công ty さくら商事. Bạn nghe điện thoại của khách bên ngoài. Trưởng phòng Suzuki (sếp của bạn) đang ra ngoài: bàn bên cạnh của trưởng phòng trống, ghế không có ai."
       },
       "audio": [
         {
@@ -374,15 +374,24 @@
           "Sai: bạn lại đi hỏi khách xem sếp mình có ra ngoài không, vô lý."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-15",
+        "hash": "9dd98c6cb283a5f5cca15e182e2dffffec0c638584328c6cf295191843a44703"
+      }
     },
     {
       "id": "j3-q03",
       "part": 1,
       "type": "発言聴解",
       "scene": {
-        "art": "phone",
-        "vi": "Bạn nghe điện thoại ở công ty. Người gọi xưng tên nhưng giọng nhỏ, bạn muốn xác nhận lại tên người gọi một cách lịch sự."
+        "art": "phone-name",
+        "vi": "Bạn ngồi ở bàn nghe điện thoại ở công ty, tay cầm bút sẵn để ghi. Người gọi xưng tên nhưng giọng nhỏ, khó nghe; bạn muốn xác nhận lại tên người gọi một cách lịch sự."
       },
       "audio": [
         {
@@ -411,7 +420,16 @@
           "Sai: でいたします không có nghĩa, sai ngữ pháp."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-15",
+        "hash": "24c97033de8e262d343b7a5c98c39acbaa07881287d861f2ebb568eb85edd4d6"
+      }
     },
     {
       "id": "j3-q04",
@@ -419,7 +437,7 @@
       "type": "総合聴解",
       "scene": {
         "art": "phone-calendar",
-        "vi": "Hình: nhân viên nữ công ty さくら商事 đang nghe điện thoại của khách hàng (công ty あおば電機), trước mặt là cuốn lịch."
+        "vi": "Hình: nhân viên nữ công ty さくら商事 ngồi một mình ở bàn, mỉm cười nghe điện thoại của khách hàng (công ty あおば電機); trên bàn bên cạnh có cuốn lịch để bàn."
       },
       "audio": [
         {
@@ -483,8 +501,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "edc84d90c90368cd71d05d2ef7e62757e80a93d93904367619a59198f62e11a3"
+        "date": "2026-12-15",
+        "hash": "ebd06c97345bdc55c11200bc2c28b5dff5f429e79ff37fad70186fa404451205"
       }
     },
     {
@@ -493,7 +511,7 @@
       "type": "状況把握",
       "scene": {
         "art": "whiteboard-talk",
-        "vi": "Hình: hai đồng nghiệp nam và nữ đứng nói chuyện trong văn phòng, cạnh bảng trắng có dán lịch tháng sau."
+        "vi": "Hình: hai đồng nghiệp nam và nữ đứng nói chuyện trong văn phòng, cạnh bảng trắng kẻ ô lịch tháng sau, còn trống."
       },
       "audio": [
         {
@@ -537,8 +555,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-13",
-        "hash": "7dcd83b84d6150b48307ac03ca9c159eafe2cb7d84bf14bc87074fcd3f6123ac"
+        "date": "2026-12-15",
+        "hash": "231a755c19418d361607e337cfa7201605299f729d8b57d6dc6367b2f1d60feb"
       }
     },
     {

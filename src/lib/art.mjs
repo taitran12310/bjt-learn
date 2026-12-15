@@ -32,36 +32,36 @@ export const SCENES = Object.freeze({
     alt: 'Văn phòng: Kaito (nam) cầm danh thiếp bằng hai tay trao cho Hina (nữ), Hina đưa hai tay ra nhận.',
   },
   reception: {
-    cast: ['kaito', 'sora'],
-    alt: 'Quầy lễ tân: Kaito (nam, mặc vest) đứng trước quầy nói chuyện với Sora (nữ, lễ tân) ở sau quầy.',
+    cast: ['sora'],
+    alt: 'Quầy lễ tân: một người đàn ông trẻ mặc vest xanh navy (khách) đứng trước quầy nói chuyện với Sora (nữ, lễ tân) ngồi sau quầy; tổng cộng hai người.',
   },
   leaving: {
     cast: ['hina'],
-    alt: 'Văn phòng lúc hoàng hôn: Hina cầm cặp đứng chuẩn bị về; ba đồng nghiệp nam vẫn ngồi làm việc ở máy tính.',
+    alt: 'Văn phòng lúc hoàng hôn: Hina đứng bên trái, hai tay cầm cặp, mỉm cười chuẩn bị về; bốn đồng nghiệp nam vẫn ngồi làm việc ở laptop dọc một dãy bàn; tổng cộng năm người.',
   },
   'desk-pen': {
     cast: ['hina', 'sora'],
-    alt: 'Hai bàn làm việc cạnh nhau: Hina ngồi bàn bên trái không có bút; trên bàn của Sora bên cạnh có một cây bút vàng.',
+    alt: 'Hai bàn làm việc cạnh nhau: Hina ngồi bàn bên trái, trên bàn chỉ có tờ giấy và con chuột, không có bút; Sora ngồi bàn bên phải, trên bàn có giấy và một cây bút vàng lớn; hai người quay sang nhìn nhau.',
   },
   'mentor-talk': {
     cast: ['kaito', 'hina'],
-    alt: 'Văn phòng: Kaito (cấp trên) và Hina (nhân viên mới, ôm sổ tay) đứng nói chuyện.',
+    alt: 'Văn phòng: Kaito (cấp trên) đứng nói chuyện, một tay đưa ra như đang giải thích, với Hina (nhân viên mới, ôm sổ tay); hai người.',
   },
   'whiteboard-talk': {
     cast: ['kaito', 'sora'],
-    alt: 'Kaito (nam) và Sora (nữ) đứng nói chuyện cạnh bảng trắng có dán tờ lịch.',
+    alt: 'Kaito (nam) và Sora (nữ) đứng nói chuyện cạnh bảng trắng kẻ ô lịch còn trống.',
   },
   phone: {
-    cast: ['sora'],
-    alt: 'Sora ngồi ở bàn làm việc có máy tính, cầm ống nghe nói chuyện điện thoại.',
+    cast: ['hina'],
+    alt: 'Hina (nữ) ngồi một mình ở bàn làm việc, cầm ống nghe điện thoại nói chuyện, mỉm cười; bàn bên cạnh có một laptop gập, ghế trống, không có ai.',
   },
   'phone-memo': {
     cast: ['sora'],
-    alt: 'Sora ngồi ở bàn: tay phải cầm ống nghe áp vào tai, tay trái viết lên tờ giấy ghi lời nhắn; máy tính xách tay mở nhưng màn hình tối.',
+    alt: 'Sora (nữ) ngồi ở bàn: một tay cầm ống nghe áp vào tai, tay kia cầm bút viết lên tờ giấy ghi lời nhắn; trên bàn chỉ có điện thoại bàn, tờ giấy và cốc cắm bút, không có máy tính.',
   },
   'phone-calendar': {
     cast: ['sora'],
-    alt: 'Sora ngồi ở bàn nghe điện thoại, trước mặt trên bàn là cuốn lịch để bàn.',
+    alt: 'Sora (nữ) ngồi một mình ở bàn, áp ống nghe điện thoại vào tai, mỉm cười nói chuyện; trên bàn phía bên phải có một cuốn lịch để bàn.',
   },
   'phone-man': {
     cast: ['kaito'],
@@ -69,27 +69,63 @@ export const SCENES = Object.freeze({
   },
   'presentation-man': {
     cast: ['kaito'],
-    alt: 'Phòng họp: Kaito đứng trước màn chiếu trình bày; các đồng nghiệp ngồi quanh bàn, vài người đứng nghe ở hai bên.',
+    alt: 'Phòng họp: Kaito đứng trước màn chiếu trình bày, một tay đưa về phía màn chiếu; bốn đồng nghiệp ngồi quanh bàn lắng nghe.',
   },
   'chart-line': {
     cast: ['rin'],
-    alt: 'Phòng họp: Rin (nữ) đứng cạnh màn chiếu, chỉ tay vào biểu đồ đường; bốn người đàn ông ngồi quanh bàn, có người đang ghi chép.',
+    alt: 'Phòng họp: Rin (nữ) đứng cạnh màn chiếu, chỉ tay vào biểu đồ đường đi lên; năm người đàn ông ngồi quanh bàn, ba người đang ghi chép.',
   },
   'chart-bar': {
     cast: ['rin'],
-    alt: 'Phòng họp: Rin (nữ) đứng cạnh màn hình biểu đồ cột, cầm que chỉ; bốn người đàn ông ngồi quanh bàn ghi chép.',
+    alt: 'Phòng họp: Rin (nữ) đứng cạnh màn hình biểu đồ cột, giơ tay chỉ vào biểu đồ; năm người (bốn nam, một nữ) ngồi quanh bàn ghi chép.',
   },
   'client-meeting': {
     cast: ['kaito', 'rin'],
-    alt: 'Phòng họp công ty khách: Kaito (nhân viên bán hàng) và Rin (người phụ trách bên khách) ngồi cùng bàn, trước mặt mỗi người có tài liệu.',
+    alt: 'Phòng họp nhỏ công ty khách: Kaito (nhân viên bán hàng) và Rin (người phụ trách bên khách) ngồi cạnh nhau ở bàn tròn; trên bàn có hai tách cà phê, trước mặt mỗi người có tài liệu.',
   },
   apology: {
     cast: ['kaito', 'ouka'],
-    alt: 'Phòng họp của khách: hai khách (Ouka và một người đàn ông) ngồi ở bàn; Kaito đứng hai tay để thẳng, cúi đầu xin lỗi; trên bàn có một sản phẩm bị vỡ.',
+    alt: 'Phòng họp của khách: hai khách (Ouka và một người đàn ông tóc bạc đeo kính) ngồi cạnh nhau ở bàn; Kaito đứng cạnh bàn, hai tay buông thẳng, cúi gập người thật sâu để xin lỗi; trên bàn có một thiết bị bị nứt vỡ.',
   },
   'boss-talk': {
     cast: ['ouka', 'kaito'],
-    alt: 'Văn phòng: Ouka (nữ, cấp trên) ngồi ở bàn làm việc; Kaito (nam, nhân viên) đứng trước bàn trao đổi với vẻ băn khoăn.',
+    alt: 'Văn phòng: Ouka (nữ, cấp trên) ngồi ở bàn có sổ mở; Kaito (nam, nhân viên) đứng trước bàn, một tay gãi sau đầu, trao đổi với vẻ băn khoăn.',
+  },
+  'phone-name': {
+    cast: ['rin'],
+    alt: 'Rin (nữ) ngồi một mình ở bàn làm việc, áp ống nghe điện thoại vào tai, nhíu mày lắng nghe như nghe không rõ; tay kia cầm bút trên tập giấy ghi.',
+  },
+  'phone-reception': {
+    cast: ['sora'],
+    alt: 'Quầy lễ tân: Sora (nữ, lễ tân) đứng một mình sau quầy, áp ống nghe điện thoại vào tai, mỉm cười nói chuyện lịch sự.',
+  },
+  'boss-schedule': {
+    cast: ['ouka', 'kaito'],
+    alt: 'Văn phòng: Ouka (nữ, cấp trên) ngồi ở bàn gõ laptop, màn hình có các khối màu; Kaito (nam) đứng bên cạnh, cầm sổ tay ghi chép.',
+  },
+  'phone-deadline': {
+    cast: ['kaito'],
+    alt: 'Kaito (nam) ngồi một mình ở bàn làm việc, áp ống nghe điện thoại vào tai, cau mày, hơi cúi đầu với vẻ khó xử; trên bàn có một cuốn sổ gáy xoắn đang mở và một cuốn sổ khác cũng mở.',
+  },
+  'phone-request': {
+    cast: ['rin'],
+    alt: 'Văn phòng: Rin (nữ) một mình ở bàn làm việc gọi điện thoại, mỉm cười; trên bàn có laptop mở với màn hình các khối màu, chồng bìa hồ sơ, một bảng kẹp giấy và một phong bì trắng.',
+  },
+  'price-negotiation': {
+    cast: ['kaito', 'rin'],
+    alt: 'Phòng họp dài: Kaito (nam) và Rin (nữ) ngồi đối diện nhau qua bàn; Kaito bấm máy tính bỏ túi, trước mặt Rin có một tờ giấy, giữa bàn có bốn hộp hàng mẫu nhỏ màu trắng.',
+  },
+  'phone-complaint': {
+    cast: ['hina'],
+    alt: 'Văn phòng: Hina (nữ) ngồi một mình ở bàn, áp ống nghe vào tai, vẻ mặt lo lắng, có lỗi; trên bàn hai bên có hai thùng các-tông đã mở nắp.',
+  },
+  'proposal-feedback': {
+    cast: ['kaito', 'rin'],
+    alt: 'Phòng họp có cửa kính nhìn ra thành phố: Rin (nữ) đứng cầm tập giấy, vẻ mặt ngần ngại, đổ mồ hôi; Kaito (nam) ngồi ở bàn trước laptop mở có biểu đồ đường, cũng đổ mồ hôi.',
+  },
+  'boss-report': {
+    cast: ['ouka', 'kaito'],
+    alt: 'Văn phòng: Kaito (nam) ngồi bên trái, một tay ôm bìa hồ sơ xanh trước ngực, tay kia cầm một bánh răng kim loại nhỏ đưa về phía Ouka (nữ, cấp trên) ngồi bên phải, hai tay đan vào nhau; hai người ngồi ở cùng một bàn, quay về phía nhau.',
   },
 });
 export const SCENE_KEYS = Object.freeze(Object.keys(SCENES));

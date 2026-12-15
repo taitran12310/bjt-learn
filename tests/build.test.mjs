@@ -290,6 +290,61 @@ test('icon level SVG: 5 icon khác nhau, trang trí, không thẻ cấm, ≤ 4 K
   assert.ok(!existsSync(join(root, 'src/assets/img/icon/level')), 'bỏ thư mục ảnh icon level');
 });
 
+test('BL-6 (AC-1-24 v21–v22): icon level phong cách v3 — không gradient, mọi stroke khác none là #2e1065, không style', async () => {
+  const { levelArt, LEVEL_ART_IDS } = await import('../src/lib/level-art.mjs');
+  for (const id of LEVEL_ART_IDS) {
+    const svg = levelArt(id);
+    assert.doesNotMatch(svg, /<(linearGradient|radialGradient|style)\b|url\(#| id="/, `${id}: không gradient/style/id`);
+    assert.doesNotMatch(svg, /\sstyle=/, `${id}: không đặt nét qua style=`);
+    const strokes = [...svg.matchAll(/\sstroke="([^"]*)"/g)].map((m) => m[1]);
+    assert.ok(strokes.some((v) => v === '#2e1065'), `${id}: có nét viền`);
+    assert.deepEqual(strokes.filter((v) => v !== 'none' && v !== '#2e1065'), [], `${id}: mọi stroke khác none là #2e1065`);
+  }
+  for (const f of ['src/assets/style.css', 'src/assets/home.css']) {
+    assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /level-(hero-)?icon[^{]*\{[^}]*stroke/, `${f}: không đặt stroke cho icon level bằng CSS`);
+  }
+});
+
+test('BL-6 (v22): giao diện tối có đĩa kem trăng mờ 18–25 % sau img.icon, .level-art, .level-hero-art::before; chỉ màn hình', () => {
+  const style = readFileSync(join(root, 'src/assets/style.css'), 'utf8');
+  const home = readFileSync(join(root, 'src/assets/home.css'), 'utf8');
+  // khối @media screen { ... } (cân ngoặc) của mỗi file
+  const screenBlocks = (css) => {
+    const out = [];
+    for (const m of css.matchAll(/@media screen \{/g)) {
+      let d = 1, i = m.index + m[0].length;
+      for (; i < css.length && d; i++) d += css[i] === '{' ? 1 : css[i] === '}' ? -1 : 0;
+      out.push(css.slice(m.index, i));
+    }
+    return out.join('\n');
+  };
+  const rules = [[style, 'img.icon'], [home, '.level-art'], [style, '.level-hero-art::before']];
+  for (const [css, sel] of rules) {
+    const inScreen = screenBlocks(css);
+    const esc = sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = inScreen.match(new RegExp(`:root\\[data-theme="dark"\\] ${esc} \\{([^}]*)\\}`));
+    assert.ok(m, `${sel}: có luật giao diện tối trong @media screen`);
+    const pct = [...m[1].matchAll(/color-mix\(in srgb, #fef3c7 (\d+)%/g)].map((x) => Number(x[1]));
+    assert.ok(pct.length && pct.every((n) => n >= 18 && n <= 25), `${sel}: kem 18–25 % (${pct})`);
+    assert.doesNotMatch(m[1], /\b(width|height|padding|margin)\s*:/, `${sel}: không đổi kích thước`);
+    // ngoài khối tối, luật của bộ chọn này không có màu kem (giao diện sáng và bản in không đổi)
+    const outside = css.replace(m[0], '');
+    for (const r of outside.matchAll(new RegExp(`(^|[},])\\s*${esc}\\s*\\{([^}]*)\\}`, 'gm'))) assert.ok(!r[2].includes('#fef3c7'), `${sel}: ngoài khối tối không có kem`);
+  }
+  assert.match(style, /:root\[data-theme="dark"\] img\.icon \{[^}]*border-radius: 50%/);
+  assert.match(home, /:root\[data-theme="dark"\] \.level-art \{[^}]*color-mix\(in srgb, #fef3c7 \d+%, color-mix\(in srgb, var\(--c\) 14%, var\(--card\)\)\)/, 'giữ màu level');
+});
+
+test('BL-6 (AC-1-24 v21): mọi icon giao diện trong manifest thuộc bộ v3 — prompt có "flat 2D anime cel-shaded"', async () => {
+  const { ICONS } = await import('../scripts/art-prompts.mjs');
+  const manifest = JSON.parse(readFileSync(join(root, 'tools/art/manifest.json'), 'utf8'));
+  for (const name of Object.keys(ICONS)) {
+    const e = manifest[`icon-${name}`];
+    assert.ok(e, `icon-${name}: có dòng manifest`);
+    assert.match(e.prompt, /flat 2D anime cel-shaded/, `icon-${name}: prompt bộ v3`);
+  }
+});
+
 test('trang chủ landing page: 5 mục, nhãn nhỏ, thẻ số liệu, thi thử, FAQ thu gọn, dải chấm, snap, in (AC-1-33)', async () => {
   const html = read(dir, 'index.html');
   const facts = JSON.parse(readFileSync(join(root, 'src/content/facts.json'), 'utf8'));

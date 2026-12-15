@@ -27,6 +27,8 @@
 .level-card:hover { transform: translateY(-4px); color: var(--ink); border-color: color-mix(in srgb, var(--c) 45%, var(--card)); box-shadow: 0 18px 36px color-mix(in srgb, var(--c) 24%, transparent); }
 .level-stage { grid-area: stage; align-self: end; white-space: nowrap; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .level-art { grid-area: art; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 18px; background: color-mix(in srgb, var(--c) 14%, var(--card)); }
+/* v22: giao diện tối phủ kem trăng mờ lên màu level (giữ màu riêng từng level); chỉ màn hình. */
+@media screen { :root[data-theme="dark"] .level-art { background: color-mix(in srgb, #fef3c7 22%, color-mix(in srgb, var(--c) 14%, var(--card))); } }
 .level-icon { width: 64px; height: 64px; object-fit: contain; transition: transform .25s; }
 .level-card:hover .level-icon { transform: scale(1.05); }
 .level-name { grid-area: name; align-self: start; font-size: 2.1rem; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; color: var(--ct); }
