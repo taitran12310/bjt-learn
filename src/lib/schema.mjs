@@ -317,7 +317,7 @@ export function validateContent(
     practice: (levels || []).flatMap((l) => l.questions || []), siteName: site?.name, pendingScenes: pending, shas, sceneFiles: files,
   }));
   // SPEC-7 (1a): chỉ khi loader đưa dữ liệu quy mô (test đơn vị không truyền thì bỏ qua).
-  if (scale) errors.push(...scaleErrors(usedSets, scale, { practice: (levels || []).flatMap((l) => l.questions || []) }));
+  if (scale) errors.push(...scaleErrors(usedSets, scale, { practice: (levels || []).flatMap((l) => l.questions || []), allSets: sets }));
   // SPEC-3: Knowledge Graph hội thoại (loader đưa vào khi có src/content/chat/bjt-kg.json).
   if (chat) {
     errors.push(...validateChatKg(chat));

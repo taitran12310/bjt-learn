@@ -360,3 +360,20 @@ test('AC-7-7 (code gate #320): mẫu lấy mẫu chỉ đếm id câu thuộc đ
   assert.equal(waveSample(s(ids(40), ['d9-q01', 'd1-q01', 'd1-q01']), 1, 400).rate, 1 / 40, 'fails ngoài items và trùng không tính');
   assert.equal(waveSample(s([]), 1, 400).rate, 1, 'mẫu rỗng coi như lỗi 100 %');
 });
+
+test('BL-13: build thường bỏ bộ nháp — dòng assign của câu bộ nháp không là dòng thừa, dòng thừa thật vẫn bị báo', () => {
+  const t = catalogue();
+  const st = mini('de-1', 3);
+  const draft = { ...mini('de-2', 1), draft: true };
+  t.assign = { 'd1-q01': 's1', 'd1-q02': 's2', 'd1-q03': 's5', 'd2-q01': 's3' };
+  const scale = { topics: t, phrases: { phrases: [] }, similarOk: [], plan: null, samples: null };
+  const extraRows = (errs) => errs.filter((e) => e.includes('dòng thừa'));
+  // Không có danh sách mọi bộ: d2-q01 bị coi là thừa (hành vi cũ).
+  assert.match(extraRows(scaleErrors([st], scale)).join('\n'), /dòng thừa "d2-q01"/);
+  // Có allSets (gồm bộ nháp): không còn dòng thừa.
+  assert.deepEqual(extraRows(scaleErrors([st], scale, { allSets: [st, draft] })), []);
+  // Id không thuộc bộ nào vẫn là dòng thừa.
+  t.assign['d9-q01'] = 's1';
+  assert.match(extraRows(scaleErrors([st], scale, { allSets: [st, draft] })).join('\n'), /dòng thừa "d9-q01"/);
+  assert.doesNotMatch(extraRows(scaleErrors([st], scale, { allSets: [st, draft] })).join('\n'), /d2-q01/);
+});

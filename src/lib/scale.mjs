@@ -26,7 +26,7 @@ const qsOf = (st) => (isArr(st?.questions) ? st.questions.filter((q) => q && typ
  */
 export const TOPIC_CAP = 3;
 export const SITUATION_SPREAD = 3;
-export function validateTopics(topics, sets) {
+export function validateTopics(topics, sets, { knownIds } = {}) {
   const errors = [];
   const w = 'mock-sets/_topics.json';
   if (!topics || typeof topics !== 'object') return [`${w}: thiếu hoặc không phải object`];
@@ -72,7 +72,8 @@ export function validateTopics(topics, sets) {
       if (ids.length > TOPIC_CAP) errors.push(`${st.id}: chủ đề "${tid}" có ${ids.length} câu (${ids.join(', ')}), tối đa ${TOPIC_CAP}`);
     }
   }
-  for (const id of Object.keys(assign)) if (!allIds.has(id)) errors.push(`${w}.assign: dòng thừa "${id}" (không có câu này trong bộ đề)`);
+  // Build thường bỏ bộ nháp: dòng assign của câu thuộc bộ nháp (knownIds) không phải dòng thừa (BL-13).
+  for (const id of Object.keys(assign)) if (!allIds.has(id) && !knownIds?.has(id)) errors.push(`${w}.assign: dòng thừa "${id}" (không có câu này trong bộ đề)`);
   if (uses.size) {
     const counts = [...uses.values()];
     const spread = Math.max(...counts) - Math.min(...counts);
@@ -448,13 +449,16 @@ export function planAhead(topics, { from, to, size = 80 } = {}) {
  * Mọi lỗi SPEC-7 giai đoạn 1a của các bộ đang dùng: ma trận tình huống, cụm cố định, trùng chéo trường, trùng gần, vị trí đáp án,
  * mục tiêu số bộ, định dạng samples.json. scale: {topics, phrases, similarOk, plan, samples} (loader đọc từ đĩa).
  */
-export function scaleErrors(sets, scale, { practice = [] } = {}) {
+export function scaleErrors(sets, scale, { practice = [], allSets } = {}) {
   const errors = [];
   const bank = numberedSets(sets);
   if (!scale) return errors;
   if (bank.length) {
     if (!scale.topics) errors.push('mock-sets/_topics.json: thiếu (SPEC-7 AC-7-1)');
-    else errors.push(...validateTopics(scale.topics, bank));
+    else {
+      const knownIds = allSets ? new Set(allSets.flatMap((st) => (isArr(st?.questions) ? st.questions.map((q) => q?.id) : []))) : undefined;
+      errors.push(...validateTopics(scale.topics, bank, { knownIds }));
+    }
   }
   if (!scale.phrases) errors.push('mock-sets/_phrases.json: thiếu (SPEC-7 AC-7-9)');
   else errors.push(...validatePhrases(scale.phrases));
