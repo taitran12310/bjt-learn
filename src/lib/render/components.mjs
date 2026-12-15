@@ -1,7 +1,7 @@
 // Thành phần dùng lại: thẻ câu hỏi, tài liệu, biểu đồ, từ vựng, FAQ, thẻ level.
 import { esc, ruby, plain, reading, join } from '../html.mjs';
 import { icon } from '../../assets/js/icons.mjs';
-import { sceneAlt, scenePath, SCENE_KEYS } from '../art.mjs';
+import { questionSceneAlt, scenePath, sceneKeys } from '../art.mjs';
 import { levelArt } from '../level-art.mjs';
 
 /** Thẻ <img> cho ảnh trong assets, có width/height thật (không nhảy bố cục, AC-1-24). */
@@ -73,8 +73,9 @@ export function questionCard(ctx, q, { index, names, mode = 'practice' }) {
       <ol lang="ja">${q.audio.map((a) => `<li><b>${esc(a.speaker || '')}</b> ${ruby(a.text)}</li>`).join('')}</ol>
     </details>` : '';
   // Khoá chờ ảnh (SPEC-5) chỉ lọt qua schema ở bản nháp: hiện ô giữ chỗ thay ảnh.
-  const art = q.scene && SCENE_KEYS.includes(q.scene.art)
-    ? assetImg(ctx, scenePath(q.scene.art), { alt: sceneAlt(q.scene.art), cls: 'scene-img' })
+  // Khoá bộ đề có ảnh pick (SPEC-8): đường dẫn theo manifest (.webp), alt = scene.vi của câu.
+  const art = q.scene && sceneKeys(ctx.sceneFiles).includes(q.scene.art)
+    ? assetImg(ctx, scenePath(q.scene.art, ctx.sceneFiles), { alt: questionSceneAlt(q), cls: 'scene-img' })
     : '<p class="scene-ph">Hình đang chờ tạo (bản nháp)</p>';
   const scene = q.scene ? `<figure class="scene">${art}<figcaption><b>Hình minh hoạ (mô phỏng):</b> ${esc(q.scene.vi)}</figcaption></figure>` : '';
   const level = q.level ? `<p class="q-level">Độ khó ước lượng: <b>${esc(q.level)}</b> (BJT-Learn gán, không phải dữ liệu của kỳ thi)</p>` : '';

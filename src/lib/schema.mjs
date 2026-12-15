@@ -6,7 +6,7 @@ import { validateChatKg, chatReviewNodes, chatItemHash } from './chat-kg.mjs';
 
 export { validateChatKg };
 import { hasBrokenRuby, plain } from './html.mjs';
-import { SCENE_KEYS, SCENES, CHARACTERS, scenePath, sceneShas, HERO_PATH } from './art.mjs';
+import { SCENE_KEYS, SCENES, CHARACTERS, scenePath, sceneShas, sceneKeys, sceneFiles, HERO_PATH } from './art.mjs';
 import { ICON_NAMES } from '../assets/js/icons.mjs';
 
 /** 9 dạng câu chính thức và phần thi của từng dạng (nghiên cứu 01, mục 1). */
@@ -69,8 +69,9 @@ function checkDocument(errors, where, doc) {
 /**
  * Kiểm cấu trúc một câu hỏi (không kiểm review).
  * opts.pendingScenes: khoá chờ ảnh (SPEC-5) được nhận cho `scene.art` — chỉ truyền khi build/validate `--draft`.
+ * opts.sceneFiles: ảnh cảnh theo manifest (art.sceneFiles): khoá bộ đề có ảnh pick là khoá hợp lệ (SPEC-8 AC-8-4).
  */
-export function validateQuestion(q, where = q?.id ?? 'question', { pendingScenes = [] } = {}) {
+export function validateQuestion(q, where = q?.id ?? 'question', { pendingScenes = [], sceneFiles: files = {} } = {}) {
   const errors = [];
   if (!q || typeof q !== 'object') return [`${where}: không phải object`];
   if (!isStr(q.id) || !ID_RE.test(q.id)) errors.push(`${where}.id: chỉ dùng a-z, 0-9, dấu gạch`);
@@ -79,7 +80,7 @@ export function validateQuestion(q, where = q?.id ?? 'question', { pendingScenes
   else if (q.part !== expectedPart) errors.push(`${where}.part: dạng ${q.type} thuộc phần ${expectedPart}`);
   if (SCENE_TYPES.includes(q.type)) {
     if (!q.scene || !isStr(q.scene.vi)) errors.push(`${where}.scene: cần mô tả bối cảnh (vi)`);
-    else if (!SCENE_KEYS.includes(q.scene.art) && !pendingScenes.includes(q.scene.art)) {
+    else if (!sceneKeys(files).includes(q.scene.art) && !pendingScenes.includes(q.scene.art)) {
       errors.push(`${where}.scene.art: phải là một trong ${SCENE_KEYS.join(', ')} (khoá chờ ảnh chỉ được nhận khi --draft)`);
     } else if ('icon' in q.scene) errors.push(`${where}.scene.icon: không dùng emoji, chỉ dùng scene.art`);
   }
@@ -259,9 +260,11 @@ export const IMAGE_LIMITS = Object.freeze({ 'img/icon/': 40 * 1024, 'img/scene/'
 export function validateImages(images, manifest) {
   const errors = [];
   if (!images || typeof images !== 'object') return ['ảnh: không đọc được src/assets/img'];
+  const files = sceneFiles(manifest);
   const need = [
     ...ICON_NAMES.map((n) => `img/icon/${n}.png`),
-    ...SCENE_KEYS.map(scenePath),
+    // SCENE_KEYS + mọi ảnh cảnh có dòng manifest (SPEC-8: dòng manifest mà thiếu file là lỗi).
+    ...sceneKeys(files).map((k) => scenePath(k, files)),
     HERO_PATH,
   ];
   for (const p of need) if (!images[p]) errors.push(`ảnh: thiếu ${p}`);
@@ -290,13 +293,15 @@ export function validateContent(
   { requireReview = true, draft = false, pendingScenes = [] } = {},
 ) {
   const errors = [];
+  const files = sceneFiles(manifest);
+  const shas = sceneShas(images, files);
   // Khoá chờ ảnh và bộ đề nháp chỉ có hiệu lực ở chế độ nháp (SPEC-5).
   const pending = draft ? pendingScenes : [];
   for (const k of ['name', 'tagline', 'repo', 'lastUpdated', 'defaultSiteUrl']) if (!isStr(site?.[k])) errors.push(`site.json.${k}: thiếu`);
   errors.push(...validateFacts(facts));
   const ids = (levels || []).map((l) => l?.id);
   for (const id of LEVEL_IDS) if (!ids.includes(id)) errors.push(`levels: thiếu ${id}.json`);
-  (levels || []).forEach((l) => errors.push(...validateLevel(l, facts, { pendingScenes: pending })));
+  (levels || []).forEach((l) => errors.push(...validateLevel(l, facts, { pendingScenes: pending, sceneFiles: files })));
 
   const usedSets = setsFor(sets, { draft });
   const all = [...reviewableItems(levels || []), ...usedSets.flatMap((st) => (isArr(st?.questions) ? st.questions : []))];
@@ -309,7 +314,7 @@ export function validateContent(
   errors.push(...validateMock(mock, questionsById));
   errors.push(...validateImages(images, manifest));
   errors.push(...validateMockSets(usedSets, {
-    practice: (levels || []).flatMap((l) => l.questions || []), siteName: site?.name, pendingScenes: pending, shas: sceneShas(images),
+    practice: (levels || []).flatMap((l) => l.questions || []), siteName: site?.name, pendingScenes: pending, shas, sceneFiles: files,
   }));
   // SPEC-7 (1a): chỉ khi loader đưa dữ liệu quy mô (test đơn vị không truyền thì bỏ qua).
   if (scale) errors.push(...scaleErrors(usedSets, scale, { practice: (levels || []).flatMap((l) => l.questions || []) }));
@@ -321,7 +326,6 @@ export function validateContent(
 
   if (requireReview) {
     for (const [reviewer, rows] of Object.entries(reports)) errors.push(...validateReport(reviewer, rows));
-    const shas = sceneShas(images);
     for (const item of reviewableItems(levels || [])) errors.push(...validateReview(item, reports, item?.id, shas));
     if (chat) for (const n of chatReviewNodes(chat)) errors.push(...validateReview(n, reports, n.id, shas, (x) => chatItemHash(chat, x)));
   }
@@ -370,7 +374,7 @@ export const normText = (text) => plain(text).replace(/\s+/g, '');
  * Bộ nháp (`"draft": true`, đang soạn hoặc đề mẫu): cùng kiểm định dạng, thứ tự, id liên tục, `level`; số câu và khung chỉ là trần
  * (không ô nào vượt khung), vì bộ chưa đủ câu.
  */
-export function validateMockSet(set, { siteName = 'BJT-Learn', pendingScenes = [] } = {}) {
+export function validateMockSet(set, { siteName = 'BJT-Learn', pendingScenes = [], sceneFiles: files = {} } = {}) {
   const errors = [];
   const w = `mock-sets/${set?.file ?? `${set?.id ?? '?'}.json`}`;
   if (!set || typeof set !== 'object') return [`${w}: không phải object`];
@@ -388,7 +392,7 @@ export function validateMockSet(set, { siteName = 'BJT-Learn', pendingScenes = [
   const prefix = setQuestionPrefix(set.id);
   qs.forEach((q, i) => {
     const qw = `${w} ${q?.id ?? `#${i + 1}`}`;
-    errors.push(...validateQuestion(q, qw, { pendingScenes }));
+    errors.push(...validateQuestion(q, qw, { pendingScenes, sceneFiles: files }));
     const id = `${prefix}${String(i + 1).padStart(2, '0')}`;
     if (q?.id !== id) errors.push(`${qw}.id: câu thứ ${i + 1} phải có id ${id}`);
     if (!SET_LEVELS.includes(q?.level)) errors.push(`${qw}.level: phải là một trong ${SET_LEVELS.join(', ')}`);
@@ -432,13 +436,13 @@ const dialogueLines = (q) => (isArr(q?.audio) ? q.audio : [])
  * đã chuẩn hoá; câu bộ đề không dùng lại passage, document, lời thoại của câu khác; mỗi câu bộ đề có hình dùng một khoá riêng
  * (không câu nào khác dùng khoá đó) và ảnh không trùng sha256 với ảnh của câu khác.
  */
-export function validateMockSets(sets, { practice = [], siteName, pendingScenes = [], shas = {} } = {}) {
+export function validateMockSets(sets, { practice = [], siteName, pendingScenes = [], shas = {}, sceneFiles: files = {} } = {}) {
   const errors = [];
   const ids = new Set();
   for (const st of sets) {
     if (ids.has(st?.id)) errors.push(`mock-sets: id bộ "${st?.id}" bị trùng`);
     ids.add(st?.id);
-    errors.push(...validateMockSet(st, { siteName, pendingScenes }));
+    errors.push(...validateMockSet(st, { siteName, pendingScenes, sceneFiles: files }));
   }
   const setQs = sets.flatMap((st) => (isArr(st?.questions) ? st.questions.filter((q) => q && typeof q === 'object') : []));
   const all = [...practice.map((q) => ({ q, set: false })), ...setQs.map((q) => ({ q, set: true }))];

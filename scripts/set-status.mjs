@@ -12,11 +12,11 @@ import { numberedSets, setNumber, setStatus, imageGate, waveOf } from '../src/li
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const c = loadContent(root);
-const shas = sceneShas(c.images);
+const shas = sceneShas(c.images, c.sceneFiles);
 const released = releasableSets(c.sets, { reports: c.reports, shas, samples: c.scale.samples }).sets.map((st) => st.id);
 const ctx = {
   validateReview: (q) => validateReview(q, c.reports, q.id, shas),
-  validateSet: (st) => validateMockSet(st, { siteName: c.site.name, pendingScenes: c.pendingScenes }),
+  validateSet: (st) => validateMockSet(st, { siteName: c.site.name, pendingScenes: c.pendingScenes, sceneFiles: c.sceneFiles }),
   prepass: c.scale.prepass, mockScenes: c.mockScenes, characters: CHARACTERS, extras: EXTRAS, released,
 };
 const bank = numberedSets(c.sets).sort((a, b) => setNumber(a.id) - setNumber(b.id));

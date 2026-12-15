@@ -95,16 +95,40 @@ export const SCENES = Object.freeze({
 export const SCENE_KEYS = Object.freeze(Object.keys(SCENES));
 export const sceneAlt = (key) => SCENES[key].alt;
 
-/** Đường dẫn ảnh, tương đối với thư mục assets (src/assets/ và dist/assets/). */
-export const scenePath = (key) => `img/scene/${key}.jpg`;
+/**
+ * Ảnh cảnh theo manifest (SPEC-8 mục 4–5): {khoá: 'img/scene/<khoá>.<đuôi>'} cho mọi dòng `scene-<khoá>` có file trong
+ * src/assets/img/scene/. Đuôi lấy theo manifest (ảnh mới là .webp, ảnh JPEG cũ của câu luyện giữ .jpg).
+ */
+export function sceneFiles(manifest) {
+  const out = {};
+  for (const [name, m] of Object.entries(manifest || {})) {
+    const key = name.startsWith('scene-') ? name.slice(6) : null;
+    const file = typeof m?.file === 'string' ? m.file : '';
+    if (key && file.startsWith('src/assets/img/scene/')) out[key] = file.slice('src/assets/'.length);
+  }
+  return out;
+}
+
+/** Đường dẫn ảnh, tương đối với thư mục assets (src/assets/ và dist/assets/): theo manifest nếu có, mặc định .jpg. */
+export const scenePath = (key, files = {}) => files?.[key] ?? `img/scene/${key}.jpg`;
 export const HERO_PATH = 'img/hero/home.jpg';
 
 /**
- * sha256 ảnh cảnh theo khoá, từ bảng ảnh loader đọc ({'img/scene/x.jpg': {sha256, width, height}}).
- * Đưa vào hash mục để thay ảnh thì mục phải được duyệt lại (AC-1-24).
+ * Khoá cảnh hợp lệ khi build thường: SCENE_KEYS (câu luyện, có alt viết tay) + khoá có ảnh pick trong manifest
+ * (khoá MOCK_SCENES của bộ đề, SPEC-8 AC-8-4). Không truyền files = chỉ SCENE_KEYS như trước.
  */
-export function sceneShas(images) {
-  return Object.fromEntries(SCENE_KEYS.filter((k) => images?.[scenePath(k)]).map((k) => [k, images[scenePath(k)].sha256]));
+export const sceneKeys = (files = {}) => [...new Set([...SCENE_KEYS, ...Object.keys(files || {})])];
+
+/** alt của hình cảnh: alt viết tay của câu luyện (SCENES), còn khoá bộ đề lấy `scene.vi` của câu dùng khoá đó (SPEC-8 mục 5). */
+export const questionSceneAlt = (q) => (SCENES[q?.scene?.art] ? SCENES[q.scene.art].alt : q?.scene?.vi ?? '');
+
+/**
+ * sha256 ảnh cảnh theo khoá, từ bảng ảnh loader đọc ({'img/scene/x.jpg': {sha256, width, height}}).
+ * Đưa vào hash mục để thay ảnh thì mục phải được duyệt lại (AC-1-24). files = sceneFiles(manifest): thêm khoá bộ đề có ảnh pick
+ * (SPEC-8); khoá câu luyện giữ đúng đường dẫn cũ nên hash câu luyện không đổi.
+ */
+export function sceneShas(images, files = {}) {
+  return Object.fromEntries(sceneKeys(files).filter((k) => images?.[scenePath(k, files)]).map((k) => [k, images[scenePath(k, files)].sha256]));
 }
 
 /**

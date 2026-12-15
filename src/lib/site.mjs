@@ -4,6 +4,7 @@ import { layout } from './render/layout.mjs';
 import { homeHero, homeMain, aboutMain, strategyMain, levelMain, mockMain, setMain, historyMain, privacyMain, notFoundMain } from './render/pages.mjs';
 import { setIconBase } from '../assets/js/icons.mjs';
 import { chatMain, CHAT_PAGE } from './render/chat.mjs';
+import { sceneFiles } from './art.mjs';
 import {
   websiteLd, breadcrumbLd, courseLd, quizLd, faqLd, articleLd, learningResourceLd, sitemapXml, robotsTxt, llmsTxt, llmsFullTxt,
 } from './seo.mjs';
@@ -30,7 +31,7 @@ export function buildSite(content, { siteUrl } = {}) {
   const levels = orderLevels(content.levels);
   const urls = createUrls(siteUrl || site.defaultSiteUrl);
   setIconBase(urls.path('assets/img/icon/'));
-  const ctx = { site, facts, levels, urls, images: content.images || {}, version: content.version };
+  const ctx = { site, facts, levels, urls, images: content.images || {}, sceneFiles: content.sceneFiles || sceneFiles(content.manifest), version: content.version };
   const mockQuestions = resolveMock(content.mock, levels);
   const mockTotal = mockQuestions.reduce((n, p) => n + p.questions.length, 0);
   const sets = content.sets || [];

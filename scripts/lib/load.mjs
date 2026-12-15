@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { imageSize } from '../../src/lib/images.mjs';
-import { pendingSceneKeys } from '../../src/lib/art.mjs';
+import { pendingSceneKeys, sceneFiles } from '../../src/lib/art.mjs';
 import { SCENES as PROMPT_SCENES, MOCK_SCENES } from '../art-prompts.mjs';
 
 const readJson = (file) => {
@@ -24,7 +24,7 @@ export function loadImages(root) {
     for (const name of readdirSync(d).sort()) {
       const p = join(d, name);
       if (statSync(p).isDirectory()) walk(p);
-      else if (/\.(png|jpe?g)$/i.test(name)) {
+      else if (/\.(png|jpe?g|webp)$/i.test(name)) {
         const buf = readFileSync(p);
         const size = imageSize(buf) || {};
         out[relative(assets, p).split(sep).join('/')] = {
@@ -82,6 +82,8 @@ export function loadContent(root) {
     chat: opt(join(contentDir, 'chat', 'bjt-kg.json'), null),
     mockScenes: MOCK_SCENES,
     manifest,
+    // Ảnh cảnh theo manifest (SPEC-8): khoá → 'img/scene/<khoá>.<jpg|webp>'; khoá bộ đề có ảnh pick là khoá hợp lệ khi build thường.
+    sceneFiles: sceneFiles(manifest),
     // Khoá có prompt nhưng chưa có ảnh: chỉ bản nháp nhận (SPEC-5, schema `pendingScenes`).
     pendingScenes: pendingSceneKeys([...Object.keys(PROMPT_SCENES), ...Object.keys(MOCK_SCENES)], manifest),
     version: readJson(join(root, 'package.json')).version,

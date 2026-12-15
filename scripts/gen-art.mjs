@@ -11,29 +11,45 @@
 //      chỉ xuất hiện trong hình cảnh (SPEC-1 AC-1-25).
 //
 //   6. node scripts/gen-art.mjs scene <key|a,b,c|all>   hình cảnh hội thoại (1024×640), dùng ảnh mẫu nhân vật + người phụ có mặt;
+//      khoá câu luyện (SCENES) hoặc khoá bộ đề (MOCK_SCENES, SPEC-8); `all` = mọi khoá câu luyện;
 //      hết hạn mức ngày thì dừng và in đủ khoá chưa tạo (chạy lại đúng danh sách đó hôm sau, sau 7h giờ VN)
+//   6b. Hàng đợi hình nhiều ngày (SPEC-8) tools/art/gen-queue.json, mỗi khoá todo → generated → picked | rejected:
+//      node scripts/gen-art.mjs queue init       lập/cập nhật hàng đợi: khoá của Đề 1–10 theo bộ, theo câu, rồi khoá câu luyện chưa có ảnh
+//                                                (chạy lại không mất tiến độ)
+//      node scripts/gen-art.mjs queue status     số khoá theo trạng thái và theo bộ
+//      node scripts/gen-art.mjs queue run [--limit N] [--dry]   mỗi khoá todo/rejected 1 ảnh → tools/art/out/scene/<khoá>-<lần>.*,
+//                                                ghi trạng thái sau MỖI ảnh, dừng khi hết hạn mức; chạy lại hôm sau (sau 7h VN) tiếp đúng chỗ
+//      node scripts/gen-art.mjs queue reject <khoá> "<lý do>"   ảnh bị reviewer loại → tạo lại ở lượt sau (tối đa 3 lần klein)
+//      node scripts/gen-art.mjs pick tools/art/out/scene/<khoá>-1.png scene-<khoá>   chọn ảnh: WebP 1024×640 ≤ 220 KB + manifest,
+//                                                khoá thành picked
 //   7. node scripts/gen-art.mjs icon <tên|all>     icon riêng của web (512×512, không dùng 5 nhân vật) → tools/art/out/icon/
 //   7b. node scripts/gen-art.mjs hero home          ảnh nền banner trang chủ 1600×900 (không chữ)
-//   8. node scripts/gen-art.mjs pick tools/art/out/scene/meishi-1.jpg scene-meishi   (hoặc icon-flame)
+//   8. node scripts/gen-art.mjs pick tools/art/out/scene/meishi-1.jpg scene-meishi   (hoặc icon-flame); hình cảnh xuất WebP (SPEC-8)
 //
 //   Mặc định mỗi lệnh tạo 1 hình (--n N để tạo nhiều). --model @cf/black-forest-labs/flux-2-dev --steps 16: model mạnh hơn, tốn neurons hơn nhiều.  Thêm --dry để chỉ in prompt, không gọi API.
 //   `all` thay cho tên = tất cả.
 //
 // Nhân vật là thiết kế GỐC của BJT-Learn (SPEC-1 AC-1-25): prompt chỉ mô tả phong cách chung anime fantasy isekai,
 // không nhắc tên tác phẩm, nhân vật hay hình slime nào có sẵn.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, unlinkSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CHARACTERS, CHARACTER_IDS, EXTRAS } from '../src/lib/art.mjs';
 import { isQuotaError, missingKeys } from './lib/gen.mjs';
-import { SCENES, ICONS, HEROES, LOOK as SCENE_LOOK, scenePrompt, sceneRefs, iconPrompt } from './art-prompts.mjs';
+import { SCENES, MOCK_SCENES, ICONS, HEROES, LOOK as SCENE_LOOK, iconPrompt } from './art-prompts.mjs';
+import {
+  sceneJob, buildQueueItems, mergeQueue, nextBatch, runQueue, markRejected, markPicked, formatStatus, queueSecretErrors, scrubSecrets,
+} from './lib/queue.mjs';
+import { loadContent } from './lib/load.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'tools', 'art', 'out');
 const REF = join(root, 'tools', 'art', 'ref');
 const MANIFEST = join(root, 'tools', 'art', 'manifest.json');
+const QUEUE = join(root, 'tools', 'art', 'gen-queue.json');
+const today = () => new Date().toISOString().slice(0, 10);
 
 /** Đọc .env tối giản (KEY=VALUE, bỏ dòng #). Biến môi trường thật được ưu tiên. */
 function loadEnv() {
@@ -129,15 +145,27 @@ function pickAsset(src, name) {
   const kind = name.split('-')[0];
   const dir = join(root, 'src', 'assets', 'img', ASSET_DIR[kind]);
   mkdirSync(dir, { recursive: true });
-  const photo = kind === 'scene' || kind === 'hero';
-  const ext = photo ? 'jpg' : 'png';
-  const dest = join(dir, `${name.slice(kind.length + 1)}.${ext}`);
-  if (photo) {
+  const key = name.slice(kind.length + 1);
+  const ext = kind === 'scene' ? 'webp' : kind === 'hero' ? 'jpg' : 'png';
+  const dest = join(dir, `${key}.${ext}`);
+  if (kind === 'scene') {
+    // SPEC-8 AC-8-3: WebP 1024×640 (phủ kín, cắt giữa) ≤ 220 KB. Ảnh JPEG cũ cùng khoá được thay hẳn (manifest trỏ .webp).
+    execFileSync('python3', ['-I', TOOL, 'webp', src, dest, '1024', '640', '220'], { stdio: 'inherit' });
+    const old = join(dir, `${key}.jpg`);
+    if (existsSync(old)) unlinkSync(old);
+  } else if (kind === 'hero') {
     execFileSync('python3', ['-I', TOOL, 'photo', src, dest, String(ASSET_SIZE[kind]), '80'], { stdio: 'inherit' });
   } else {
     execFileSync('python3', ['-I', TOOL, 'icon', src, dest, String(ASSET_SIZE[kind])], { stdio: 'inherit' });
   }
-  writeManifest(name, src, dest);
+  const entry = writeManifest(name, src, dest);
+  if (kind === 'scene' && existsSync(QUEUE)) {
+    const queue = readQueue();
+    if (queue.items.some((it) => it.key === key)) {
+      saveQueue(markPicked(queue, key, { file: entry.file, date: today(), model: entry.model }));
+      console.log(`Hàng đợi: ${key} → picked`);
+    }
+  }
 }
 
 function writeManifest(name, src, dest) {
@@ -151,6 +179,7 @@ function writeManifest(name, src, dest) {
   mkdirSync(dirname(MANIFEST), { recursive: true });
   writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`Đã thêm ${relative(root, dest)}`);
+  return manifest[name];
 }
 
 /** Đuôi file theo nội dung (PNG hoặc JPEG). */
@@ -182,9 +211,11 @@ async function main() {
   const n = Math.max(1, Math.min(4, Number(args[args.indexOf('--n') + 1]) || 1));
   const dry = args.includes('--dry');
   if (cmd === 'pick') return pick(a, b);
+  if (cmd === 'queue') return queueCmd(a, b, rest, { dry });
   if (cmd === 'scene' || cmd === 'icon' || cmd === 'hero') return batch(cmd, a, { n, dry });
   if (cmd !== 'sheet' && cmd !== 'pose') {
-    console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 14).join('\n'));
+    const lines = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n');
+    console.log(lines.slice(0, lines.findIndex((l) => l.startsWith('// Nhân vật là thiết kế'))).join('\n'));
     return;
   }
   const ids = a === 'all' ? CHARACTER_IDS : a === 'extras' ? Object.keys(EXTRAS) : [a];
@@ -210,7 +241,7 @@ function client(dry) {
   const model = flag('model') || env.CLOUDFLARE_IMAGE_MODEL || '@cf/black-forest-labs/flux-2-klein-4b';
   const steps = Number(flag('steps')) || undefined;
   if (!dry && (!accountId || !token)) throw new Error('Chưa có CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN trong .env');
-  return { model, gen: (o) => generateCloudflare({ ...o, steps, model, accountId, token }) };
+  return { model, secrets: [accountId, token], gen: (o) => generateCloudflare({ ...o, steps, model, accountId, token }) };
 }
 
 /** Tạo n hình vào dir/<base>-i.<ext>, ghi kèm .json (model, prompt, tham chiếu). Lỗi 3030 (bộ lọc) thử lại tối đa 2 lần. */
@@ -234,16 +265,20 @@ async function run(call, dir, base, n, opts) {
 
 /** Lệnh scene / icon: mỗi mục 1 hình (mặc định). */
 async function batch(cmd, which, { n, dry }) {
-  const table = { scene: SCENES, icon: ICONS, hero: HEROES }[cmd];
-  const keys = which === 'all' ? Object.keys(table) : String(which).split(',').filter(Boolean);
-  for (const k of keys) if (!table[k]) throw new Error(`${cmd}: ${Object.keys(table).join(', ')} hoặc all`);
+  // Hình cảnh: khoá câu luyện (SCENES) hoặc khoá bộ đề (MOCK_SCENES, SPEC-8 AC-8-1); `all` = mọi khoá câu luyện.
+  const table = { scene: { ...MOCK_SCENES, ...SCENES }, icon: ICONS, hero: HEROES }[cmd];
+  const keys = which === 'all' ? Object.keys(cmd === 'scene' ? SCENES : table) : String(which).split(',').filter(Boolean);
+  for (const k of keys) {
+    if (!table[k]) throw new Error(cmd === 'scene' ? `scene: khoá "${k}" không có trong SCENES/MOCK_SCENES (hoặc all)` : `${cmd}: ${Object.keys(table).join(', ')} hoặc all`);
+  }
   const call = dry ? null : client(false);
   const failed = [];
   let quotaKey = null;
   for (const k of keys) {
     const spec = table[k];
-    const text = cmd === 'scene' ? scenePrompt(spec) : cmd === 'hero' ? spec : iconPrompt(k, spec);
-    const refs = cmd === 'scene' ? sceneRefs(spec).map((id) => join(REF, `${id}.png`)) : [];
+    const job = cmd === 'scene' ? sceneJob(k) : null;
+    const text = job ? job.text : cmd === 'hero' ? spec : iconPrompt(k, spec);
+    const refs = job ? job.refIds.map((id) => join(REF, `${id}.png`)) : [];
     const missingRef = refs.find((r) => !existsSync(r));
     if (missingRef && !dry) throw new Error(`Chưa có ảnh mẫu ${relative(root, missingRef)}`);
     if (dry) { console.log(`--- ${cmd}/${k}\n${text}\n`); continue; }
@@ -266,3 +301,74 @@ main().catch((err) => {
   console.error(`Lỗi: ${err.message}`);
   process.exitCode = 1;
 });
+
+/* ---------------- hàng đợi hình nhiều ngày (SPEC-8) ---------------- */
+
+function readQueue() {
+  return existsSync(QUEUE) ? JSON.parse(readFileSync(QUEUE, 'utf8')) : { version: 1, items: [] };
+}
+
+/** Ghi hàng đợi; từ chối nếu có URL API, header hay giá trị bí mật (AC-8-7). secrets: giá trị .env chỉ để so, không in. */
+function saveQueue(queue, secrets = []) {
+  const json = `${JSON.stringify(queue, null, 2)}\n`;
+  const bad = queueSecretErrors(json, secrets);
+  if (bad.length) throw new Error(`Không ghi tools/art/gen-queue.json: ${bad.join('; ')}`);
+  mkdirSync(dirname(QUEUE), { recursive: true });
+  writeFileSync(QUEUE, json);
+}
+
+async function queueCmd(sub, arg, rest, { dry }) {
+  const flag = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };
+  if (sub === 'init') {
+    const c = loadContent(root);
+    const maxSet = c.scale?.plan?.targetSets || 10;
+    const fresh = buildQueueItems({ sets: c.sets, mockScenes: MOCK_SCENES, practiceKeys: Object.keys(SCENES), manifest: c.manifest, maxSet });
+    const queue = mergeQueue(fresh, existsSync(QUEUE) ? readQueue() : null);
+    saveQueue(queue);
+    console.log(`Hàng đợi: ${queue.items.length} khoá (Đề 1–${maxSet} + câu luyện chưa có ảnh) → ${relative(root, QUEUE)}`);
+    console.log(formatStatus(queue));
+    return;
+  }
+  if (!existsSync(QUEUE)) throw new Error('Chưa có tools/art/gen-queue.json: chạy "node scripts/gen-art.mjs queue init"');
+  const queue = readQueue();
+  if (sub === 'status') return console.log(formatStatus(queue));
+  if (sub === 'reject') {
+    const reason = rest[0];
+    if (!arg || !reason) throw new Error('queue reject <khoá> "<lý do>"');
+    saveQueue(markRejected(queue, arg, reason, today()));
+    return console.log(`${arg} → rejected (${reason}); tạo lại ở lượt queue run sau`);
+  }
+  if (sub !== 'run') throw new Error('queue init | status | run [--limit N] [--dry] | reject <khoá> "<lý do>"');
+  const limit = Number(flag('limit')) || Infinity;
+  if (dry) {
+    for (const it of nextBatch(queue, { limit })) {
+      const job = sceneJob(it.key);
+      console.log(`--- scene/${it.key} (${it.set}${it.question ? ` ${it.question}` : ''}, ${it.state}, đã tạo ${it.attempts} lần)\nRefs: ${job.refIds.join(', ')}\n${job.text}\n`);
+    }
+    return;
+  }
+  const call = client(false);
+  const dir = join(OUT, 'scene');
+  const generate = async (item) => {
+    const job = sceneJob(item.key);
+    if (!job) throw new Error(`khoá ${item.key} không còn trong SCENES/MOCK_SCENES`);
+    const refs = job.refIds.map((id) => join(REF, `${id}.png`));
+    const missingRef = refs.find((r) => !existsSync(r));
+    if (missingRef) throw new Error(`Chưa có ảnh mẫu ${relative(root, missingRef)}`);
+    const img = await call.gen({ text: job.text, refs, width: job.width, height: job.height });
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, `${item.key}-${(item.attempts || 0) + 1}.${extOf(img)}`);
+    writeFileSync(file, img);
+    writeFileSync(`${file}.json`, `${JSON.stringify({ model: call.model, prompt: job.text, reference: refs.map((r) => relative(root, r)), date: today() }, null, 2)}\n`);
+    return { file: relative(root, file), model: call.model };
+  };
+  const res = await runQueue(queue, {
+    generate, limit, date: today(), save: (q) => saveQueue(q, call.secrets), log: (m) => console.log(scrubSecrets(m)),
+  });
+  console.log(`Lượt này: tạo ${res.generated.length} ảnh${res.failed.length ? `, lỗi ${res.failed.length} (${res.failed.join(', ')})` : ''}.`);
+  console.log(formatStatus(res.queue));
+  if (res.quotaKey) {
+    console.log(`Hết hạn mức ngày ở khoá ${res.quotaKey}: chạy lại "node scripts/gen-art.mjs queue run" sau 7h sáng giờ VN.`);
+    process.exitCode = 1;
+  }
+}

@@ -11,8 +11,8 @@ import { latestRow } from '../src/lib/schema.mjs';
 import { chatReviewNodes, chatItemHash } from '../src/lib/chat-kg.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { reports, images, chat } = loadContent(root);
-const shas = sceneShas(images);
+const { reports, images, chat, sceneFiles } = loadContent(root);
+const shas = sceneShas(images, sceneFiles);
 const reviewers = Object.keys(reports).sort();
 const levelDir = join(root, 'src', 'content', 'levels');
 const setDir = join(root, 'src', 'content', 'mock-sets');

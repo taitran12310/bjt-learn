@@ -1,6 +1,8 @@
 """Tối ưu ảnh đã chọn. Công cụ cho người làm site (cần Pillow), không chạy khi build.
 
   python3 -I scripts/imgtool.py photo <vào> <ra.jpg> <CẠNH_DÀI> <CHẤT_LƯỢNG>   thu nhỏ, JPEG progressive
+  python3 -I scripts/imgtool.py webp  <vào> <ra.webp> <RỘNG> <CAO> <TỐI_ĐA_KB>   phủ kín khung (cắt giữa), WebP; hạ chất lượng
+                                                                              tới khi ≤ TỐI_ĐA_KB (SPEC-8: hình cảnh 1024×640 ≤ 220 KB)
   python3 -I scripts/imgtool.py icon  <vào> <ra.png> <SIZE>                    xoá nền trắng, ô vuông, PNG bảng màu
   python3 -I scripts/imgtool.py sheet <ra.png> <ảnh1> <ảnh2> …                 bảng tổng hợp để duyệt: mỗi ảnh trên nền trắng,
                                                                               nền tím banner và cỡ nhỏ 24/48 px
@@ -16,6 +18,28 @@ if mode == "photo":
     im.thumbnail((side, side), Image.LANCZOS)
     im.save(dest, "JPEG", quality=quality, optimize=True, progressive=True)
     print(f"{dest}: {im.size[0]}x{im.size[1]}")
+    sys.exit(0)
+if mode == "webp":
+    import io
+    src, dest, W, H, max_kb = sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
+    im = Image.open(src).convert("RGB")
+    scale = max(W / im.size[0], H / im.size[1])
+    rw, rh = max(W, round(im.size[0] * scale)), max(H, round(im.size[1] * scale))
+    im = im.resize((rw, rh), Image.LANCZOS)
+    left, top = (rw - W) // 2, (rh - H) // 2
+    im = im.crop((left, top, left + W, top + H))
+    data = None
+    for quality in (82, 76, 70, 64, 58, 52, 46, 40, 34, 28, 20, 12):
+        buf = io.BytesIO()
+        im.save(buf, "WEBP", quality=quality, method=6)
+        data = buf.getvalue()
+        if len(data) <= max_kb * 1024:
+            break
+    if len(data) > max_kb * 1024:
+        sys.exit(f"{dest}: {len(data) // 1024} KB > {max_kb} KB kể cả ở chất lượng thấp nhất")
+    with open(dest, "wb") as f:
+        f.write(data)
+    print(f"{dest}: {W}x{H}, {len(data) // 1024} KB, chất lượng {quality}")
     sys.exit(0)
 if mode == "sheet":
     from PIL import ImageDraw
@@ -46,7 +70,7 @@ if mode == "sheet":
     print(f"{dest}: {W}x{H}")
     sys.exit(0)
 if mode != "icon":
-    sys.exit("mode: photo | icon | sheet")
+    sys.exit("mode: photo | webp | icon | sheet")
 
 src, dest, size = sys.argv[2], sys.argv[3], int(sys.argv[4])
 im = Image.open(src).convert("RGBA")

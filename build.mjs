@@ -26,7 +26,7 @@ if (errors.length) {
 const out = process.env.OUT_DIR || join(root, 'dist');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-const release = releasableSets(content.sets, { draft, reports: content.reports, shas: sceneShas(content.images), samples: content.scale?.samples });
+const release = releasableSets(content.sets, { draft, reports: content.reports, shas: sceneShas(content.images, content.sceneFiles), samples: content.scale?.samples });
 if (!draft && release.reasons.length && content.sets.some((st) => st.draft !== true)) {
   console.log(`- Chưa dựng trang bộ đề: ${release.reasons.join('; ')}`);
 }

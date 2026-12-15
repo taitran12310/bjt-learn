@@ -334,5 +334,334 @@
       "tools/art/ref/sora-plain.png"
     ],
     "date": "2026-12-13"
+  },
+  "scene-d1-back-office": {
+    "file": "src/assets/img/scene/d1-back-office.webp",
+    "sha256": "38c22875d87cd20d842daead95ff00b6f2e3a5e2994b7f146c7eaab9c1f186d9",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Office: Kaito has just come back in through the office door, wearing his suit and carrying a business bag, smiling. Hina SITS at her desk and turns her head toward him. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/hina.png",
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-budget-ask": {
+    "file": "src/assets/img/scene/d1-budget-ask.webp",
+    "sha256": "48bc3a0daa0afcbb1aea55da03b91ccc9967d869185a6c0a6e597ffe6b8afa25",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Image 2 is the character design of a young office woman, black hair in a low ponytail, beige business suit, white blouse; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Small meeting room at a client company: Rin (a salesperson) SITS across a table from the woman of image 2 (the client). Rin holds a pen over an open notebook, leaning forward attentively; the client looks thoughtful with one hand on her chin. One closed brochure lies on the table. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/rin.png",
+      "tools/art/ref/extra-woman.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-carry-box": {
+    "file": "src/assets/img/scene/d1-carry-box.webp",
+    "sha256": "4fcb41b85ea23517ff94017820a513e10f573e28979bd9b9378a6e10bb5f246a",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Office hallway with plain walls: Kaito walks forward carrying ONE large closed cardboard box in both arms in front of his chest. There are no desks, no chairs, no telephone and no windows in the picture. Exactly 1 person.",
+    "reference": [
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-check-draft": {
+    "file": "src/assets/img/scene/d1-check-draft.webp",
+    "sha256": "306e9242b946d739e5661098f12b522ae30ff007fd3d0ce8b23c1abcb0e06a83",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Office: Kaito (a senior colleague) SITS at his desk working on an open laptop. Hina STANDS beside his desk holding out a few printed pages with both hands, looking a little apologetic for interrupting. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/hina.png",
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-day-off": {
+    "file": "src/assets/img/scene/d1-day-off.webp",
+    "sha256": "eba14b47f9233512eae67f0cf47f612bd3a56ee59638c630254cb0b91913a287",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of Ouka: young woman, very long white hair, two small golden horns, bronze-brown formal suit with gold trim; keep the same face, hair and outfit. Scene: Office: Ouka (the female section chief) SITS at her desk and looks up. Hina STANDS in front of the desk with her hands together in front of her, asking something politely with a slight bow. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/hina.png",
+      "tools/art/ref/ouka.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-defect-rate": {
+    "file": "src/assets/img/scene/d1-defect-rate.webp",
+    "sha256": "7fed84e1abbee588860d320de196559c93209f0ab0c4235a8fbcc047379aa8ac",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Image 2 is the character design of a young office man, neat short brown hair, navy business suit, grey tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Small factory office next to a production floor that is visible through a large glass window: Rin (quality control) and the man of image 2 (production staff) STAND at a high table. Rin holds up one small grey plastic part and looks at it closely; the man looks at it too. A tray with a few identical parts lies on the table. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/rin.png",
+      "tools/art/ref/extra-man.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-delivery-delay": {
+    "file": "src/assets/img/scene/d1-delivery-delay.webp",
+    "sha256": "155129f85bd8778028df53836a11c9c34cceff7bfe6a70b0bf8557a4bd234a58",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Scene: Customer support desk: Hina SITS at her desk holding a corded desk telephone handset to her ear with one hand, looking at an open laptop whose screen shows a plain table of colored blocks (no text, no numbers); her other hand holds a pen over a small memo pad. Exactly 1 person.",
+    "reference": [
+      "tools/art/ref/hina.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-dinner-decline": {
+    "file": "src/assets/img/scene/d1-dinner-decline.webp",
+    "sha256": "c58bdfc176be0ebee2f8eb68790d7e2eba7685d2c255572c30f629af2249a7c1",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Lobby of a client company near an elevator: the man of image 2, a client manager, STANDS smiling and makes a friendly inviting gesture with one open hand. Kaito, holding his business bag, STANDS facing him with a polite, slightly apologetic smile. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/extra-senior.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-errand": {
+    "file": "src/assets/img/scene/d1-errand.webp",
+    "sha256": "96eb49403c5b482e79543d0269f807b2e6e794037baf69747d1ff55a4f714a18",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Office: Kaito STANDS near the office door holding his wallet, about to go out. Hina SITS at her desk and turns toward him, talking. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/hina.png",
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-expense": {
+    "file": "src/assets/img/scene/d1-expense.webp",
+    "sha256": "612b9da2dce0018392cc6409a39032188ada076080cede3a13e781fde2e9286d",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Office: Kaito (a senior colleague) SITS at his desk. Hina, a new employee, STANDS beside him holding a closed notebook in one hand and, in the other hand, two small plain white paper slips that are completely blank (nothing printed on them), asking a question. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/hina.png",
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-interview": {
+    "file": "src/assets/img/scene/d1-interview.webp",
+    "sha256": "d2eb947bbd83e78d412db869075b342b79794047c89dd1f48c4e93d7d329aa0b",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Ouka: young woman, very long white hair, two small golden horns, bronze-brown formal suit with gold trim; keep the same face, hair and outfit. Image 2 is the character design of a young office man, neat short brown hair, navy business suit, grey tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Interview in a bright company lounge: Ouka (a company president) SITS in an armchair speaking calmly, one hand gesturing. The man of image 2 (an interviewer) SITS facing her holding a notebook; a small voice recorder lies on the low table between them. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/ouka.png",
+      "tools/art/ref/extra-man.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-late-call": {
+    "file": "src/assets/img/scene/d1-late-call.webp",
+    "sha256": "0be323be6d4c539067f247b16f974defbfd2d3c9bb2318e12f3c6dbec7c664ff",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Sora: young woman, long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie, dark skirt; she wears NO headset and nothing on her ears; keep the same face, hair and outfit. Scene: Morning in an office: Sora sits at her desk holding a corded desk telephone handset to her ear with one hand and listening, nodding slightly. Her other hand holds a pen over a small completely blank memo pad on the desk. She does not wear a headset. Plain wall behind her with no clock and no calendar. Only one person.",
+    "reference": [
+      "tools/art/ref/sora.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-late-meeting": {
+    "file": "src/assets/img/scene/d1-late-meeting.webp",
+    "sha256": "7f95ed50d4c26b79fef63c6485524aa8e5d0bcca403eaebe7251807fb7e021e6",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Sora: young woman, long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie, dark skirt; she wears NO headset and nothing on her ears; keep the same face, hair and outfit. Image 2 is the character design of a young office man, neat short brown hair, navy business suit, grey tie; keep the same face, hair and outfit. Image 3 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Meeting room: the man of image 2 and the man of image 3 already SIT at the table. Sora STANDS in the open doorway holding a notebook, bowing slightly with an apologetic face. Exactly 3 people.",
+    "reference": [
+      "tools/art/ref/sora.png",
+      "tools/art/ref/extra-man.png",
+      "tools/art/ref/extra-senior.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-meeting-question": {
+    "file": "src/assets/img/scene/d1-meeting-question.webp",
+    "sha256": "e2b6c3288725b37cf3802e762c18efedd3bc01b86397ca914bc0edeb91d1fcb9",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Image 3 is the character design of a young office man, neat short brown hair, navy business suit, grey tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Meeting room: the man of image 2 STANDS beside a wall screen that shows a simple abstract diagram of colored shapes (no text, no numbers), having just finished explaining. Rin and the man of image 3 SIT at the table; Rin politely raises one hand to ask a question. Exactly 3 people.",
+    "reference": [
+      "tools/art/ref/rin.png",
+      "tools/art/ref/extra-senior.png",
+      "tools/art/ref/extra-man.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-new-machine": {
+    "file": "src/assets/img/scene/d1-new-machine.webp",
+    "sha256": "94697c10265b99b9ac689b635f17da5554563da7f94ac0148f82acba1f95619f",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: A clean, bright factory hall. A large new production machine with a plain control panel of colored buttons (no text) stands in the center. The man of image 2 stands on the left pointing at the machine and explaining. Rin stands on the right holding a clipboard and listening. Exactly two people.",
+    "reference": [
+      "tools/art/ref/rin.png",
+      "tools/art/ref/extra-senior.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-new-project": {
+    "file": "src/assets/img/scene/d1-new-project.webp",
+    "sha256": "c68fd9317c83dd780a79e76dcd41fe71cb2f6e49ffafd4ac62a56a81ecd44e4e",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Office: the man of image 2 (the department manager) SITS at his desk and speaks with a hopeful expression. Kaito STANDS in front of the desk with two thick project folders tucked under one arm; he looks respectful but a little hesitant. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/extra-senior.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-out-of-stock": {
+    "file": "src/assets/img/scene/d1-out-of-stock.webp",
+    "sha256": "344a2070be2befa6367eb7d9fda93e1eb83a87b82671c47f16bc58b5d5815da4",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Sora: young woman, long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie, dark skirt; she wears NO headset and nothing on her ears; keep the same face, hair and outfit. Image 2 is the character design of a young office woman, black hair in a low ponytail, beige business suit, white blouse; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Showroom counter of an office furniture company, a few office chairs on display behind: the woman of image 2, a customer, STANDS in front of the counter pointing at a catalog sheet lying on the counter; the sheet shows only one large drawing of a chair filling the whole sheet, and the rest of the sheet is plain white with no title, no lines, no characters, no prices. Sora STANDS behind the counter answering politely with a slight bow. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/sora.png",
+      "tools/art/ref/extra-woman.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-product-review": {
+    "file": "src/assets/img/scene/d1-product-review.webp",
+    "sha256": "212f1f81e589a5548fb1f60c8ee5c21ce4f72320f426db0e78cb4c0c0d81f918",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Ouka: young woman, very long white hair, two small golden horns, bronze-brown formal suit with gold trim; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Meeting room: Ouka (a female executive) SITS on one side of a table with her hands folded, listening with a thoughtful expression. Kaito SITS on the opposite side of the table facing her, plain suit sleeves with no buttons or marks, pointing at an open document folder with plain lines (no text, no numbers) while explaining. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/ouka.png",
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-room-booking": {
+    "file": "src/assets/img/scene/d1-room-booking.webp",
+    "sha256": "02c2aeb9b2220e55d54ec407a2d2185d9ce2f400a64360ff22ce4b892fd1c690",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Office: the man of image 2 (the section chief) SITS at his desk. Rin STANDS beside the desk holding a tablet with a plain blank screen, talking with him. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/rin.png",
+      "tools/art/ref/extra-senior.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-sales-report": {
+    "file": "src/assets/img/scene/d1-sales-report.webp",
+    "sha256": "349644ba69a98346c0a5813128e00d97850d221a2928fdfa4a3708e6168259d1",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Ouka: young woman, very long white hair, two small golden horns, bronze-brown formal suit with gold trim; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Office: Ouka (the female section chief) SITS at her desk looking at one printed sheet with a simple bar chart (bars only, no text, no numbers). Kaito STANDS in front of the desk reporting with a serious face, hands at his sides. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/ouka.png",
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-sample-request": {
+    "file": "src/assets/img/scene/d1-sample-request.webp",
+    "sha256": "ba6e7194d458393dc73e9f4e8ba9c29da69419228fadd0e1c871cfaa08220533",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Office: Hina sits at her desk in front of an open laptop, holding a pen over a small notebook. Kaito stands right beside her desk, slightly bent toward her, talking to her with one hand raised as if asking a favor; his other hand is empty. Her pen rests on a small notebook on the desk. Exactly two people.",
+    "reference": [
+      "tools/art/ref/hina.png",
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-serve-tea": {
+    "file": "src/assets/img/scene/d1-serve-tea.webp",
+    "sha256": "2c9632d6599c2c46a2c0403882df0fd776274e812f9c62a35e5586dd9af458bb",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Small meeting room: the man of image 2, a visitor, SITS on a chair at a table. Hina STANDS right next to his chair, on the SAME side of the table as him, bending slightly toward him, and with both hands sets one cup of green tea on a saucer down on the table directly in front of him, close to his hands. The man does not hold anything. No documents and no papers on the table. They do not shake hands. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/hina.png",
+      "tools/art/ref/extra-senior.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-souvenir": {
+    "file": "src/assets/img/scene/d1-souvenir.webp",
+    "sha256": "5beb242377f0044b407668ddfcd59345de5c07d1d20d42b8ddef0df7e6109d47",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Sora: young woman, long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie, dark skirt; she wears NO headset and nothing on her ears; keep the same face, hair and outfit. Image 2 is the character design of a young office man, neat short brown hair, navy business suit, grey tie; keep the same face, hair and outfit. Image 3 is the character design of a young office woman, black hair in a low ponytail, beige business suit, white blouse; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Office: Sora STANDS holding an opened box of individually wrapped sweets out toward two colleagues, the man of image 2 and the woman of image 3, who SIT at their desks and look up smiling. Exactly 3 people.",
+    "reference": [
+      "tools/art/ref/sora.png",
+      "tools/art/ref/extra-man.png",
+      "tools/art/ref/extra-woman.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-station-platform": {
+    "file": "src/assets/img/scene/d1-station-platform.webp",
+    "sha256": "4fe594adfb0f2678fc4e8ec043ac4d5291f0633439836568e5cbb756c657ba0a",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Train station platform in the daytime: Kaito STANDS alone behind the yellow safety line, holding the handle of a small rolling suitcase with one hand and looking at the wristwatch on his other wrist. The track next to the platform is EMPTY: no train is there. No ticket gate, no seats, no other people. He is not waving. Exactly 1 person.",
+    "reference": [
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-stock-check": {
+    "file": "src/assets/img/scene/d1-stock-check.webp",
+    "sha256": "497a157823a2e0de630de245a7218bf48c3ca9a833d80638275d799c59bc9428",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Warehouse: tall metal shelves full of identical closed cardboard boxes. Kaito STANDS in front of one shelf, holding a clipboard in one hand and a pen in the other, looking at the boxes on the shelf and writing a check mark on the clipboard paper (no readable text). There is no truck, no open box, no tape and no tools anywhere. Exactly 1 person.",
+    "reference": [
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-supply-cabinet": {
+    "file": "src/assets/img/scene/d1-supply-cabinet.webp",
+    "sha256": "d0ffe06faa781a353394091c9b40770a497b4601883a9013602819f10a71635a",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of a young office man, neat short brown hair, navy business suit, grey tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Office supply corner: a tall office supply cabinet with its doors open, its shelves holding plain unlabeled colored boxes and cups full of ballpoint pens; no binders, no labels, nothing written anywhere; the second shelf from the top holds several cups full of ballpoint pens. Hina stands beside the cabinet pointing at the second shelf from the top. The man of image 2 stands next to her holding one ballpoint pen and looking at the shelf. A clipboard with a blank sheet hangs on the inside of the cabinet door. Exactly two people.",
+    "reference": [
+      "tools/art/ref/hina.png",
+      "tools/art/ref/extra-man.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-table-meeting": {
+    "file": "src/assets/img/scene/d1-table-meeting.webp",
+    "sha256": "201d88520dc03a2a2d494161c2580039031ec4feb09b48a53b923b4e5cbde1eb",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Image 2 is the character design of Sora: young woman, long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie, dark skirt; she wears NO headset and nothing on her ears; keep the same face, hair and outfit. Image 3 is the character design of a young office man, neat short brown hair, navy business suit, grey tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Meeting room, side view of a long table: Rin and Sora SIT side by side on the left side of the table; the man of image 3 SITS alone on the right side, facing them across the table. Only ONE laptop is on the table and it is open in front of the man; Rin and Sora have only a notebook each. Everyone is seated; nobody stands. Exactly 3 people.",
+    "reference": [
+      "tools/art/ref/rin.png",
+      "tools/art/ref/sora.png",
+      "tools/art/ref/extra-man.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-trade-show": {
+    "file": "src/assets/img/scene/d1-trade-show.webp",
+    "sha256": "34124beaea43621e4ab1f936f4a343babbfa3691ba0a089b5dd507d3f7cc52f4",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Image 2 is the character design of Sora: young woman, long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie, dark skirt; she wears NO headset and nothing on her ears; keep the same face, hair and outfit. Scene: Meeting room: Kaito and Sora SIT facing each other across a table; between them lies one printed floor-plan sheet made of plain colored rectangles (no text, no numbers). Kaito frowns slightly and points at one rectangle; Sora listens holding a pen. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/sora.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-trip-plan": {
+    "file": "src/assets/img/scene/d1-trip-plan.webp",
+    "sha256": "6dbf2445cedb19f93b43e448313c10a4278ea57cfc593794131b1c210e4eb37b",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Sora: young woman, long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie, dark skirt; she wears NO headset and nothing on her ears; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Office: Sora and Kaito SIT side by side at one desk, both looking at one open laptop whose screen shows a plain abstract timetable of colored blocks (no text, no numbers); Kaito holds a small notebook. Exactly 2 people.",
+    "reference": [
+      "tools/art/ref/sora.png",
+      "tools/art/ref/kaito.png"
+    ],
+    "date": "2026-12-15"
+  },
+  "scene-d1-workload-consult": {
+    "file": "src/assets/img/scene/d1-workload-consult.webp",
+    "sha256": "6b9f482a2d739fcec4787ccf055ad7fd7484d87109bce7a7e2e0f24eac0db4ed",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Sora: young woman, long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie, dark skirt; she wears NO headset and nothing on her ears; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Office: the man of image 2, the department manager, sits at his desk looking up and listening. Sora stands in front of his desk holding a tall stack of document folders in both arms, with a slightly worried, hesitant expression. Exactly two people.",
+    "reference": [
+      "tools/art/ref/sora.png",
+      "tools/art/ref/extra-senior.png"
+    ],
+    "date": "2026-12-15"
   }
 }

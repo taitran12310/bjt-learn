@@ -35,8 +35,8 @@ if (levelIdx >= 0) {
   if (!target) errors = [`không có src/content/mock-sets/${id}.json`];
   else {
     // Bộ khác chỉ dùng để so trùng; lỗi của chúng không tính ở đây.
-    const shas = sceneShas(c.images);
-    const opts = { practice: c.levels.flatMap((l) => l.questions), siteName: c.site.name, pendingScenes: c.pendingScenes, shas };
+    const shas = sceneShas(c.images, c.sceneFiles);
+    const opts = { practice: c.levels.flatMap((l) => l.questions), siteName: c.site.name, pendingScenes: c.pendingScenes, shas, sceneFiles: c.sceneFiles };
     const otherErrors = new Set(validateMockSets(others, opts));
     errors = validateMockSets([...others, target], opts).filter((e) => !otherErrors.has(e));
     // SPEC-7 (1a): tình huống, trùng chéo trường, trùng gần, vị trí đáp án — chỉ lỗi mà bộ này thêm vào.
@@ -50,7 +50,7 @@ if (levelIdx >= 0) {
   errors = validateContent(c, { requireReview: !draft, draft, pendingScenes: c.pendingScenes });
   okMessage = draft ? '✓ Cấu trúc dữ liệu hợp lệ (bản nháp, chưa kiểm định).' : '✓ Dữ liệu hợp lệ và đã kiểm định đầy đủ.';
   if (!draft && !errors.length) {
-    const rel = releasableSets(c.sets, { reports: c.reports, shas: sceneShas(c.images), samples: c.scale?.samples });
+    const rel = releasableSets(c.sets, { reports: c.reports, shas: sceneShas(c.images, c.sceneFiles), samples: c.scale?.samples });
     okMessage += rel.sets.length ? ` ${rel.sets.length} bộ đề sẵn sàng phát hành.` : ` Bộ đề chưa phát hành (${rel.reasons.join('; ')}).`;
   }
 }

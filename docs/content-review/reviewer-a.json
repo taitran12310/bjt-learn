@@ -7798,5 +7798,365 @@
     "result": "pass",
     "notes": "Read d7-q73 in full: it tests order-date vs delivery-date cutoff (orders by 11/30 keep old price even if delivered in Dec) and domestic goods unchanged. This item now tests the annual-contract exemption ending at renewal: contract to end-March, renewed 4/1, order 4/10 -> '次回の契約更新から新価格' -> クリーンB +7%. Different tested point and setup; not a duplicate (d3-q68 vocab, d1-q78 customer reply, d10-q34 FX-based timing also different). Exactly one correct: A; B contradicts renewal clause; C uses クリーンA's 5%; D (customer chooses) not stated. Furigana correct ({実施|じっし}{日|び}, {1日|ついたち}, {3月末|さんがつまつ}, {4月|しがつ}{10日|とおか}, {何|なに}とぞ). Style suggestion only: in a 拝啓/記 letter the closing sentence + 敬具 normally precede 記, and 記 is closed with 以上; consider moving the apology line before 記 and ending with 以上. Level J1+ is on the easy side but acceptable.",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d1-q01",
+    "hash": "13d2751cc0d1dd6a803e79c17228338fb876749916a494a037d191d0036bf7df",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Man in suit walks down an empty corridor carrying a large cardboard box in both hands; no chair, phone or window open, so option 3 is clear.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q02",
+    "hash": "1f60dd19d2685f8992b2c742fde519c9ffacc65adf55b77b65807e73343a9e74",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "The woman stands across the round table from the guest holding the teacup on her own side, far from him; it reads as her holding or drinking her own tea, not serving it to the guest. Regenerate so the cup is placed in front of the seated guest.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q03",
+    "hash": "0df570aa443740e734e22235a6cbccb3deb68bc5c6d5607996769e98d4c13bbf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Two women sit side by side facing one man across the table; only the man has an open laptop and the women have notebooks, so options 1-3 are clearly wrong.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q04",
+    "hash": "c986d8d4b29bea5465b212231eccf7f9b26789bd422342e8eb8f626486b9ff64",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Man stands at warehouse shelves full of identical boxes, writing on a clipboard with a pen; no truck, open box or tools.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q05",
+    "hash": "50874a95e88764c00577b38b2e0980037505a645caca5fe00276a59f2d4de9de",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Man alone on a platform with a small suitcase, checking his wristwatch, tracks empty; no seat, gate or other person.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q06",
+    "hash": "f1405f5ad9ea4a4c453619f5d04241ff6d78cc4d70ece24809b195a776b4efa1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Man with a briefcase walks in through the door while a woman sits at her desk; the notice on the door is unreadable lines.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q07",
+    "hash": "4bbcf4f5ec2c5f8cea2bb63349206714f6ce25dadeeb400cc28410c1bdf9661f",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "The two people already seated are a young woman (long hair, headband) and an older grey-haired man with glasses, not two men; the late woman holding a notebook at the door is correct. FIX-VI: Phòng họp: một nhân viên nữ và một nhân viên nam lớn tuổi đeo kính đã ngồi ở bàn. Bạn là nhân viên nữ đứng ở cửa phòng, cầm sổ tay, hơi cúi đầu vì đến muộn.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q08",
+    "hash": "e9a6d4803ffce73c4dd9bb79b513a147403aefaf65e3b49b6de95fa707fa61b7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Female section chief (horned character) sits at her desk while a female employee stands in front with clasped hands; matches scene, no readable text.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q09",
+    "hash": "f817d24824ac07f792f31612d76219510953f69b531963177cc77c2083a345c7",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "The giver is seated, holding the open box of sweets, while the male colleague stands and takes one and a second woman sits at her keyboard; scene.vi says both colleagues are seated. FIX-VI: Văn phòng: bạn là nhân viên nữ vừa đi công tác về, ngồi ở bàn cầm hộp bánh kẹo mở sẵn mời đồng nghiệp; một đồng nghiệp nam đứng lấy một chiếc bánh, một đồng nghiệp nữ ngồi ở bàn bên cạnh.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q10",
+    "hash": "e59f28df913fbff5be750727a206435cfccda2f4d716d6b0958e4d012852b417",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Senior man types on a laptop at his desk while a woman stands beside him holding report pages; text on the pages is unreadable lines.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q11",
+    "hash": "99c776ff4f0f1cd243286700a441148b0d806ed23823669c5e066f5100e49437",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "The catalogue the customer points at has a prominent kanji-like title line at the top (pseudo-text that reads as characters), on the key object of the scene; layout otherwise matches.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q12",
+    "hash": "603040500b16064675ae674a483e197743db5ed03b546a7000966e68b5ed1c7d",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "The grey-haired department head with glasses is seated next to the screen, not standing; the woman raising her hand and the male colleague are correct. FIX-VI: Phòng họp: trưởng phòng của bộ phận khác (nam, trung niên, đeo kính) ngồi cạnh màn hình vừa trình bày xong. Bạn là nhân viên nữ ngồi ở bàn cùng một đồng nghiệp nam, đang giơ tay muốn hỏi.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q13",
+    "hash": "12ec0d722927863f75414b597071b637c63efd688596dba0c6c8e833941dd503",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Grey-haired manager with glasses smiles and gestures an invitation near the elevators to a man holding a briefcase; the man frowns rather than smiling politely (note only), and the exit sign is a pictogram.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q14",
+    "hash": "dcb9c9870f1210ba9745d8e0fea4a7d0cb8c17e2ed661cb8e9f252fd97c3c461",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Woman with glasses writes in a notebook facing a female client who rests her chin on her hand, closed brochure on the table; the brochure's cover marks are blurry, not readable.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q15",
+    "hash": "31797d507cac2a0b1520b1e6b1167a5f6f4f6d4ee13e84e3c7cabe2a7bb8b1e3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Seated grey-haired department head with glasses talks to a man standing before the desk with thick project files under both arms; the wall notice is faint and unreadable.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q16",
+    "hash": "3d4546c4c0662e0f6a905c38cfe45a450ad47c4266d58c7e3704b82f4f030472",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Man stands by the door holding a small dark wallet while a seated woman turns and talks to him; matches the errand dialogue.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q17",
+    "hash": "be7bf7eef74a32f58e0091b219e6647792a8000c76ed1c9be22d309d2ec8f9e3",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "The man and woman each type on their own laptop (two laptops) showing colored blocks, and the man holds no notebook; scene.vi says they share one laptop showing a timetable. FIX-VI: Văn phòng: một nhân viên nữ và một nhân viên nam ngồi cạnh nhau, mỗi người làm việc trên một máy tính xách tay đang mở; hai người bàn về chuyến công tác.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q18",
+    "hash": "a2480018ca45a138a100d6a9cb44b4e71d36a7f7e0d5f89b7be848c5fcb7180a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Grey-haired manager with glasses sits at his desk while a woman with glasses stands beside him holding a tablet; matches the scene.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q19",
+    "hash": "34e3e303e2120d32f1198f8d2fbbb8cf33de8b8d7603396ec276d038b019df7b",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "The woman holds a receipt in each hand (no notebook; the notebook lies on the senior's desk) and the raised receipt shows kanji-like pseudo-text. Regenerate with blank receipts, or FIX-VI: Văn phòng: anh đồng nghiệp đi trước ngồi ở bàn. Một nhân viên nữ mới đứng cạnh, mỗi tay cầm một tờ hoá đơn nhỏ, hỏi về cách thanh toán chi phí.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q20",
+    "hash": "7f7b0374b50d77b5c913803d0281748613501fb8219c0cc0549ecb5fcfa852c2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Female section chief sits looking at a printed bar chart while a serious man stands before her desk; background monitors show only unreadable UI lines.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q21",
+    "hash": "7c5f63c5a1b8880cfee831870c9b01be16adc7cde744cd302362bd98e807b9d9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Woman with glasses holds up a small part, with a tray of identical parts on the table and a male worker beside her; the background through the glass shows equipment.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q22",
+    "hash": "3b976d5895da100fd255f6423702d3b73ebbe6b503515ae947bc436a3e06dc97",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Woman at her desk holds a desk-phone handset, pen on a memo pad, laptop open; the memo has a tiny scribble and the laptop lid has a color-grid sticker, neither readable (note).",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q23",
+    "hash": "2e7d5dd150c5c0feca8a13a7d26968cbf9024bd726a468168376977e1130b81c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Frowning man points at a floor plan on the table while a woman holds a pen and listens; the plan's rectangles are uncolored, unlike scene.vi's 'colored' (minor note).",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q24",
+    "hash": "f027ddce33e464e417a9fd769fced3ed8e3e5c3213aa8e2eea69b841537176af",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "White-haired female president in an armchair gestures while a male reporter holds a notepad, with a small recorder on the low table.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q25",
+    "hash": "528d58e115c0660b35efe509c5322727c378e3b242f9702205278b1d1228c0de",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "White-haired female director with clasped hands listens while a man points at an open document; she sits at the side rather than the head of the table, and a tiny 'CUD'-like mark on his sleeve is a button detail (notes).",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q26",
+    "hash": "55c74b65db0393e2735a4c69250638834078b22a8ee28c60b31d12be5ec57cbe",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "The cabinet is filled with binders whose spines carry many kanji-like pseudo-text labels, and no stationery is visible on the second shelf the woman points at. Regenerate with plain spines and pens or stationery boxes on that shelf.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q27",
+    "hash": "036eaa0b1cab5aeda09f5e44bd436b3762e0a829a4d8ad7bf6936825b074781d",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "A wall clock with clear numerals is shown, set to about 10:08, which contradicts a morning call where he expects to make the 10:00 meeting; the notebook also has letter-like scribbles. Regenerate without numerals (or with the clock set before 9).",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q28",
+    "hash": "5de33a2954dfe5f21b7de468379f71dc783086fc1c54cb30cd2bd80386b1ca52",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Grey-haired man points at a large new machine and explains to a woman with glasses; she holds a tablet rather than a clipboard (minor), and the control screen shows no readable text.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q29",
+    "hash": "868205522b67971dbeafd1740c7414197a2a402cec791c5812037155815a6fdd",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "The brochure under the man's arm has a bold kanji-like pseudo-text title clearly visible; otherwise it matches (woman at a laptop with a pen, man leaning in to ask).",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q30",
+    "hash": "a495ac049ab5d0be3a6e207804ff744b612468112a9a8e806a450eabe1e82e05",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Grey-haired manager with glasses looks up from his desk at a worried woman holding a tall stack of documents; matches the consultation dialogue.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q02",
+    "hash": "84bc44b9e8da4313409595fc40d419cf4d8e2b00d164ef7c596d6bcb485ea2aa",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Grey-haired man with glasses sits; woman bends and sets a green tea cup on a saucer in front of him, no documents on table, so option 1 is uniquely true. Japanese and explanation are correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q07",
+    "hash": "9cfb43114043bb5a4d1f33134ccfc115053df96f5533750e44b7e9cb06c4d281",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Woman in the doorway holds a notebook and leans forward as late arrival; a woman and an older man with glasses are already seated. Key 遅れて申し訳ありません is uniquely right; furigana correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q09",
+    "hash": "d7d1fe7680ee9d3fcfb0eb6ad24a9d7db5bc7478f23e96fe546c78ee35bd93e3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Seated woman holds an open box of sweets, the standing man reaches into it, a second woman sits at the next desk; tiny marks on lanyards are unreadable. 召し上がってください key is correct and the three distractors are clearly wrong.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q11",
+    "hash": "191cce74aa55e4db76833cfc28e09f483b91e59be2373074537c9e2d02bbbcd9",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "In the picture the beige woman at the near end of the counter holds the catalogue sheet while the woman behind the counter (blue) points at the chair drawing, so the roles in scene.vi are reversed; the text (key 在庫を切らしておりまして) is correct. FIX-VI: Quầy trưng bày của một công ty bán nội thất văn phòng: một nữ khách hàng đứng ở đầu quầy, cầm tờ catalogue có hình cái ghế đưa ra; bạn là nhân viên nữ đứng sau quầy, chỉ vào hình cái ghế.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q12",
+    "hash": "1c69c986605f05ba18433b7dd3c8db6a76a807d0ccd2376306e3db41b50cdb17",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Grey-haired man with glasses sits by the screen, the woman raises her hand, a male colleague sits across the same table; screen shows only colored shapes. Key お伺いしてもよろしいでしょうか is correct and distractors are clearly faulty.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q17",
+    "hash": "0c29361caa13da828795736ed2107b6d4484f9f874b1cb68bfa6428c03de6573",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Man and woman sit side by side each at an open laptop; screens show color blocks only, no readable text. Arithmetic 8:00 minus 20 min = 7:40 at 中央改札 is right and furigana にじゅっぷん/しちじ/よんじゅっぷん are correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q19",
+    "hash": "3e4600c40d8461080a7bfe032e9d086982e1bcdbe8ddbeb99b59726a56acfbc5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Seated man at desk, standing woman holds small receipts and a notebook; monitor/book marks are not readable. Key 金曜日までに経理 matches the dialogue; explanation accurate.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q21",
+    "hash": "7cafe3f6db4e33d84434357a4f1453eb662d16a6e718895fc545bf7e03e60499",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Woman with glasses holds up a small part, man stands beside, tray of round parts on the table, machines visible through glass; wall posters are unreadable scribbles. Key (全数検査 + データ要求) is uniquely supported.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q25",
+    "hash": "6ac3b02fb4445e82d52ec1d3b0c9ca5d6d5f298b9f001e19416d145c2e2c56ab",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "White long-haired woman sits with hands clasped looking thoughtful, man opposite points at an open document with unreadable lines. Key is correct; style note: the director has horns (mascot design), not mentioned in scene.vi but not answer-relevant.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q26",
+    "hash": "7ec0dcad92c2bc4073dfd7ec730a19a242ec1ff950ae899770c52bb3bc54871e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Open cabinet with clipboard (blank) on the door, woman points at the second shelf from top (pens), man holds a ballpoint pen. Key 文房具の場所と持っていくときの決まり is uniquely correct; minor: man looks at viewer rather than into cabinet.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q27",
+    "hash": "4d9dc3fad68598e5d1ac6941b533ba6785474f84f1e6051cfe9e787c029745b2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Woman seated with a corded handset at her ear writing on a notepad; nodding/morning cannot be shown but are not answer-relevant. Key 会社に遅れて着くことを伝えるため is correct; note: plain background, no phone base visible.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q29",
+    "hash": "9c8886dc53e1a4aa3b145d1e46120bd0461e8672e1efdcafabdc58193a258dbf",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Woman sits at an open laptop holding a pen on the keyboard, but there is no small notebook anywhere, so scene.vi does not match; the man leans in gesturing as asking, and the text/key 見本を倉庫から出しておくこと are correct. FIX-VI: Trong văn phòng, một nhân viên nữ ngồi trước laptop đang mở, tay cầm bút; một nhân viên nam mặc vest đứng sát bên bàn, hơi cúi về phía cô và nói chuyện như đang nhờ việc.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q11",
+    "hash": "1e25616a48af774f3fbacf3f4442bc29f468f3ac06bec68f2e376a59632849d1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Picture matches: female customer (left, beige suit) holds out a sheet with a chair drawing; female clerk (right, blue blazer) stands behind the desk end pointing at the chair. No text/logo. Key 0 uniquely correct (在庫を切らしておりまして + 来週の入荷); B wrong keigo (入荷なさる, お待ちしてください), C false info, D too casual. Furigana and explanation correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q25",
+    "hash": "57afb5be223419c43513b32e6decb971ddb4b2ad576e228b93e4ab71a72e2389",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Picture matches: Ouka (white long hair, golden horns) seated with hands clasped, thoughtful; man opposite points at a document. Document shows only lines plus two tiny glyph-like squiggles, not readable text (minor note). Key 2 uniquely correct (今日は決めずに…収支を出して…判断); A/B/D not decided. Japanese, furigana, explanation correct.",
+    "date": "2026-12-15"
+  },
+  {
+    "itemId": "d1-q29",
+    "hash": "b64ac8fdb693c377d2a62d4bc97f1c31e467fdbd3655af03698804048817f458",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Picture matches: woman seated at desk at open laptop holding a pen (confirmed by zoom); man in suit stands beside desk leaning toward her, gesturing as if asking. Extra second laptop on desk is harmless. No text/logo. Key 0 uniquely correct; catalogue done by man, no contact/visit request. Furigana ({三|みっ}つ etc.) and explanation correct.",
+    "date": "2026-12-15"
   }
 ]

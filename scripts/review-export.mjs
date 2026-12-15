@@ -23,8 +23,8 @@ const args = process.argv.slice(2);
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined);
 const onlySet = opt('--set');
 const batch = Number(opt('--batch')) || 0;
-const { levels, images, sets, mockScenes, chat } = loadContent(root);
-const shas = sceneShas(images);
+const { levels, images, sets, mockScenes, chat, sceneFiles } = loadContent(root);
+const shas = sceneShas(images, sceneFiles);
 const entry = (kind, item, where) => {
   const { review, ...content } = item;
   return { itemId: item.id, hash: itemHash(item, shas), ...where, kind, item: content };

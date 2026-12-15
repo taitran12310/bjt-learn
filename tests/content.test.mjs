@@ -8,15 +8,16 @@ import { validateContent, QUESTION_TYPES, LEVEL_IDS } from '../src/lib/schema.mj
 import { itemHash } from '../src/lib/canonical.mjs';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { SCENES, SCENE_KEYS, CHARACTERS, CHARACTER_IDS, sceneShas, scenePath, HERO_PATH, ogHtml } from '../src/lib/art.mjs';
+import { SCENES, SCENE_KEYS, CHARACTERS, CHARACTER_IDS, sceneShas, scenePath, sceneKeys, HERO_PATH, ogHtml } from '../src/lib/art.mjs';
 import { validateImages } from '../src/lib/schema.mjs';
 import { imageSize } from '../src/lib/images.mjs';
 import { ICON_NAMES } from '../src/assets/js/icons.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const content = loadContent(root);
-const { facts, levels, reports, images, manifest } = content;
-const shas = sceneShas(images);
+const { facts, levels, reports, images, manifest, sceneFiles } = content;
+// SPEC-8: khoá bộ đề có ảnh pick (manifest) cũng có sha; khoá câu luyện giữ đường dẫn cũ nên hash câu luyện không đổi.
+const shas = sceneShas(images, sceneFiles);
 
 test('toàn bộ dữ liệu hợp lệ và mọi mục đã qua 2 reviewer (AC-1-3, AC-1-6)', () => {
   assert.deepEqual(validateContent(content, { requireReview: true }), []);
@@ -112,10 +113,10 @@ test('ảnh: mỗi icon/cảnh/banner có file, dòng manifest khớp sha256, tr
   assert.deepEqual(validateImages(images, manifest), []);
   const size = (p) => [images[p].width, images[p].height];
   for (const n of ICON_NAMES) assert.deepEqual(size(`img/icon/${n}.png`), [256, 256], n);
-  for (const k of SCENE_KEYS) assert.deepEqual(size(scenePath(k)), [1024, 640], k);
+  for (const k of sceneKeys(sceneFiles)) assert.deepEqual(size(scenePath(k, sceneFiles)), [1024, 640], k);
   assert.equal(images[HERO_PATH].width, 1600);
   // Mọi ảnh trong thư mục đều được dùng (không có ảnh mồ côi, không còn thư mục ảnh nhân vật riêng).
-  const used = new Set([...ICON_NAMES.map((n) => `img/icon/${n}.png`), ...SCENE_KEYS.map(scenePath), HERO_PATH]);
+  const used = new Set([...ICON_NAMES.map((n) => `img/icon/${n}.png`), ...sceneKeys(sceneFiles).map((k) => scenePath(k, sceneFiles)), HERO_PATH]);
   assert.deepEqual(Object.keys(images).filter((p) => !used.has(p)), []);
   assert.ok(!existsSync(join(root, 'src', 'assets', 'img', 'char')));
   for (const m of Object.values(manifest)) for (const k of ['model', 'prompt', 'date']) assert.ok(m[k], `${m.file} ${k}`);
@@ -304,7 +305,7 @@ test('mọi bộ phát hành: 80 câu, đúng dạng/thứ tự/id, khung độ 
     const three = realSets();
     assert.ok(three.length >= 5);
     for (const st of three) {
-      assert.deepEqual(validateMockSet(st, { siteName: site.name }), [], st.id);
+      assert.deepEqual(validateMockSet(st, { siteName: site.name, sceneFiles }), [], st.id);
       assert.equal(st.questions.length, SET_SIZE);
       const n = st.id.replace(/^de-/, '');
       st.questions.forEach((q, i) => assert.equal(q.id, `d${n}-q${String(i + 1).padStart(2, '0')}`));
@@ -312,11 +313,11 @@ test('mọi bộ phát hành: 80 câu, đúng dạng/thứ tự/id, khung độ 
         SET_BANDS.forEach((band, j) => assert.equal(st.questions.filter((q) => q.type === t && bandOf(q.level) === band).length, row[j], `${st.id} ${t} ${band}`));
       }
       for (const q of st.questions) {
-        if (q.part === 1 || q.type === '状況把握') assert.ok(SCENE_KEYS.includes(q.scene?.art), `${q.id}: hình có trong manifest`);
+        if (q.part === 1 || q.type === '状況把握') assert.ok(sceneKeys(sceneFiles).includes(q.scene?.art), `${q.id}: hình có trong manifest`);
         assert.equal(q.review?.hash, itemHash(q, shas), q.id);
       }
     }
-    assert.deepEqual(validateMockSets(three, { practice: practiceQs, siteName: site.name, shas }), []);
+    assert.deepEqual(validateMockSets(three, { practice: practiceQs, siteName: site.name, shas, sceneFiles }), []);
     // không trùng khoá hay sha256 với câu khác (mọi bộ phát hành + câu luyện)
     const keys = three.flatMap((st) => st.questions).filter((q) => q.scene).map((q) => q.scene.art);
     assert.equal(new Set(keys).size, 30 * three.length);
@@ -345,4 +346,52 @@ test('AC-7-11: README kiểm định có bảng lỗi theo bộ, mỗi bộ phá
   assert.equal(new Set(rows).size, rows.length, 'mỗi bộ một dòng');
   const ids = [...realSets().map((st) => st.id), ...sets.filter((st) => /^de-\d+$/.test(st.id)).map((st) => st.id)];
   for (const id of new Set(ids)) assert.ok(rows.includes(id), `${id}: có dòng trong bảng lỗi theo bộ`);
+});
+
+/* ---------------- SPEC-8: giai đoạn hình Workers AI ---------------- */
+
+test('AC-8-3: mọi hình cảnh trong manifest có file, sha256 khớp, 1024×640 (WebP mới, JPEG cũ), ≤ 220 KB, có model/prompt/ngày', () => {
+  const scenes = Object.entries(manifest).filter(([name]) => name.startsWith('scene-'));
+  assert.ok(scenes.length >= SCENE_KEYS.length);
+  for (const [name, m] of scenes) {
+    assert.match(m.file, /^src\/assets\/img\/scene\/[a-z0-9-]+\.(webp|jpg)$/, name);
+    assert.equal(m.file, `src/assets/img/scene/${name.slice(6)}.${m.file.split('.').pop()}`, `${name}: tên file = khoá`);
+    const p = join(root, m.file);
+    assert.ok(existsSync(p), `${name}: thiếu ${m.file}`);
+    const buf = readFileSync(p);
+    assert.equal(createHash('sha256').update(buf).digest('hex'), m.sha256, `${name}: sha256 lệch file`);
+    const dim = imageSize(buf);
+    assert.equal(dim?.type, m.file.endsWith('.webp') ? 'webp' : 'jpeg', name);
+    assert.deepEqual([dim.width, dim.height], [1024, 640], name);
+    assert.ok(buf.length <= 220 * 1024, `${name}: ${Math.round(buf.length / 1024)} KB > 220 KB`);
+    for (const k of ['model', 'prompt', 'date']) assert.ok(m[k], `${name}: thiếu ${k}`);
+    // đường dẫn ảnh của khoá lấy theo manifest (đuôi gồm cả .webp)
+    assert.equal(`src/assets/${scenePath(name.slice(6), sceneFiles)}`, m.file);
+  }
+});
+
+test('AC-8-7: không tệp được theo dõi hay log commit nào chứa token/account id Cloudflare; hàng đợi hình không có URL/header', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { queueSecretErrors } = await import('../scripts/lib/queue.mjs');
+  const PATTERNS = [
+    [/CLOUDFLARE_(?:API_TOKEN|ACCOUNT_ID)[ \t]*[=:][ \t]*["']?[A-Za-z0-9_-]{20,}/, 'gán giá trị token/account id'],
+    [/api\.cloudflare\.com\/client\/v4\/accounts\/[0-9a-f]{32}/i, 'URL API có account id'],
+    [/(?:authorization|bearer)["':\s]+(?:Bearer\s+)?[A-Za-z0-9_-]{30,}/i, 'header Authorization có token'],
+  ];
+  const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean)
+    .filter((f) => !/\.(png|jpe?g|webp|pdf|ico|woff2?)$/i.test(f) && existsSync(join(root, f)));
+  assert.ok(files.length > 50);
+  const hits = [];
+  for (const f of files) {
+    const text = readFileSync(join(root, f), 'utf8');
+    for (const [re, label] of PATTERNS) if (re.test(text)) hits.push(`${f}: ${label}`);
+  }
+  const log = execFileSync('git', ['log', '--format=%B'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  for (const [re, label] of PATTERNS) if (re.test(log)) hits.push(`git log: ${label}`);
+  const queuePath = join(root, 'tools', 'art', 'gen-queue.json');
+  if (existsSync(queuePath)) hits.push(...queueSecretErrors(readFileSync(queuePath, 'utf8')).map((e) => `tools/art/gen-queue.json: ${e}`));
+  assert.deepEqual(hits, []);
+  // mẫu quét bắt được chuỗi giả (không phải giá trị thật)
+  const fake = `CLOUDFLARE_API_TOKEN=${'x'.repeat(40)}\nfetch("https://api.cloudflare.com/client/v4/accounts/${'0'.repeat(32)}/ai")`;
+  assert.equal(PATTERNS.filter(([re]) => re.test(fake)).length, 2);
 });
