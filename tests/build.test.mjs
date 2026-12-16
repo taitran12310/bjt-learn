@@ -240,6 +240,13 @@ test('build từ chối mục chưa kiểm định (AC-1-3)', () => {
 test('workflow Pages và README (AC-1-16, phần kiểm được trước khi deploy)', () => {
   const wf = readFileSync(join(root, '.github/workflows/deploy.yml'), 'utf8');
   for (const s of ['npm test', 'node build.mjs', 'actions/upload-pages-artifact', 'actions/deploy-pages', 'SITE_URL']) assert.ok(wf.includes(s), s);
+  // BL-14: repo SHA-256 — lấy mã bằng git init --object-format=sha256, không dùng actions/checkout (tạo repo SHA-1),
+  // fetch đúng commit, đủ lịch sử (không --depth) để test quét git log không bị thu hẹp.
+  assert.doesNotMatch(wf, /uses:\s*actions\/checkout/, 'không dùng actions/checkout với repo SHA-256');
+  assert.match(wf, /git init --object-format=sha256/);
+  assert.match(wf, /git fetch [^\n]*"\$GITHUB_SHA"/);
+  assert.doesNotMatch(wf, /git fetch[^\n]*--depth/);
+  assert.match(wf, /test "\$\(git rev-parse HEAD\)" = "\$GITHUB_SHA"/);
   const readme = readFileSync(join(root, 'README.md'), 'utf8');
   assert.ok(readme.includes('GitHub Pages'));
   assert.ok(readme.includes('Cloudflare Pages'));
