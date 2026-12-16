@@ -1,6 +1,8 @@
 # SPEC-8: Giai đoạn hình Đề 1–10 bằng Workers AI
 
-- Trạng thái: Draft (v2 — theo lúc code: ảnh WebP thay file JPEG cũ cùng khoá; câu luyện giữ `alt` viết tay; khoá quá 3 lần klein tạo tay bằng
+- Trạng thái: Draft (v4 — Đề 2 vòng 1 trượt 14/30 (đồng hồ có số mà prompt không nhắc, chữ giả trên tường, thừa ống nghe): `BLANK_PROPS`
+  thêm tường trơn, không đồng hồ/lịch/poster/biển nếu cảnh không nêu, mỗi điện thoại một ống nghe; v3 — trước khi tạo Đề 2–10: prompt cảnh Đề 2–10 thêm câu chung "đồ vật trống" (AC-8-9), vì chữ giả là nguyên nhân chính ảnh Đề 1
+  bị loại vòng 1; v2 — theo lúc code: ảnh WebP thay file JPEG cũ cùng khoá; câu luyện giữ `alt` viết tay; khoá quá 3 lần klein tạo tay bằng
   `flux-2-dev`; AC-8-7 quét tệp được theo dõi, log commit và hàng đợi thay cho `dist/`; v1 — spec đầu)
 - Task: BL-12
 - Dựa trên: SPEC-7 (quyết định 2: hình làm sau cùng, bằng spec riêng; AC-7-6, AC-7-12; v12: `targetSets` = 10),
@@ -54,7 +56,13 @@ tạo hình có thể đổi sau (ví dụ thuê GPU cho các ảnh klein làm k
 7. **Bộ verified và phát hành:** bộ có đủ 80 câu verified theo hash gồm ảnh thì bỏ `draft`. Build thường phát hành theo `releasableSets`
    (SPEC-7 mục 3): Đề 1–5 khi đợt 1 đủ, Đề 6–10 khi đợt 2 đủ; mẫu đợt 1–2 đã đạt (samples.json). Câu luyện: 9 khoá mới xong thì content
    test 16 hết TODO.
-8. **Báo cáo:** mỗi ngày ghi vào BL-12 (`log_progress`): số ảnh tạo, neurons ước tính/đo được, số đạt/loại, khoá còn lại; khi hết hạn mức
+8. **(v3) Chống chữ giả cho Đề 2–10:** ảnh Đề 1 vòng 1 bị loại 12/30, phần lớn vì klein vẽ chữ giả lên catalogue, hoá đơn, đồng hồ, lịch,
+   gáy bìa hồ sơ, cổ tay áo. Trước khi tạo Đề 2–10, `scenePrompt` thêm vào cuối prompt mọi khoá `d2-`…`d10-` một câu chung `BLANK_PROPS`
+   (giấy, thẻ, sách, bìa hồ sơ, catalogue, poster, biển, bảng, nhãn, hộp, màn hình, điện thoại, lịch: trống hoặc chỉ mảng màu, không chữ/số/logo;
+   đồng hồ không số; tay áo trơn). (v4) Thêm: tường trơn, không đồng hồ, lịch, poster, biển trừ khi cảnh nêu tên; mỗi điện thoại một ống
+   nghe. Đề 1, đề mẫu `dmau-` và câu luyện **giữ prompt cũ** để `manifest.prompt` vẫn khớp ảnh đã duyệt. Mọi prompt
+   ≤ 2048 ký tự. Không sửa từng prompt bằng tay; khoá nào vẫn ra chữ thì xử lý như ảnh fail ở mục 6.
+9. **Báo cáo:** mỗi ngày ghi vào BL-12 (`log_progress`): số ảnh tạo, neurons ước tính/đo được, số đạt/loại, khoá còn lại; khi hết hạn mức
    giữa chừng thì task `paused` tới hôm sau.
 
 Không làm: đổi nội dung câu hỏi/đáp án (trừ `scene.vi` như mục 6), Đề 11–30, thuê GPU, đổi icon/banner, so sánh model trên GPU.
@@ -77,13 +85,15 @@ Không làm: đổi nội dung câu hỏi/đáp án (trừ `scene.vi` như mục
 - **AC-8-7** Bí mật: (v2) không tệp được git theo dõi, log commit hay hàng đợi chứa giá trị `CLOUDFLARE_API_TOKEN`/`ACCOUNT_ID`;
   `tools/art/gen-queue.json` không chứa header/URL có account id. `dist/` không quét riêng: build chỉ đọc tệp trong repo, không đọc `.env`.
   Test: content (quét `git ls-files`, `git log`, hàng đợi).
+- **AC-8-9** (v3) Prompt 270 khoá Đề 2–10 kết thúc bằng `BLANK_PROPS` (có "no letters", "no numbers", "no logos", đồng hồ không số, catalogue,
+  lịch, cổ tay áo; (v4) tường trơn không đồng hồ, một ống nghe); khoá Đề 1, `dmau-` và câu luyện không có câu đó; mọi prompt cảnh ≤ 2048 ký tự. Test: art-pipeline.
 - **AC-8-8** Câu luyện: 9 khoá còn chờ có ảnh pick và được duyệt (gồm `alt` viết tay khớp ảnh); content test 16 hết TODO (25 câu ↔ 25 khoá). Test: content.
 
 ## Luồng chạy
 
 ```mermaid
 flowchart TD
-  Q[gen-queue.json: 309 khoá todo] --> R[queue run: 1 ảnh/khoá, klein-4b, theo thứ tự bộ]
+  Q[gen-queue.json: 309 khoá todo] --> T[v3: prompt Đề 2–10 + BLANK_PROPS] --> R[queue run: 1 ảnh/khoá, klein-4b, theo thứ tự bộ]
   R --> H{Hết hạn mức?}
   H -- có --> P[Ghi trạng thái, BL-12 paused, chạy lại sau 7h VN] --> R
   H -- không --> G[Khoá generated]

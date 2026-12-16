@@ -327,3 +327,15 @@ test('AC-8-6: Đề 1–10 có ảnh và verified → build thường phát hàn
   }
   assert.ok(!html.includes('scene-ph'));
 });
+
+test('AC-8-9: cảnh Đề 2–10 có câu "đồ vật trống", Đề 1/đề mẫu/câu luyện giữ prompt cũ; prompt ≤ 2048 ký tự', async () => {
+  const P = await import('../scripts/art-prompts.mjs');
+  const keys = Object.keys(MOCK_SCENES);
+  const late = keys.filter((k) => /^d([2-9]|10)-/.test(k));
+  assert.equal(late.length, 270);
+  for (const k of late) assert.ok(scenePrompt(MOCK_SCENES[k]).endsWith(P.BLANK_PROPS), k);
+  for (const k of keys.filter((k) => !/^d([2-9]|10)-/.test(k))) assert.ok(!scenePrompt(MOCK_SCENES[k]).includes(P.BLANK_PROPS), k);
+  for (const k of Object.keys(PROMPT_SCENES)) assert.ok(!scenePrompt(PROMPT_SCENES[k]).includes(P.BLANK_PROPS), k);
+  for (const re of [/no letters/, /no numbers/, /no logos/, /Clocks have no numerals/, /catalogues/, /calendars/, /cuffs/, /Plain walls: no clocks/, /one handset/]) assert.match(P.BLANK_PROPS, re);
+  for (const k of keys) assert.ok(scenePrompt(MOCK_SCENES[k]).length <= 2048, `${k}: prompt dài quá 2048`);
+});

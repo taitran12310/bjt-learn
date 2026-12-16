@@ -8406,5 +8406,397 @@
     "result": "pass",
     "notes": "Hina alone at desk on phone, smiling; adjacent desk empty with closed laptop and empty chair (supports 'boss out'). No text/logo. Key 1 (申し訳ございません。鈴木はただいま外出しております) uniquely correct keigo; distractors 0/2 wrongly honor in-group boss, 3 illogical question. Furigana and explanation correct. Minor: phone base not visible (cord runs off-frame) and a flat tablet on her own desk not in alt; not deciding.",
     "date": "2026-12-15"
+  },
+  {
+    "itemId": "d2-q01",
+    "hash": "c76ed62638af1bbd12f90aebf5ce669276425ff3cd85ce63beacc4ade3044e37",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đồng hồ treo tường có chữ số; khung tranh/bảng tin có giả-chữ. Nội dung câu và hình khớp đáp án.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q02",
+    "hash": "5d7b3ff2667cef7de13dbe2b06283606021e0747bbd44369800e61dfd1cbea75",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hình khớp: nữ cầm tay đẩy, nam đặt thùng, đúng 2 thùng. Nhật ngữ ổn.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q03",
+    "hash": "1746c285885c8bdbec2a0d68ea6d77948fb1d7abcc6bb26ba4f523743300a4b7",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Hai đồng hồ treo tường có chữ số rõ. Phần còn lại khớp đáp án.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q04",
+    "hash": "bb27226a353580fc509cb1d1016d0c9dec7a7d6fdd5a888647a497aa1d3a363b",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đồng hồ treo tường có chữ số; thẻ khoá có ký hiệu giống số \"2\". Hành động khớp đáp án.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q05",
+    "hash": "85c68163a4f080722085aa1184011eff29ac36c83be511e532ff08eca9e5a041",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ cầm bình chữa cháy, nam chỉ tay hướng dẫn. Ghi chú: bình vẽ hơi lạ (ống loa lớn), vòi chĩa về phía nam hơn là cọc tiêu.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q06",
+    "hash": "250100712c3f1f13778aebd44ca6999654279d8903ac6a35281e3ec9cfe220de",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ cầm quạt, toát mồ hôi, cửa sổ đóng; nam làm máy tính. Đáp án てもいいですか đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q07",
+    "hash": "f56550855144bbdfda6ece55302ebe7100344dc93f680ac16fbda8801580a300",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Lỗi giải phẫu/đồ vật: tay phải cũng cầm ống nghe thứ hai áp tai phải (2 ống nghe), scene.vi nói che tai.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q08",
+    "hash": "cc0b4a1cd28a1ea8d11fdb3a60ba12248c95603cfbc586b701b4c62000a542e0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ đeo băng đô cầm hoá đơn, nam trung niên đeo kính ngồi bàn. Hoá đơn chỉ có vạch. Đáp án đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q09",
+    "hash": "a667747e9bd94ecfa71e3ed901dc9a764897afbff1106968b08b58807f09a821",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Lễ tân nữ đưa tay mời, khách nam đeo đồng hồ, có sofa. Ghi chú: khách không nhìn đồng hồ mà nhìn lễ tân.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q10",
+    "hash": "162c5ae30afb5d0ecd5068be154c885eeb4921d3916e14519016b18b47854ea5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Giảng viên nam cạnh màn hình (chỉ khối màu), nữ giơ tay. Ghi chú: sổ mở trên bàn, không cầm trên tay.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q11",
+    "hash": "ce9d857def036e2e96a83de0bd3b442db3951bdcf721f6d028743b7fd90b29b9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam nghe điện thoại, laptop bảng màu, phiếu trên bàn; chỉ có giả-chữ mờ không đọc được. Đáp án 別便で手配 đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q12",
+    "hash": "5f6cf3bed0ae31857c379da353a82a42fa6c48efae69aec9231e696eed0958ec",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Trưởng ban nữ tóc tím đeo kính ngồi, nam cầm sổ khó xử. Đáp án đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q13",
+    "hash": "e6b400af851c3f96fe1d5a1da0c80fd5bc6e71fb553ec1108d1eacc2fb319fce",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora áp ống nghe, không đeo tai nghe; màn hình trống. Đáp án お読みいただけますか đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q14",
+    "hash": "859ad9c295eea0eee29567b8dc707556ee29d7f562012342cbaa04cb1b69ccee",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam đeo kính chỉ bút vào hợp đồng, nữ tóc trắng suy nghĩ. Ghi chú: hai người ngồi chéo cạnh nhau hơn là đối diện; chữ trên giấy chỉ là vạch.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q15",
+    "hash": "615e82554a8ac4d15104af4f359fe26b72a4319c1a0e9e67e380fa52c3572daf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Trưởng phòng đeo kính cầm bảng ngân sách, nam đứng. Tiêu đề bảng là giả-chữ không đọc được. Đáp án đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q16",
+    "hash": "a6132fc416073916a6212cfa596060fa1c02dfd9dc3dc524bd034517865d0d15",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đồng hồ treo tường có chữ số rõ (10, 12, 4, 5...), trong khi câu hỏi về giờ hẹn.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q17",
+    "hash": "3c22ee2f415f809be206b83e993439819feb96c42d2a4edfce267af9761fb51c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Trưởng ban nữ tóc tím xem laptop, nam cầm sổ. Ghi chú: vệt nhỏ giống chữ ở cổ tay áo nam, không đọc được.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q18",
+    "hash": "f09b4f3b5b706f8adbfb7165fb5f5c34cbf0dfa4e9f17dc7c0890a85d8ef96be",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Màn hình ổ khoá không chữ, nữ IT chỉ vào máy. Đáp án 再起動 đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q19",
+    "hash": "9e35b290ebef8e4b46f30341d8308f793862a73ef051c36f5897fdbf0c670761",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hai người xem máy tính bảng có ảnh món ăn. Ghi chú: poster nền mờ. Lập luận ふじ đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q20",
+    "hash": "f48a389fee283a56248fabcdbabbfb7b29f8bb05c84988f79aea882d683d039c",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Lỗi giải phẫu/đồ vật: nam cầm hai ống nghe áp hai tai. Ngoài ra không có vẻ cúi đầu xin lỗi.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q21",
+    "hash": "b596e5879877ea2f32ef71bbbb78b2a7f82d94da7f1b452870db9d5a64725642",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đồng hồ treo tường có chữ số. Ba tập hồ sơ, hai người khớp; đáp án 高橋 đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q22",
+    "hash": "534b97c890b5aa1b42d83216f2fbd7e725deb60835696912c4281e71e1c1b9e5",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đồng hồ có chữ số, lịch treo tường có ô số, catalogue có giả-chữ. Nội dung câu đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q23",
+    "hash": "6abb3deb81c69930bb392157795d2b616b0b46f9f2c5f42c147722e07d276b71",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nữ đứng trên mặt bàn (chân đặt trên bàn) thay vì cạnh bàn: sai so với scene.vi, lỗi bố cục rõ. Nội dung câu đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q24",
+    "hash": "d92913d4ca82087c32f2ed313bb9a1752a7d42e84afdc497ed4ee13b0d256d8b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Phòng thu: Rin (không phải Sora) và khách nam đeo tai nghe phòng thu, mỗi người một micro. Đáp án đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q25",
+    "hash": "c8d5a88bc83410e5834714914655938010f802ec4142961cac9cc92600b26a76",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Ba đồng hồ treo tường, có chữ số (12, 6...). Nội dung câu và đáp án đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q26",
+    "hash": "625d38a3353e85cb6f197240a52c3fd0761a826ee06e2a63922719ee694a0b99",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora (không đeo tai nghe) đóng dấu phiếu, nhân viên giao hàng đội mũ, thùng trên quầy. Đáp án đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q27",
+    "hash": "e4df14e75ff7aeddd82c6915214ad3391d3c95a547a2acc32cad1ea8c9eafea8",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đồng hồ góc trên trái có chữ số (6, 5). Hành động khớp đáp án.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q28",
+    "hash": "608c41a30a4578d8b063ae2b18188083c6873b39ceb107ba9fa3b45f0b3a77cd",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Biển xanh trên nhà kho có chữ/logo trắng. Hành động gọi điện chỉ ra cửa bốc dỡ khớp.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q29",
+    "hash": "e6ff1884d56708f62f6d2b4b932f2b2141a75ce4419c8770a39d2e1155dc6004",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hai nam nếm thử, bí đỏ, nữ cầm bảng kẹp và bút. Ghi chú: họ cầm que màu cam thay vì thìa, có 3 bát trong khi thoại nói 2 mẫu.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q30",
+    "hash": "22cd8e1612182afb52c268b88a65f2c38ee6fb152e3c2684c7d20dd43b0358de",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Trưởng ban nữ ngồi, nam cầm laptop hiện cửa sổ email (chỉ vạch). Đáp án báo cáo và xin chỉ thị đúng.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q01",
+    "hash": "c6624bae5c11c85d320b743845c2448d6665e347900cee847f8dd9c6aa63b9d7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc tím đeo kính đặt giấy vào khay, nam cầm tài liệu đứng chờ phía sau. Nhãn dán trên máy chỉ là ký hiệu mờ, không đọc được.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q03",
+    "hash": "a555ff7d1cf07e43954aa4fe803af80c8d4654248a25d86105a238b11ff21876",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam đứng viết bảng (chỉ có ô vuông, mũi tên), hai nữ ngồi ghi chép. Khớp đáp án.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q04",
+    "hash": "45f2f2ce74c144b595a371f4d04436b8d69320718a89d26538cc61e80a3f1df4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam điền phiếu, vali cạnh chân, nữ sau quầy đưa thẻ. Khớp.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q07",
+    "hash": "63b8db81d1afbcc5c16c97dd3a16e7b8dbb3b2ad954b74bf933e85ee7751165d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Một nam cầm 1 điện thoại, nhíu mày, tay kia trên bàn cạnh sổ. Vết mờ trên bìa sổ không đọc được.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q11",
+    "hash": "d7b1476178b434228b1ddbc28396185002f142776cb6d9cc08046a489013432c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam nghe điện thoại bàn (có dây), laptop hiện bảng ô màu, phiếu trên bàn chỉ có nét giả chữ nhỏ không đọc được; logo laptop chỉ là vệt mờ.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q15",
+    "hash": "3d20517931232f961e3b1c2c62397eabe3fc22fdf7a041f696ebf4d33c7a72e1",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Tiêu đề tờ giấy trưởng phòng cầm có 3 ký tự giống chữ Hán rõ nét (kiểu 石百司) nhìn thấy ở cỡ bình thường: vi phạm quy tắc không có chữ. Nội dung câu hỏi ổn.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q16",
+    "hash": "754611ab4b35ab309553f6aec4f109b9bc28b2b08af7a01be59a608e33e6c46a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ băng đô xanh + nam đứng cạnh bàn trò chuyện; đồng hồ chỉ có vạch, không có số.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q20",
+    "hash": "9dce57c13ed876e4d7730479f013734dd383c61dfa7637c7ee94685c00d455de",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam nghe điện thoại, nhắm mắt vẻ xin lỗi, hũ mứt nắp trắng trên bàn. Khớp.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q21",
+    "hash": "12b0f977dfd57666958d502d38f80ed7ede735399762f4447b60e8cf776b9e2d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc tím đeo kính và nam trung niên đeo kính ngồi cạnh nhau, 3 tập hồ sơ trống. Khớp.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q22",
+    "hash": "0cee61eb6f13e64fdb900992c46ff553b9d8394d9aa971f9774a2fc93e138526",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ trưởng phòng tóc trắng sừng ngồi bàn, nam cầm catalogue đứng báo cáo. Hình trong catalogue giống ghế văn phòng hơn ghế nha khoa (ghi chú), chữ dưới catalogue mờ không đọc được.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q23",
+    "hash": "d5cab3989af3692ca14c42640d91af7c36f66e97a517c0917d7b0d98347784ce",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc nâu ngắn cầm bìa kẹp có thanh màu, nam trung niên đeo kính, nhìn ra xưởng qua kính. Khớp.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q25",
+    "hash": "35ffe12418d277710bffec80323a17688bbfc1bb8e393248df1a5966c1004329",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ trưởng phòng tóc trắng sừng ngồi, nam vẻ lo lắng cầm bảng chỉ có thanh màu. Khớp.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q27",
+    "hash": "70a0e4735ba14ce702b9f38326b666848ff711c308bdb38fa8358d9703fa42a6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam ngồi ghi sổ, nữ đứng giơ tay ra hiệu. Ghi chú: tay giơ chữ V (2 ngón) trong khi thoại nói 3 món; vật cầm giống máy tính bảng/bìa xám hơn là tài liệu mỏng. Không quyết định đáp án.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q28",
+    "hash": "9fd130cc45df8456d58d010cb0814a9693e8f5bd4cfd83539195ee79f7d5bfdf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam áp 1 điện thoại vào tai, tay kia chỉ ra cửa cuốn qua cửa kính. Nhãn nhỏ trên cửa cuốn mờ, không đọc được.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q11",
+    "hash": "c1c1c6a735f347bf5d554f2643ccaeaddbc8512847bdb3111390861a43d6723a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật, furigana, đáp án 0 duy nhất, giải thích đúng. Hình khớp: nam nghe điện thoại bàn, laptop chỉ có lưới/nét mờ, không chữ số.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q15",
+    "hash": "45f8cb66fc84ac8f302c623e1eec692e53e37a39f74ed6cc28466d7ff382806c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đáp án 0 duy nhất, kính ngữ đúng, giải thích chuẩn. Hình khớp: 部長 tóc bạc đeo kính cầm tờ giấy trắng, nhân viên nam đứng; không chữ.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q16",
+    "hash": "62d467b9b94bf04bf70166b3ede30f32154c8ca3b8dac45348325cd6d14f692a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "12時半 duy nhất, furigana 30分 さんじゅっぷん đúng. Hình: nữ băng đô xanh và nam đối diện, không có đồng hồ/chữ số.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q22",
+    "hash": "ae2afc85ac4728fd50bee1ffb9a01eae0714108ed9e17d53561a1dfffd34210a",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nội dung đúng (đáp án 0). Hình: catalogue có dòng tiêu đề giả chữ màu đỏ/xanh to, rõ nét như chữ (không phải nét mờ) và dòng chữ nhỏ ở góc dưới — cần tạo lại catalogue không có chữ.",
+    "date": "2026-12-17"
+  },
+  {
+    "itemId": "d2-q22",
+    "hash": "d80bc48cdad3474c8ecbe013dfcd1e68a42aa629520e86e7685d866f07863904",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng người: nữ trưởng phòng tóc trắng có sừng ngồi bàn nghe, nam trẻ mặc vest đứng cầm tập tài liệu báo cáo. Không có chữ/số/logo đọc được (giấy trên bàn chỉ có nét mờ; vết nhỏ trên ngực áo không đọc được). Tay hai người bình thường. Hình không làm phương án sai nào thành đúng. Tiếng Nhật và furigana đúng, đáp án 0 duy nhất (khách lo sửa chữa chậm, trưởng phòng bảo tập trung vào khả năng đến ngay), giải thích chính xác.",
+    "date": "2026-12-17"
   }
 ]

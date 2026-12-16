@@ -1,6 +1,5 @@
 {
   "id": "de-2",
-  "draft": true,
   "name": "Đề 2",
   "title": "Đề thi thử BJT số 2: 80 câu có giải thích",
   "metaDescription": "Đề thi thử BJT số 2 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
@@ -38,7 +37,16 @@
           "Sai: hai người không đứng cạnh nhau nhìn màn hình; một người đặt giấy, một người đứng chờ phía sau."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "c6624bae5c11c85d320b743845c2448d6665e347900cee847f8dd9c6aa63b9d7"
+      }
     },
     {
       "id": "d2-q02",
@@ -47,7 +55,7 @@
       "level": "J4",
       "scene": {
         "art": "d2-hand-cart",
-        "vi": "Khu bốc dỡ hàng của nhà kho: một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm xanh) cầm tay đẩy của chiếc xe đẩy hàng, trên xe đã có 2 thùng các-tông. Một nhân viên nam đang đặt thêm thùng thứ ba lên xe. Trong hình có đúng 3 thùng."
+        "vi": "Khu bốc dỡ hàng của nhà kho: một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm xanh) cầm tay đẩy của chiếc xe đẩy hàng, trên xe đã có 1 thùng các-tông. Một nhân viên nam đang đặt thêm thùng thứ hai lên trên thùng đó. Trong hình có đúng 2 thùng."
       },
       "audio": [
         {
@@ -64,15 +72,24 @@
       ],
       "answer": 3,
       "explanation": {
-        "correct": "Người nữ cầm tay đẩy của xe đẩy hàng (台車の持ち手を握っている), người nam đang đặt thêm một thùng lên xe (箱を載せている); trên xe đã có 2 thùng.",
+        "correct": "Người nữ cầm tay đẩy của xe đẩy hàng (台車の持ち手を握っている), người nam đang đặt thêm một thùng lên xe (箱を載せている); trên xe đã có 1 thùng.",
         "options": [
           "Sai: người đẩy xe là người nữ; người nam đang đặt thùng, không đẩy xe đi ra ngoài.",
-          "Sai: trên xe đã có 2 thùng và người nam đang đặt thùng thứ ba, không phải chưa có thùng nào.",
+          "Sai: trên xe đã có 1 thùng và người nam đang đặt thêm thùng thứ hai, không phải chưa có thùng nào.",
           "Sai: trong hình không ai xếp thùng lên kệ; người nam cũng không đứng nhìn mà đang đặt thùng.",
           "Đúng: người nữ cầm tay đẩy của xe, người nam đặt thùng lên xe, khớp với hình."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "5d7b3ff2667cef7de13dbe2b06283606021e0747bbd44369800e61dfd1cbea75"
+      }
     },
     {
       "id": "d2-q03",
@@ -106,7 +123,16 @@
           "Sai: người nam đang viết chứ không xoá bảng; hai người nữ đang ghi chép, không dọn dẹp."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "a555ff7d1cf07e43954aa4fe803af80c8d4654248a25d86105a238b11ff21876"
+      }
     },
     {
       "id": "d2-q04",
@@ -140,7 +166,16 @@
           "Sai: đảo vai: người điền phiếu là người nam, người đưa thẻ là người nữ."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "45f2f2ce74c144b595a371f4d04436b8d69320718a89d26538cc61e80a3f1df4"
+      }
     },
     {
       "id": "d2-q05",
@@ -174,7 +209,16 @@
           "Sai: chỉ có một cọc tiêu đứng yên, không ai xếp cọc tiêu; người nữ cầm bình chữa cháy chứ không phụ giúp."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "85c68163a4f080722085aa1184011eff29ac36c83be511e532ff08eca9e5a041"
+      }
     },
     {
       "id": "d2-q06",
@@ -183,7 +227,7 @@
       "level": "J5",
       "scene": {
         "art": "d2-hot-window",
-        "vi": "Văn phòng vào mùa hè: bạn là nhân viên nữ ngồi ở bàn cạnh cửa sổ đang đóng, tay quạt vì nóng. Đồng nghiệp nam ngồi ở bàn bên cạnh đang làm việc với máy tính."
+        "vi": "Văn phòng vào mùa hè: bạn là nhân viên nữ ngồi ở bàn cạnh cửa sổ đang đóng, cầm quạt giấy tròn quạt vì nóng, trán lấm tấm mồ hôi. Đồng nghiệp nam ngồi ở bàn bên cạnh đang làm việc với máy tính."
       },
       "audio": [
         {
@@ -208,7 +252,16 @@
           "Sai: đây là câu xin lỗi vì đã lỡ mở cửa sổ; bạn chưa mở mà muốn xin phép."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "250100712c3f1f13778aebd44ca6999654279d8903ac6a35281e3ec9cfe220de"
+      }
     },
     {
       "id": "d2-q07",
@@ -217,7 +270,7 @@
       "level": "J4",
       "scene": {
         "art": "d2-faint-call",
-        "vi": "Bạn là nhân viên nam ngồi ở bàn, áp ống nghe điện thoại bàn vào tai, tay kia che tai còn lại, nhíu mày vì tiếng người gọi rất nhỏ."
+        "vi": "Bạn là nhân viên nam ngồi ở bàn, áp điện thoại di động vào tai, tay kia đặt trên bàn cạnh tập giấy nhớ, nhíu mày vì tiếng người gọi rất nhỏ."
       },
       "audio": [
         {
@@ -246,7 +299,16 @@
           "Sai: chưa nghe rõ người gọi nói gì mà đã trả lời như hiểu rồi và hứa chuyển lời, sẽ dẫn đến nhầm lẫn."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "63b8db81d1afbcc5c16c97dd3a16e7b8dbb3b2ad954b74bf933e85ee7751165d"
+      }
     },
     {
       "id": "d2-q08",
@@ -280,7 +342,16 @@
           "Đúng: すみません + 〜でもよろしいでしょうか hỏi xin phép lịch sự, đúng điều bạn muốn biết."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "cc0b4a1cd28a1ea8d11fdb3a60ba12248c95603cfbc586b701b4c62000a542e0"
+      }
     },
     {
       "id": "d2-q09",
@@ -318,7 +389,16 @@
           "Sai: kính ngữ đúng nhưng mời khách ra ngoài chờ (外でお待ちいただけますか), trái với tình huống yêu cầu mời khách chờ ở sảnh (ロビーで待ってもらいます)."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "a667747e9bd94ecfa71e3ed901dc9a764897afbff1106968b08b58807f09a821"
+      }
     },
     {
       "id": "d2-q10",
@@ -356,7 +436,16 @@
           "Đúng: từ đệm + ご〜いただけますか, lịch sự và nói rõ phần cần nghe lại."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "162c5ae30afb5d0ecd5068be154c885eeb4921d3916e14519016b18b47854ea5"
+      }
     },
     {
       "id": "d2-q11",
@@ -365,7 +454,7 @@
       "level": "J2",
       "scene": {
         "art": "d2-extra-order",
-        "vi": "Bạn là nhân viên kinh doanh nam, ngồi ở bàn nghe điện thoại của khách hàng; trên màn hình máy tính xách tay là bảng theo dõi giao hàng (không đọc được chữ), bên cạnh là một tờ phiếu gửi hàng."
+        "vi": "Bạn là nhân viên kinh doanh nam, ngồi ở bàn nghe điện thoại của khách hàng; trên màn hình máy tính xách tay là bảng theo dõi giao hàng (không đọc được chữ)."
       },
       "audio": [
         {
@@ -394,7 +483,16 @@
           "Sai: từ chối và bắt khách đặt lại, trong khi công ty vẫn có thể gửi thêm 20 cái bằng chuyến riêng."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "c1c1c6a735f347bf5d554f2643ccaeaddbc8512847bdb3111390861a43d6723a"
+      }
     },
     {
       "id": "d2-q12",
@@ -432,7 +530,16 @@
           "Đúng: xin lỗi, giải thích lý do và xin dời sang buổi chiều bằng cách nói nhờ vả lịch sự."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "5f6cf3bed0ae31857c379da353a82a42fa6c48efae69aec9231e696eed0958ec"
+      }
     },
     {
       "id": "d2-q13",
@@ -470,7 +577,16 @@
           "Sai: 拝読 là khiêm nhường ngữ mà lại ghép với なさる (tôn kính) là sai; nhân viên cũng không thể tự đọc màn hình của khách."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "e6b400af851c3f96fe1d5a1da0c80fd5bc6e71fb553ec1108d1eacc2fb319fce"
+      }
     },
     {
       "id": "d2-q14",
@@ -508,7 +624,16 @@
           "Sai: đẩy việc cho khách tự liên hệ với bộ phận pháp chế của công ty mình là thiếu trách nhiệm và thất lễ."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "859ad9c295eea0eee29567b8dc707556ee29d7f562012342cbaa04cb1b69ccee"
+      }
     },
     {
       "id": "d2-q15",
@@ -546,7 +671,16 @@
           "Sai: trả lời mơ hồ, không nêu ý kiến; bạn có căn cứ rõ mà không dùng."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "45f8cb66fc84ac8f302c623e1eec692e53e37a39f74ed6cc28466d7ff382806c"
+      }
     },
     {
       "id": "d2-q16",
@@ -555,7 +689,7 @@
       "level": "J4",
       "scene": {
         "art": "d2-lunch-meeting",
-        "vi": "Văn phòng: một nhân viên nữ (đeo băng đô xanh) và một nhân viên nam đứng cạnh bàn làm việc, quay mặt vào nhau trò chuyện; trên tường phía sau họ có một chiếc đồng hồ tròn."
+        "vi": "Văn phòng: một nhân viên nữ (đeo băng đô xanh) và một nhân viên nam đứng cạnh bàn làm việc, quay mặt vào nhau trò chuyện."
       },
       "audio": [
         {
@@ -600,7 +734,16 @@
           "Đúng: hai người gặp lúc 12 giờ rưỡi ở nhà ăn nhân viên."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "62d467b9b94bf04bf70166b3ede30f32154c8ca3b8dac45348325cd6d14f692a"
+      }
     },
     {
       "id": "d2-q17",
@@ -658,7 +801,16 @@
           "Sai: tối thứ Năm thì buổi tham quan 9 giờ sáng đã qua."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "3c22ee2f415f809be206b83e993439819feb96c42d2a4edfce267af9761fb51c"
+      }
     },
     {
       "id": "d2-q18",
@@ -716,7 +868,16 @@
           "Sai: mật khẩu tạm được gửi đến điện thoại sau khi khởi động lại; xem điện thoại không phải bước đầu."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "f09b4f3b5b706f8adbfb7165fb5f5c34cbf0dfa4e9f17dc7c0890a85d8ef96be"
+      }
     },
     {
       "id": "d2-q19",
@@ -782,7 +943,16 @@
           "Sai: 「はなみ」 rẻ và có phòng riêng nhưng chỉ chứa 16 người, không đủ cho 18 người."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "9e35b290ebef8e4b46f30341d8308f793862a73ef051c36f5897fdbf0c670761"
+      }
     },
     {
       "id": "d2-q20",
@@ -840,7 +1010,16 @@
           "Đúng: gửi hàng thay thế hôm nay và kiểm tra cách đóng gói."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "9dce57c13ed876e4d7730479f013734dd383c61dfa7637c7ee94685c00d455de"
+      }
     },
     {
       "id": "d2-q21",
@@ -902,7 +1081,16 @@
           "Sai: chỉ một người được gọi; Satō đã bị loại vì điều kiện làm việc."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "12b0f977dfd57666958d502d38f80ed7ede735399762f4447b60e8cf776b9e2d"
+      }
     },
     {
       "id": "d2-q22",
@@ -960,7 +1148,16 @@
           "Sai: máy của hãng khác chỉ được nhắc như ví dụ về sự cố, không ai nói đến thu cũ đổi mới."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "d80bc48cdad3474c8ecbe013dfcd1e68a42aa629520e86e7685d866f07863904"
+      }
     },
     {
       "id": "d2-q23",
@@ -1022,7 +1219,16 @@
           "Sai: không ai đề xuất từ chối đơn hàng."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "d5cab3989af3692ca14c42640d91af7c36f66e97a517c0917d7b0d98347784ce"
+      }
     },
     {
       "id": "d2-q24",
@@ -1080,7 +1286,16 @@
           "Đúng: cho con cháu đăng bài thay là lý do chính anh ấy nêu."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "d92913d4ca82087c32f2ed313bb9a1752a7d42e84afdc497ed4ee13b0d256d8b"
+      }
     },
     {
       "id": "d2-q25",
@@ -1138,7 +1353,16 @@
           "Sai: bà ấy không chỉ chờ đối tác tự sửa mà chủ động cử kỹ sư sang hỗ trợ."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "35ffe12418d277710bffec80323a17688bbfc1bb8e393248df1a5966c1004329"
+      }
     },
     {
       "id": "d2-q26",
@@ -1188,7 +1412,16 @@
           "Sai: cô chỉ nói tên 山田 để xác nhận người nhận, không gọi điện cho ai."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "625d38a3353e85cb6f197240a52c3fd0761a826ee06e2a63922719ee694a0b99"
+      }
     },
     {
       "id": "d2-q27",
@@ -1197,7 +1430,7 @@
       "level": "J4",
       "scene": {
         "art": "d2-training-items",
-        "vi": "Trong văn phòng: anh nhân viên mới ngồi ở bàn, đang ghi vào cuốn sổ nhỏ. Chị tiền bối đứng cạnh bàn, giơ ba ngón tay giải thích, tay kia cầm một cuốn tài liệu mỏng."
+        "vi": "Trong văn phòng: anh nhân viên mới ngồi ở bàn, đang ghi vào cuốn sổ nhỏ. Chị tiền bối đứng cạnh bàn, giơ một tay ra hiệu khi giải thích, tay kia cầm một cuốn tài liệu mỏng."
       },
       "audio": [
         {
@@ -1242,7 +1475,16 @@
           "Sai: người được tập huấn là anh nhân viên mới; chị không rủ anh đi cùng mình."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "70a0e4735ba14ce702b9f38326b666848ff711c308bdb38fa8358d9703fa42a6"
+      }
     },
     {
       "id": "d2-q28",
@@ -1296,7 +1538,16 @@
           "Sai: trong cuộc gọi không ai nói về số lượng hàng."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "9fd130cc45df8456d58d010cb0814a9693e8f5bd4cfd83539195ee79f7d5bfdf"
+      }
     },
     {
       "id": "d2-q29",
@@ -1305,7 +1556,7 @@
       "level": "J3",
       "scene": {
         "art": "d2-soup-tasting",
-        "vi": "Phòng phát triển sản phẩm: hai nhân viên nam ngồi cạnh nhau ở bàn, trước mặt mỗi người có hai cốc giấy nhỏ đựng súp: cốc màu vàng (bí đỏ) ở bên trái, cốc màu đỏ cam (cà chua) ở bên phải; một người nam đang nếm thử. Phía bên kia bàn, nữ nhân viên duy nhất trong hình đứng cầm bảng kẹp hồ sơ và bút, đang hỏi."
+        "vi": "Phòng phát triển sản phẩm: hai nhân viên nam ngồi cạnh nhau ở bàn, trước mặt là mấy bát súp màu cam và một quả bí đỏ nhỏ; cả hai đang nếm thử. Một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm xanh) đứng cạnh bàn, cầm bảng kẹp hồ sơ và bút, hỏi ý kiến hai người."
       },
       "audio": [
         {
@@ -1346,7 +1597,16 @@
           "Sai: cô không nhờ đặt tên; cô nhờ ghi lý do chọn."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "e6ff1884d56708f62f6d2b4b932f2b2141a75ce4419c8770a39d2e1155dc6004"
+      }
     },
     {
       "id": "d2-q30",
@@ -1404,7 +1664,16 @@
           "Đúng: anh báo cáo việc gửi nhầm và hỏi nên làm gì trước tiên."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-17",
+        "hash": "22cd8e1612182afb52c268b88a65f2c38ee6fb152e3c2684c7d20dd43b0358de"
+      }
     },
     {
       "id": "d2-q31",
