@@ -28,13 +28,15 @@
 //
 //   Mặc định mỗi lệnh tạo 1 hình (--n N để tạo nhiều). --model @cf/black-forest-labs/flux-2-dev --steps 16: model mạnh hơn, tốn neurons hơn nhiều.  Thêm --dry để chỉ in prompt, không gọi API.
 //   `all` thay cho tên = tất cả.
+//   Thuê GPU Vast.ai (SPEC-10): node scripts/gen-art.mjs vast pack [--limit N] [--set de-3,de-4]  → tools/art/vast/bundle.tgz
+//     (gói việc + gen.py/setup.sh/run.sh, không có token); lấy ảnh về rồi: node scripts/gen-art.mjs vast import tools/art/vast/out
 //
 // Nhân vật là thiết kế GỐC của BJT-Learn (SPEC-1 AC-1-25): prompt chỉ mô tả phong cách chung anime fantasy isekai,
 // không nhắc tên tác phẩm, nhân vật hay hình slime nào có sẵn.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, unlinkSync, readdirSync, rmSync, constants as fsConstants } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CHARACTERS, CHARACTER_IDS, EXTRAS } from '../src/lib/art.mjs';
 import { isQuotaError, missingKeys } from './lib/gen.mjs';
@@ -43,12 +45,17 @@ import {
   sceneJob, buildQueueItems, mergeQueue, nextBatch, runQueue, markRejected, markPicked, formatStatus, queueSecretErrors, scrubSecrets,
 } from './lib/queue.mjs';
 import { loadContent } from './lib/load.mjs';
+import { buildVastJobs, importVastResults, bundleSecretErrors, BUNDLE_SCRIPTS, REF_MAX } from './lib/vast.mjs';
+import { imageSize } from '../src/lib/images.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(root, 'tools', 'art', 'out');
+// BJT_ART_DIR: thư mục thay cho tools/art (hàng đợi, out/, vast/) — chỉ để test chạy lệnh trên bản sao tạm; ảnh mẫu luôn ở tools/art/ref.
+const ART = process.env.BJT_ART_DIR || join(root, 'tools', 'art');
+const OUT = join(ART, 'out');
 const REF = join(root, 'tools', 'art', 'ref');
 const MANIFEST = join(root, 'tools', 'art', 'manifest.json');
-const QUEUE = join(root, 'tools', 'art', 'gen-queue.json');
+const QUEUE = join(ART, 'gen-queue.json');
+const VAST = join(ART, 'vast');
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** Đọc .env tối giản (KEY=VALUE, bỏ dòng #). Biến môi trường thật được ưu tiên. */
@@ -212,6 +219,7 @@ async function main() {
   const dry = args.includes('--dry');
   if (cmd === 'pick') return pick(a, b);
   if (cmd === 'queue') return queueCmd(a, b, rest, { dry });
+  if (cmd === 'vast') return vastCmd(a, b);
   if (cmd === 'scene' || cmd === 'icon' || cmd === 'hero') return batch(cmd, a, { n, dry });
   if (cmd !== 'sheet' && cmd !== 'pose') {
     const lines = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n');
@@ -301,6 +309,74 @@ main().catch((err) => {
   console.error(`Lỗi: ${err.message}`);
   process.exitCode = 1;
 });
+
+/* ---------------- GPU thuê Vast.ai (SPEC-10) ---------------- */
+
+/** Giá trị bí mật trong .env (chỉ để so, không in). */
+function envSecrets() { return Object.entries(loadEnv()).filter(([k]) => /TOKEN|ACCOUNT|KEY|SECRET/i.test(k)).map(([, v]) => v); }
+
+async function vastCmd(sub, arg) {
+  const flag = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };
+  if (!existsSync(QUEUE)) throw new Error('Chưa có tools/art/gen-queue.json: chạy "node scripts/gen-art.mjs queue init"');
+  const queue = readQueue();
+  const secrets = envSecrets();
+  if (sub === 'pack') {
+    const sets = flag('set') ? flag('set').split(',').map((x) => x.trim()).filter(Boolean) : null;
+    const limit = flag('limit') === undefined ? Infinity : Number(flag('limit'));
+    if (!(limit >= 1)) throw new Error('--limit cần một số nguyên dương');
+    const jobs = buildVastJobs(queue, { limit, sets });
+    if (!jobs.length) return console.log('Không còn khoá todo/rejected cần tạo.');
+    const bundle = join(VAST, 'bundle');
+    rmSync(bundle, { recursive: true, force: true });
+    rmSync(join(VAST, 'bundle.tgz'), { force: true });
+    mkdirSync(join(bundle, 'refs'), { recursive: true });
+    const files = { 'jobs.json': `${JSON.stringify({ version: 1, created: new Date().toISOString(), jobs }, null, 2)}\n` };
+    for (const name of BUNDLE_SCRIPTS) files[name] = readFileSync(join(root, 'scripts', 'vast', name), 'utf8');
+    const bad = Object.entries(files).flatMap(([name, text]) => bundleSecretErrors(text, secrets).map((e) => `${name}: ${e}`));
+    if (bad.length) throw new Error(`Không ghi gói: ${bad.join('; ')}`);
+    for (const [name, text] of Object.entries(files)) writeFileSync(join(bundle, name), text);
+    for (const id of [...new Set(jobs.flatMap((j) => j.refs))]) {
+      const src = join(REF, `${id}.png`);
+      if (!existsSync(src)) throw new Error(`Chưa có ảnh mẫu ${relative(root, src)}`);
+      const dest = join(bundle, 'refs', `${id}.png`);
+      copyFileSync(src, dest);
+      execFileSync('sips', ['-Z', String(REF_MAX), '-s', 'format', 'png', dest], { stdio: 'ignore' });
+    }
+    execFileSync('tar', ['--no-xattrs', '-czf', join(VAST, 'bundle.tgz'), '-C', VAST, 'bundle'], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
+    const bySet = jobs.reduce((m, j) => ({ ...m, [j.set]: (m[j.set] || 0) + 1 }), {});
+    console.log(`Gói ${jobs.length} việc (${Object.entries(bySet).map(([k, v]) => `${k}: ${v}`).join(', ')}) → ${relative(root, join(VAST, 'bundle.tgz'))}`);
+    console.log('Bước tiếp: xem tools/art/vast/bundle/README.txt');
+    return;
+  }
+  if (sub === 'import') {
+    if (!arg) throw new Error('vast import <thư mục out>');
+    const dir = resolve(arg);
+    const jobsFile = [join(dir, 'jobs.json'), join(VAST, 'bundle', 'jobs.json')].find((f) => existsSync(f));
+    if (!jobsFile) throw new Error(`Không thấy jobs.json trong ${arg} hay tools/art/vast/bundle/`);
+    const { jobs } = JSON.parse(readFileSync(jobsFile, 'utf8'));
+    const files = new Map();
+    for (const name of readdirSync(dir).filter((n) => n.endsWith('.png'))) {
+      let meta = null;
+      try { meta = existsSync(join(dir, `${name}.json`)) ? JSON.parse(readFileSync(join(dir, `${name}.json`), 'utf8')) : null; } catch { meta = null; } // .json hỏng = thiếu .json
+      files.set(name, { size: imageSize(readFileSync(join(dir, name))), meta });
+    }
+    const sceneDir = join(OUT, 'scene');
+    const existing = new Set(existsSync(sceneDir) ? readdirSync(sceneDir) : []);
+    const res = importVastResults(queue, jobs, files, { date: today(), existing });
+    mkdirSync(sceneDir, { recursive: true });
+    for (const { file } of res.imported) {
+      copyFileSync(join(dir, file), join(sceneDir, file), fsConstants.COPYFILE_EXCL); // không bao giờ ghi đè
+      copyFileSync(join(dir, `${file}.json`), join(sceneDir, `${file}.json`));
+    }
+    saveQueue(res.queue, secrets);
+    console.log(`Nhập ${res.imported.length} ảnh từ ${relative(root, dir) || '.'} (jobs: ${relative(root, jobsFile)}).`);
+    const why = res.skipped.reduce((m, s) => ({ ...m, [s.reason]: [...(m[s.reason] || []), s.file] }), {});
+    for (const [reason, list] of Object.entries(why)) console.log(`Bỏ qua ${list.length} (${reason}): ${list.slice(0, 8).join(', ')}${list.length > 8 ? ', …' : ''}`);
+    console.log(formatStatus(res.queue));
+    return;
+  }
+  throw new Error('vast pack [--limit N] [--set de-3,de-4] | vast import <thư mục out>');
+}
 
 /* ---------------- hàng đợi hình nhiều ngày (SPEC-8) ---------------- */
 
