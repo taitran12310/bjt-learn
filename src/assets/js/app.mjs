@@ -123,8 +123,9 @@ const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
 function fallback(btn, text) {
   const msg = btn.parentElement.querySelector('.tts-msg');
   const transcript = btn.closest('.q-card')?.querySelector('.transcript');
-  if (msg) msg.textContent = text;
   if (transcript) transcript.open = true;
+  // chế độ thi: lời thoại nằm trong phần đáp án đang ẩn đến khi nộp bài (SPEC-9) nên không báo "đã mở"
+  if (msg) msg.textContent = text + (transcript?.offsetParent ? ' Đã mở lời thoại.' : '');
 }
 
 /** Chrome nạp danh sách giọng chậm: chờ voiceschanged tối đa 1,5 giây trước khi kết luận. */
@@ -142,19 +143,19 @@ document.addEventListener('pointerdown', (e) => { if (e.target.closest('[data-sp
 document.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-speak]');
   if (!btn) return;
-  if (!synth) return fallback(btn, 'Trình duyệt không hỗ trợ đọc. Đã mở lời thoại.');
+  if (!synth) return fallback(btn, 'Trình duyệt không hỗ trợ đọc.');
   // iOS Safari chỉ cho đọc khi lệnh đầu tiên nằm trong thao tác người dùng: "mở khoá" bằng một lời rỗng trước các await.
   synth.speak(new SpeechSynthesisUtterance(''));
   await voicesReady();
   const voice = pickJapaneseVoice(synth.getVoices());
-  if (!voice && synth.getVoices().length) return fallback(btn, 'Máy chưa có giọng tiếng Nhật. Đã mở lời thoại.');
+  if (!voice && synth.getVoices().length) return fallback(btn, 'Máy chưa có giọng tiếng Nhật.');
   let lines = [];
   try { lines = JSON.parse(btn.dataset.speak); } catch { lines = []; }
   let mod;
-  try { mod = await loadPlayer(); } catch { return fallback(btn, 'Không tải được trình phát. Đã mở lời thoại.'); }
+  try { mod = await loadPlayer(); } catch { return fallback(btn, 'Không tải được trình phát.'); }
   // trong lúc chờ đã chuyển câu hỏi (thi thử): không phát câu đã ẩn
   if (!btn.offsetParent) return;
-  mod.play(btn, lines, voice, () => fallback(btn, 'Không đọc được. Đã mở lời thoại.'));
+  mod.play(btn, lines, voice, () => fallback(btn, 'Không đọc được.'));
 });
 let playerMod = null;
 /** Dừng mọi trình phát (chuyển câu thi thử, nộp bài, rời trang). */

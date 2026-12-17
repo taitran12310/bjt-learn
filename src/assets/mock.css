@@ -18,6 +18,11 @@
 .q-card[data-mode="mock"] .opt .num { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--soft); color: var(--brand-dark); font-size: 0; }
 .q-card[data-mode="mock"] .opt .num::before { content: counter(o); font-size: 1rem; font-weight: 800; }
 .q-card[data-mode="mock"] .opt[aria-pressed="true"] .num { background: var(--accent); color: var(--on-accent); }
+/* 場面把握 chỉ nghe khi máy thi chạy (SPEC-9): ẩn chữ câu hỏi và lựa chọn tới khi chấm; không JS thì chữ vẫn hiện. */
+.q-card[data-listen-only] .listen-hint { display: none; margin: 10px 0; font-weight: 700; }
+.mock-js .q-card[data-listen-only]:not(.is-correct, .is-wrong) .listen-hint { display: block; }
+.mock-js .q-card[data-listen-only]:not(.is-correct, .is-wrong) :is(.stem, .opt [lang="ja"]) { display: none; }
+.scene-note { margin: 0 0 10px; }
 @media (min-width: 1000px) {
   /* 2 cột chỉ khi câu có hình cảnh: trái hình + nghe + lời thoại, phải câu hỏi + phương án + nhận xét. Câu có tài liệu đọc giữ 1 cột. */
   .q-card[data-mode="mock"]:not([hidden]):has(> .scene) { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 36px; align-items: start; }
@@ -30,7 +35,8 @@
   .q-card[data-mode="mock"]:has(> .scene) > .feedback { grid-row: 4; }
   .q-card[data-mode="mock"]:has(> .scene) > .player { grid-column: 1; grid-row: 5; }
   .q-card[data-mode="mock"]:has(> .scene) > .answer { grid-row: 5 / 7; }
-  .q-card[data-mode="mock"]:has(> .scene) > :is(.transcript, .document, .passage) { grid-column: 1; grid-row: 6; }
+  .q-card[data-mode="mock"]:has(> .scene) > .listen-hint { grid-row: 2; }
+  .q-card[data-mode="mock"]:has(> .scene) > :is(.document, .passage) { grid-column: 1; grid-row: 6; }
 }
 @media (max-width: 719px) {
   .mock-bar { gap: 8px 10px; padding: 10px 12px; flex-wrap: wrap; }

@@ -24,7 +24,7 @@ export function resolveMock(mock, levels) {
 
 /**
  * content.sets: bộ đề được dựng (đã lọc ở build.mjs theo releasableSets, SPEC-5 AC-5-5). Rỗng = /thi-thu/ như cũ.
- * Có bộ phát hành (≥ 5 bộ không nháp, SPEC-7) thì bỏ Thi giờ thật dùng ngân hàng (SPEC-5 AC-5-11 v5).
+ * Có bộ phát hành (≥ 1 bộ không nháp, SPEC-7 v13) thì bỏ Thi giờ thật dùng ngân hàng (SPEC-5 AC-5-11 v5).
  */
 export function buildSite(content, { siteUrl } = {}) {
   const { site, facts } = content;

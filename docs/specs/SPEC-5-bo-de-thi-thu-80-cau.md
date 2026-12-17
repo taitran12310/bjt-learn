@@ -1,6 +1,6 @@
 # SPEC-5: Bộ đề thi thử 80 câu như đề thật (Đề 1–3, mở rộng theo SPEC-7)
 
-- Trạng thái: Draft (v6 — sửa chữ còn sót của v5 theo spec gate #318: dữ liệu `de-<n>.json`, khối lượng 80 câu/bộ, luồng chạy có nhánh dừng ở đợt chưa đạt lấy mẫu và nói rõ "đủ 80 câu verified kèm hình"; v5 — số bộ và quy tắc phát hành theo SPEC-7 (30 bộ, 6 đợt × 5, phát hành dãy liên tiếp từ Đề 1, bội của 5,
+- Trạng thái: Draft (v7 — ngân sách HTML trang bộ đề đổi thành ≤ 120 KB sau gzip theo SPEC-9 v4: gzip mức 9, KB = 1024 (người dùng chọn "Đo theo gzip"); v6 — sửa chữ còn sót của v5 theo spec gate #318: dữ liệu `de-<n>.json`, khối lượng 80 câu/bộ, luồng chạy có nhánh dừng ở đợt chưa đạt lấy mẫu và nói rõ "đủ 80 câu verified kèm hình"; v5 — số bộ và quy tắc phát hành theo SPEC-7 (30 bộ, 6 đợt × 5, phát hành dãy liên tiếp từ Đề 1, bội của 5,
   đợt phải đạt lấy mẫu): bỏ "chờ đủ 3 bộ", AC-5-1/5-3/5-5/5-6/5-11 đọc "mọi bộ phát hành", luồng chạy sửa nhánh phát hành; v4 — ghi rõ thay đổi validator cho khoá chờ ảnh, theo spec gate #258)
 - Task: BL-5
 - Liên quan: SPEC-1 (AC-1-9 thi nhanh, AC-1-22 thi giờ thật, AC-1-18 ngân sách, AC-1-24 hình, AC-1-32 trình phát)
@@ -121,7 +121,7 @@ Không làm:
 - **SEO/GEO**: mỗi trang bộ đề có title ≤ 60 ký tự, meta 120–160 ký tự, canonical, OG, JSON-LD `Quiz` (`inLanguage` `ja`,
   `educationalLevel` "J5–J1+"), BreadcrumbList; vào `sitemap.xml` và `llms.txt` khi đã dựng; đoạn intro trả lời trực tiếp "đề này là gì".
 - **Ngân sách**: trang bộ đề dùng cùng CSS/JS với `/thi-thu/` nên AC-1-18 (CSS + JS < 61 440 byte/trang) không đổi; HTML mỗi trang bộ
-  đề ≤ 400 KB (80 câu có giải thích).
+  đề ≤ 120 KB sau gzip (80 câu có giải thích; đổi từ ≤ 400 KB HTML thô theo SPEC-9 v4: gzip mức 9, KB = 1024).
 
 ## Tiêu chí chấp nhận
 
@@ -154,7 +154,7 @@ Không làm:
   ước lượng. Lịch sử lưu `set` và `byType`; trang lịch sử hiện tên bộ đề; bản ghi cũ vẫn hiện đúng; xoá từng bản ghi/xoá hết vẫn chạy.
   Test: hàm thuần (`core.test.mjs`: tính `byType`, đọc bản ghi cũ) + trình duyệt.
 - **AC-5-10** SEO/GEO: trang bộ đề có title, meta, canonical, OG, JSON-LD `Quiz` + `BreadcrumbList`, có trong `sitemap.xml` và `llms.txt`
-  khi đã dựng; HTML ≤ 400 KB; CSS + JS mỗi trang vẫn < 61 440 byte (AC-1-18); responsive 9 cỡ AC-1-17 không tràn ngang. Test: build + trình duyệt.
+  khi đã dựng; HTML ≤ 120 KB sau gzip (SPEC-9 v4: gzip mức 9, KB = 1024); CSS + JS mỗi trang vẫn < 61 440 byte (AC-1-18); responsive 9 cỡ AC-1-17 không tràn ngang. Test: build + trình duyệt.
 - **AC-5-11** SPEC-1 cập nhật: AC-1-22 (thi giờ thật dùng cả ngân hàng) thay bằng tham chiếu SPEC-5; khi có bộ phát hành (v5) thì `/thi-thu/` không
   còn chế độ giờ thật dùng ngân hàng (trước đó vẫn còn); bản ghi lịch sử cũ của chế độ đó vẫn hiện. Test: build.
 
@@ -191,12 +191,12 @@ flowchart TD
 
 ## Rủi ro
 
-- **Khối lượng**: 80 câu/bộ × 2 reviewer (v6: 30 bộ = 2 400 câu, SPEC-7), ~30 câu/bộ cần hình; mỗi lô có thể phải sửa nhiều vòng. Làm tuần tự từng bộ; phát hành theo đợt 5 bộ (SPEC-7).
+- **Khối lượng**: 80 câu/bộ × 2 reviewer (v6: 30 bộ = 2 400 câu, SPEC-7), ~30 câu/bộ cần hình; mỗi lô có thể phải sửa nhiều vòng. Làm tuần tự từng bộ; bộ nào xong thì phát hành bộ đó (SPEC-7 v13).
 - **Độ tự nhiên tiếng Nhật**: chưa có giáo viên bản xứ; giảm bằng 2 reviewer độc lập và quy tắc "phương án nhiễu chắc chắn sai".
 - **Độ khó gắn nhãn**: kỳ thi không công bố phân bố độ khó; khung là thiết kế của trang dựa trên phân bố thí sinh, `level` là ước lượng của người soạn, không phải độ khó IRT thật; trang ghi rõ. Khi có dữ liệu tỉ lệ đúng của người dùng có thể hiệu chỉnh.
 - **Hạn mức hình** 10.000 neurons/ngày: 90 hình mới (+ hình làm lại) cần nhiều ngày; chữ soạn trước, câu không cần hình duyệt ngay, câu có hình duyệt khi có hình.
 - **Người học ở nước ngoài dễ hơn**: thí sinh ngoài Nhật 2023–2025 có ~27% ở J5–J4 (nghiên cứu 04) trong khi khung giữ 15%; giữ khung chung cho mọi bộ để so được, có thể xem lại khi có dữ liệu người dùng.
-- **HTML lớn** (80 câu + giải thích): giữ ≤ 400 KB, ảnh `loading="lazy"`.
+- **HTML lớn** (80 câu + giải thích): giữ ≤ 120 KB sau gzip (SPEC-9 v4: gzip mức 9, KB = 1024), ảnh `loading="lazy"`.
 - **Đổi AC-1-22** (bỏ thi giờ thật dùng ngân hàng): người dùng đã đồng ý; chỉ bỏ khi có bộ phát hành để không lúc nào thiếu chế độ thi theo giờ.
 
 ## Câu hỏi mở

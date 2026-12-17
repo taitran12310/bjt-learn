@@ -59,25 +59,35 @@ export function documentBlock(doc) {
   return `<figure class="document" lang="ja"><figcaption>${icon('doc')} ${esc(doc.title)}</figcaption>${inner}</figure>`;
 }
 
+/** Alt ảnh cảnh ở chế độ thi: không tả cảnh để không lộ đáp án (SPEC-9 mục 2). */
+export const MOCK_SCENE_ALT = 'Hình minh hoạ của câu hỏi; mô tả bằng chữ có trong phần đáp án sau khi nộp bài.';
+
 export function questionCard(ctx, q, { index, names, mode = 'practice' }) {
   // Giọng máy đọc theo furigana đã duyệt (kana) để tránh đọc sai chữ Hán.
   const speak = q.audio ? q.audio.map((a) => reading(a.text)) : [];
   if (q.part === 1) q.options.forEach((o, i) => speak.push(`${i + 1}。${reading(o)}`));
-  const audio = q.audio ? `
-    <div class="listen-row">
-      <button type="button" class="btn listen" data-speak="${esc(JSON.stringify(speak))}">${icon('listen')} Nghe</button>
-      <span class="tts-msg" role="status"></span>
-    </div>
+  // Chế độ thi (SPEC-9): lời thoại, chú thích hình chỉ xem trong phần đáp án sau khi nộp; ảnh có alt không tả cảnh;
+  // 場面把握 chỉ nghe (chữ câu hỏi và lựa chọn ẩn bằng CSS khi máy thi chạy, mock.css).
+  const mock = mode === 'mock';
+  const listenOnly = mock && q.type === '場面把握';
+  const transcript = q.audio ? `
     <details class="transcript">
       <summary>Xem lời thoại</summary>
       <ol lang="ja">${q.audio.map((a) => `<li><b>${esc(a.speaker || '')}</b> ${ruby(a.text)}</li>`).join('')}</ol>
     </details>` : '';
+  const audio = q.audio ? `
+    <div class="listen-row">
+      <button type="button" class="btn listen" data-speak="${esc(JSON.stringify(speak))}">${icon('listen')} Nghe</button>
+      <span class="tts-msg" role="status"></span>
+    </div>${listenOnly ? '\n    <p class="listen-hint">Nghe câu hỏi và 4 lựa chọn, rồi chọn số.</p>' : ''}${mock ? '' : transcript}` : '';
   // Khoá chờ ảnh (SPEC-5) chỉ lọt qua schema ở bản nháp: hiện ô giữ chỗ thay ảnh.
   // Khoá bộ đề có ảnh pick (SPEC-8): đường dẫn theo manifest (.webp), alt = scene.vi của câu.
   const art = q.scene && sceneKeys(ctx.sceneFiles).includes(q.scene.art)
-    ? assetImg(ctx, scenePath(q.scene.art, ctx.sceneFiles), { alt: questionSceneAlt(q), cls: 'scene-img' })
+    ? assetImg(ctx, scenePath(q.scene.art, ctx.sceneFiles), { alt: mock ? MOCK_SCENE_ALT : questionSceneAlt(q), cls: 'scene-img' })
     : '<p class="scene-ph">Hình đang chờ tạo (bản nháp)</p>';
-  const scene = q.scene ? `<figure class="scene">${art}<figcaption><b>Hình minh hoạ (mô phỏng):</b> ${esc(q.scene.vi)}</figcaption></figure>` : '';
+  const sceneNote = q.scene ? `<b>Hình minh hoạ (mô phỏng):</b> ${esc(q.scene.vi)}` : '';
+  const scene = q.scene ? `<figure class="scene">${art}${mock ? '' : `<figcaption>${sceneNote}</figcaption>`}</figure>` : '';
+  const review = mock ? `${q.scene ? `\n    <p class="scene-note">${sceneNote}</p>` : ''}${transcript}` : '';
   const level = q.level ? `<p class="q-level">Độ khó ước lượng: <b>${esc(q.level)}</b> (BJT-Learn gán, không phải dữ liệu của kỳ thi)</p>` : '';
   const passage = q.passage
     ? `<div class="passage" lang="ja">${q.passage.title ? `<p class="passage-title">${ruby(q.passage.title)}</p>` : ''}${q.passage.lines.map((l) => `<p>${ruby(l)}</p>`).join('')}</div>`
@@ -85,14 +95,14 @@ export function questionCard(ctx, q, { index, names, mode = 'practice' }) {
   const options = q.options.map((o, i) => `<li><button type="button" class="opt" data-i="${i}"><span class="num">${NUM[i]}</span> <span lang="ja">${ruby(o)}</span></button></li>`).join('');
   const explain = q.explanation.options.map((e, i) => `<li class="${i === q.answer ? 'is-right' : ''}"><b>${NUM[i]}</b> ${esc(e)}</li>`).join('');
 
-  return `<article class="q-card" id="${esc(q.id)}" data-id="${esc(q.id)}" data-answer="${q.answer}" data-part="${q.part}" data-type="${esc(q.type)}" data-mode="${mode}">
+  return `<article class="q-card" id="${esc(q.id)}" data-id="${esc(q.id)}" data-answer="${q.answer}" data-part="${q.part}" data-type="${esc(q.type)}" data-mode="${mode}"${listenOnly ? ' data-listen-only' : ''}>
   <header class="q-head"><span class="q-no">Câu ${index}</span> <span class="badge">${esc(PART_LABEL[q.part])}</span> <span class="badge soft">${esc(q.type)} · ${esc(names[q.type] || '')}</span></header>
   ${scene}${join([audio, q.document ? documentBlock(q.document) : '', passage])}
   <p class="stem" lang="ja">${ruby(q.stem)}</p>
   <ol class="options">${options}</ol>
   <p class="feedback" role="status" aria-live="polite"></p>
   <details class="answer">
-    <summary>Đáp án &amp; giải thích</summary>
+    <summary>Đáp án &amp; giải thích</summary>${review}
     <p><b>Đáp án đúng: ${NUM[q.answer]}</b> <span lang="ja">${ruby(q.options[q.answer])}</span></p>
     <p>${esc(q.explanation.correct)}</p>
     <ul class="explain">${explain}</ul>${level}

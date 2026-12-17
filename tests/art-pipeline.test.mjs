@@ -16,6 +16,7 @@ import {
 import { SCENE_KEYS, sceneFiles, scenePath, sceneShas, sceneKeys, questionSceneAlt } from '../src/lib/art.mjs';
 import { imageSize } from '../src/lib/images.mjs';
 import { itemHash } from '../src/lib/canonical.mjs';
+import { MOCK_SCENE_ALT } from '../src/lib/render/components.mjs';
 import { validateQuestion, validateMockSets, validateReview, validateImages, releasableSets } from '../src/lib/schema.mjs';
 import { prepassHash } from '../src/lib/scale.mjs';
 import { questionCard } from '../src/lib/render/components.mjs';
@@ -298,7 +299,7 @@ test('AC-8-5: câu có hình cần 2 dòng pass theo hash gồm ảnh; dòng pre
   assert.match(validateReview(qn, reports, qn.id, changed).join(), /cần duyệt lại/);
 });
 
-test('AC-8-6: Đề 1–10 có ảnh và verified → build thường phát hành 10 bộ (đợt 1–2), bộ draft không lên; trang bộ đề hiện WebP + alt', async () => {
+test('AC-8-6: Đề 1–10 có ảnh và verified → build thường phát hành 10 bộ (đợt 1–2), bộ draft không lên; trang bộ đề hiện WebP, alt không lộ cảnh (SPEC-9)', async () => {
   const { sets, images, files, shas, reports, samples } = tenImagedSets();
   const draft = { ...fakeSet('de-11', 2000), draft: true };
   const all = [...sets, draft];
@@ -307,10 +308,11 @@ test('AC-8-6: Đề 1–10 có ảnh và verified → build thường phát hàn
   assert.deepEqual(errs, []);
   const rel = releasableSets(all, { reports, shas, samples });
   assert.deepEqual(rel.sets.map((st) => st.id), sets.map((st) => st.id));
-  // một ảnh bị thay sau khi duyệt → dãy phát hành dừng trước bộ đó
+  // một ảnh bị thay sau khi duyệt → chỉ bộ đó không phát hành, các bộ khác vẫn lên (SPEC-7 v13)
   const k = sets[6].questions.find((x) => x.scene).scene.art;
   const rel2 = releasableSets(all, { reports, shas: sceneShas({ ...images, [files[k]]: fakeImg('thay') }, files), samples });
-  assert.deepEqual(rel2.sets.map((st) => st.id), sets.slice(0, 5).map((st) => st.id));
+  assert.deepEqual(rel2.sets.map((st) => st.id), sets.filter((_, i) => i !== 6).map((st) => st.id));
+  assert.match(rel2.reasons.join(), /de-7: 1 câu chưa kiểm định/);
 
   const { loadContent } = await import('../scripts/lib/load.mjs');
   const { buildSite } = await import('../src/lib/site.mjs');
@@ -323,8 +325,10 @@ test('AC-8-6: Đề 1–10 có ảnh và verified → build thường phát hàn
   const imgs = [...html.matchAll(/<img class="scene-img"[^>]*>/g)].map((m) => m[0]);
   assert.equal(imgs.length, sets[0].questions.filter((x) => x.scene).length);
   for (const qn of sets[0].questions.filter((x) => x.scene)) {
-    assert.ok(imgs.some((tag) => tag.includes(`img/scene/${qn.scene.art}.webp`) && tag.includes(`alt="Cảnh của câu ${qn.id}"`)), qn.id);
+    assert.ok(imgs.some((tag) => tag.includes(`img/scene/${qn.scene.art}.webp`) && tag.includes(`alt="${MOCK_SCENE_ALT}"`)), qn.id);
+    assert.ok(html.includes(`<p class="scene-note"><b>Hình minh hoạ (mô phỏng):</b> ${qn.scene.vi}</p>`), `${qn.id}: mô tả trong phần đáp án`);
   }
+  assert.ok(!imgs.some((tag) => /alt="Cảnh của câu/.test(tag)), 'alt chế độ thi không tả cảnh');
   assert.ok(!html.includes('scene-ph'));
 });
 

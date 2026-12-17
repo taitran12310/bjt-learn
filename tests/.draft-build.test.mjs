@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync, readdirSync, statSync, existsSync, rmSync } 
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SUB = 'https://example.github.io/bjt-learn/';
@@ -240,6 +241,13 @@ test('build từ chối mục chưa kiểm định (AC-1-3)', () => {
 test('workflow Pages và README (AC-1-16, phần kiểm được trước khi deploy)', () => {
   const wf = readFileSync(join(root, '.github/workflows/deploy.yml'), 'utf8');
   for (const s of ['npm test', 'node build.mjs', 'actions/upload-pages-artifact', 'actions/deploy-pages', 'SITE_URL']) assert.ok(wf.includes(s), s);
+  // BL-14: repo SHA-256 — lấy mã bằng git init --object-format=sha256, không dùng actions/checkout (tạo repo SHA-1),
+  // fetch đúng commit, đủ lịch sử (không --depth) để test quét git log không bị thu hẹp.
+  assert.doesNotMatch(wf, /uses:\s*actions\/checkout/, 'không dùng actions/checkout với repo SHA-256');
+  assert.match(wf, /git init --object-format=sha256/);
+  assert.match(wf, /git fetch [^\n]*"\$GITHUB_SHA"/);
+  assert.doesNotMatch(wf, /git fetch[^\n]*--depth/);
+  assert.match(wf, /test "\$\(git rev-parse HEAD\)" = "\$GITHUB_SHA"/);
   const readme = readFileSync(join(root, 'README.md'), 'utf8');
   assert.ok(readme.includes('GitHub Pages'));
   assert.ok(readme.includes('Cloudflare Pages'));
@@ -470,7 +478,8 @@ test('màn thi thử: thanh trạng thái, vạch tiến độ, đồng hồ, gh
   }
   const grids = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{[^{}]*grid-template-columns:/g)].map((m) => m[1].trim());
   assert.deepEqual(grids, ['.q-card[data-mode="mock"]:not([hidden]):has(> .scene)'], 'chỉ câu có hình cảnh mới xếp lưới 2 cột');
-  assert.match(css, /\.q-card\[data-mode="mock"\]:has\(> \.scene\) > :is\(\.transcript, \.document, \.passage\) \{ grid-column: 1;/);
+  assert.match(css, /\.q-card\[data-mode="mock"\]:has\(> \.scene\) > :is\(\.document, \.passage\) \{ grid-column: 1;/);
+  assert.doesNotMatch(css, /> :is\([^)]*\.transcript/, 'lời thoại nằm trong phần đáp án, không có ô lưới riêng (SPEC-9 AC-9-5)');
   assert.match(css, /@media \(max-width: 719px\) \{[\s\S]*?\.mock-nav:not\(\[hidden\]\) \{ position: sticky; bottom: 0;/);
   assert.match(css, /\.opt \{[^}]*min-height: 56px/);
   const app = readFileSync(join(root, 'src/assets/js/study.mjs'), 'utf8'); // v18: màn thi thử ở study.mjs (tải lười)
@@ -555,8 +564,9 @@ test('lịch sử: noindex, ngoài sitemap, có nút xoá hết và trạng thá
   assert.ok(html.includes('data-key="mock-history"'));
 });
 
-test('thi thử 2 chế độ: số câu, thời gian từng phần, tỉ lệ theo đề thật, nộp sớm (AC-1-22)', () => {
-  const html = read(dir, 'thi-thu/index.html');
+test('thi thử 2 chế độ: số câu, thời gian từng phần, tỉ lệ theo đề thật, nộp sớm (AC-1-22)', async () => {
+  // Thi giờ thật dùng ngân hàng chỉ còn khi chưa có bộ phát hành (SPEC-7 v13): dựng trong bộ nhớ với 0 bộ.
+  const html = (await releaseBuild(0)).files['thi-thu/index.html'];
   const real = JSON.parse(html.match(/data-real="([^"]+)"/)[1].replace(/&quot;/g, '"'));
   const quick = JSON.parse(html.match(/data-quick="([^"]+)"/)[1].replace(/&quot;/g, '"'));
   const bank = ['j4', 'j3', 'j2', 'j1', 'j1-plus'].flatMap((id) => [...read(dir, `${id}/index.html`).matchAll(/class="q-card" id="([^"]+)"/g)].map((m) => m[1]));
@@ -596,17 +606,23 @@ test('CSS (style, home, player): không gõ cứng màu trắng ngoài khối bi
 });
 
 // ---- SPEC-5: bộ đề thi thử (AC-5-5, AC-5-7 → AC-5-11) ----
+const HTML_GZ_MAX = 120 * 1024; // SPEC-9 v3: HTML trang bộ đề đo sau gzip mức 9
+const gzBytes = (html) => gzipSync(Buffer.from(html), { level: 9 }).length;
 const setPages = (d) => (existsSync(join(d, 'thi-thu')) ? readdirSync(join(d, 'thi-thu')).filter((f) => /^de-/.test(f)) : []);
 
-test('chưa có đợt phát hành: build thường không có trang bộ đề, /thi-thu/ giữ Thi nhanh + Thi giờ thật ngân hàng; --draft dựng bộ đang có (AC-5-5, AC-5-11)', () => {
+test('chưa có bộ phát hành (dựng trong bộ nhớ): không có trang bộ đề, /thi-thu/ giữ Thi nhanh + Thi giờ thật ngân hàng; --draft dựng bộ đang có (AC-5-5, AC-5-11, AC-7-4 v13)', async () => {
+  const { files } = await releaseBuild(0);
+  const none = files['thi-thu/index.html'];
+  const real = JSON.parse(none.match(/data-real="([^"]+)"/)[1].replace(/&quot;/g, '"'));
+  assert.ok(real.length === 3 && none.includes('data-start="real"'), 'còn Thi giờ thật dùng ngân hàng');
+  assert.ok(none.includes('data-start="quick"'));
+  assert.deepEqual(Object.keys(files).filter((f) => /^thi-thu\/de-/.test(f)), []);
+  assert.ok(!none.includes('data-set-card'), 'không có thẻ bộ đề');
+  for (const f of ['sitemap.xml', 'llms.txt']) assert.ok(!files[f].includes('thi-thu/de-'), f);
   const html = read(dir, 'thi-thu/index.html');
-  const real = JSON.parse(html.match(/data-real="([^"]+)"/)[1].replace(/&quot;/g, '"'));
-  assert.ok(real.length === 3 && html.includes('data-start="real"'), 'còn Thi giờ thật dùng ngân hàng');
-  assert.ok(html.includes('data-start="quick"'));
   if (!DRAFT) {
-    assert.deepEqual(setPages(dir), []);
-    assert.ok(!html.includes('data-set-card'), 'không có thẻ bộ đề');
-    for (const f of ['sitemap.xml', 'llms.txt']) assert.ok(!read(dir, f).includes('thi-thu/de-'), f);
+    // dist thật: chỉ bộ đã phát hành có trang, mỗi bộ có thẻ (SPEC-7 v13: từng bộ)
+    for (const id of setPages(dir)) assert.ok(html.includes(`data-set-card="${id}"`), id);
   } else {
     const built = setPages(dir);
     assert.ok(built.includes('de-mau'), 'bản nháp dựng đề mẫu');
@@ -688,7 +704,7 @@ test('trang bộ đề: 80 câu đọc được không cần JS, đồng hồ 45
   }
 });
 
-test('trang bộ đề: SEO/GEO, sitemap, llms.txt, HTML ≤ 400 KB, CSS+JS < 61 440 byte (AC-5-10)', async () => {
+test('trang bộ đề: SEO/GEO, sitemap, llms.txt, HTML ≤ 120 KB gzip, CSS+JS < 61 440 byte (AC-5-10, SPEC-9 AC-9-6)', async () => {
   const { files, sets } = await releaseBuild();
   for (const st of sets) {
     const page = `thi-thu/${st.id}/`;
@@ -708,8 +724,8 @@ test('trang bộ đề: SEO/GEO, sitemap, llms.txt, HTML ≤ 400 KB, CSS+JS < 61
     assert.deepEqual(crumbs, [['Trang chủ', SUB], ['Thi thử', `${SUB}thi-thu/`], [st.name, `${SUB}${page}`]]);
     assert.ok(files['sitemap.xml'].includes(`<loc>${SUB}${page}</loc>`), page);
     assert.ok(files['llms.txt'].includes(`(${SUB}${page})`), page);
-    const bytes = Buffer.byteLength(html);
-    assert.ok(bytes <= 400 * 1024, `${page}: ${bytes} byte HTML`);
+    const gz = gzBytes(html);
+    assert.ok(gz <= HTML_GZ_MAX, `${page}: ${gz} byte HTML gzip`);
     // cùng tài nguyên với trang thi thử: CSS/JS luôn tải + mock.css + trình phát + sets.mjs (đo trên dist đã build)
     const assets = ['assets/style.css', 'assets/js/app.mjs', 'assets/js/core.mjs', 'assets/js/icons.mjs', 'assets/mock.css',
       'assets/js/player.mjs', 'assets/player.css', 'assets/js/sets.mjs', 'assets/js/study.mjs'];
@@ -823,7 +839,7 @@ test('BL-10: danh sách nguồn không lặp một nguồn', () => {
   }
 });
 
-test('SPEC-7 AC-7-5, AC-7-7: 50 bộ — trang chọn ≤ 100 KB, mỗi trang bộ đề ≤ 400 KB, Bộ trước/Bộ sau đúng, ghi chú AI soạn', async () => {
+test('SPEC-7 AC-7-5, AC-7-7: 50 bộ — trang chọn ≤ 100 KB, mỗi trang bộ đề ≤ 120 KB gzip, Bộ trước/Bộ sau đúng, ghi chú AI soạn', async () => {
   const { files, sets } = await releaseBuild(50);
   const chooser = files['thi-thu/index.html'];
   assert.ok(Buffer.byteLength(chooser) <= 100 * 1024, `trang chọn ${Buffer.byteLength(chooser)} B`);
@@ -837,11 +853,127 @@ test('SPEC-7 AC-7-5, AC-7-7: 50 bộ — trang chọn ≤ 100 KB, mỗi trang b�
   assert.ok(!chooser.includes('class="q-card"') || !chooser.includes('d1-q01'), 'trang chọn không chứa câu của bộ đề');
   sets.forEach((st, i) => {
     const html = files[`thi-thu/${st.id}/index.html`];
-    assert.ok(Buffer.byteLength(html) <= 400 * 1024, `${st.id} ${Buffer.byteLength(html)} B`);
+    assert.ok(gzBytes(html) <= HTML_GZ_MAX, `${st.id} ${gzBytes(html)} B gzip`);
     const prev = html.match(/<a class="btn" href="([^"]+)" rel="prev">/);
     const next = html.match(/<a class="btn" href="([^"]+)" rel="next">/);
     assert.equal(prev?.[1], i ? `/bjt-learn/thi-thu/${sets[i - 1].id}/` : undefined, `${st.id}: Bộ trước`);
     assert.equal(next?.[1], i < sets.length - 1 ? `/bjt-learn/thi-thu/${sets[i + 1].id}/` : undefined, `${st.id}: Bộ sau`);
     assert.ok(text(html).includes('Câu hỏi do AI soạn, 2 AI duyệt, chưa có người bản xứ duyệt.'), `${st.id}: ghi chú AI`);
   });
+});
+
+test('phát hành 2 bộ (SPEC-7 AC-7-4 v13): 2 trang bộ đề, /thi-thu/ có 2 thẻ, bỏ Thi giờ thật dùng ngân hàng, sitemap có 2 bộ', async () => {
+  const { files } = await releaseBuild(2);
+  assert.deepEqual(Object.keys(files).filter((f) => /^thi-thu\/de-[^/]+\/index\.html$/.test(f)).sort(), ['thi-thu/de-1/index.html', 'thi-thu/de-2/index.html']);
+  const html = files['thi-thu/index.html'];
+  assert.deepEqual([...html.matchAll(/data-set-card="([^"]+)"/g)].map((m) => m[1]), ['de-1', 'de-2']);
+  assert.ok(html.includes('data-real="[]"') && !html.includes('data-start="real"'), 'bỏ Thi giờ thật dùng ngân hàng');
+  assert.ok(html.includes('data-start="quick"'), 'Thi nhanh giữ nguyên');
+  for (const id of ['de-1', 'de-2']) assert.ok(files['sitemap.xml'].includes(`thi-thu/${id}/`), id);
+  const home = files['index.html'];
+  assert.match(home, /href="\/bjt-learn\/thi-thu\/de-1\/">Bắt đầu Đề 1<\/a>/);
+  assert.match(home, /href="\/bjt-learn\/thi-thu\/de-2\/">Bắt đầu Đề 2<\/a>/);
+  assert.ok(home.includes('<span class="set-soon">Sắp phát hành</span>'), 'Đề 3 vẫn sắp phát hành');
+});
+
+// ---- SPEC-9: chế độ thi giống đề thật ----
+test('mọi trang bộ đề trong dist (bộ phát hành thật, --draft: mọi bộ) ≤ 120 KB sau gzip (SPEC-9 AC-9-6 v3)', () => {
+  const pages = setPages(dir).map((id) => `thi-thu/${id}/index.html`);
+  if (!DRAFT) assert.ok(pages.length > 0, 'dist có bộ phát hành');
+  for (const p of pages) {
+    const html = read(dir, p);
+    assert.ok(gzBytes(html) <= HTML_GZ_MAX, `${p}: ${gzBytes(html)} byte gzip (${Buffer.byteLength(html)} thô)`);
+  }
+});
+
+test('TTS lỗi: chỉ báo "Đã mở lời thoại" khi lời thoại thấy được; chế độ thi (lời thoại trong đáp án ẩn) không báo (SPEC-9 AC-9-7 v4)', async () => {
+  const app = readFileSync(join(root, 'src/assets/js/app.mjs'), 'utf8');
+  const fb = app.match(/function fallback\(btn, text\) \{[\s\S]*?\n\}/)[0];
+  assert.match(fb, /if \(transcript\) transcript\.open = true;/);
+  assert.match(fb, /msg\.textContent = text \+ \(transcript\?\.offsetParent \? ' Đã mở lời thoại\.' : ''\);/);
+  assert.equal((app.match(/Đã mở lời thoại/g) || []).length, 1, 'chỉ còn một chỗ ghi, có điều kiện');
+  for (const m of ['Trình duyệt không hỗ trợ đọc.', 'Máy chưa có giọng tiếng Nhật.', 'Không tải được trình phát.', 'Không đọc được.']) assert.ok(app.includes(`'${m}'`), m);
+  // chế độ thi: lời thoại chỉ nằm trong details.answer (máy thi ẩn khi đang làm) → offsetParent null → không báo
+  const { files } = await releaseBuild(2);
+  const listen = cardsOf(files['thi-thu/de-1/index.html']).filter((c) => c.includes('class="transcript"'));
+  assert.ok(listen.length > 0);
+  for (const c of listen) assert.ok(c.indexOf('class="transcript"') > c.indexOf('<details class="answer">'));
+  // thẻ câu vẫn mang mảng kana đọc (v3 bỏ data-speak rỗng ở v4)
+  assert.ok(listen.every((c) => /class="btn listen" data-speak="\[&quot;/.test(c)));
+});
+
+test('luật thi: lời thoại xem trong phần đáp án sau khi nộp, không còn "Xem lời thoại" (SPEC-9 AC-9-8 v3)', async () => {
+  const { files } = await releaseBuild(2);
+  for (const p of ['thi-thu/index.html', 'thi-thu/de-1/index.html']) {
+    const rules = files[p].match(/<ul class="facts-list rules">([\s\S]*?)<\/ul>/)[1];
+    assert.ok(!rules.includes('Xem lời thoại'), p);
+    assert.ok(text(rules).includes('Lời thoại xem trong phần đáp án sau khi nộp bài'), p);
+  }
+});
+const cardsOf = (html) => [...html.matchAll(/<article class="q-card"[\s\S]*?<\/article>/g)].map((m) => m[0]);
+const beforeAnswer = (c) => c.split('<details class="answer">')[0];
+
+test('chế độ thi: không có chú thích hình tiếng Việt và lời thoại trước phần đáp án; alt không tả cảnh (SPEC-9 AC-9-1, AC-9-2, AC-9-5)', async () => {
+  const { MOCK_SCENE_ALT } = await import('../src/lib/render/components.mjs');
+  const { files, sets } = await releaseBuild(2);
+  const pages = [files['thi-thu/de-1/index.html'], (await releaseBuild(0)).files['thi-thu/index.html']];
+  let withScene = 0, withAudio = 0;
+  for (const html of pages) {
+    for (const c of cardsOf(html)) {
+      assert.match(c, /data-mode="mock"/);
+      assert.ok(!c.includes('<figcaption><b>Hình minh hoạ'), 'không figcaption chú thích ở chế độ thi');
+      const pre = beforeAnswer(c);
+      assert.ok(!pre.includes('class="transcript"'), 'lời thoại không đứng trước phần đáp án');
+      assert.ok(!pre.includes('scene-note'), 'chú thích không đứng trước phần đáp án');
+      if (c.includes('<figure class="scene">')) {
+        withScene += 1;
+        const ans = c.slice(c.indexOf('<details class="answer">'));
+        assert.match(ans, /<summary>Đáp án &amp; giải thích<\/summary>\s*<p class="scene-note"><b>Hình minh hoạ \(mô phỏng\):<\/b> [^<]+<\/p>/);
+        assert.ok(ans.indexOf('scene-note') < ans.indexOf('Đáp án đúng'), 'chú thích trước dòng Đáp án đúng');
+        const img = c.match(/<img class="scene-img"[^>]*>/);
+        if (img) assert.ok(img[0].includes(`alt="${MOCK_SCENE_ALT}"`), 'alt cố định');
+      }
+      if (c.includes('class="listen-row"')) {
+        withAudio += 1;
+        assert.ok(c.slice(c.indexOf('<details class="answer">')).includes('class="transcript"'), 'lời thoại nằm trong phần đáp án');
+      }
+    }
+  }
+  assert.ok(withScene > 0 && withAudio > 0);
+  assert.ok(MOCK_SCENE_ALT.length >= 30);
+  // chú thích của câu thật nằm trong phần đáp án, alt không chứa scene.vi
+  const q = sets[0].questions.find((x) => x.scene);
+  const card = cardsOf(files['thi-thu/de-1/index.html']).find((c) => c.includes(`id="${q.id}"`));
+  assert.ok(!(card.match(/<img class="scene-img"[^>]*>/)?.[0] ?? '').includes(q.scene.vi.slice(0, 20)));
+  // chế độ luyện tập giữ nguyên: figcaption, alt tả cảnh, lời thoại ngoài đáp án, không scene-note
+  const lv = read(dir, 'j4/index.html');
+  const pc = cardsOf(lv);
+  assert.ok(pc.some((c) => c.includes('<figcaption><b>Hình minh hoạ (mô phỏng):</b>')));
+  assert.ok(pc.some((c) => beforeAnswer(c).includes('class="transcript"')));
+  assert.ok(!lv.includes('scene-note') && !lv.includes(MOCK_SCENE_ALT) && !lv.includes('data-listen-only') && !lv.includes('listen-hint'));
+});
+
+test('chế độ thi: 場面把握 chỉ nghe khi máy thi chạy, dạng khác giữ chữ; không JS chữ vẫn hiện (SPEC-9 AC-9-3)', async () => {
+  const { files } = await releaseBuild(2);
+  const cards = cardsOf(files['thi-thu/de-1/index.html']);
+  const scene = cards.filter((c) => /data-type="場面把握"/.test(c));
+  const other = cards.filter((c) => !/data-type="場面把握"/.test(c));
+  assert.ok(scene.length > 0 && other.length > 0);
+  for (const c of scene) {
+    assert.match(c, /data-mode="mock" data-listen-only>/);
+    assert.ok(c.includes('<p class="listen-hint">Nghe câu hỏi và 4 lựa chọn, rồi chọn số.</p>'));
+    assert.ok(!/<button[^>]*class="opt"[^>]*aria-label/.test(c), 'nút lựa chọn không có aria-label cố định');
+    assert.ok(c.includes('class="stem"') && /class="opt"[^>]*><span class="num">/.test(c), 'chữ vẫn có trong HTML (không JS đọc được)');
+  }
+  for (const c of other) assert.ok(!c.includes('data-listen-only') && !c.includes('listen-hint'));
+  const css = readFileSync(join(root, 'src/assets/mock.css'), 'utf8');
+  assert.match(css, /\.q-card\[data-listen-only\] \.listen-hint \{ display: none;/);
+  assert.match(css, /\.mock-js \.q-card\[data-listen-only\]:not\(\.is-correct, \.is-wrong\) \.listen-hint \{ display: block; \}/);
+  assert.match(css, /\.mock-js \.q-card\[data-listen-only\]:not\(\.is-correct, \.is-wrong\) :is\(\.stem, \.opt \[lang="ja"\]\) \{ display: none; \}/);
+  // chỉ ẩn khi có .mock-js: không luật ẩn stem nào thiếu tiền tố .mock-js
+  for (const m of css.matchAll(/([^{}]*)\{[^}]*display: none[^}]*\}/g)) if (/\.stem/.test(m[1])) assert.match(m[1], /\.mock-js/);
+  // máy thi gắn .mock-js và markCard thêm is-correct/is-wrong khi chấm
+  const js = readFileSync(join(root, 'src/assets/js/study.mjs'), 'utf8');
+  assert.match(js, /classList\.add\('mock-js'\)/);
+  assert.match(js, /card\.classList\.add\(ok \? 'is-correct' : 'is-wrong'\)/);
 });

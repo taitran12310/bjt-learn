@@ -257,13 +257,13 @@ test('người phụ cùng phong cách: EXTRAS, ảnh tham chiếu ≤ 4, cảnh
 
 // ---- SPEC-5: bộ đề thi thử (AC-5-1 → AC-5-6). Đề 1–3 chưa soạn (bước 2–3) thì test đủ bộ ghi todo. ----
 import {
-  validateMockSet, validateMockSets, releasableSets, setsFor, SET_FRAME, SET_BANDS, SET_LEVELS, SET_SIZE, bandOf,
+  validateMockSet, validateMockSets, validateReview, releasableSets, setsFor, SET_FRAME, SET_BANDS, SET_LEVELS, SET_SIZE, bandOf,
 } from '../src/lib/schema.mjs';
 import { pendingScene } from '../src/lib/canonical.mjs';
 
 const { sets, pendingScenes, site } = content;
 const practiceQs = levels.flatMap((l) => l.questions);
-// Bộ phát hành theo đợt (SPEC-7 AC-7-4, SPEC-5 v5): dãy liên tiếp từ Đề 1, bội của 5, đợt đạt lấy mẫu.
+// Bộ phát hành (SPEC-7 AC-7-4 v13): từng bộ không nháp, 80 câu verified, đợt đạt lấy mẫu.
 const realSets = () => releasableSets(sets, { reports, shas, samples: content.scale?.samples }).sets;
 const allSetsDone = realSets().length > 0;
 
@@ -299,18 +299,24 @@ test('đề mẫu bản nháp: đúng định dạng ở --draft, bị loại kh
   assert.ok(validateContent(asFinal, { requireReview: false }).some((e) => /dmau-q01\.scene\.art/.test(e)));
 });
 
-test('build thường chỉ dựng bộ phát hành theo đợt 5 bộ; chưa có đợt đạt thì không dựng bộ nào (AC-5-5 v5, AC-7-4)', () => {
+test('build thường dựng từng bộ đã xong (không nháp, 80 câu verified, đợt đạt mẫu); bộ chưa xong có lý do (AC-5-5 v5, AC-7-4 v13)', () => {
   const rel = releasableSets(sets, { reports, shas, samples: content.scale?.samples });
-  assert.equal(rel.sets.length % 5, 0);
-  assert.deepEqual(rel.sets.map((st) => st.id), rel.sets.map((_, i) => `de-${i + 1}`), 'dãy liên tiếp từ Đề 1');
-  if (!allSetsDone) assert.ok(rel.reasons.length > 0);
+  const nums = rel.sets.map((st) => Number(st.id.slice(3)));
+  assert.deepEqual(nums, [...nums].sort((a, b) => a - b), 'theo số bộ tăng dần');
+  for (const st of rel.sets) {
+    assert.notEqual(st.draft, true, st.id);
+    assert.equal(st.questions.length, SET_SIZE, st.id);
+    for (const q of st.questions) assert.deepEqual(validateReview(q, reports, q.id, shas), [], q.id);
+  }
+  const numbered = sets.filter((st) => /^de-\d+$/.test(st.id));
+  if (rel.sets.length < numbered.length) assert.ok(rel.reasons.length > 0, 'bộ chưa phát hành phải có lý do');
   assert.ok(existsSync(join(root, 'docs', 'research', '04-do-kho-de-thi.md')), 'nghiên cứu 04 ghi nguồn và suy luận (AC-5-4)');
 });
 
 test('mọi bộ phát hành: 80 câu, đúng dạng/thứ tự/id, khung độ khó, không trùng, mỗi câu một hình, verified đúng hash (AC-5-1 → AC-5-6 v5, AC-7-3)',
-  { todo: allSetsDone ? false : 'chờ đợt 1 (Đề 1–5) xong hình và lấy mẫu (SPEC-7)' }, () => {
+  { todo: allSetsDone ? false : 'chờ bộ đầu tiên xong hình (SPEC-7 v13)' }, () => {
     const three = realSets();
-    assert.ok(three.length >= 5);
+    assert.ok(three.length >= 1);
     for (const st of three) {
       assert.deepEqual(validateMockSet(st, { siteName: site.name, sceneFiles }), [], st.id);
       assert.equal(st.questions.length, SET_SIZE);

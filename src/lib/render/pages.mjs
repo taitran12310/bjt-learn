@@ -220,7 +220,7 @@ function mockRules(urls) {
   return `<ul class="facts-list rules">
       <li>Phần 1 và 2: làm lần lượt, <b>không quay lại</b> câu trước. Có thể bỏ qua câu.</li>
       <li>Phần 3: được quay lại sửa trước khi nộp.</li>
-      <li>Câu nghe có nút ${icon('listen')} Nghe và "Xem lời thoại"; trang không giới hạn số lần nghe.</li>
+      <li>Câu nghe có nút ${icon('listen')} Nghe; trang không giới hạn số lần nghe. Lời thoại xem trong phần đáp án sau khi nộp bài.</li>
       <li>Có nút nộp bài sớm (hỏi xác nhận). Kết quả là số câu đúng, <b>không phải điểm BJT</b> (điểm thật tính theo IRT trên 80 câu).</li>
       <li>Mỗi lần thi xong được lưu ở <a href="${urls.path('lich-su/')}">Lịch sử</a> trên máy bạn (tối đa ${HISTORY_MAX} lần gần nhất).</li>
     </ul>`;
