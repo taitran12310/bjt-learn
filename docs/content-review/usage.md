@@ -38,3 +38,47 @@ Sau giai đoạn chữ (2026-12-18): hạn mức 5 giờ 42 % (+17 từ đầu),
 - Chất lượng: vòng 1 fail 9/80 (a 7 / b 8), ngang Đề 6–9 (8/4/10/2). Lỗi máy kiểm được (ruby số đếm, thứ trong tuần, trùng chữ) = 0
   khi tới reviewer; lỗi còn lại đều là phán đoán (trùng khung 4, logic 1, lời giải 2, lộ đáp án 1, level 1). 3 vòng như cũ.
 - Theo hạn mức tuần: cả giai đoạn chữ + xây quy trình ≈ 3 %. Phiên chính dài là phần tốn hạn mức 5 giờ nhiều nhất.
+
+## Đề 12 (SPEC-11 v3: gói gọn + khung đã dùng + phiên ngắn theo `set-pipe next`)
+
+Trước khi bắt đầu (2026-12-18 12:00 VN): hạn mức 5 giờ 46 %, tuần 18 %. Phiên điều phối mới, chỉ chạy `next` và giao agent.
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 (25 câu có hình) | 1 | 214 910 | check sạch; gói 69,7k ký tự |
+| Soạn phần 2 (25 câu, 5 có hình) | 1 | 228 188 | check sạch; gói 76,1k ký tự |
+| Soạn phần 3 (30 câu chữ) | 1 | 224 485 | check sạch; gói 86,0k ký tự |
+| Duyệt vòng 1 (80 mục: 50 chữ + 30 prepass, gói 239k ký tự), 1 reviewer/cả gói | 2 | 453 137 | a 208 842 (fail 3), b 244 295 (fail 6); hợp: 7 câu |
+| Sửa 7 câu fail vòng 1 | 1 | 127 588 | check sạch; q17 đổi khoá cảnh `d12-chair-paint-split` |
+| Duyệt vòng 2 (7 câu) | 2 | 170 357 | a 83 718 (fail q38: vẫn giống d1-q38), b 86 639 (pass 7) |
+| Sửa q38 (vòng 2) | 1 | 96 608 | viết lại hẳn; mã tình huống → `inventory-shipping-halt` |
+| Duyệt vòng 3 (1 câu) | 2 | 123 648 | a 60 927 (fail: furigana 棚卸 たなお), b 62 721 (pass) |
+| Sửa q38 (vòng 3) | 1 | 57 707 | たなおろ ở 4 chỗ |
+| Duyệt vòng 4 (1 câu) | 2 | 116 547 | a 58 063, b 58 484: pass |
+
+Sau giai đoạn chữ (2026-12-18 12:30 VN): hạn mức 5 giờ 60 % (+14), tuần 20 % (+2). Ngữ cảnh phiên điều phối cuối giai đoạn ~126k
+(Đề 11: ~310k).
+
+Vòng 1 fail 7/80: trùng khung 6 (q17 ~ d9-q24, q35 ~ d9-q39, q37 ~ d5-q24, q38 ~ d1-q38, q51 ~ d9-q52/d5-q09, q71 ~ d4-q74), lời giải sai
+nhân vật 1 (q26). 4 vòng duyệt (vòng 3–4 chỉ còn q38: bản viết lại lần 1 vẫn trùng khung, lần 2 sai furigana).
+
+### Đánh giá giai đoạn chữ Đề 12 so với Đề 11 (AC-11-10)
+
+| Tiêu chí | Đề 11 | Đề 12 | Thay đổi |
+|---|---|---|---|
+| Tổng token agent giai đoạn chữ | ~1,66M (soạn 600k + duyệt 897k + sửa 165k) | **1,81M** (soạn 668k + duyệt 864k + sửa 282k) | +9 % |
+| Hạn mức 5 giờ / tuần | +17 % / +3 % (gồm cả xây SPEC-11) | +14 % / +2 % (chỉ bộ đề) | giảm, nhưng Đề 11 lẫn phần xây quy trình |
+| Fail vòng 1 | 9/80 | 7/80 | −2 |
+| Trùng khung (vòng 1) | 4 | 6 | +2 |
+
+- **Token không giảm.** Duyệt vòng 1 giảm thật (595k/4 agent → 453k/2 agent, −24 %; gói 275k → 239k ký tự), nhưng bị bù bởi:
+  soạn +11 % (gói người soạn thêm mục "Khung đã dùng", 70–86k ký tự), thêm 1 vòng duyệt, và sửa +71 %. Mỗi vòng duyệt 1 câu vẫn tốn
+  ~58–63k/reviewer (sàn cố định: brief + gói + tra đề cũ), nên vòng 3–4 cho đúng 1 câu tốn 240k — tức 13 % cả giai đoạn.
+- **Hạn mức tốt hơn chút.** Phiên điều phối ngắn (~126k ngữ cảnh so với ~310k) giúp +14 % hạn mức 5 giờ cho cả bộ. Đề 11 là +17 %
+  nhưng gồm cả xây SPEC-11, nên không tách được phần tiết kiệm thật. Theo tuần thì ~2 %/bộ.
+- **Chất lượng vòng 1 tốt hơn nhẹ (7 so với 9), nhưng trùng khung tăng (6 so với 4).** Danh mục "Khung đã dùng" chưa chặn được:
+  cả 6 câu trùng với đề cũ (d1, d4, d5, d9), đều là loại khung người soạn tự chọn trong mã tình huống còn mở. Người soạn có ghi chú tránh
+  khung cạn (q05, q60, q66 đều đạt). Chưa kiểm xem 6 khung bị trùng có nằm trong danh mục không — cần xem trước khi sửa AC-11-14.
+- **Gợi ý tiếp:** (1) sinh "Khung đã dùng" từ điểm kiểm của cả 11 đề (không chỉ rút 60), hoặc cho máy kiểm so `similar` khung với
+  câu mới trước khi tới reviewer; (2) câu sửa ở vòng ≥ 3 chỉ cần 1 reviewer chuyên điểm đã fail + 1 duyệt nhanh, hoặc gộp vào vòng hình,
+  để bỏ sàn ~120k/vòng; (3) thêm vào máy kiểm phép so ruby của một từ với cách đọc đã dùng ở các đề khác (棚卸 たなお khác 16 chỗ たなおろ).

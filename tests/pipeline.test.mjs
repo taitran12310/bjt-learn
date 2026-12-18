@@ -10,6 +10,8 @@ import { makeAnswers, passedBoth, frameLine, similarLines, compareFor, mergeFrag
 import { p2Errors, scenePrompt } from '../scripts/art-prompts.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
+// Bộ đề kế tiếp chưa có file: các test start/next cần một bộ chưa tạo (trước đây ghi cứng 12, hỏng khi Đề 12 được soạn).
+const NEW = (() => { let n = 1; while (existsSync(join(root, `src/content/mock-sets/de-${n}.json`))) n++; return n; })();
 const Q = (text, extra = {}) => ({ id: 'd99-q01', stem: text, options: ['あ', 'い', 'う', 'え'], answer: 0, ...extra });
 
 test('AC-11-1: ruby số đếm — số đổi âm ngoài ruby là lỗi, số đọc đều thì không', () => {
@@ -253,14 +255,14 @@ test('AC-11-13: gói duyệt gọn — compare ≤ 2 (≤ 401 ký tự), similar
 
 test('AC-11-14: gói người soạn có mọi câu cùng dạng của bộ khác, ≤ 100 000 ký tự', async () => {
   const tmp = tmpRoot();
-  pipe(tmp, 'start', '12');
+  pipe(tmp, 'start', String(NEW));
   const { loadContent } = await import('../scripts/lib/load.mjs');
   const c = loadContent(tmp);
   const bank = [...c.sets.flatMap((s) => s.questions), ...c.levels.flatMap((l) => l.questions)];
   for (const p of [1, 2, 3]) {
-    const t = readFileSync(join(tmp, `tools/work/de-12/pack-p${p}.md`), 'utf8');
+    const t = readFileSync(join(tmp, `tools/work/de-${NEW}/pack-p${p}.md`), 'utf8');
     assert.ok(t.length <= 100000, `p${p} ${t.length}`);
-    const types = [...t.matchAll(/^\| d12-q\d+ \| ([^|]+) \|/gm)].map((m) => m[1].trim());
+    const types = [...t.matchAll(new RegExp(`^\\| d${NEW}-q\\d+ \\| ([^|]+) \\|`, 'gm'))].map((m) => m[1].trim());
     for (const q of bank.filter((x) => types.includes(x.type))) assert.ok(t.includes(`- ${q.id}: `), `p${p} thiếu ${q.id}`);
   }
   assert.ok(frameLine({ id: 'x', stem: 'あ'.repeat(200) }).length <= 90);
@@ -268,9 +270,9 @@ test('AC-11-14: gói người soạn có mọi câu cùng dạng của bộ khá
 
 test('AC-11-15: set-pipe next theo trạng thái', () => {
   const tmp = tmpRoot();
-  assert.match(pipe(tmp, 'next', '12'), /start 12/);
-  pipe(tmp, 'start', '12');
-  assert.match(pipe(tmp, 'next', '12'), /người soạn .*phần 1, 2, 3/);
+  assert.match(pipe(tmp, 'next', String(NEW)), new RegExp(`start ${NEW}`));
+  pipe(tmp, 'start', String(NEW));
+  assert.match(pipe(tmp, 'next', String(NEW)), /người soạn .*phần 1, 2, 3/);
   // Đề 11 với hồ sơ duyệt bỏ trống: chưa có gói → check + review 1
   dropD11Reviews(tmp);
   assert.match(pipe(tmp, 'next', '11'), /review 11 1/);
@@ -294,25 +296,25 @@ test('AC-11-15: set-pipe next theo trạng thái', () => {
 
 test('AC-11-14: vượt ngưỡng thì rút dòng khung còn 60 ký tự; vẫn vượt thì start báo lỗi', () => {
   const tmp = tmpRoot();
-  pipe(tmp, 'start', '12');
-  const full = readFileSync(join(tmp, 'tools/work/de-12/pack-p3.md'), 'utf8');
+  pipe(tmp, 'start', String(NEW));
+  const full = readFileSync(join(tmp, `tools/work/de-${NEW}/pack-p3.md`), 'utf8');
   const lines = full.split('\n').filter((l) => /^- [a-z0-9]+-q\d+: /.test(l));
   const save = lines.reduce((s, l) => s + Math.max(0, l.length - 62), 0);
   const cap = full.length - Math.floor(save / 2); // 90 → vượt, 60 → vừa
   const t2 = tmpRoot();
-  execFileSync('node', [join(t2, 'scripts/set-pipe.mjs'), 'start', '12'], { cwd: t2, env: { ...process.env, SET_PIPE_ROOT: t2, SET_PIPE_PACK_MAX: String(cap) } });
-  const p3 = readFileSync(join(t2, 'tools/work/de-12/pack-p3.md'), 'utf8');
+  execFileSync('node', [join(t2, 'scripts/set-pipe.mjs'), 'start', String(NEW)], { cwd: t2, env: { ...process.env, SET_PIPE_ROOT: t2, SET_PIPE_PACK_MAX: String(cap) } });
+  const p3 = readFileSync(join(t2, `tools/work/de-${NEW}/pack-p3.md`), 'utf8');
   assert.ok(p3.length <= cap);
   assert.ok(p3.split('\n').filter((l) => /^- [a-z0-9]+-q\d+: /.test(l)).every((l) => l.length <= 62));
   const t3 = tmpRoot();
-  assert.throws(() => execFileSync('node', [join(t3, 'scripts/set-pipe.mjs'), 'start', '12'], { cwd: t3, stdio: 'pipe', env: { ...process.env, SET_PIPE_ROOT: t3, SET_PIPE_PACK_MAX: '20000' } }), /vượt 20000/);
+  assert.throws(() => execFileSync('node', [join(t3, 'scripts/set-pipe.mjs'), 'start', String(NEW)], { cwd: t3, stdio: 'pipe', env: { ...process.env, SET_PIPE_ROOT: t3, SET_PIPE_PACK_MAX: '20000' } }), /vượt 20000/);
 });
 
 test('AC-11-15: next — đủ mảnh chưa merge; xong chữ → tạo hình; câu giữ nguyên có keep-r<k>.md không kẹt', () => {
   const tmp = tmpRoot();
-  pipe(tmp, 'start', '12');
-  for (const p of [1, 2, 3]) writeFileSync(join(tmp, `tools/work/de-12/frag-p${p}.json`), '[]');
-  assert.match(pipe(tmp, 'next', '12'), /merge 12/);
+  pipe(tmp, 'start', String(NEW));
+  for (const p of [1, 2, 3]) writeFileSync(join(tmp, `tools/work/de-${NEW}/frag-p${p}.json`), '[]');
+  assert.match(pipe(tmp, 'next', String(NEW)), new RegExp(`merge ${NEW}`));
   // Đề 11 thật: chữ đã đủ 2 pass, 30 câu chờ ảnh
   assert.match(pipe(tmp, 'next', '11'), /Chữ xong\. Tạo hình|Chữ \+ hình đủ 2 pass/); // vẫn đúng khi Đề 11 đã đủ hình
   // vòng có câu fail mà người soạn giữ nguyên

@@ -12206,5 +12206,461 @@
     "result": "pass",
     "notes": "Email từ chối hoãn tăng giá tự nhiên, kính ngữ đúng (いたしかねます, お納めいたします), level J2 hợp; furigana đúng (1か月=いっかげつ, 6月末=ろくがつまつ, 延ばす=の). Đơn tháng 5 trong hạn 6月末 → 500 giá cũ + 200 giá mới: đáp án 1 duy nhất đúng; nhiễu 0/2/3 sai rõ, độ dài cân. Giải thích bám trích dẫn đúng. So compare: d6-q72 cùng khung 'từ chối yêu cầu + đưa ưu đãi thay thế' nhưng điểm kiểm khác (chọn nội dung đúng vs tính áp dụng hạn mức 500台/tháng); d7-q73/d1-q78/d10-q79 cũng về 価格改定 nhưng kiểm ngày đặt/giao hoặc ý người viết, không trùng điểm kiểm. Góp ý nhỏ: giải thích phương án 3 'vẫn được giao' là suy luận nhẹ, có thể bỏ.",
     "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q31",
+    "hash": "cfd7c05cc4bf4fb29892462f0bee74bad036eeb97bdbebdb1b1dcc47334e0e19",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q32",
+    "hash": "60b4f6b89890d2cdf739f17f56441c8372ed2c901f77993cd2f65307e3ba5d1b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q33",
+    "hash": "982552fa8e4cc76266a9afe1fbc45b83359edd5db30204b1e167571dfb6e49fe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q34",
+    "hash": "1cff417f10addaa39e2c083d46993d9478d9f7f574c0b89dacdfe2592dec7c04",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Góp ý: explanation gọi người nữ là 'trưởng ban', audio không nêu vai; nên viết 'người nữ'.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q35",
+    "hash": "37ced41a26b954a8e4a745c4c81ff05b8583cea17ca0430094416cb35bd23463",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Bơ 12% và khoai tây 8% (値上げ済み, ≥5%); senbei 4% hoãn. Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q36",
+    "hash": "e62c9ae783fcd5a71a0aaf94eb6fad88761d67857bc4bcb12e5e274f6209760d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q37",
+    "hash": "89a169e288cf83ad983b095523289ac09a2184b6edc589c0869265e2e63f49e9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q38",
+    "hash": "713e4dc251ab6ad7616eb4c21232d07970a246e2178e6d8e5006d56abe7bda12",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Quá giống d1-q38 (J1, đã verified): cùng khung 'サポート窓口の状況（…別・先月の平均）', cùng nước đi 'mục tệ nhất có nguyên nhân riêng, đã có cách xử lý → loại', rồi áp tiêu chí suy ra từ lời nói để chọn hàng còn lại. Đổi tình huống (không dùng bảng tổng đài hỗ trợ) hoặc đổi điểm kiểm (bỏ bước loại mục tệ nhất).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q39",
+    "hash": "46df4a596bff25c1828c1c326cdcd6d61a4ae362f696cf14073d3061066efaaf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q40",
+    "hash": "275602fa748b3c2852efde31c1c5519377b5655642b53ea89105e2405f2976f8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q41",
+    "hash": "527c7c95d9a74c10e1e6f89466b756b0cc89b1e56deaffbfc4c828f6cae0438f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q42",
+    "hash": "7233ed4dbd97901d2879c8a775c465d0c905ab46c06e34327b143a7de23213dc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q43",
+    "hash": "62847edfbde0cc1289cb37bb81368dfe1a41f277a197a0c660d3700a4803907f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q44",
+    "hash": "09a6a51b8613d2ecd0cd3438c2b73904068738067ef6322556931d19836b4006",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q45",
+    "hash": "b39a4f276cad9ba59d3579107ad7f8099675e0b3d0e4511c773a7e3715098dc8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q46",
+    "hash": "509f2ada396c07344b6eb24c8853c52d48f55d12775759ef54aa1d6317b0ef7d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Số đăng ký T + 13 chữ số đúng thực tế. OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q47",
+    "hash": "24ff31b8858dc451218275c0f2c03277da9ff29bdac686c81d631cae6fce8b9b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q48",
+    "hash": "1e3eba396b6d75c08035ca8a4c1d2ddfd62f84cae5b360a248dcece6db449b12",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Góp ý: explanation gọi người nữ là 'trưởng nhóm', audio không nêu vai.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q49",
+    "hash": "bb24349bc9341ed279f8f613d6bdddc3cf4e0c2fe689e583e6b2038f8e0dd1da",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q50",
+    "hash": "2200b850975c76e9c5a98a35353dca205c3e37795ac0b53b8eb27f1d4819734b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q51",
+    "hash": "c4d5b46803e7d2490762b3578c939b2bbb8f6f9c384c03a7ed019dea2d47ea43",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q52",
+    "hash": "13a2d92faf2ce0ac113745ef1d55453e0d41d4e0702358bb272afe2c20163702",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q53",
+    "hash": "0d766392d1a3ee28c86d434d195e686f2b457c6ec8b10b45c13842eb6a109d2b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q54",
+    "hash": "6b600e56cdb1b215fe676ce804b6a760b6b3ba3549815f89ae75aebd83e9e821",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q55",
+    "hash": "32d60be4835646256d804f1ba6683dc4d75bc92ce1f36d091aabd3f108ad8956",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK; CC sai rõ vì CC vẫn lộ địa chỉ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q56",
+    "hash": "ab79f8c4520bfa708eb079928f4319edac5446d0ab469456d532f2e90d496638",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q57",
+    "hash": "c810226dece81863360e7a40616f731781fd2d3a5c87b6f4d5b9f970036578fc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q58",
+    "hash": "5efaa6ed4d71c707aadd909d86796b7c6e46d6e65d555c1657ce2a1e93f1bd69",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q59",
+    "hash": "bfdd19397afd70709088398dc7027f47875adc700da8c2a5a2142313348b6a0e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q60",
+    "hash": "5b26909a2958b11c2aaa198868fd364cbf33600435d97ca1f630038d10730edd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q61",
+    "hash": "046ceca3eef791416dde4c244ed26fe3e893ac2db4abad4af6ce84d618eeb146",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q62",
+    "hash": "c9dc62b461d5720a1b4594b4d6fdb264dbc2cfc28a8a4d5d9df244a6a76f8ea7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q63",
+    "hash": "1812a70008ca4f82bb4942e6d491dd178fe82f28595a54c924ac0e33128805d8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q64",
+    "hash": "c1b755a272eeb997f9937538e49ae142000fcb557e9618ffc78273a8f15690d3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q65",
+    "hash": "5c556b168efa526b8abc9c0c9323a14260fa22df33033f367df98cefc2782453",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q66",
+    "hash": "8a9be83e60e1018fd5df997cfb46b61e80477f7c823aec59a55c47e359dd6fcf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q67",
+    "hash": "8c11c5bedcfdf01a213776cd788414aa4a75fbf4a4e118010a3f1198668debd5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cùng khung 'thư cảm ơn sau lần đầu thăm' với d2-q67 nhưng điểm kiểm khác (お聞かせいただいた vs お時間をいただき); chấp nhận.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q68",
+    "hash": "9c3d28f2e7a1e5da45d384145bd846eff594d280d94fbab0790a000b1acfc866",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q69",
+    "hash": "0b9107998f98512ee6844e5041da11ee1a241ef1fb9774238d7d42f4af16440c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cùng dữ kiện với d1-q60 (linh kiện không về → dừng nhà máy) nhưng điểm kiểm khác (目処が立たない); chấp nhận.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q70",
+    "hash": "bec84d3c1ead539cd277c2fe795fa44d5c32e8adc28ef144ce5f815c8b70ad8c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q71",
+    "hash": "a240db3fca88bf7189e395955e1dcbc5aac4c65130d25a93e4df592cb690c926",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Quá giống d4-q74 (総合読解, đã verified): cùng khung thông báo giờ mở cửa đặc biệt của cửa hàng, có ngày đóng sớm riêng và 'tạm ngừng nhận sửa chữa'; phương án nhiễu cũng hỏi giờ đóng ngày đặc biệt và có nhận sửa không (d4: '1月2日は修理を受け付けてもらえる'). Đổi điểm kiểm (vd. hỏi đi đâu/làm gì cho một nhu cầu cụ thể) hoặc bỏ cặp giờ mở cửa + sửa chữa.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q72",
+    "hash": "7a6d6ec804bb7b15ec9f176a17cc8d8e9dcd7e74679880c9bc7eb01936a0a3ee",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q73",
+    "hash": "ceaf9bc16363f5396d7dc8443aa21165169ba71e1803c18abd6c70eccdd3feb0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q74",
+    "hash": "1aa1dcb26a82b55cf1f5afa722fb91b5ac4abdf4ba10049905afb363105c7f16",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q75",
+    "hash": "5bbf37fdba4811ca2b86177b1fe7a966f7647122b0d93f109e8d573b49c060d4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q76",
+    "hash": "b27addbdf38c5e2a101db05fb56e24f90cef558df9c689c4af2725bd17acf88b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q77",
+    "hash": "2645ebf58613c82e21701ea934f4cacb2838a74d21d38818aee7a7a2ddc0a4a6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cùng chủ đề 副業人材 với d1-q77 nhưng khác dạng bài và điểm kiểm; chấp nhận.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q78",
+    "hash": "65a7b0233c1931ce7b188e0eba7439126e9ef4d08a24219960eddffea6d0f8da",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q79",
+    "hash": "e5d291fdc5abe62bb45ae6f630ae7b52962d924b023d9e3228e94e0c4dffb465",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Góp ý nhỏ: phương án 0 'phải trả trước 7月末日' — theo điều kiện cũ nếu 31/7 là ngày nghỉ ngân hàng thì được trả ngày làm việc sau; không làm đổi đáp án.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q80",
+    "hash": "b8fb377f5811bcafd7100d2783800d7bd09475400df9b3fccbe50f2cd0e0a6df",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q35",
+    "hash": "2559c878b2dd6e78a48bffec36f79efdc624a501069158b98eef1cc804d673e9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cơ chế mới (lỗ + doanh số giảm → dừng bán) khác d9-q39 (cộng nửa mức tăng, ngưỡng 50円). Kiểm bảng: chỉ たこ焼き vừa lỗ 320>300 vừa 88％ → đáp án 2 đúng. Góp ý nhỏ: tiêu đề '（1袋あたり）' không áp cho cột 売上（前年比）, có thể bỏ hoặc ghi '価格・原価は1袋あたり'.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q37",
+    "hash": "a570bb35dcc68edaf630e0ba92be36552d7bb854e432ab53638afb8e666520a6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Điểm kiểm mới (đếm ly bia theo danh sách, có thay đổi 課長 đi tàu) khác d5-q24 (thứ tự tiệc, đổi người nâng ly). Tính: 8 − (中島, 原, 上野) = 5 → đáp án 0 đúng; nhiễu 4/6/8 mỗi cái ứng với một lỗi tính rõ. Kính ngữ お使いにならず/いらっしゃる đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q38",
+    "hash": "3ed0b111886fc852f2d2a99b46d2b7180d4fc46e1d2412aee4c3fc31eed96b00",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Vẫn quá giống d1-q38 (J1): cùng tình huống (窓口 điện thoại, khách chờ lâu → chọn một hạng mục trong bảng để áp biện pháp) và cùng điểm kiểm (tính chỉ số từ hai cột, loại mục đứng đầu vì lý do định tính rồi chọn mục lớn nhất còn lại); câu lý luận gần như song song ('件数こそ多いものの…それほどでもない' ↔ '件数が多くても…さほどでもありません'). Vòng 1 đã yêu cầu đổi tình huống hoặc bỏ bước loại mục đứng đầu, bản mới làm lại cả hai. Sửa: đổi lĩnh vực khỏi 窓口/待ち時間 (vd. kho, sản xuất, đào tạo) và không để mục bị loại là mục có chỉ số cao nhất.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q51",
+    "hash": "633b199814244e359beb9d4b52febaa5c1551eb7daa5ec2136c83e82fb43f26c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khung mới (người dẫn hội thảo chia 6人ずつのグループに分かれて thảo luận) khác d5-q09/d9-q52 (đồng nghiệp chia nhau đi nghe). Một đáp án đúng; 離れて/割れて/外れて sai rõ; explanation đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q71",
+    "hash": "5a2fb7e027895ef1d79e129fdcea47c3fb88dd95bea8ef3a9d804601fa566e10",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Điểm kiểm mới (ghép giờ mở cửa + đổi ngày nghỉ để tìm cửa hàng mở sáng thứ Hai 6:45) khác d4-q74. Kiểm: 駅前店 mở 6:30, nghỉ chuyển sang thứ Ba → đáp án 0 đúng; 空港店 7:00, 本町店 8:00. Ghi chú: d11-q31 cũng là thông báo cửa hàng có '月曜日を定休日' (dạng nghe, điểm kiểm khác: cửa hàng nào nghỉ thứ Hai) — chấp nhận được.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q38",
+    "hash": "43bad6fe1a16ab1809b004e79941612539da607534b53e2248db2f83fc13a8c1",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Furigana sai: {棚卸|たなお}し đọc thành 'たなおし'; đúng là {棚卸|たなおろ}し (16 chỗ ở các đề khác đều たなおろ). Sai ở 4 chỗ: audio câu 1 của 男 (2 lần), audio ナレーター và stem. Sửa thành {棚卸|たなおろ}し. Phần còn lại ổn: tình huống mới (kho, đổi lịch kiểm kê) khác hẳn d1-q38, khác điểm kiểm với d11-q29 (J3 hỏi hành động) và d3-q71; logic đổi B↔D cho đáp án 22日 duy nhất, nhiễu 24日 (lịch gốc) và 23日 (phương án bị gác) hợp lý. Góp ý nhỏ: explanation 'cùng ngày đó' nên ghi rõ 'ngày 22' (同じ日 = ngày 22, nếu C kiểm kê ngày 22 sẽ dừng lô xuất văn phòng phẩm).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q38",
+    "hash": "d174293e8c4b2d8d20b7aaf4865f7c0e41c81ac8f655ac92ce9af51a0402449c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đã sửa furigana {棚卸|たなおろ}し ở cả 4 chỗ (audio 男, ナレーター, stem). Logic: đổi B↔C bị gác vì văn phòng phẩm có lô xuất lớn ngày 22 (同じ日); chọn đưa B sang ngày 24 của khu D, D lên ngày 22 → đáp án 22日 (index 1) duy nhất; nhiễu 24日 (lịch gốc), 23日 (phương án bị gác), 21日 (khu A) sai rõ. Explanation đã ghi rõ ngày 22, chính xác. Furigana 入れ替え/差し支え/22日にじゅうににち/24日にじゅうよっか đúng. Khác điểm kiểm với d11-q29, d3-q71.",
+    "date": "2026-12-18"
   }
 ]

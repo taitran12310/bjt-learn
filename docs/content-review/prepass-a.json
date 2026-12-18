@@ -3134,5 +3134,261 @@
     "result": "pass",
     "notes": "Đáp án 1 đúng (パソコンで参加してください → わかりました); nhiễu sai rõ. Hình laptop có camera hỗ trợ đáp án, không gợi phương án khác. scene.vi và p2 khớp, 2 người đứng.",
     "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q01",
+    "hash": "db4414528f08f81a4f4ea1b783bdd718cf543230e826e7c2b0a5d8138fb69775",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh chỉ có tờ giấy trơn; gọi là 手紙 dựa vào phong bì bên cạnh, chấp nhận được. Phương án nhiễu sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q02",
+    "hash": "5c011fa436d7f99c044973fb97947c9572df318a2e2c1b1df0bfba4c7e583c41",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cốc gãy quai gọi 割れたカップ được. Người cầm cốc/gõ máy phân biệt rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q03",
+    "hash": "314fd660b77925c9b0b1902962edab6ef11b0452c52a81196830d2957a8ac16a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q04",
+    "hash": "c0d289161d8a0fc07e45a7cbc504ae3b6ccb8e4fa7e0d637e2d9e6d63b256ca6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "搬入口 = cửa cuốn mở phía trong, khớp mô tả. OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q05",
+    "hash": "7b0d1bd573f04dd044610df3fd10440fc3c7cf98f2c45f1f8b6e53759c778707",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK; trái/phải trong P2 không mâu thuẫn scene.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q06",
+    "hash": "84809a57db2bdcd332945162d7aed978d70a5f7175fa52a8b0182ffec69dc2e4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. Hai hộp không gắn nhãn A/B nhưng không ảnh hưởng đáp án.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q07",
+    "hash": "68eb31c046bb57c2696a2ad8ff3f467b0c3a7d46e1b7823fd072cfdc48f09336",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q08",
+    "hash": "f48b94a31a1fb7c536cb5cc6469495bee9a6ab7f45c60ea42e42cc2c51e202f0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "お読みすればよろしいでしょうか dùng được; nhiễu sai rõ (私の名前 / 申します / tên đã in).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q09",
+    "hash": "6fc412a12f6a82da33bf495ebf7e44ab6359a86526ec6a38bb61e62fbab5ae26",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q10",
+    "hash": "a7a0209351214ae755b577cda32ea5a7475bad88119cb8c74b838370de26a3f3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q11",
+    "hash": "fe6bbe2788521e7d3a95cc9e0d9933b9830e0dec1c72a88ecc15be44a2b2e88f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q12",
+    "hash": "bdc1140ce120244a7c5688a22052280195b21095ed38c70e353c06272c5726f5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q13",
+    "hash": "3912f4b03e1734729ba8fcef3231825fa17ddc1a199818f6fdb3cb8b55b57900",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q14",
+    "hash": "16a427a4b61fbe8405f6bac0ddab55a779b41d11d3eef53d448c82208aa613cb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK; đáp án hơi chép lại narration nhưng nhiễu hợp lý.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q15",
+    "hash": "5480ae8e386a337d1815abdad9d9ffb55b68ab38bc2d4a245a5059a264e661bb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q16",
+    "hash": "6e389bcc68bc0bae89801b1624a2a17fef8cc40614eb5b52499168e211257714",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q17",
+    "hash": "89f925c53bf2e5f92265a613b0ddbff3d9c3f40ccbb349caf5231cf9a4468341",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "20 cái x 4 ngày (thứ Tư không làm thêm) + thứ Bảy: đáp án đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q18",
+    "hash": "78291589bc0c038c96a0b5727775f4205144c1998f34f30845be36e94f0cc3eb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q19",
+    "hash": "13486e731efe36616b8241e1ccf02c9a7bee6fb419ebead3106ce63b7f0226ea",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q20",
+    "hash": "5c6c71dad9944626437a7ac38129dcfa9e2388b0f416f5d9680815b7fa7d321f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Góp ý: hội thoại không gọi người nam là 課長, phương án 3 dùng 課長 phải suy ra từ vai; chấp nhận được.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q21",
+    "hash": "c37ed66648472921fb49befd53494e36dc7ca84a211d7dbcada268aa1b859cbe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q22",
+    "hash": "c5df3f16b6c80d2aa0e4dce8b62424839ce1a9ca1eed4324d6b15fcfffd40c27",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q23",
+    "hash": "c23868f6073c8b4199410fe1134e6aa79ea6d0f8edc29b3d7c2cfb89cea27897",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q24",
+    "hash": "76895fbc91b065672adefe97bc7f389eb0e61e393c9788e6ddfbdb69dfa353aa",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q25",
+    "hash": "ac65cc12652e29e069b9986d050ff415409f4a8a77a3f0bf89ae34b4b3bd75f4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q26",
+    "hash": "212a2828bbcb5300bb2c52455b6cd8b45ac5e4586d9b4595a23897cbbee3364e",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "explanation.correct sai nhân vật: viết 'Chị Tanaka định mời cả mười người' nhưng người nữ không có tên; 田中さん là người thứ ba trong nhóm quyết định (課長と、私と田中さん). Sửa: 'Người nữ định mời cả mười người…', và 'người quyết định màu chỉ có ba người: trưởng ban, anh Yamashita và Tanaka' (không ghi giới tính Tanaka).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q27",
+    "hash": "f6d69486bd8efad63cb5b6aa027b36f853afd2ad900b634667530b5d475e0597",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q28",
+    "hash": "4b978169e072aecdf8b74a20a0e48c0122493050ce5c07203b2d0e909db57d27",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q29",
+    "hash": "d29fe070c7ac8371530b0e19ab069c5542aba1019d320336ffca70824104e233",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q30",
+    "hash": "d06dd83158930d68983598784819f25b3ca7f9878a540a451c3b9440bc293b61",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Góp ý nhỏ: bão làm huỷ chuyến tối qua mà sáng nay vẫn mưa to nhưng chuyến sớm vẫn bay — hơi gượng, không ảnh hưởng đáp án.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q17",
+    "hash": "ab03e3b1886e578b31250ea3249f650b54a9d45ef83bc0ebc07099f4d3610f56",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đã đổi hẳn khung so với d9-q24: giờ là năng lực máy sơn 50脚/ngày → giao trước 200脚 khách cần, phần còn lại tuần sau; khác điểm kiểm d3-q38 (chọn line). Logic một đáp án rõ, nhiễu 250脚 hợp lý. Đọc số đếm 脚 đúng. scene.vi và p2 khớp (6 ghế chưa sơn, nữ ngồi xổm, nam cầm điện thoại), Exactly 2 khớp.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d12-q26",
+    "hash": "6ca5b68706b0837c98e92380b79fc0b59afa992c95ceafc2625254a3f81d6e88",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Explanation đã sửa đúng nhân vật: người nữ không tên, ba người quyết định là trưởng ban, Yamashita, Tanaka. Đáp án và nhiễu rõ. scene.vi và p2 khớp, Exactly 2.",
+    "date": "2026-12-18"
   }
 ]
