@@ -218,3 +218,14 @@ export function pickJapaneseVoice(voices) {
 }
 
 
+
+/** Dropdown chọn level trên header (SPEC-12 AC-12-2): Escape đóng và trả focus về nút; bấm hoặc focus ra ngoài thì đóng.
+ *  Không dùng focusout: Safari không focus liên kết khi bấm chuột, menu sẽ đóng trước khi click tới liên kết. */
+export function levelMenu(doc) {
+  const d = doc.querySelector('.lv-menu details');
+  if (!d) return;
+  const out = (e) => { if (!d.contains(e.target)) d.open = false; };
+  doc.addEventListener('click', out);
+  doc.addEventListener('focusin', out);
+  doc.addEventListener('keydown', (e) => { if (e.key == 'Escape' && d.open) { d.open = false; d.firstChild.focus(); } });
+}

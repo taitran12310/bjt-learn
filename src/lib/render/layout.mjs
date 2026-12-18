@@ -38,6 +38,18 @@ export const MOCK_CSS_RE = / data-mock[ >]/;
 /** Trang hội thoại (SPEC-3) có CSS riêng. */
 export const CHAT_CSS_RE = / data-chat[ >]/;
 
+/**
+ * Chọn level trên hàng trên của header (SPEC-12 AC-12-1): <details> gốc mở/đóng được không cần JS; core.mjs levelMenu thêm Escape,
+ * đóng khi bấm/focus ra ngoài. Trang level: nút ghi "Level X", liên kết X có aria-current. Chữ "Level" ẩn trực quan ở ≤ 380 px.
+ */
+export function levelMenuHtml(levels, page, urls) {
+  if (!levels.length) return '';
+  const cur = levels.find((l) => `${l.id}/` === page);
+  const dot = (l) => `<span class="dot" style="--c:${esc(l.color)}" aria-hidden="true"></span>`;
+  const items = levels.map((l) => `<li><a href="${urls.path(`${l.id}/`)}"${l === cur ? ' aria-current="page"' : ''}>${dot(l)}${esc(l.name)}</a></li>`).join('');
+  return `<nav class="lv-menu" aria-label="Chọn level"><details><summary><span class="lv-word">Level</span>${cur ? ` ${dot(cur)}${esc(cur.name)}` : ''} <span aria-hidden="true">▾</span></summary><ul>${items}</ul></details></nav>`;
+}
+
 export function layout(ctx, { page, title, description, body, hero = '', jsonLd = [], accent, levels = [], noindex = false }) {
   const { site, urls, version } = ctx;
   const canonical = urls.abs(page);
@@ -45,10 +57,7 @@ export function layout(ctx, { page, title, description, body, hero = '', jsonLd 
     const current = n.page === page ? ' aria-current="page"' : '';
     return `<a href="${urls.path(n.page)}"${current}>${esc(n.label)}</a>`;
   }).join('');
-  const levelNav = levels.map((l) => {
-    const current = `${l.id}/` === page ? ' aria-current="page"' : '';
-    return `<a class="chip" style="--c:${esc(l.color)}" href="${urls.path(`${l.id}/`)}"${current}><span class="dot" aria-hidden="true"></span>${esc(l.name)}</a>`;
-  }).join('');
+  const levelMenu = levelMenuHtml(levels, page, urls);
   const style = accent ? ` style="--accent:${esc(accent)}"` : '';
 
   return `<!DOCTYPE html>
@@ -75,13 +84,13 @@ ${jsonLd.map(jsonLdScript).join('\n')}
   <div class="wrap header-row">
     <a class="brand" href="${urls.path('')}"><img src="${urls.path('assets/favicon.svg')}" alt="" width="36" height="36"> <span>${esc(site.name)}</span></a>
     <nav class="main-nav" aria-label="Điều hướng chính">${nav}</nav>
+    ${levelMenu}
     <div class="header-tools">
       <button type="button" class="furi-toggle" data-furigana-toggle aria-pressed="true" title="Bật/tắt chữ nhỏ hướng dẫn cách đọc chữ Hán">ふりがな: Bật</button>
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Giao diện tối" data-tip="Chuyển sang giao diện tối"><span class="theme-ico" aria-hidden="true"></span></button>
     </div>
   </div>
 </header>
-${levelNav && !hero ? `<nav class="level-bar" aria-label="Chọn level"><div class="wrap level-nav">${levelNav}</div></nav>` : ''}
 ${hero}
 <main id="main" class="wrap">
 ${body}

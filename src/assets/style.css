@@ -180,42 +180,25 @@ html { scroll-padding-top: calc(var(--hdr, 64px) + 12px); }
 
 .main-nav a { flex: none; }
 
-.main-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.main-nav a, .lv-menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; }
 
-.main-nav a:hover, .main-nav a[aria-current="page"] { background: var(--soft); color: var(--brand-dark); }
+.main-nav a:hover, :is(.main-nav, .lv-menu) [aria-current], .lv-menu a:hover { background: var(--soft); color: var(--brand-dark); }
 
-/* Dải chọn level (trang con): dính ngay dưới header trên màn đủ cao/rộng; điện thoại thì cuộn đi để header không quá cao (AC-1-30). */
-.level-bar { position: sticky; top: var(--hdr-h, 60px); z-index: 9; background: var(--header-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+/* Chọn level (SPEC-12): <details> trên hàng trên header, hộp nổi căn phải không tràn ngang; kiểu nút dùng chung với .btn. */
+.lv-menu { position: relative; flex: none; }
 
-.level-nav { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0; scrollbar-width: thin; }
+.lv-menu summary::-webkit-details-marker { display: none; }
 
-.chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--c); color: var(--ink); background: var(--card); font-weight: 700; text-decoration: none; }
+.lv-menu ul { position: absolute; right: 0; top: 100%; z-index: 2; width: 9em; max-width: 100vw; margin: 6px 0; padding: 6px; list-style: none;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--sh-2); }
 
-.chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.lv-menu a { display: flex; gap: 10px; }
 
-.chip[aria-current="page"], .chip:hover { background: var(--c); color: var(--on-accent); }
-
-.chip[aria-current="page"] .dot, .chip:hover .dot { background: var(--on-accent); }
-
-
-/* Header nằm trên banner (trang chủ): nền tối bán trong suốt, chữ trắng. Có JS: dính (fixed) và chuyển nền đặc khi rời đầu trang (v14). */
-.site-header.on-hero { position: absolute; inset: 0 0 auto; }
-
-.app-ready .site-header.on-hero { position: fixed; }
-
-.on-hero:not(.is-solid) { background: rgba(30, 12, 64, .28); border-bottom-color: rgba(255, 255, 255, .14); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); }
-
-.on-hero:not(.is-solid) .brand, .on-hero:not(.is-solid) .main-nav a { color: var(--on-accent); text-shadow: 0 1px 4px rgba(0, 0, 0, .45); }
-
-.on-hero:not(.is-solid) .main-nav a:hover, .on-hero:not(.is-solid) .main-nav a[aria-current="page"] { background: rgba(255, 255, 255, .18); color: var(--on-accent); }
-
-.on-hero:not(.is-solid) :is(.furi-toggle, .theme-toggle) { background: rgba(255, 255, 255, .14); color: var(--on-accent); border-color: rgba(255, 255, 255, .45); }
-
-.on-hero:not(.is-solid) :is(.furi-toggle, .theme-toggle):hover { background: rgba(255, 255, 255, .24); }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 
 
 /* Buttons */
-.btn, .furi-toggle, .theme-toggle {
+.btn, .furi-toggle, .theme-toggle, .lv-menu summary {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--accent);
   background: var(--card); color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
@@ -223,6 +206,8 @@ html { scroll-padding-top: calc(var(--hdr, 64px) + 12px); }
 
 /* Nút furigana rộng cố định để đổi "Bật/Tắt" không làm header dịch chuyển. */
 .furi-toggle { border-color: var(--line); font-size: .95rem; width: 9.5em; }
+
+.lv-menu summary { padding: 0 14px; border-color: var(--line); list-style: none; }
 
 /* Nút giao diện sáng/tối (v14): chỉ biểu tượng vẽ bằng CSS — trăng lưỡi liềm (giao diện sáng) / mặt trời (giao diện tối);
    tên cố định "Giao diện tối" + aria-pressed; chú thích hiện khi rê chuột hoặc focus bàn phím. */
@@ -238,7 +223,7 @@ html:not(.app-ready) .theme-toggle { display: none; }
 
 .pbtn::after { right: auto; left: 50%; translate: -50% 0; }
 
-.furi-toggle:hover, .theme-toggle:hover { background: var(--soft); }
+.furi-toggle:hover, .theme-toggle:hover, .lv-menu summary:hover { background: var(--soft); }
 
 .theme-ico { position: relative; flex: none; width: 1.05em; height: 1.05em; border-radius: 50%; box-shadow: inset -.32em -.18em 0 0 currentColor; transform: rotate(-20deg); }
 
@@ -612,7 +597,6 @@ a:hover > .chev-left, .btn:hover > .chev-left { transform: translateX(-3px); }
   .level-hero-icon { width: 120px; height: 120px; }
   .header-row { flex-wrap: wrap; gap: 0 10px; padding: 4px 0 2px; }
   .main-nav { order: 3; flex-basis: 100%; }
-  .level-bar { position: static; }
   .brand { margin-right: auto; }
   .main-nav a { flex: none; padding: 0 10px; }
   .quiz-done { flex-direction: column; text-align: center; }
@@ -624,7 +608,10 @@ a:hover > .chev-left, .btn:hover > .chev-left { transform: translateX(-3px); }
   .wrap { width: calc(100% - 24px); }
   .furi-toggle { width: 8.2em; padding-inline: 6px; font-size: .9rem; }
   .brand img { width: 30px; height: 30px; }
-  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .header-row { gap: 0 6px; }
+  .lv-menu summary { padding: 0 8px; }
+  .lv-menu ul { width: 7em; }
+  .brand span, .lv-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero-actions .btn { flex: 1 1 100%; }
 }
 
@@ -632,7 +619,6 @@ a:hover > .chev-left, .btn:hover > .chev-left { transform: translateX(-3px); }
 @media (max-height: 500px) and (orientation: landscape) {
   .header-row { flex-wrap: nowrap; }
   .main-nav { order: 0; flex-basis: 0; }
-  .level-bar { position: static; }
 }
 
 @media (prefers-reduced-motion: reduce) {

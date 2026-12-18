@@ -59,5 +59,7 @@
 .set-status { min-height: 1.6em; }
 .by-type small { font-weight: 400; color: var(--muted); }
 /* SPEC-7 AC-7-5: lọc bộ đề trên /thi-thu/. */
-.set-filter:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
-.set-filter [aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+/* SPEC-12: ô tìm và thanh phân trang (JS mới hiện). */
+:is(.set-filter, .set-search, .set-pager):not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+.set-search input { width: min(100%, 15em); cursor: text; }
+.set-filter [aria-pressed="true"], .set-pager [aria-current="page"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }

@@ -1,5 +1,5 @@
 // Phần DOM chung mọi trang: header, giao diện, furigana, chuỗi ngày học, đọc lời thoại (TTS). Luyện tập, thi thử, lịch sử ở study.mjs (tải lười). Logic thuần ở core.mjs.
-import { localDay, nextStreak, createStore, pickJapaneseVoice, resolveTheme } from './core.mjs';
+import { localDay, nextStreak, createStore, pickJapaneseVoice, resolveTheme, levelMenu } from './core.mjs';
 import { starRow } from './icons.mjs';
 
 let storage = null;
@@ -17,19 +17,17 @@ const txt = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /* ---------- chiều cao header dính, để thanh điểm/đồng hồ không bị che ---------- */
 document.documentElement.classList.add('app-ready');
 
-// --hdr-h: chiều cao header; --hdr: cả khối dính (header + dải chọn level khi dải này dính) (AC-1-30).
+// --hdr-h, --hdr: chiều cao header dính (AC-1-30); SPEC-12 bỏ dải level dính nên hai biến bằng nhau.
 const header = document.querySelector('.site-header');
-const levelBar = document.querySelector('.level-bar');
 const setHeaderVar = () => {
   if (!header) return;
-  const h = header.offsetHeight;
-  const bar = levelBar && getComputedStyle(levelBar).position === 'sticky' ? levelBar.offsetHeight : 0;
-  document.documentElement.style.setProperty('--hdr-h', `${h}px`);
-  document.documentElement.style.setProperty('--hdr', `${h + bar}px`);
+  for (const v of ['--hdr-h', '--hdr']) document.documentElement.style.setProperty(v, `${header.offsetHeight}px`);
 };
 setHeaderVar();
 window.addEventListener('resize', setHeaderVar);
 if (header && window.ResizeObserver) new ResizeObserver(setHeaderVar).observe(header);
+
+levelMenu(document);
 
 /* ---------- header trang chủ: trong suốt trên banner, nền đặc khi rời đầu trang (AC-1-30) ---------- */
 if (header?.classList.contains('on-hero')) {

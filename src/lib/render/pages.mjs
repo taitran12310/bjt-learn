@@ -268,6 +268,10 @@ ${sections}
 const SET_FILTER = `<p class="set-filter" data-set-filter role="group" aria-label="Lọc bộ đề" hidden>${[['all', 'Tất cả'], ['todo', 'Chưa làm'], ['done', 'Đã làm']]
   .map(([f, t]) => `<button type="button" class="btn small" data-f="${f}" aria-pressed="${f === 'all'}">${t}</button>`).join(' ')} <span data-set-count role="status"></span></p>`;
 
+/** Ô tìm và thanh phân trang bộ đề (SPEC-12 AC-12-5..7): hidden trong HTML, sets-ui.mjs mới hiện; không JS thì thấy mọi thẻ. */
+const SET_SEARCH = '<p class="set-search" data-set-search hidden><label for="set-q">Tìm bộ đề</label> <input id="set-q" class="btn" type="search" placeholder="Số đề, ví dụ 12" autocomplete="off"></p>';
+const SET_PAGER = '<nav class="set-pager" data-set-pager aria-label="Phân trang bộ đề" hidden></nav>';
+
 /** Thẻ một bộ đề trên /thi-thu/ (AC-5-8): trạng thái và nhãn gợi ý do sets.mjs điền từ lịch sử; không JS thì chỉ có liên kết. */
 function setCard(ctx, set) {
   const plan = setPlan(set);
@@ -298,7 +302,7 @@ export function mockMain(ctx, quickParts, { sets = [], bankReal = true } = {}) {
         <p class="note">Thời gian là <b>tỉ lệ theo thời lượng thật</b> (45 phút/25 câu, 30 phút/25 câu, 30 phút/30 câu), không phải quy định; trong đề thật phần 1–2 chạy theo âm thanh. Hết giờ một phần thì tự sang phần sau, hết phần 3 thì tự nộp.</p>
         <p><button type="button" class="btn primary" data-start="real">Bắt đầu thi giờ thật</button></p>
       </section>` : '';
-  const start = `    ${sets.length ? SET_FILTER : ''}<div class="mode-grid">
+  const start = `    ${sets.length ? SET_SEARCH + SET_FILTER : ''}<div class="mode-grid">
       <section class="mode-card" aria-labelledby="m-quick">
         <h2 id="m-quick">${icon('play')} Thi nhanh</h2>
         <p><b>${planCount(quick)} câu</b> chọn sẵn (${quick.map((p) => `phần ${p.part}: ${p.ids.length}`).join(', ')}).</p>
@@ -306,7 +310,7 @@ export function mockMain(ctx, quickParts, { sets = [], bankReal = true } = {}) {
         <p><button type="button" class="btn primary" data-start="quick">Bắt đầu thi nhanh</button></p>
       </section>${realCard}${sets.map((st) => `\n      ${setCard(ctx, st)}`).join('')}
     </div>
-    ${sets.length ? `<p class="note">Mỗi bộ đề: 80 câu, 105 phút (phần 1: 45 phút, phần 2: 30 phút, phần 3: 30 phút), 80 câu mới theo đúng cấu trúc đề thật, không trùng câu luyện ở trang level. Nhãn độ khó trong bộ đề là <b>ước lượng của ${esc(ctx.site.name)}</b>; kết quả không phải điểm BJT.</p>\n    ` : ''}${mockRules(urls)}`;
+    ${sets.length ? `${SET_PAGER}\n    <p class="note">Mỗi bộ đề: 80 câu, 105 phút (phần 1: 45 phút, phần 2: 30 phút, phần 3: 30 phút), 80 câu mới theo đúng cấu trúc đề thật, không trùng câu luyện ở trang level. Nhãn độ khó trong bộ đề là <b>ước lượng của ${esc(ctx.site.name)}</b>; kết quả không phải điểm BJT.</p>\n    ` : ''}${mockRules(urls)}`;
   const shell = mockShell(ctx, {
     attrs: { quick, real, types: typeNames(ctx.facts) },
     start,
