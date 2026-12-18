@@ -337,9 +337,39 @@ test('AC-8-9: cảnh Đề 2–10 có câu "đồ vật trống", Đề 1/đề 
   const keys = Object.keys(MOCK_SCENES);
   const late = keys.filter((k) => /^d([2-9]|10)-/.test(k));
   assert.equal(late.length, 270);
-  for (const k of late) assert.ok(scenePrompt(MOCK_SCENES[k]).endsWith(P.BLANK_PROPS), k);
+  for (const k of late.filter((k) => !MOCK_SCENES[k].p2)) assert.ok(scenePrompt(MOCK_SCENES[k]).endsWith(P.BLANK_PROPS), k);
   for (const k of keys.filter((k) => !/^d([2-9]|10)-/.test(k))) assert.ok(!scenePrompt(MOCK_SCENES[k]).includes(P.BLANK_PROPS), k);
   for (const k of Object.keys(PROMPT_SCENES)) assert.ok(!scenePrompt(PROMPT_SCENES[k]).includes(P.BLANK_PROPS), k);
   for (const re of [/no letters/, /no numbers/, /no logos/, /Clocks have no numerals/, /catalogues/, /calendars/, /cuffs/, /Plain walls: no clocks/, /one handset/]) assert.match(P.BLANK_PROPS, re);
   for (const k of keys) assert.ok(scenePrompt(MOCK_SCENES[k]).length <= 2048, `${k}: prompt dài quá 2048`);
+});
+
+test('AC-8-10: khoá có p2 dùng prompt kiểu B (không BLANK_PROPS, không "Image 1 is"), p2 đúng luật; khoá không p2 giữ prompt cũ', async () => {
+  const P = await import('../scripts/art-prompts.mjs');
+  const spec = { cast: ['hina'], extras: ['extra-man'], blank: true, text: 'cũ', p2: 'Office. Exactly two people. On the LEFT: a young woman (reference image 1) waves. On the RIGHT: a young man (reference image 2) sits.' };
+  const p = scenePrompt(spec);
+  assert.equal(p, `${P.SCENE_STYLE_B} ${spec.p2} ${P.SCENE_ENV_B}`);
+  assert.ok(!p.includes(P.BLANK_PROPS) && !/Image 1 is/.test(p));
+  assert.deepEqual(P.p2Errors(spec), []);
+  assert.match(P.p2Errors({ ...spec, p2: `${spec.p2} Nobody else.` }).join(), /câu cấm/);
+  assert.match(P.p2Errors({ ...spec, p2: spec.p2.replace(' (reference image 2)', '') }).join(), /thiếu \(reference image 2\)/);
+  assert.match(P.p2Errors({ ...spec, p2: `${spec.p2} A woman (reference image 3).` }).join(), /reference image 3 ngoài/);
+  assert.match(P.p2Errors({ ...spec, p2: spec.p2.replace('Exactly', 'Just') }).join(), /Exactly/);
+  assert.match(P.p2Errors({ ...spec, p2: `${spec.p2} ${'x'.repeat(2048)}` }).join(), /2048/);
+  assert.ok(!/\b(no|not|nobody|nothing)\b/i.test(P.SCENE_STYLE_B + P.SCENE_ENV_B), 'khuôn B không có câu cấm');
+  const { p2: _p, ...old } = spec;
+  assert.ok(scenePrompt(old).endsWith(P.BLANK_PROPS), 'không p2 → prompt cũ');
+  assert.match(P.p2Errors({ ...spec, p2: spec.p2.replace('Exactly two', 'Exactly the') }).join(), /Exactly/);
+  // Mọi p2 thật trong MOCK_SCENES đúng luật; khoá p2 đã picked thì manifest.prompt = prompt hiện tại
+  const { readFileSync: rf, existsSync: ex } = await import('node:fs');
+  const qf = new URL('../tools/art/gen-queue.json', import.meta.url);
+  const queue = ex(qf) ? JSON.parse(rf(qf, 'utf8')) : { items: [] };
+  const manifest = JSON.parse(rf(new URL('../tools/art/manifest.json', import.meta.url), 'utf8'));
+  const state = new Map(queue.items.map((it) => [it.key, it.state]));
+  assert.ok(Object.values(MOCK_SCENES).some((x) => x.p2), 'có ít nhất một khoá p2 (kiểm dữ liệu thật)');
+  for (const [k, s] of Object.entries(MOCK_SCENES)) {
+    if (!s.p2) continue;
+    assert.deepEqual(P.p2Errors(s), [], k);
+    if (state.get(k) === 'picked') assert.equal(manifest[`scene-${k}`]?.prompt, scenePrompt(s), `${k}: ảnh picked không phải ảnh prompt p2`);
+  }
 });

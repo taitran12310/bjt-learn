@@ -28,7 +28,7 @@
 //
 //   Mặc định mỗi lệnh tạo 1 hình (--n N để tạo nhiều). --model @cf/black-forest-labs/flux-2-dev --steps 16: model mạnh hơn, tốn neurons hơn nhiều.  Thêm --dry để chỉ in prompt, không gọi API.
 //   `all` thay cho tên = tất cả.
-//   Thuê GPU Vast.ai (SPEC-10): node scripts/gen-art.mjs vast pack [--limit N] [--set de-3,de-4]  → tools/art/vast/bundle.tgz
+//   Thuê GPU Vast.ai (SPEC-10): node scripts/gen-art.mjs vast pack [--limit N] [--set de-3,de-4] [--seeds 3]  → tools/art/vast/bundle.tgz
 //     (gói việc + gen.py/setup.sh/run.sh, không có token); lấy ảnh về rồi: node scripts/gen-art.mjs vast import tools/art/vast/out
 //
 // Nhân vật là thiết kế GỐC của BJT-Learn (SPEC-1 AC-1-25): prompt chỉ mô tả phong cách chung anime fantasy isekai,
@@ -324,7 +324,8 @@ async function vastCmd(sub, arg) {
     const sets = flag('set') ? flag('set').split(',').map((x) => x.trim()).filter(Boolean) : null;
     const limit = flag('limit') === undefined ? Infinity : Number(flag('limit'));
     if (!(limit >= 1)) throw new Error('--limit cần một số nguyên dương');
-    const jobs = buildVastJobs(queue, { limit, sets });
+    const seeds = flag('seeds') === undefined ? 1 : Number(flag('seeds'));
+    const jobs = buildVastJobs(queue, { limit, sets, seeds });
     if (!jobs.length) return console.log('Không còn khoá todo/rejected cần tạo.');
     const bundle = join(VAST, 'bundle');
     rmSync(bundle, { recursive: true, force: true });
@@ -375,7 +376,7 @@ async function vastCmd(sub, arg) {
     console.log(formatStatus(res.queue));
     return;
   }
-  throw new Error('vast pack [--limit N] [--set de-3,de-4] | vast import <thư mục out>');
+  throw new Error('vast pack [--limit N] [--set de-3,de-4] [--seeds 1–5] | vast import <thư mục out>');
 }
 
 /* ---------------- hàng đợi hình nhiều ngày (SPEC-8) ---------------- */

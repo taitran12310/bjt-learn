@@ -79,8 +79,10 @@ const update = (queue, key, fn) => {
 
 export const isKlein = (model) => /klein/.test(String(model ?? ''));
 
-export const markGenerated = (queue, key, { file, model, date }) => update(queue, key, (it) => ({
+/** (SPEC-8 v5) `candidates`: mọi ứng viên của lần tạo này (vast --seeds N); không có thì bỏ danh sách cũ. */
+export const markGenerated = (queue, key, { file, model, date, candidates }) => update(queue, key, ({ candidates: _old, ...it }) => ({
   ...it, state: 'generated', file: scrubSecrets(file), model: scrubSecrets(model), date,
+  ...(candidates ? { candidates: candidates.map(scrubSecrets) } : {}),
   attempts: (it.attempts || 0) + 1, kleinAttempts: (it.kleinAttempts || 0) + (isKlein(model) ? 1 : 0), lastError: null,
 }));
 export const markRejected = (queue, key, reason, date) => update(queue, key, (it) => ({ ...it, state: 'rejected', reason: scrubSecrets(reason), date }));

@@ -1,6 +1,8 @@
 # SPEC-10: Tạo hình cảnh trên GPU thuê (Vast.ai)
 
-- Trạng thái: Draft (v2 — sửa theo spec gate #353/review #397: thêm `/tools/art/vast/` vào .gitignore (v1 ghi sai là đã có), bước chạy thử vài ảnh thật trước lượt dài, quy tắc nhập khi hàng đợi đổi sau pack và không ghi đè ảnh, ghi ảnh nguyên tử, giữ nguyên torch của image, rủi ro lệch phong cách lên trung bình; v1 — spec đầu)
+- Trạng thái: Draft (v3 — SPEC-8 v5 (2026-12-18): khoá bị loại có prompt `p2` kiểu B (ngoại lệ của "không đổi prompt" ở mục 1 và 6, prompt do
+  SPEC-8 quản lý) và `vast pack --seeds N` tạo N ứng viên `<khoá>-<lần>.png`, `<khoá>-<lần>c<i>.png`; `vast import` nhận mọi ứng viên hợp lệ
+  theo luật AC-10-5, một lần tạo. Chi tiết và test ở SPEC-8 mục 10, AC-8-10, AC-8-11; v2 — sửa theo spec gate #353/review #397: thêm `/tools/art/vast/` vào .gitignore (v1 ghi sai là đã có), bước chạy thử vài ảnh thật trước lượt dài, quy tắc nhập khi hàng đợi đổi sau pack và không ghi đè ảnh, ghi ảnh nguyên tử, giữ nguyên torch của image, rủi ro lệch phong cách lên trung bình; v1 — spec đầu)
 - Task: BL-17 (tiếp BL-12)
 - Dựa trên: SPEC-8 (hàng đợi `tools/art/gen-queue.json`, prompt và ảnh tham chiếu `sceneJob`, duyệt 2 reviewer, `pick`), SPEC-7 mục 2
   (quy trình thuê GPU người dùng tả: thuê → tạo → lấy ảnh về → destroy → kiểm tra → thuê lại tạo các ảnh sai)

@@ -1,6 +1,8 @@
 # SPEC-8: Giai đoạn hình Đề 1–10 bằng Workers AI
 
-- Trạng thái: Draft (v4 — Đề 2 vòng 1 trượt 14/30 (đồng hồ có số mà prompt không nhắc, chữ giả trên tường, thừa ống nghe): `BLANK_PROPS`
+- Trạng thái: Draft (v5 — Đề 3–10 vòng 1 trượt 108/240; thí nghiệm mù 12 cảnh × 3 seed: prompt cũ đạt 8/36, prompt viết lại kiểu B đạt 29/36;
+  người dùng chọn B (2026-12-18): khoá bị loại của Đề 3–10 dùng prompt `p2` khẳng định, gọi người bằng ngoại hình + vị trí, 3 seed mỗi lần
+  tạo, người làm chọn trước 1 ảnh rồi mới đưa 2 reviewer (mục 10, AC-8-10, AC-8-11); v4 — Đề 2 vòng 1 trượt 14/30 (đồng hồ có số mà prompt không nhắc, chữ giả trên tường, thừa ống nghe): `BLANK_PROPS`
   thêm tường trơn, không đồng hồ/lịch/poster/biển nếu cảnh không nêu, mỗi điện thoại một ống nghe; v3 — trước khi tạo Đề 2–10: prompt cảnh Đề 2–10 thêm câu chung "đồ vật trống" (AC-8-9), vì chữ giả là nguyên nhân chính ảnh Đề 1
   bị loại vòng 1; v2 — theo lúc code: ảnh WebP thay file JPEG cũ cùng khoá; câu luyện giữ `alt` viết tay; khoá quá 3 lần klein tạo tay bằng
   `flux-2-dev`; AC-8-7 quét tệp được theo dõi, log commit và hàng đợi thay cho `dist/`; v1 — spec đầu)
@@ -30,12 +32,13 @@ tạo hình có thể đổi sau (ví dụ thuê GPU cho các ảnh klein làm k
 1. **Cách tạo (người dùng chốt):** Workers AI, model mặc định `@cf/black-forest-labs/flux-2-klein-4b`, chỉ hạn mức miễn phí. Không thuê GPU,
    không gói trả phí. `flux-2-dev` (~2 ảnh/ngày) chỉ cho cảnh mà klein đã sai ≥ 2 lần ở điểm quyết định đáp án (số người/vật, ai làm gì),
    tối đa 2 ảnh dev mỗi bộ (AC-7-6), ghi `model` trong manifest. So sánh model (klein / Qwen / FLUX.2 dev trên GPU thuê) của SPEC-7 quyết định 2
-   **hoãn**: chỉ làm nếu tỉ lệ ảnh đạt của klein quá thấp (mục Rủi ro).
+   **hoãn**: chỉ làm nếu tỉ lệ ảnh đạt của klein quá thấp (mục Rủi ro). (v5) GPU thuê theo SPEC-10 được phép (người dùng thuê Vast
+   2026-12-17), cùng model klein-4b; mục 10.
 2. **Đối tượng:** 300 khoá cảnh của Đề 1–10 + 9 khoá câu luyện còn chờ = 309 ảnh. Thứ tự: theo bộ (Đề 1 → Đề 10), rồi câu luyện; bộ nào
    đủ ảnh trước được duyệt trước.
 3. **Hàng đợi nhiều ngày** `tools/art/gen-queue.json` (khác hàng đợi review): mỗi khoá có trạng thái `todo | generated | picked | rejected`,
    số lần tạo, model, ngày, lý do bị loại. Lệnh `gen-art.mjs queue run` lấy các khoá `todo`/`rejected` theo thứ tự, tạo **1 ảnh mỗi khoá**
-   (không tạo n bản để tiết kiệm hạn mức), ghi trạng thái sau **mỗi** ảnh, dừng ngay khi hết hạn mức; chạy lại hôm sau tiếp đúng chỗ dừng,
+   (không tạo n bản để tiết kiệm hạn mức; (v5) trên GPU thuê `vast pack --seeds N` tạo N ứng viên mỗi khoá, vẫn tính 1 lần tạo, mục 10), ghi trạng thái sau **mỗi** ảnh, dừng ngay khi hết hạn mức; chạy lại hôm sau tiếp đúng chỗ dừng,
    không tạo lại khoá đã `generated`/`picked`. `queue status` in số khoá theo trạng thái và theo bộ. Chạy tay mỗi ngày (không cron, vì
    cần `.env` trên máy người dùng); token Cloudflare chỉ nằm trong `.env`, không vào repo, build, CI hay log (lọc như hiện nay).
 4. **Định dạng ảnh (AC-7-6):** ảnh cảnh mới là **WebP 1024×640, ≤ 220 KB** (mục tiêu ~40–80 KB). `imgtool.py` thêm chế độ WebP. Manifest
@@ -61,11 +64,34 @@ tạo hình có thể đổi sau (ví dụ thuê GPU cho các ảnh klein làm k
    (giấy, thẻ, sách, bìa hồ sơ, catalogue, poster, biển, bảng, nhãn, hộp, màn hình, điện thoại, lịch: trống hoặc chỉ mảng màu, không chữ/số/logo;
    đồng hồ không số; tay áo trơn). (v4) Thêm: tường trơn, không đồng hồ, lịch, poster, biển trừ khi cảnh nêu tên; mỗi điện thoại một ống
    nghe. Đề 1, đề mẫu `dmau-` và câu luyện **giữ prompt cũ** để `manifest.prompt` vẫn khớp ảnh đã duyệt. Mọi prompt
-   ≤ 2048 ký tự. Không sửa từng prompt bằng tay; khoá nào vẫn ra chữ thì xử lý như ảnh fail ở mục 6.
+   ≤ 2048 ký tự. (v5) Khoá có `p2` (mục 10) không dùng `BLANK_PROPS`. Không sửa từng prompt bằng tay (v5: trừ `p2` của khoá bị loại, mục 10); khoá nào vẫn ra chữ thì xử lý như ảnh fail ở mục 6.
 9. **Báo cáo:** mỗi ngày ghi vào BL-12 (`log_progress`): số ảnh tạo, neurons ước tính/đo được, số đạt/loại, khoá còn lại; khi hết hạn mức
    giữa chừng thì task `paused` tới hôm sau.
+10. **(v5) Prompt kiểu B và nhiều ứng viên (khoá bị loại của Đề 3–10):** nguyên nhân chính ảnh trượt: klein (guidance 1.0, không có
+   negative prompt) coi câu cấm "no clocks, no calendars, no text" là gợi ý; gọi nhân vật bằng tên làm đảo vai; prompt > 1.500 ký tự làm
+   hành động chính bị chìm. Thí nghiệm mù (12 cảnh từng trượt × 3 seed, 3 reviewer không biết cách viết): prompt cũ 8/36, prompt B 29/36,
+   B không ảnh mẫu 31/36 nhưng lệch trang phục nhân vật nên không dùng.
+   - Khoá có trường `p2` trong `MOCK_SCENES` dùng prompt `SCENE_STYLE_B + p2 + SCENE_ENV_B`, không thêm `BLANK_PROPS`, `SIDE_STYLE`, câu
+     "Image N is…". `p2` tả từng người bằng ngoại hình + vị trí (trái/phải/giữa) + "(reference image N)" ngay trong câu hành động, câu khẳng
+     định, không câu cấm (không chữ "no "/"not "/"nobody"), nêu số người "Exactly N people". `SCENE_ENV_B` tả tường trơn, giấy/màn hình
+     chỉ có sọc xám, tay áo trơn. Ảnh tham chiếu giữ như cũ (`sceneRefs`). Chỉ thêm `p2` cho khoá đang `rejected`; khoá đã pick/duyệt giữ
+     prompt cũ để `manifest.prompt` khớp ảnh. `p2` có hiệu lực cho mọi đường tạo (`queue run` Workers AI và `vast`), vì cả hai dùng
+     `scenePrompt`.
+   - Lượt `p2` chạy `vast pack --seeds 3`. `vast pack --seeds N` (1–5, mặc định 1): mỗi khoá N việc cùng prompt, file `<khoá>-<lần>.png` (ứng viên 1, seed như cũ) và
+     `<khoá>-<lần>c<i>.png` (i = 2..N, seed `vastSeed(khoá, "<lần>c<i>")`). Một lần tạo = N ứng viên, vẫn tính 1 lần klein (MAX_KLEIN = 3).
+   - `vast import` nhận mọi ứng viên hợp lệ của khoá (cùng luật như AC-10-5: lần tạo kế tiếp, đúng cỡ, `.json` khớp prompt, không ghi đè),
+     `markGenerated` một lần với `file` = ứng viên đầu tiên hợp lệ và `candidates` = danh sách file. Mỗi ứng viên nhập kèm `.json` của nó
+     vào `tools/art/out/scene/` (để `pick` ghi `prompt`, `seed`, `model` vào manifest). Nhập lại: ứng viên đã có trong `file`/`candidates` →
+     "đã nhập", không tăng lần. Mọi ứng viên của khoá đều hỏng → khoá giữ nguyên trạng thái (như AC-10-5). Tên file "lần tạo kế tiếp" của
+     AC-10-5 mở rộng thành `<khoá>-<lần>.png` hoặc `<khoá>-<lần>c<i>.png`, i = 2..5.
+   - Chọn trước: người làm xem các ứng viên, `pick` ảnh tốt nhất (ảnh rõ chữ giả/đảo vai thì bỏ). Đây không phải lượt duyệt: ảnh được pick
+     vẫn qua 2 reviewer độc lập như mục 6; nếu không ứng viên nào dùng được thì `queue reject` như ảnh fail.
+   - 55 ảnh Đề 3–6 đã tạo lại bằng prompt cũ (lần 2, trước v5) chưa duyệt thì bỏ: khoá về `rejected`, lần 2 vẫn tính; lượt `p2` của các khoá
+     đó là lần 3 (lần klein cuối). Khoá vẫn trượt sau lần klein thứ 3: tạo tay bằng `flux-2-dev` (Workers AI, prompt `p2` đã sửa nếu cần)
+     trong trần 2 ảnh/bộ; vượt trần hoặc vẫn trượt thì báo người dùng (task `blocked`), không tạo thêm bằng klein.
 
-Không làm: đổi nội dung câu hỏi/đáp án (trừ `scene.vi` như mục 6), Đề 11–30, thuê GPU, đổi icon/banner, so sánh model trên GPU.
+Không làm: đổi nội dung câu hỏi/đáp án (trừ `scene.vi` như mục 6), Đề 11–30, đổi icon/banner, so sánh model trên GPU (thuê GPU để chạy
+klein được phép theo SPEC-10, mục 1).
 
 ## Tiêu chí chấp nhận
 
@@ -85,8 +111,16 @@ Không làm: đổi nội dung câu hỏi/đáp án (trừ `scene.vi` như mục
 - **AC-8-7** Bí mật: (v2) không tệp được git theo dõi, log commit hay hàng đợi chứa giá trị `CLOUDFLARE_API_TOKEN`/`ACCOUNT_ID`;
   `tools/art/gen-queue.json` không chứa header/URL có account id. `dist/` không quét riêng: build chỉ đọc tệp trong repo, không đọc `.env`.
   Test: content (quét `git ls-files`, `git log`, hàng đợi).
-- **AC-8-9** (v3) Prompt 270 khoá Đề 2–10 kết thúc bằng `BLANK_PROPS` (có "no letters", "no numbers", "no logos", đồng hồ không số, catalogue,
+- **AC-8-9** (v3) Prompt các khoá Đề 2–10 không có `p2` (v5) kết thúc bằng `BLANK_PROPS` (có "no letters", "no numbers", "no logos", đồng hồ không số, catalogue,
   lịch, cổ tay áo; (v4) tường trơn không đồng hồ, một ống nghe); khoá Đề 1, `dmau-` và câu luyện không có câu đó; mọi prompt cảnh ≤ 2048 ký tự. Test: art-pipeline.
+- **AC-8-10** (v5) Khoá có `p2`: prompt = `SCENE_STYLE_B` + `p2` + `SCENE_ENV_B`, không có `BLANK_PROPS`/"Image 1 is"; **cả prompt** không chứa
+  từ cấm (`\b(no|not|nobody|nothing)\b`, không phân biệt hoa thường); mỗi "(reference image N)" có N ≤ số ảnh tham chiếu và mỗi ảnh tham
+  chiếu được nhắc; có "Exactly" + số người (chữ hoặc số); ≤ 2048 ký tự; khoá không có `p2` giữ nguyên prompt cũ (AC-8-9). Khoá có `p2` mà
+  hàng đợi ghi `picked` thì `manifest.prompt` = prompt hiện tại (không pick nhầm ảnh prompt cũ). Test: art-pipeline.
+- **AC-8-11** (v5) `vast pack --seeds N`: N việc mỗi khoá, tên file và seed như mục 10, ứng viên 1 trùng tên/seed với `--seeds 1`; N ngoài 1–5
+  báo lỗi. `vast import`: nhập mọi ứng viên hợp lệ (PNG kèm `.json`), một lần `markGenerated` (attempts +1, klein +1) có `candidates`, bỏ
+  ứng viên sai cỡ/prompt mà vẫn nhập ứng viên khác; nhập lại (kể cả khi `file` là ứng viên `c<i>`) không tăng lần; mọi ứng viên hỏng thì
+  trạng thái không đổi; tên `c<i>` ngoài 2–5 bị bỏ. Test: vast.
 - **AC-8-8** Câu luyện: 9 khoá còn chờ có ảnh pick và được duyệt (gồm `alt` viết tay khớp ảnh); content test 16 hết TODO (25 câu ↔ 25 khoá). Test: content.
 
 ## Luồng chạy
@@ -103,7 +137,9 @@ flowchart TD
   V -- fail --> D{Sửa scene.vi là đủ?}
   D -- có --> E[Sửa scene.vi, duyệt lại câu] --> V
   D -- không --> X{Đã 3 lần klein?}
-  X -- chưa --> J[rejected, tạo lại lượt sau] --> R
+  X -- chưa --> J[rejected; v5 Đề 3–10: thêm p2 kiểu B] --> N2[Đề 3–10, p2: vast pack --seeds 3, GPU thuê] --> C2{Người làm chọn trước: có ứng viên dùng được?}
+  C2 -- có --> K
+  C2 -- không --> J2[queue reject] --> X
   X -- rồi --> F[flux-2-dev ≤ 2/bộ hoặc sửa prompt; không được thì báo người dùng]
   F --> K
   OK --> S{Bộ đủ 80 câu verified?}
@@ -122,6 +158,11 @@ flowchart TD
   trên máy thuê; AC-8-7 quét repo.
 - **Dung lượng repo (thấp):** ~309 × 40–80 KB ≈ 12–25 MB.
 - **Hạn mức dùng chung với icon (thấp):** BL-6 còn 2 icon cần tạo; chạy trước lượt cảnh trong cùng ngày.
+- **(v5) Chọn trước thiên vị (thấp):** người làm chọn ứng viên có thể bỏ sót lỗi; ảnh được chọn vẫn qua 2 reviewer độc lập, chuẩn không đổi.
+- **(v5) Trần flux-2-dev (trung bình):** 55 khoá Đề 3–6 chỉ còn 1 lần klein (lượt `p2`); nếu nhiều khoá một bộ vẫn trượt sẽ vượt trần
+  2 ảnh dev/bộ → báo người dùng. Giảm rủi ro bằng 3 ứng viên mỗi khoá và kiểm `p2` bằng test trước khi tạo.
+- **(v5) Thời gian/chi phí GPU (thấp):** 3 ứng viên ≈ 3 s/khoá trên RTX 5090; ~108 khoá vài phút, máy thuê $0,52/giờ do người dùng trả.
+- **(v5) Prompt B lệch scene.vi (thấp):** `p2` viết từ `scene.vi` + đáp án; reviewer vẫn so ảnh với `scene.vi` và câu hỏi.
 
 ## Câu hỏi mở
 

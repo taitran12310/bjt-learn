@@ -1,6 +1,5 @@
 {
   "id": "de-7",
-  "draft": true,
   "name": "Đề 7",
   "title": "Đề thi thử BJT số 7: 80 câu có giải thích",
   "metaDescription": "Đề thi thử BJT số 7 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
@@ -38,7 +37,16 @@
           "Đúng: 名刺が置いてあります = danh thiếp được đặt (trên bàn), khớp với hình."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "648d824739635da70c9ec3130b20b79374a95c1cfc0fbb961c06301c14043a08"
+      }
     },
     {
       "id": "d7-q02",
@@ -72,7 +80,16 @@
           "Đúng: người nữ đeo khẩu trang (マスクをした), mặc áo khoác (コートを着て) và đang đứng (立っています)."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "c5ac66cfd0ac6b0addc540f554a6acef502e783f5e5beaa6e4e04db9814c1ad3"
+      }
     },
     {
       "id": "d7-q03",
@@ -106,7 +123,16 @@
           "Sai: tập hồ sơ vẫn đóng và được ôm trước ngực, không mở ra cho xem."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "147a7cf8ec0ad9f78238a5e7f9324c8392a7226f7eb4a65f08bdba3371061367"
+      }
     },
     {
       "id": "d7-q04",
@@ -140,7 +166,16 @@
           "Sai: hai tay người nam đang chắp lại; hộp cơm đã nằm sẵn trên bàn, không ai đưa cho ai."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "f536ed78c56ba5955fd9ee40c93ad8ced82c52b64a9767cac2bfaefeacf6fe03"
+      }
     },
     {
       "id": "d7-q05",
@@ -174,7 +209,16 @@
           "Sai: ghế bên cạnh không có người, và không có đồ ăn."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "9bbc44df08045d5299aecbb2fd0eb7224aec06e53567e7d04fe0fa4a12b598e9"
+      }
     },
     {
       "id": "d7-q06",
@@ -212,7 +256,16 @@
         ]
       },
       "stem": "あなたは、その{手紙|てがみ}をまだ{送|おく}っていません。{何|なん}と{言|い}いますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "8c1fb649ed029f885e0c64941653f4e00d401adfe19a2dd76898e6a9f602e798"
+      }
     },
     {
       "id": "d7-q07",
@@ -250,7 +303,16 @@
         ]
       },
       "stem": "{新|あたら}しく{入|はい}った{社員|しゃいん}が、あなたの{席|せき}にあいさつに{来|き}ました。あなたは{中村|なかむら}です。{何|なん}と{言|い}いますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "c0503462d05cf0a1a423ca4f504094e44ce46fd8a7a0033ee2fddaddecf5aefe"
+      }
     },
     {
       "id": "d7-q08",
@@ -288,7 +350,16 @@
         ]
       },
       "stem": "{取引先|とりひきさき}の{人|ひと}から{請求書|せいきゅうしょ}を{受|う}け{取|と}りました。あなたは、{支払|しはら}いの{期限|きげん}を{確|たし}かめたいです。{何|なん}と{言|い}いますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "be2bc767bc4bca38bf658f278eb94c6edf808ca5c1736edc537c85895a78ade7"
+      }
     },
     {
       "id": "d7-q09",
@@ -322,7 +393,16 @@
         ]
       },
       "stem": "あなたは{今朝|けさ}、{仕入|しい}れ{先|さき}に{注文書|ちゅうもんしょ}をメールで{送|おく}りました。{電話|でんわ}をかけて、{届|とど}いているかどうか{確|たし}かめたいです。{何|なん}と{言|い}いますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "6c644293a9b2a225c5a516dcea982c757c598a9225540f2d08f44fc2607cf8e2"
+      }
     },
     {
       "id": "d7-q10",
@@ -360,7 +440,16 @@
         ]
       },
       "stem": "お{客様|きゃくさま}が、{商品|しょうひん}と{説明書|せつめいしょ}を{持|も}って{窓口|まどぐち}に{来|き}ました。あなたは、{自分|じぶん}でもう{一度|いちど}わかりやすく{説明|せつめい}したいです。{何|なん}と{言|い}いますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "e35959e6f59f538ade2df569e49a9eeb39a67683c533aa8efea5597df0bd6c44"
+      }
     },
     {
       "id": "d7-q11",
@@ -398,7 +487,16 @@
         ]
       },
       "stem": "あなたは{協力会社|きょうりょくがいしゃ}で{品質|ひんしつ}の{指導|しどう}をして{戻|もど}りました。{不良|ふりょう}は{減|へ}りましたが、{検査|けんさ}の{手順|てじゅん}がまだ{守|まも}られていません。{来月|らいげつ}もう{一度|いちど}{行|い}きたいと{課長|かちょう}に{伝|つた}えます。{何|なん}と{言|い}いますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "480432369d3903991ef50358bb33198f1173fc72494f13ac763c3b92d8036415"
+      }
     },
     {
       "id": "d7-q12",
@@ -436,7 +534,16 @@
         ]
       },
       "stem": "{工場|こうじょう}の{見学|けんがく}に{来|き}たお{客様|きゃくさま}を{案内|あんない}しています。ラインを{流|なが}れている{製品|せいひん}には、{触|さわ}ってはいけない{決|き}まりです。{何|なん}と{言|い}いますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "31e79ae169c62604bcae665fdda4a9d945fe59f2b3406c28f3ae50990011e1fd"
+      }
     },
     {
       "id": "d7-q13",
@@ -474,7 +581,16 @@
         ]
       },
       "stem": "あなたは、{選|えら}んで{答|こた}える{質問|しつもん}の{集計|しゅうけい}は{終|お}わりましたが、{自由|じゆう}に{書|か}いてもらった{意見|いけん}は、まだ{読|よ}み{終|お}わっていません。このことを{部長|ぶちょう}に{伝|つた}えます。{何|なん}と{言|い}いますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "64f6a79bd772363317acc0ccc94e360ec3fbb5a22f0c36ee623c84990bd3414e"
+      }
     },
     {
       "id": "d7-q14",
@@ -512,7 +628,16 @@
         ]
       },
       "stem": "あなたはその{日|ひ}、{4時|よじ}に{取引先|とりひきさき}を{訪問|ほうもん}する{約束|やくそく}があり、{3時半|さんじはん}には{会社|かいしゃ}を{出|で}なければなりません。{部長|ぶちょう}に{何|なん}と{返事|へんじ}をしますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "0e4cef3ab18c79f6fcb11f53dd8e9fec02922319c6a5bdae9b096b8501a518f3"
+      }
     },
     {
       "id": "d7-q15",
@@ -550,7 +675,16 @@
         ]
       },
       "stem": "あなたが{進行役|しんこうやく}をしている{取引先|とりひきさき}とのオンライン{会議|かいぎ}で、{相手|あいて}の{映像|えいぞう}と{音声|おんせい}が{何度|なんど}も{止|と}まります。{相手|あいて}に{気|き}を{遣|つか}わせないようにしながら、{続|つづ}け{方|かた}を{提案|ていあん}します。{何|なん}と{言|い}いますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "d2ec56c104cb9a4c03e026fc73106ab2f4de1b4b3b4e65843445204393bec32e"
+      }
     },
     {
       "id": "d7-q16",
@@ -608,7 +742,16 @@
         ]
       },
       "stem": "{女|おんな}の{人|ひと}は{火曜日|かようび}、{何時|なんじ}からお{昼|ひる}ご{飯|はん}を{食|た}べますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "232b259aed40b6c97e7896630ec4bd129bbc0e40774f0ff516f623906e0c6ac3"
+      }
     },
     {
       "id": "d7-q17",
@@ -662,7 +805,16 @@
         ]
       },
       "stem": "{女|おんな}の{人|ひと}は、メールにどの{日|ひ}を{書|か}きますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "7572d379a680b8982c9bfb1e862d1868a640157b153b7fe50e0b3c1e273b8d10"
+      }
     },
     {
       "id": "d7-q18",
@@ -716,7 +868,16 @@
         ]
       },
       "stem": "{男|おとこ}の{人|ひと}は、{直|なお}した{報告書|ほうこくしょ}をいつ{出|だ}しますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "3ed14fb133296ef77525e5067add4355a023ac551b138d8d4aac78cc44c9beaa"
+      }
     },
     {
       "id": "d7-q19",
@@ -774,7 +935,16 @@
         ]
       },
       "stem": "{課長|かちょう}は、どの{案|あん}に{決|き}めましたか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "3877827648431bbfd838deff631a2f5dda988cf13b2332f9e6ccd0ffdfa543cf"
+      }
     },
     {
       "id": "d7-q20",
@@ -824,7 +994,16 @@
         ]
       },
       "stem": "{男|おとこ}の{人|ひと}は、{何|なに}から{始|はじ}めますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "6fe3c9901f2e39315c3edc4386d902e99c7ba1177afe5d603b1fb8466ff8239a"
+      }
     },
     {
       "id": "d7-q21",
@@ -882,7 +1061,16 @@
         ]
       },
       "stem": "{二人|ふたり}は、ルール{案|あん}に{何|なに}を{加|くわ}えることにしましたか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "983f96152daafd7b96021dd6696941ff224514426ec6d0bb56ab0a537df3b510"
+      }
     },
     {
       "id": "d7-q22",
@@ -936,7 +1124,16 @@
         ]
       },
       "stem": "{送料|そうりょう}はいくらになりますか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "6121a8509a205e86c10f93ce6d636c2d515e2bd2791a231b85d508e0b944cd49"
+      }
     },
     {
       "id": "d7-q23",
@@ -998,7 +1195,16 @@
         ]
       },
       "stem": "{二人|ふたり}が{合意|ごうい}した{内容|ないよう}はどれですか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "0986195005eb0bd1c4af161e7121ef34d8180baa415dd04b87ef48d4dec9e8f6"
+      }
     },
     {
       "id": "d7-q24",
@@ -1052,7 +1258,16 @@
         ]
       },
       "stem": "{部長|ぶちょう}は、CMについてどうすることにしましたか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "5ec43eff477e1aedbbe8b7c677b73a8e4adb9840b66900a4c3f9902f0683b69c"
+      }
     },
     {
       "id": "d7-q25",
@@ -1106,7 +1321,16 @@
         ]
       },
       "stem": "{男|おとこ}の{人|ひと}は、クイズをどうすることにしましたか。",
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "68bac64c341449ed260146c090c5506d313624da9fb4ef20496945d62d97fe61"
+      }
     },
     {
       "id": "d7-q26",
@@ -1156,7 +1380,16 @@
           "Sai: chị nói sáng mai mới đặt (明日の朝), người nam không nhờ đặt ngay trong hôm nay."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "ca506d213c1d7060bdda4733e11c2122577751ed4434d46b2f831b2ff1a2fbc8"
+      }
     },
     {
       "id": "d7-q27",
@@ -1210,7 +1443,16 @@
           "Đúng: 五千円まで là mức khách có thể quyết ngay."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "0a2f18abbe15a9373d6950184ccd51758330e8630c94c60860b699641139a1d4"
+      }
     },
     {
       "id": "d7-q28",
@@ -1260,7 +1502,16 @@
           "Sai: không ai nói đến chuyện giảm giá."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "436d422ec186303b1b9fbdb294f16bf25826686b012d72dfbcece1104f1f7e28"
+      }
     },
     {
       "id": "d7-q29",
@@ -1318,7 +1569,16 @@
           "Đúng: đăng báo hay không là việc còn để mai quyết."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "bfd1909408a8dc24c386c7fc5a55dc59f6faef9a4fd266b828a7b60c1cda8d75"
+      }
     },
     {
       "id": "d7-q30",
@@ -1368,7 +1628,16 @@
           "Sai: không ai nói đến việc cho dây chuyền dừng sớm hơn."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "02586407c9e578e65ed505ccf1c33595faac982ea4b232ba92242aed5d896d4d"
+      }
     },
     {
       "id": "d7-q31",

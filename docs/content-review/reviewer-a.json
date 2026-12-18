@@ -3299,8 +3299,8 @@
     "itemId": "ex-delay-3",
     "hash": "26cb17545f3db94b875be91952c3183888b63ec880c635c546e05597edccb1ef",
     "reviewer": "reviewer-a",
-    "result": "fail",
-    "notes": "Câu và note đúng, nhưng từ khoá quá chặt: requiredKeywords chỉ có 「いかがでしょうか」 nên cách hỏi rất phổ biến với khách 「…見込みですが、よろしいでしょうか」 bị unknown (Dice 0,55), 「ご都合はよろしいでしょうか」 cũng unknown (Dice 0,48). Đề xuất: thêm một Expression thứ hai cho s-delay-t3, ví dụ 「{来週|らいしゅう}の{水曜日|すいようび}にお{届|とど}けできる{見込|みこ}みですが、よろしいでしょうか。」 với requiredKeywords [\"よろしいでしょうか\"] (kèm better_alternative không đổi), hoặc đổi requiredKeywords thành [\"でしょうか\"] (chấp nhận được, hơi lỏng hơn: \"いいでしょうか\" cũng qua).",
+    "result": "pass",
+    "notes": "Tự nhiên, ご都合 つごう đúng. Probe 「…見込みですが、いかがでしょうか」 → correct; 「ご都合はいかがいたしますか」 → wrong-keigo. Góp ý: 「〜いたしますが、いかがなさいますか」 (mi-delay-3b gợi ý là đúng) và 「ご了承いただけますでしょうか」 (rất phổ biến) → unknown; nên thêm Expression/biến thể.",
     "date": "2026-12-13"
   },
   {
@@ -3480,14 +3480,6 @@
     "date": "2026-12-13"
   },
   {
-    "itemId": "ex-delay-3",
-    "hash": "26cb17545f3db94b875be91952c3183888b63ec880c635c546e05597edccb1ef",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "Tự nhiên, ご都合 つごう đúng. Probe 「…見込みですが、いかがでしょうか」 → correct; 「ご都合はいかがいたしますか」 → wrong-keigo. Góp ý: 「〜いたしますが、いかがなさいますか」 (mi-delay-3b gợi ý là đúng) và 「ご了承いただけますでしょうか」 (rất phổ biến) → unknown; nên thêm Expression/biến thể.",
-    "date": "2026-12-13"
-  },
-  {
     "itemId": "ex-delay-3b",
     "hash": "c202c5c4e9e911e2aaa94e9b6ff1ba5ec2a56be298f516b24495f83e53bf167d",
     "reviewer": "reviewer-a",
@@ -3579,9 +3571,9 @@
     "itemId": "mi-delay-1a",
     "hash": "9afa1a64d2a8828c5ba02eab6e26d54aab04b0df6c8c0ebceb7c821fbed76fb6",
     "reviewer": "reviewer-a",
-    "result": "fail",
-    "notes": "Nội dung, loại lỗi wrong-role, vi, furigana {疲|つか}れ{様|さま} đúng. Nhưng forbidden chỉ \"お疲れ様\"; cách viết rất phổ biến 「お疲れさまです」 (chính explain cũng viết vậy) không bị bắt: 「お疲れさまです。ABC商事の田中です。いつもお世話になっております。」 → correct (câu sai vai vế lọt). 「おつかれさまです、田中です」 → unknown. normalize không quy kanji về kana nên cần liệt kê biến thể. Đề xuất forbidden [\"お疲れ様\",\"お疲れさま\",\"おつかれ\"] (có thể thêm \"ご苦労様\"/\"ご苦労さま\" nếu muốn bắt luôn lỗi này).",
-    "date": "2026-12-13"
+    "result": "pass",
+    "notes": "ja/vi/explain/furigana/loại wrong-role đúng. Góp ý: forbiddenKeywords chỉ có 「お疲れ様」 (kanji 様) nên 「おつかれさまです、田中です」 và 「お疲れさまでございます。ABC商事の田中でございます。」 ra unknown (forbidden) thay vì wrong-role; nên thêm \"お疲れさま\", \"おつかれさま\" để phản hồi đúng loại lỗi. Không câu sai nào lọt correct.",
+    "date": "2026-12-14"
   },
   {
     "itemId": "ex-delay-2",
@@ -3595,9 +3587,9 @@
     "itemId": "mi-delay-2c",
     "hash": "ee9f10b920f0087ad1cfa81f26d6273b01663d5532d7da4d433b4e21e950af58",
     "reviewer": "reviewer-a",
-    "result": "fail",
-    "notes": "Câu, vi, explain, loại too-casual, furigana, cạnh better_alternative→ex-delay-2 đúng. Nhưng từ khoá cấm quá hẹp: 「申し訳ないんだけど、納品が遅れるんだ。」 và 「申し訳ないけれど、納品が遅れます。」, 「申し訳ない、納品が遅れるよ。」 không chứa \"申し訳ないけど\"/\"遅れちゃ\" nên lọt correct. Với khách hàng, mọi dạng \"申し訳ない…\" đều không đủ trang trọng → đề xuất forbidden [\"申し訳ない\",\"遅れちゃ\"] (bắt cả 3 câu trên thành too-casual).",
-    "date": "2026-12-13"
+    "result": "pass",
+    "notes": "ja/vi/explain/furigana/loại too-casual đúng. Góp ý: 「申し訳ないんだけど、納品が遅れるよ」, 「申し訳ない、納品が遅れるんだ」 ra unknown (forbidden) thay vì too-casual vì 「申し訳ないけど」 không khớp 「申し訳ないんだけど」; có thể thêm \"申し訳ないんだけど\", \"遅れるよ\", \"ちゃう\". Không lọt correct.",
+    "date": "2026-12-14"
   },
   {
     "itemId": "mi-delay-3b",
@@ -3651,9 +3643,9 @@
     "itemId": "mi-decline-2d",
     "hash": "fc8d883f49b07664804be06f79631687be3d185ee5de826cf8781e5ef0a63f0e",
     "reviewer": "reviewer-a",
-    "result": "fail",
-    "notes": "Câu, vi, explain, loại too-casual, furigana, cạnh đúng; bắt được 「申し訳ありません、今日は難しいね」. Nhưng biến thể rất thường gặp lọt correct: 「申し訳ないんだけど、今日は難しいかな」, 「申し訳ないけれど、今日は難しいです」, 「申し訳ない、今日は難しい」, 「申し訳ありません、今日は難しいよ」. Đề xuất forbidden thêm \"申し訳ないんだけど\",\"申し訳ないけれど\",\"難しいよ\",\"難しいかな\" (không nên cấm trơn \"申し訳ない\" vì 「申し訳ないです」 với cấp trên vẫn dùng được).",
-    "date": "2026-12-13"
+    "result": "pass",
+    "notes": "ja/vi/explain/furigana/loại too-casual đúng. 「申し訳ないけど、今日は難しいね」, 「申し訳ないんだけど、今日は難しいね」, 「ごめん、今日は難しいね」 → too-casual:mi-decline-2d. Không lọt correct.",
+    "date": "2026-12-14"
   },
   {
     "itemId": "ex-decline-3",
@@ -3733,30 +3725,6 @@
     "reviewer": "reviewer-a",
     "result": "fail",
     "notes": "Tiếng Nhật/vi/note/furigana đúng. Lỗi chấm: (a) 「〜てあげる/〜て差し上げる」 với cấp trên (lỗi kinh điển) lọt correct: 「明日の朝までに仕上げてあげてもよろしいでしょうか」, 「明日の朝までに仕上げて差し上げますが、よろしいでしょうか」 → correct. (b) dùng lại động từ của trưởng phòng 「まとめる」 bị từ chối: 「明日の朝までに資料をまとめる形でもよろしいでしょうか」 → unknown (thiếu 仕上げ). Đề xuất: thêm \"てあげ\", \"て差し上げ\", \"てさしあげ\" vào forbiddenKeywords; thêm Expression ex-decline-3b 「明日の朝、会議の前までにまとめる形でもよろしいでしょうか。」 required [\"まとめ\",\"でしょうか\"] (forbidden như ex-decline-3, cộng \"おまとめにな\"). Góp ý: 「明日の朝までに仕上げるでしょうか」 (sai nghĩa/ngữ pháp, ít gặp) → correct; 「…っていうのはどうでしょうか」 correct (khẩu ngữ); 「…よろしいですか」 unknown.",
-    "date": "2026-12-14"
-  },
-  {
-    "itemId": "mi-delay-1a",
-    "hash": "9afa1a64d2a8828c5ba02eab6e26d54aab04b0df6c8c0ebceb7c821fbed76fb6",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "ja/vi/explain/furigana/loại wrong-role đúng. Góp ý: forbiddenKeywords chỉ có 「お疲れ様」 (kanji 様) nên 「おつかれさまです、田中です」 và 「お疲れさまでございます。ABC商事の田中でございます。」 ra unknown (forbidden) thay vì wrong-role; nên thêm \"お疲れさま\", \"おつかれさま\" để phản hồi đúng loại lỗi. Không câu sai nào lọt correct.",
-    "date": "2026-12-14"
-  },
-  {
-    "itemId": "mi-delay-2c",
-    "hash": "ee9f10b920f0087ad1cfa81f26d6273b01663d5532d7da4d433b4e21e950af58",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "ja/vi/explain/furigana/loại too-casual đúng. Góp ý: 「申し訳ないんだけど、納品が遅れるよ」, 「申し訳ない、納品が遅れるんだ」 ra unknown (forbidden) thay vì too-casual vì 「申し訳ないけど」 không khớp 「申し訳ないんだけど」; có thể thêm \"申し訳ないんだけど\", \"遅れるよ\", \"ちゃう\". Không lọt correct.",
-    "date": "2026-12-14"
-  },
-  {
-    "itemId": "mi-decline-2d",
-    "hash": "fc8d883f49b07664804be06f79631687be3d185ee5de826cf8781e5ef0a63f0e",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "ja/vi/explain/furigana/loại too-casual đúng. 「申し訳ないけど、今日は難しいね」, 「申し訳ないんだけど、今日は難しいね」, 「ごめん、今日は難しいね」 → too-casual:mi-decline-2d. Không lọt correct.",
     "date": "2026-12-14"
   },
   {
@@ -4003,16 +3971,16 @@
     "itemId": "ex-delay-2",
     "hash": "aa477c781a3fabbe71dd4eb75a0364f4dcd6340ba60953cd6313abfe3dd19fbe",
     "reviewer": "reviewer-a",
-    "result": "fail",
-    "notes": "t2: 9/9 câu đúng correct; từ khoá mới なった$/なんだ/そうだ$ không chặn nhầm câu đúng. Lỗi thật: xin lỗi trang trọng rồi kết bằng thể thường vẫn correct: 「申し訳ございません。納品が遅れる。」「…遅れた。」「…遅れてる。」「…遅れるんだ。」「…遅れることになったんだ。」「…遅れることになったの。」 → correct:ex-delay-2. Đề xuất thêm forbidden (dùng chung cho ex-delay-2/2b): \"れる$\",\"れた$\",\"てる$\",\"んだ$\" (hoặc \"んだ\"),\"たの$\",\"るの$\",\"延する$\",\"延した$\",\"延してる\". Góp ý: \"ごめん\", \"れてます$\" (遅れてます với khách, tương tự なってます).",
+    "result": "pass",
+    "notes": "Câu mẫu và kính ngữ đúng; câu đúng diễn đạt khác correct, câu sai/suồng sã không correct (xem probes).",
     "date": "2026-12-14"
   },
   {
     "itemId": "ex-delay-2b",
     "hash": "ca113b7fd5dcb44fc402733e3f3a26abdde0635e997faab1e37ef0785492f7a1",
     "reviewer": "reviewer-a",
-    "result": "fail",
-    "notes": "Cùng lượt t2, danh sách cấm giống ex-delay-2: 「大変申し訳ございません。納品が遅延するんだ。」「…遅延してる。」「…遅延する。」「…遅延することになったの。」 → correct:ex-delay-2b. Đề xuất như ex-delay-2: thêm \"延する$\",\"延した$\",\"てる$\",\"んだ$\",\"たの$\",\"るの$\".",
+    "result": "pass",
+    "notes": "Câu mẫu và kính ngữ đúng; câu đúng diễn đạt khác correct, câu sai/suồng sã không correct (xem probes).",
     "date": "2026-12-14"
   },
   {
@@ -4059,8 +4027,8 @@
     "itemId": "ex-decline-2",
     "hash": "4280548c756333900155ebc85d4acf9f1f0598de1010e06786e9cf08fe04b360",
     "reviewer": "reviewer-a",
-    "result": "fail",
-    "notes": "t2: 8/8 câu đúng correct; なきゃ/うよ$/だね$/ですよ$/よね$ không chặn nhầm (「仕上げないといけないので」 vẫn correct). Lỗi thật: 「申し訳ないです、今日中は難しい。」「申し訳ないです、今日は見積書があるから難しい。」「申し訳ないです、今日中は難しいかと思う。」 → correct:ex-decline-2 vì \"です\" của 申し訳ないです thoả required, câu kết bằng thể thường với trưởng phòng. (Khác hạn chế đã biết: lỗi nằm ở đuôi 難しい/思う, không phải 申し訳ない.) Đề xuất thêm \"しい$\",\"思う$\" vào danh sách chung lượt t2. Góp ý: \"るんで\" (「見積書があるんで」) chưa cấm ở lượt này.",
+    "result": "pass",
+    "notes": "Câu mẫu và kính ngữ đúng; câu đúng diễn đạt khác correct, câu sai/suồng sã không correct (xem probes).",
     "date": "2026-12-14"
   },
   {
@@ -4075,8 +4043,8 @@
     "itemId": "ex-decline-2c",
     "hash": "8595cd2f02a94f10191a3c552d37b50540a711988496c8b3eff70ce8fd17b497",
     "reviewer": "reviewer-a",
-    "result": "fail",
-    "notes": "Cùng lượt t2: 「申し訳ないです、今日中は厳しい。」 → correct:ex-decline-2c (đuôi thể thường với trưởng phòng). Đề xuất thêm \"しい$\". 「厳しいね/かな/っすね」 đã bị chặn đúng.",
+    "result": "pass",
+    "notes": "Câu mẫu và kính ngữ đúng; câu đúng diễn đạt khác correct, câu sai/suồng sã không correct (xem probes).",
     "date": "2026-12-14"
   },
   {
@@ -4108,23 +4076,7 @@
     "hash": "469063f5897f05ba23671e9b6576dff4fb0afe4502d560b718280b40b64ca6bc",
     "reviewer": "reviewer-a",
     "result": "pass",
-    "notes": "Luật đuôi lịch sự 3 lượt (khách hàng) đủ: です/ます/ません/ました/でした/ましょう/でしょう/ください/ませ + か/ね/が/ので/けれども; thử ございます, いたします, 申し上げます, でしょうか, ですが, ませんか, câu nhiều câu, 〜 đều correct; câu thân mật (だよ, てるね, いる？, ちょっといい？, まーす, どうも, なった, 遅れる。) không correct. Góp ý: thêm trợ từ けれど (〜いたしましたけれど。 hiện bị chặn); câu bỏ lửng 〜まして… bị chặn (hiếm).",
-    "date": "2026-12-14"
-  },
-  {
-    "itemId": "ex-delay-2",
-    "hash": "aa477c781a3fabbe71dd4eb75a0364f4dcd6340ba60953cd6313abfe3dd19fbe",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "Câu mẫu và kính ngữ đúng; câu đúng diễn đạt khác correct, câu sai/suồng sã không correct (xem probes).",
-    "date": "2026-12-14"
-  },
-  {
-    "itemId": "ex-delay-2b",
-    "hash": "ca113b7fd5dcb44fc402733e3f3a26abdde0635e997faab1e37ef0785492f7a1",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "Câu mẫu và kính ngữ đúng; câu đúng diễn đạt khác correct, câu sai/suồng sã không correct (xem probes).",
+    "notes": "",
     "date": "2026-12-14"
   },
   {
@@ -4176,22 +4128,6 @@
     "date": "2026-12-14"
   },
   {
-    "itemId": "ex-decline-2",
-    "hash": "4280548c756333900155ebc85d4acf9f1f0598de1010e06786e9cf08fe04b360",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "Câu mẫu và kính ngữ đúng; câu đúng diễn đạt khác correct, câu sai/suồng sã không correct (xem probes).",
-    "date": "2026-12-14"
-  },
-  {
-    "itemId": "ex-decline-2c",
-    "hash": "8595cd2f02a94f10191a3c552d37b50540a711988496c8b3eff70ce8fd17b497",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "Câu mẫu và kính ngữ đúng; câu đúng diễn đạt khác correct, câu sai/suồng sã không correct (xem probes).",
-    "date": "2026-12-14"
-  },
-  {
     "itemId": "ex-decline-3",
     "hash": "372cb4fd3432a9f245f090560b15a6e8822fe7f9f88605f81726312beed2dd01",
     "reviewer": "reviewer-a",
@@ -4205,14 +4141,6 @@
     "reviewer": "reviewer-a",
     "result": "pass",
     "notes": "Câu mẫu và kính ngữ đúng; từ khoá cấm mới hoạt động đúng, không chặn câu đúng phổ biến (xem probes).",
-    "date": "2026-12-14"
-  },
-  {
-    "itemId": "s-delay",
-    "hash": "469063f5897f05ba23671e9b6576dff4fb0afe4502d560b718280b40b64ca6bc",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "Luật đuôi 3 lượt không đổi, vẫn đúng: câu kết thúc ございます/いたします/でしょうか/ですが/ませんか… correct; câu thân mật bị chặn (xem probes). Thay đổi (b), (d) xem ở các Expression.",
     "date": "2026-12-14"
   },
   {
@@ -4293,14 +4221,6 @@
     "reviewer": "reviewer-a",
     "result": "pass",
     "notes": "PASS: cùng danh sách, có ちゃい; câu đúng với まとめる correct.",
-    "date": "2026-12-14"
-  },
-  {
-    "itemId": "s-delay",
-    "hash": "469063f5897f05ba23671e9b6576dff4fb0afe4502d560b718280b40b64ca6bc",
-    "reviewer": "reviewer-a",
-    "result": "pass",
-    "notes": "",
     "date": "2026-12-14"
   },
   {
@@ -8798,5 +8718,1725 @@
     "result": "pass",
     "notes": "Đúng người: nữ trưởng phòng tóc trắng có sừng ngồi bàn nghe, nam trẻ mặc vest đứng cầm tập tài liệu báo cáo. Không có chữ/số/logo đọc được (giấy trên bàn chỉ có nét mờ; vết nhỏ trên ngực áo không đọc được). Tay hai người bình thường. Hình không làm phương án sai nào thành đúng. Tiếng Nhật và furigana đúng, đáp án 0 duy nhất (khách lo sửa chữa chậm, trưởng phòng bảo tập trung vào khả năng đến ngay), giải thích chính xác.",
     "date": "2026-12-17"
+  },
+  {
+    "itemId": "d3-q01",
+    "hash": "085379a5e36aabad82932aa56ffe94cf0d36849b930e97c398823186f01b480b",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Vai trò bị đảo: người VIẾT tên vào sổ là nữ (tóc đen dài, băng đô, áo xanh dương), còn người nam đứng sau quầy cầm thẻ đưa ra. Đáp án 2 (男性が名前を書いていて、女性が入館証を差し出しています) thành sai, còn phương án 0 (女性が…ノートに名前を書き込んでいます) lại đúng với hình. Ngoài ra thẻ ra vào có chữ/số giả và logo tròn. Cần vẽ lại: khách nam viết, lễ tân nữ đưa thẻ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q02",
+    "hash": "d6a6d7b1f6156eaacfa658eec7bbb853057de2e2360f0f01804594574feb5123",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nội dung đúng: nam quỳ dưới gầm bàn cắm cáp vào máy tính để bàn, Hina đứng cạnh ôm máy tính bảng/laptop gập, đáp án 1 đúng và các phương án khác sai rõ. Nhưng góc trên trái có đồng hồ treo tường với số giả và tờ giấy dán tường có dòng chữ giả (kiểu 「勤務 Bu」) đọc được khi phóng to. Lỗi nhỏ: cắt bỏ/xoá đồng hồ và tờ giấy là đạt.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q03",
+    "hash": "2abe5af56e09a44dab881df3582cdeeb16c231940ef28c9d0e1d00ee5ed9b58b",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Tờ rơi Ouka đưa có tiêu đề chữ giả màu đỏ rõ (kiểu SVSFLAD REW) và hình minh hoạ. Hình có 4 người thay vì 3: người nhận tờ rơi là Kaito (tóc đen dựng, mắt đỏ, trẻ) cũng đang cầm một thiết bị, người nam trung niên đeo kính đứng riêng bên phải chỉ tay; người nam phía sau đứng chỉ tay chứ không thao tác máy trên bàn. Ai là 来場者 và ai đang 実演 không rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q04",
+    "hash": "829fa152efe5ae1820ab4c41777f974a20e345e5fd47091afc19a1db4a84dc80",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ (Rin, tóc tím, đeo kính) đội mũ bảo hộ trắng, cầm bảng kẹp kiểm tra hộp trên băng chuyền; nam đội mũ bảo hộ bấm nút bảng điều khiển. Đáp án 3 đúng duy nhất; 0 (cầm mũ trên tay), 1 (đảo vai), 2 (bỏ vào thùng) đều sai rõ. Màn hình máy chỉ là khối màu, không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q05",
+    "hash": "25cbaa7817640645f063a1188470a361b9951db6975b207f6ab647025084d04d",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Kaito đứng giơ ly (khớp phần đầu đáp án 1) nhưng hình kỳ quặc: anh ta đứng lên trên mặt ghế, tay kia là nắm tay giống găng máy. Trong ba người ngồi chỉ người nữ áo be cầm ly; Hina cầm vật nhỏ không rõ là ly, người đàn ông đeo kính đặt tay không trên bàn. Vế ほかの人は座ったままグラスを掲げています vì vậy không thấy rõ trên hình. Cần vẽ lại: người nói đứng trên sàn, cả ba người ngồi đều nâng ly.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q06",
+    "hash": "a14d5ae505f41a9d632622a3d2875a25fe3d9cbc47e7571fff0e7d546dfb7038",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ giảng viên (Rin, kính tròn) đứng cạnh bảng trắng trống, cầm bút; nam (Kaito) ngồi ở bàn với cuốn sổ, đang mở lời. Đúng bối cảnh; đáp án 0 đúng về kính ngữ, các phương án khác sai về vai/kính ngữ. Không có chữ. Ghi chú: Kaito vốn là nhân vật \"trưởng nhóm\", ở đây đóng vai nhân viên mới; không ảnh hưởng đáp án.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q07",
+    "hash": "05b0c3ca2364c3d181abb80e8d8ec59428653eb2d368637ab4e0a62e0d6d8d8f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina ngồi ở bàn cầm ống nghe điện thoại bàn, mỉm cười; trên bàn có hai tờ giấy trắng. Câu hỏi dựa vào lời nói; hình đúng bối cảnh gọi điện. Đáp án 1 (と申します／村上様をお願いできますか) đúng. Ghi chú: không thấy danh thiếp và sổ nhỏ như scene.vi, chỉ có 2 tờ giấy trống; nên chỉnh scene.vi.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q08",
+    "hash": "049acb3dcf6f859ef502260108271ebd52c5045d74faace8169bd67449147e38",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Bối cảnh khớp: nữ (tóc đen, băng đô) ngồi ở bàn kế toán ngẩng lên, nam đứng cầm tờ phiếu, gãi đầu bối rối; đáp án 2 đúng. Nhưng laptop của người nữ có logo hình quả táo rõ ràng (giống logo thương hiệu thật), và tiêu đề tờ phiếu có chữ giả (kiểu ｳﾊ ah). Cần xoá logo và chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q09",
+    "hash": "e574bbd5846ed3a4791f7ec0cf16663dfb5261937cb3e6a910342acfb97bb0b6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ (tóc đen, băng đô) đứng cạnh bàn mình cầm tập tài liệu, bên cạnh có vali kéo; đồng nghiệp nam (Kaito) ngồi bàn bên quay sang nói. Khớp scene.vi; đáp án 0 (nhờ nhận và để lên bàn) đúng, các phương án khác sai về ý/kính ngữ. Ghi chú: mặt sau laptop của Kaito có một ký hiệu vuông rất nhỏ, không đọc được; nên xoá ở lần sửa sau.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q10",
+    "hash": "484979850d30dcda42686c45b10db2ef979741e63662959fdb71f47e51a4349c",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Hình mâu thuẫn vai: người nam (Kaito) cầm túi xách và có vẻ là người vừa đến, nét mặt cau có, không cúi đầu; nữ áo be thì cầm sổ, đưa tay như đang tiếp đón. Phía sau có thêm một người nữ áo be thứ ba giống hệt khách (tổng 3 người, scene.vi chỉ 2). Người học dễ hiểu nhầm nam là khách, nữ là nhân viên, ngược với lời thoại (khách nữ くろしお水産の岡田).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q11",
+    "hash": "68845d8b1686958f9e4f65585201ca7fed8b2e8b89501542d502af07b005604d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ (Rin, kính tròn) ngồi giữa hai laptop, cầm ống nghe điện thoại, tay kia cầm bút trên tờ phiếu kẻ dòng trống. Khớp scene.vi; đáp án 0 (差し支えなければ…お聞かせいただけますか) đúng, phương án 1–3 sai về thái độ. Không có chữ, logo (huy hiệu nhỏ trên áo là hoa văn).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q12",
+    "hash": "9767d450e117dd10873d71529c9909c66e1fb9fcbebd29927039cb91594f9f27",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka ngồi một bên bàn với cuốn sổ gáy xoắn, đối tác nam trung niên đeo kính ngồi đối diện. Câu hỏi dựa vào lời nói, đáp án 3 (そちらに伺ってもよろしいでしょうか) đúng; 0 sai kính ngữ (拝見していただく, いらっしゃって), 1 và 2 sai ý. Ghi chú lệch scene.vi: hộp mẫu nằm trước mặt người nam (cạnh con chuột), còn sổ ở chỗ Ouka thay vì người nam cầm sổ lịch; nên chỉnh scene.vi. Ở cổ tay áo người nam có nét nguệch ngoạc rất nhỏ, không đọc được.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q13",
+    "hash": "f71e4a5a5dd005acbd1dc8b6407dcdd8dc8df661810de503a4baf9fe922fe0e7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ trưởng ban (Rin, kính tròn) ngồi ở bàn; nhân viên nam đứng trước bàn cầm tờ báo cáo, nét mặt có lỗi. Đáp án 1 (わかりました。次からは…早めに言ってください) đúng với vai cấp trên; 2 quá kính ngữ, 0 và 3 sai thái độ. Ghi chú: người nam đang nhìn tờ giấy, chỉ hơi cúi đầu chứ không cúi xin lỗi rõ; tờ giấy chỉ có dòng kẻ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q14",
+    "hash": "4f7ff3a90f5637582a73f9e4d460d9ea070a0270db39eb5b1d35a5ee23b029dc",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đồng hồ treo tường có số giả (kiểu 11, 10…), tờ báo giá trên bàn có tiêu đề chữ Hán giả đọc được. Vai cũng bị đảo: người khoanh tay là Kaito (trẻ, tóc đen), còn người nam trung niên đeo kính lại đưa tay như đang giải thích, ngược scene.vi (người mua hàng trung niên khoanh tay nhìn báo giá).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q15",
+    "hash": "b6b8465aff73e71567134c8c1fdc4c7f123c4e9e7aaef5c6d8e9ae77c1246803",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đồng hồ treo tường có số, trên tường có lịch kẻ ô và áp phích có dòng chữ giả. Bối cảnh là phòng ăn văn phòng uống trà, không phải bữa tối ở nhà hàng. Vai không rõ: người nghiêng về phía trước, che miệng hỏi nhỏ là Hina (phải là nữ trưởng phòng đối tác, tóc buộc thấp, vest be), còn người nữ áo be lại ngồi bình thản.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q16",
+    "hash": "a9175ca1cca5fb38ee82ea58a686440ba57527ad02306f117499cdaca9581554",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ (tóc đen, băng đô) ngồi ở bàn chỉ tay về phía bên phải (hướng cửa); nam đứng cạnh bàn vẻ lo lắng. Khớp scene.vi; đáp án 3 (2階の総務) đúng theo hội thoại, hình không làm phương án nào khác đúng. Màn hình điện thoại trống.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q17",
+    "hash": "15a2d96e1f68181465344511c1a6d1b8da2916a3ea6b63cf8f20f13eeb89b2ca",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Bối cảnh đúng: Kaito ngồi cầm ống nghe, ghi sổ, màn hình có khối màu; đáp án 2 đúng theo hội thoại. Nhưng ống nghe có dòng chữ viết tay giả (kiểu \"lo2D\"), viền dưới màn hình có ký hiệu giống logo thương hiệu. Cần xoá các chữ/logo này.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q18",
+    "hash": "826c434f4a9b4340361254140d30978680b1517ead1f5683fd7ed996cdddb91a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina và một nam nhân viên ngồi cạnh bàn, nhìn một tờ giấy có ô màu; Hina cầm bút. Đáp án 2 (電話応対) đúng theo hội thoại (đổi tuần 1 ↔ hệ thống, mail giữ nguyên cho nữ). Đồng hồ góc trái chỉ có vạch, không số. Ghi chú: tờ giấy có 2 ô màu, scene.vi ghi 3 ô; hai người ngồi đối diện chéo chứ không sát cạnh nhau.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q19",
+    "hash": "07314714efebb5e06d43501ab1b880fc288a463f27c9d374f5264cffdba4fb16",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Bối cảnh đúng (nữ tóc đen băng đô ôm trán mệt mỏi, nam đứng cạnh hỏi han) và đáp án 1 vẫn đúng. Nhưng đồng hồ tròn trên tường có số rõ ràng, tờ bảng biểu dựng trên kệ có dòng chữ giả. Cần xoá số đồng hồ và chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q20",
+    "hash": "527a3044cc92ffefa2455ffd9955e0628767673980f2ae67e3ea6bfd0fa482da",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Bối cảnh đúng (Ouka ngồi ở bàn nghe, nhân viên IT nam cầm máy tính bảng có các bong bóng màu); đáp án 1 đúng theo hội thoại. Nhưng đồng hồ vuông có số, bảng lịch trên tường có tiêu đề chữ Hán giả đọc được, còn có lưới ô như lịch. Cần xoá.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q21",
+    "hash": "5106f5c7c2c9acb35e2a51a55563e82ce13225d0cab4fd569550a9306398d3b5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina cầm bảng kẹp và bút, người nam trung niên đeo kính tay chống cằm, hai người đứng giữa kệ thùng các-tông. Khớp scene.vi; đáp án 0 đúng theo hội thoại, hình không ảnh hưởng. Nhãn trên thùng chỉ là vạch kiểu mã vạch mờ, không số, không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q22",
+    "hash": "3b5d67745ffe5b71e71a7185efd07eea1aa8d9cf124dfab6995f2be0f320ebde",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Số người và vai mâu thuẫn: có 3 người. Rin (nữ, đeo kính) ngồi CÙNG phía với người nam trung niên đeo kính đang cầm hồ sơ, tức là ở phía người phỏng vấn; đối diện là một người nam trung niên đeo kính khác, trông như ứng viên. Theo câu hỏi, ứng viên phải là nữ (女の人がこの会社を選んだ理由). Hình dễ gây hiểu nhầm.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q23",
+    "hash": "aa32230bc5d3814c98d516c19e0893bbf5b988de238a72d1bc0a7c4dcdf18630",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đồng hồ treo tường có số rõ (kiểu 1, 2, 3, 6…). Ngoài ra máy tính cầm tay được vẽ thành bàn phím. Nội dung chính (Ouka và nam tài chính đeo kính thương lượng, bảng tính in ra) đúng; đáp án 3 vẫn đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q24",
+    "hash": "9cb7417a4c45a3997c150fa5db40d2756fe5eb696ec83fa7ba03095ffd1d69f2",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nhân vật bị nhân đôi: Ouka đứng nói phía trước, nhưng một Ouka thứ hai (tóc trắng, sừng vàng, vest tối) cũng ngồi nghe. Số người nghe là 3 (Ouka nhân bản, nam, nữ), scene.vi ghi 2 (một nam, một nữ). Đáp án 0 vẫn đúng theo lời nói, nhưng lỗi nhân vật trùng rõ ràng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q25",
+    "hash": "324a431964d89f5a4b2f7246b887826c867679f334607ba954533c133455509d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka và nam trung niên đeo kính ngồi đối diện ở bàn họp; giữa bàn là máy sưởi điện nhỏ; người nam đặt tay lên tập hồ sơ, nét mặt nghiêm túc. Khớp scene.vi; đáp án 2 đúng theo lập luận của người nam. Không có chữ/số.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q26",
+    "hash": "2e991aa06f4b8fa441603971e6793e40731401aab2dee9fbca92c9f99481cee2",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Vai bị đảo: người nam (Kaito) đứng, cầm ví, chỉ tay về phía cửa và cười như đang rủ đi; người nữ (Hina) ngồi ở bàn có giấy tờ. Đáp án 2 (女の人が男の人を昼ご飯に誘っています) mâu thuẫn với hình. Đồng hồ trên tường cũng có số giả. Cần vẽ lại theo scene.vi (nữ đứng cầm ví rủ, nam ngồi).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q27",
+    "hash": "b09d0655a41ab19a98d5c9b822ee67b7c0d674c88143e211fda0b2e0f453afb1",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nội dung khớp (Rin đưa xấp giấy cho nam đang ngồi nhận; đáp án 1 会議の準備 đúng). Nhưng đồng hồ tròn có số rõ (12, 1, 2, 3, 4, 10…), tờ giấy đưa có dòng tiêu đề chữ giả. Scene.vi có nhắc \"đồng hồ tròn\" nên cần ghi rõ là đồng hồ không số, rồi tạo lại hoặc xoá số.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q28",
+    "hash": "0264c4926e0085bfbd7729eb2c63f21da784d5f7c704c1a6ab170b972a851eaf",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Vai bị đảo: Kaito (nam, ở đây có thêm tóc đuôi ngựa dài) đứng cầm tờ phiếu; người nữ ngồi trước máy tính. Theo hội thoại và câu hỏi, người nữ là người đến bàn người nam để chỉ lỗi ngày tháng. Tờ phiếu còn có chữ/khối chữ giả. Cần vẽ lại: nam ngồi ở máy tính, nữ đứng cầm phiếu và hoá đơn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q29",
+    "hash": "e577f5cdf883276505a286bc4f5676ad60d3ac50238177a1100d0116b26bb49f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka đứng sau quầy lắng nghe; người nam đứng trước, một tay cầm tờ giấy, tay kia chỉ lên tường. Đáp án 3 (ポスターをレジの近くに貼ること) đúng theo hội thoại; không phương án nào khác được hình hỗ trợ. Ghi chú lệch scene.vi: vật trên quầy trông như máy fax/điện thoại hơn là máy tính tiền; tấm giấy trên tường trông như đã được dán, và chỗ anh ta chỉ cách xa quầy chứ không ngay cạnh \"máy tính tiền\". Không thấy chữ đọc được.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q30",
+    "hash": "77b29b4011c256d62ed1c8f0c19067b9bfccf94564fe9ac4baa161517067020d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ba người: Hina (nữ) bên trái cầm danh thiếp đưa ra, Kaito ở giữa xoè tay giới thiệu, khách nam trung niên đeo kính bên phải. Khớp scene.vi; đáp án 2 (自分の仕事を引き継ぐ人を紹介する) đúng. Ghi chú: Hina đưa danh thiếp bằng một tay và không cúi người; đồng hồ chỉ có vạch; bảng ghim có một dòng tiêu đề đỏ rất mờ, không đọc được. Nên xoá ở lần sửa sau.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q01",
+    "hash": "f9128903c3e16b92a0e432960f622b59e213925aed86f977c0553b6361afe4e8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đáp án 2 đúng: khách nam cúi viết vào sổ, lễ tân nữ sau quầy đưa thẻ ra; cổ khách không đeo gì. Lệch nhỏ: lễ tân cầm thẻ bằng một tay, thẻ không thấy dây; thẻ tên trên ngực lễ tân có vài mảng màu mờ nhưng không đọc được ký tự.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q02",
+    "hash": "6f8a84005e34b151d13075ca8882fb44e31186cd9ad5eb654837f21d7ef6d8e8",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đáp án 1 đúng với ảnh (nam quỳ cạnh bàn cắm cáp, nữ đứng ôm laptop gập). Lỗi mục 3: trên lưới tản nhiệt phía dưới mặt trước thùng máy (khoảng x≈530, y≈545) có một logo/ký hiệu giả dạng chữ (giống \"ↄb\"). Ghi chú thêm: nam quỳ cạnh bàn chứ không hẳn dưới gầm, chấp nhận được.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q03",
+    "hash": "127e2e94baaecea83c032804ea2b48717fce11c160efb788f01b2b26f035f220",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đáp án 0 đúng: nữ tóc trắng chìa tờ rơi về phía khách đeo kính, nam vest đứng sau bàn tròn thao tác thiết bị nhỏ. Ghi chú: khách cũng đang cầm một tờ giấy và bàn ngăn giữa hai người nên động tác \"đưa\" chưa thật rõ; màn hình thiết bị chỉ là vạch đỏ, không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q05",
+    "hash": "715f9fb100d939694460681135295294255b627d7864af4d178921a6e9db900e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đáp án 1 đúng: chỉ một nam đứng giơ ly hô nâng ly, ba người (hai nữ, một nam trung niên đeo kính) ngồi nâng ly. Nút cổ tay áo là hình tròn, không ra chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q08",
+    "hash": "34e48393ff898c30258e60dfa46a6359a143da71ba158c938ffba474ed4d8945",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ kế toán ngồi ngẩng nhìn, nam đứng cầm phiếu, gãi đầu bối rối. Giấy chỉ có vạch xám. Đáp án 2 là cách nói đúng mực; các phương án khác sai về thái độ/xử lý.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q10",
+    "hash": "be7266a79a3367312a6c505b21c3bfbb17c7f5b4a1ed1090fe27c833521ec3e1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: khách nữ vest be cầm túi, nhân viên nam đối diện. Đáp án 2 đúng uchi-soto (長谷川 không kính ngữ, 長引いておりまして, お待ちいただけますか). Lệch nhỏ: nam đang đưa tay mời chứ không cúi đầu.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q14",
+    "hash": "56029f790450dd17fe9132b41884ad3edcbcdaae8f257dd56c530845c9a48c2d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nam trung niên đeo kính khoanh tay, nhân viên kinh doanh đối diện, giấy chỉ vạch xám. Đáp án 2 đúng yêu cầu (không giảm giá, nêu giá trị hỗ trợ). Ghi chú: cụm nút cổ tay áo người khoanh tay vẽ hơi nguệch ngoạc (gần giống \"cɑɑ\") khi phóng to, ở kích thước thường vẫn đọc là nút áo.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q15",
+    "hash": "9ef5cb9423462fc24fc52c14b9313d8c1b66cc9a410e4f4ef7b40f7c6a470288",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nội dung câu và đáp án 3 đúng; ảnh khớp cảnh (nữ vest be nghiêng người cười hỏi nhỏ, nữ áo xanh ngồi đối diện). Lỗi mục 3: cổ tay áo khoác xanh của người bên phải (khoảng x≈700–740, y≈490–505) có cụm nét giống ký tự/số giả (\"ıɤo\"/\"120\"), không phải nút tròn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q17",
+    "hash": "4b867df4d2edd7ce7ddd005f8dd67d6a5f86c0c00e0a8a082c054cfb0f3c2a82",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Câu nghe, ảnh chỉ minh hoạ: nam vest ngồi bàn nghe điện thoại, tay ghi sổ, màn hình laptop chỉ có vạch xám chéo. Đáp án 2 đúng hội thoại. Lệch nhỏ: cầm điện thoại di động chứ không phải ống nghe điện thoại bàn như mô tả.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q19",
+    "hash": "b8ac00c9f08d5c57ac0b58cc268a877d55cca384f4450deea98040b0ea768f96",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ (băng đô/tai nghe) ngồi tay đặt lên trán mệt mỏi, nam đứng cúi người hỏi han. Đáp án 1 (課長に話す) đúng với 先に藤田課長に話してから帰ります.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q20",
+    "hash": "f165ad0f5d47593a4bb7f6fe891fe51aaec8bc337fd62db53a7295f3f7051eee",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ tóc trắng ngồi nghe, nam đứng cầm máy tính bảng có các bong bóng chat màu trơn. Đáp án 1 đúng hội thoại (営業部だけで試す + 短い手引き). Ghi chú: thanh trên cùng màn hình tablet có vài vệt rất nhỏ không đọc được; phù hiệu trên tay áo nữ là hình khối, không phải chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q22",
+    "hash": "95cb6c0d1d6b07f37c94a9b8749ca2a01fd14a1182bc599fd02296c40e6ffa1c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: người phỏng vấn nam trung niên đeo kính cầm hồ sơ, nữ ứng viên đeo kính ngồi đối diện đang nói. Đáp án 1 đúng với 一番の理由. Hoa văn trên áo nữ là trang trí, không ra chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q23",
+    "hash": "c9fdec27167cb0f6bb197b3ad84bd658c47ec6b49b5fd8a46e809b6b801acb00",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ tóc trắng và nam trung niên đeo kính đối diện, giữa là tờ bảng tính dạng lưới trơn. Đáp án 3 đúng hội thoại. Lệch nhỏ: không có máy tính cầm tay như mô tả.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q24",
+    "hash": "0f2b9860f51e40a3e833ce6efda27c3d5dcabacbf2826053781320e807afb79c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ trưởng phòng tóc trắng đứng nói, một nam và một nữ ngồi ghi chép. Đáp án 0 đúng ý chính (thông tin chính xác qua một đầu mối).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q26",
+    "hash": "19923b0c1c9185b4751fea3e62999ccea404f0e7ca5fbdcce9501733682ddcad",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nam ngồi bàn có giấy ngẩng nhìn, nữ đứng tươi cười cầm ví nhỏ, cạnh cửa. Đáp án 2 (rủ ăn trưa) đúng. Lệch nhỏ: tay cô chỉ về phía người nam hơn là về phía cửa.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q27",
+    "hash": "8b1d0c3475428e1e020dce20e566f93c3ee86e309fbacf91f577141efeff97bd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: trưởng ban nữ đứng đưa xấp giấy, nam ngồi đưa tay nhận. Không có đồng hồ trên tường (mô tả có nhắc nhưng câu không dựa vào, bỏ đi càng an toàn). Đáp án 1 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q28",
+    "hash": "e7ca618cc3841900594302e6c378d6a287e5b767e8c6c05ad660ef5e886d8985",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đáp án 0 đúng hội thoại; bố cục khớp (nam ngồi máy tính quay sang, nữ đứng cầm phiếu chỉ vào). Lỗi mục 3: tờ hoá đơn nhỏ kẹp ở góc trên trái tờ phiếu (khoảng x≈550–625, y≈270–300) có nét chữ giả đọc được kiểu chữ viết tay (\"1P\", \"Tolwusu\"...) và khối như mã vạch/chữ in. Lệch nhỏ: hoá đơn kẹp trên phiếu chứ không cầm ở tay kia.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q01",
+    "hash": "82eb17b0cf39fad00d5eb17539ebaa60dfcbd4bd2907c455ba15776bfc34e7bf",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Bố cục đúng ý: Kaito (nam, vest xám than, cà vạt đỏ) đứng cạnh cửa sổ áp điện thoại di động lên tai; Hina (nữ, mầm cây) ngồi gõ laptop, màn hình có ảnh toà nhà; đáp án 2 đúng, các phương án khác sai rõ. Nhưng có chữ/logo giả: viền dưới màn hình laptop có wordmark trắng kiểu \"ᴅᴏᴏᴅ\" đọc như logo hãng, góc trái màn hình có icon kèm nhãn chữ nhỏ; cổ tay áo của Hina có dấu \"cnoo\" và của Kaito có ký tự kiểu \"cꝭo\" thay vì nút áo. Vi phạm quy tắc không có chữ/logo giả → fail. Cần xoá logo laptop và nhãn icon, vẽ lại cổ tay áo (chỉ nút tròn hoặc trơn).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q02",
+    "hash": "9520149b69e8ad272bf888ff837278efab24cfef73873507e525204844de43b2",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "scene.vi và đáp án 2 cần hai người phỏng vấn + một nữ ứng viên (3 người). Ảnh có 4 người: Ouka (tóc trắng, sừng), Hina (mầm cây) và một nam tóc muối tiêu đeo kính cùng ngồi một phía bàn, cộng thêm một nữ áo xanh lá ngồi riêng bên phải. Người xem thấy ba người phía sau bàn → \"二人の面接官\" mâu thuẫn với hình; Hina còn đang mở miệng nói nên khó xác định ai là ứng viên. Sai số người → fail. Cần bỏ Hina khỏi hàng phỏng vấn để chỉ còn 2 người phỏng vấn + 1 ứng viên.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q03",
+    "hash": "1776d2d89e783042f05fa7229f96cd136855389887e51150e53b4b2750417aa0",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đáp án 1 cần \"女性が頭を下げていて、座っている二人が拍手\". Trong ảnh không có ai cúi đầu: Hina ngồi trên ghế, nhắm mắt, chắp tay; người nữ tóc tím đeo kính lại ĐỨNG vỗ tay; Kaito đứng giơ tay giới thiệu về phía người nữ tóc tím; chỉ nam trẻ vest navy ngồi vỗ tay. Không có nữ nhân viên mới đứng cúi chào, và không phải hai người ngồi vỗ tay. Hành động quyết định đáp án không có → fail. Hình còn có thể khiến người học nghĩ người được giới thiệu là nữ tóc tím đang đứng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q04",
+    "hash": "258a788bb64fe07ffdc7d46e70fd88f93b42e43de4c695fb157c66c4dd0e3bd8",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nội dung đúng: nữ tóc tím, kính tròn ngồi, một tay cầm tờ giấy in, tay kia chỉ về phía laptop, mắt nhìn màn hình; máy tính bỏ túi nằm yên; không có máy in hay máy huỷ giấy → đáp án 2 duy nhất đúng. Nhưng cổ tay áo trái có chữ giả rõ ràng \"coro\" (xem phóng to ở cổ tay, khoảng x≈400–480, y≈490). Có chữ giả → fail; chỉ cần xoá dấu chữ ở cổ tay áo.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q05",
+    "hash": "641b5db7fb08a88e7061c4324906765337de50507da6530e0ed5286422ee5e31",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito (nam) ngồi, hai tay gõ bàn phím laptop. Nữ tóc xanh đậm buộc hai bên (băng đô xanh) đứng, cúi người, đưa ngón tay chỉ xuống bàn. Đáp án 1 đúng; phương án 0, 2, 3 sai rõ (nam không chỉ, không nhận catalogue, nữ không ngồi). Lệch nhỏ so với scene.vi: catalogue là tờ in phẳng có ảnh sản phẩm nằm trước mặt nam, còn ngón tay nữ chỉ vào tờ giấy khác bên phải laptop (cũng có ảnh nhỏ, vẫn đọc được là trang catalogue); sau lưng nam còn có thêm một laptop đen thừa. Cổ tay áo chỉ có nút tròn \"ooo\", không phải chữ. Pass. Đề nghị tác giả chỉnh scene.vi (tờ catalogue, không phải cuốn sách mở).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q06",
+    "hash": "55c4d96e01e36a0195015233ea03d348b86fd816de35966d6606e14dbf9723e5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc xanh đậm (băng đô xanh) ngồi, áp ống nghe lên tai, cúi đầu, vẻ áy náy; trước mặt có sổ mở và bút. Khớp scene.vi, không có chữ hay số. Đáp án 3 \"ご迷惑をおかけして、申し訳ございません\" phù hợp với cuộc gọi khiếu nại; các phương án khác sai rõ. Pass. Ghi chú: ống nghe không thấy dây nối với máy bàn, chỉ là vấn đề nét vẽ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q07",
+    "hash": "40af25de3a0331bb969737746c98bc0539533ab6eb7da4fe317f435dd9fa0203",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "scene.vi: 課長 (nam trung niên tóc muối tiêu, kính) NGỒI giơ linh kiện; \"bạn\" (nam vest xám than) ĐỨNG cầm sổ. Ảnh đảo vai: Kaito trẻ ngồi sau bàn giơ linh kiện, còn người tóc muối tiêu đeo kính đứng cầm sổ, nên người học dễ hiểu người trẻ là sếp. Lỗi quyết định: tờ giấy dán dưới đồng hồ (góc trên trái) có các ký tự giả kiểu kanji/số xếp hàng; mặt đồng hồ có vạch giống chữ số. Có chữ giả → fail. Đáp án 1 vẫn đúng về ngôn ngữ, nhưng cần vẽ lại cả vai trò và tờ giấy.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q08",
+    "hash": "bcaa7d8ff16cd209b2b6265f7c65744b78e636eeb76868f3514779c1b6c06756",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc tím, kính tròn đội mũ bảo hộ trắng, xoè tay chỉ về dây chuyền sau hàng rào vàng; hai khách (nam trung niên đeo kính, nữ vest be) đứng cạnh. Tuy nhiên chỉ người nữ khách đội mũ, nam khách không đội mũ (scene.vi nói cả hai đội). Bảng trên tường chỉ có khối màu và nét gạch mờ, không có chữ đọc được. Đáp án 0 \"ご覧ください\" đúng kính ngữ, các phương án khác sai rõ. Pass, ghi chú lệch chi tiết mũ bảo hộ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q09",
+    "hash": "22c2b9b88c25df7d6990a1152671d20a34db0066839508f7cae2d59edba53bb2",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Hina ngồi gõ laptop, Kaito đứng cạnh nói; trên bàn có một hộp/xấp trắng (danh thiếp) và một tờ giới thiệu sản phẩm. Đáp án 1 (弊社, お立ち寄りいただき) đúng. Nhưng tờ giới thiệu sản phẩm có dòng tiêu đề chữ giả màu đỏ (kiểu \"FREEY…\") nhìn rõ ở góc dưới (x≈280–450, y≈545–600). Có chữ giả → fail. Ghi chú thêm: Kaito nhìn Hina với vẻ cáu chứ không nhìn màn hình (không ảnh hưởng đáp án).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q10",
+    "hash": "c56dee86a9a449998f0e1bef215c1334985dcad7bd5cb62a48500c49717852c8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito (vest xám than, cà vạt đỏ) ngồi áp ống nghe, cau mày, cúi đầu; tay kia đặt lên sổ lịch gáy xoắn đang mở, các ô trống. Khớp scene.vi, không có chữ hay số; cổ tay áo chỉ có nút tròn. Đáp án 3 là lời xin đổi lịch lịch sự; 0 tự ý đổi, 1 sai vai, 2 sai ý. Pass. Ghi chú: vẻ mặt cau có hơn là áy náy (chỉ là phong cách).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q11",
+    "hash": "97ec3ac1657ffa70fcb02dc751275d7fe80f6cd2bfa98878a57a6b088e457aba",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc tím, kính tròn ngồi trước laptop (màn hình quay ra sau, có micro), hai tay đưa lên gần tai, vẻ mặt khó hiểu. scene.vi nói một tay khum sau tai; ảnh là hai tay, không ảnh hưởng nghĩa \"không nghe rõ\". Không có chữ; huy hiệu trên áo chỉ là hoa văn. Đáp án 3 đúng; 1 sai kính ngữ (申し上げていただけますか), 0 và 2 sai ý. Pass.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q12",
+    "hash": "50fdadbc300db69fefcce69380d81717b5afeca536a5712d80b827235b8ca6e5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc xanh đậm (băng đô) đứng cạnh quầy lễ tân, cười, xoè tay; nam khách tóc muối tiêu đeo kính đứng đối diện. Lệch so với scene.vi: cặp xách lại nằm trong tay người lễ tân, không phải tay khách, và tay cô đưa về phía khách chứ không chỉ hẳn vào hành lang (hành lang có ở phía sau). Lịch treo tường trái chỉ có lưới và nét mờ, đồng hồ không có số. Câu hỏi chọn kính ngữ: đáp án 0 \"ご案内いたします\" đúng, 1/2/3 sai; hình không làm thay đổi đáp án. Pass. Đề nghị cho cặp về tay khách.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q13",
+    "hash": "762193f8b10a2e3f2c861da3d80c21446ba022c4279a004a95418b32ef0968e7",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "scene.vi: Hina ĐỨNG cầm bảng phân công chỉ vào một dòng, đàn chị (tóc đen đuôi ngựa thấp, vest be) NGỒI. Ảnh đảo vai: Hina ngồi ở bàn, đàn chị đứng cầm tờ lưới và chỉ, nên trông như chính đàn chị đang nhờ vả. Lỗi quyết định: cuốn sách vàng trên bàn có tiêu đề chữ giả kiểu kanji và nhãn trắng có nhiều ký tự giả (x≈170–350, y≈465–515), đọc được như chữ. Có chữ giả → fail. Đáp án 1 vẫn đúng về ngôn ngữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q14",
+    "hash": "4fb27c962112e5b220a813d6e97d6e1efb769bc93e4ed595d00db592873f0301",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito ngồi trước laptop mở, một tay áp ống nghe bàn lên tai, tay kia đặt lên đầu/trán, vẻ khó xử. Khớp scene.vi. Đáp án 2 (xin lỗi, nhận lỗi quên đính kèm, gửi lại ngay) đúng; 0 đổ lỗi, 1 bắt khách tự tải, 3 sai kính ngữ \"お送りになります\". Ghi chú: dấu ở cổ tay áo trái hơi giống \"ob\" khi phóng to, nhưng ở cỡ thường đọc như 2 nút áo nên không coi là chữ. Pass; nên vẽ nút tròn rõ hơn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q15",
+    "hash": "07af6750a04ee4b70ed3c04cfa038d4e9fd90e0b0c8b017f8d8469927cc6dcb7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka (tóc trắng dài, sừng vàng) ngồi ở bàn, cầm tờ báo cáo in, vẻ nghiêm; Kaito đứng trước bàn, hai tay buông thẳng. Khớp scene.vi. Bảng tường chỉ có khối màu, không có chữ; cổ tay áo chỉ có nút. Đáp án 3 tiếp thu và hứa sửa trong ngày là đúng; 0 cãi, 1 đẩy việc, 2 hiểu sai. Pass.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q16",
+    "hash": "141fdba57fc63b3aa85f8405320727003938062877ab288a41fa3e25bd4d5090",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito đứng cạnh bảng trắng trống, đang nói và giơ tay; Hina ngồi ở bàn cầm bút ghi sổ. Khớp scene.vi, không có chữ. Theo hội thoại, đáp án 2 (chụp ảnh trước thứ Sáu tuần sau) đúng; 0 và 3 là việc của người nam, 1 sai ngày. Pass. Ghi chú: cổ tay áo Hina có 2 vệt nút sẫm, không đọc thành chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q17",
+    "hash": "be42f8848014d9d78375ae6d8cf6ff6b3ebd75b7121eaca377eec1451e61bb12",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ba người: một nam đứng giữa cầm máy tính bảng thông báo, nữ tóc xanh đậm buộc hai bên ngồi bên trái, nam vest navy ngồi bên phải. Lệch so với scene.vi: người đứng thông báo là Kaito (vest xám than), người ngồi là nam vest navy, tức vai bị hoán đổi. Giới tính khớp hội thoại (nam thông báo, nữ hỏi). Không có chữ; màn hình tắt. Đáp án 3 (nhờ phòng hệ thống thông tin gửi) đúng theo audio, 0/1/2 sai. Pass; đề nghị chỉnh scene.vi hoặc hình cho đúng vai.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q18",
+    "hash": "e863efb9b8e9660bffcb7bbb4c8266ae57c9165ff92270de349f4d8ef2c94fff",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Ouka ngồi nhìn lên lo lắng, Kaito đeo khẩu trang đứng trước bàn. Hợp ý chung, nhưng tay Kaito nắm lại trước ngực chứ không ôm cánh tay như đang lạnh. Lỗi quyết định: tấm nhãn nhỏ trên bảng tin phía sau có chữ giả rõ (kiểu \"꿈 好川\", x≈620–655, y≈232–250); tờ giấy vàng trên bảng cũng có các dòng ký tự giả. Có chữ giả → fail. Đáp án 1 (nộp bằng hệ thống sau khi khoẻ) đúng theo audio.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q19",
+    "hash": "405bde9cc3b27f57a320a53429f90985cf18ad2d774469c3b7d4acce7e582855",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc tím, kính tròn đứng cạnh bàn nhỏ, áp ống nghe lên tai, tay kia cầm bảng kẹp; phía sau là cửa cuốn đóng, không có xe tải. Khớp scene.vi. Tờ thông báo trên tường chỉ có nét gạch, không có chữ đọc được. Lỗi vẽ: có thêm một ống nghe thứ hai đặt trên vai và máy bàn không thấy rõ, nhưng hành động gọi điện vẫn nhận ra được. Đáp án 3 (gọi lại cho kho) đúng theo audio. Pass; nên sửa ống nghe thừa.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q20",
+    "hash": "19f8a7505debb81267b482fa66bf9202d97ebf52f7a4ef79032535cdcd815d2f",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nữ tóc tím, kính và nam trẻ vest navy ngồi cùng bàn; cô giơ điện thoại có ảnh bình giữ nhiệt, trên bàn có một bình giống vậy. Khớp scene.vi. Nhưng cả hai đồng hồ treo tường (trái x≈40–90, phải x≈940–1020) có vạch giống chữ số, đọc như số; trên màn hình điện thoại còn có icon đỏ kiểu logo app ở góc trên trái. Có đồng hồ có số và logo → fail. Đáp án 3 đúng theo audio.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q21",
+    "hash": "79c4473752d4c18355d2004d6af6aa70588ca4e84de8edfc397096f66efef9cb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc xanh đậm buộc hai bên ngồi, đưa tờ danh sách cho đồng nghiệp xem và chỉ vào đó; nam trẻ vest navy đứng cầm sổ ghi chép. Khớp scene.vi. Các tờ giấy chỉ có nét gạch, không có chữ. Đáp án 0 (thứ Hai hằng tuần gửi số tồn kho cho trưởng ban) đúng; 1 đã giao cho Kitamura, 2 không cần làm, 3 thừa. Pass.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q22",
+    "hash": "c6b068d5ffd05960a89669b58f69d76035ddefb48409ea7363dd20daf7fd9dca",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "scene.vi: 課長 (nam tóc muối tiêu, kính) NGỒI, nữ tóc tím ĐỨNG cúi đầu. Ảnh đảo vai: nữ tóc tím (mặc vest xám, cà vạt navy) ngồi sau bàn, nam tóc muối tiêu đứng chắp tay, nên người xem hiểu người nữ là sếp. Lỗi quyết định: màn hình máy tính bàn có nhãn chữ giả ở góc trên trái, và thiết bị/màn hình ở mép phải (x≈990–1024, y≈270–340) có dòng ký tự giả kiểu \"ᴀᴀ ᴀᴅ\". Có chữ giả → fail. Đáp án 0 đúng theo audio.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q23",
+    "hash": "d4fb58e5a359a271f3b23ab859670fa4f272bf2675c9ad340f85e066913a75ea",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc xanh đậm buộc hai bên cầm bảng kẹp, Kaito khoanh tay suy nghĩ; hai người đứng cạnh bàn tròn nhỏ. Khớp scene.vi. Bảng kẹp chỉ có nét gạch, không có chữ. Đáp án 3 (sau giờ làm, ăn nhẹ trong công ty, thời gian ngắn) đúng theo audio; 0, 1, 2 là phương án đã bị bỏ. Pass.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q24",
+    "hash": "8dca81742a12b08284d5cfc95da27c2559e4bbce331c8c5d034ff74c3741d0f4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka ngồi cầm bút trên tờ danh sách, Kaito đứng cúi người chỉ vào tờ giấy. Khớp scene.vi; tờ giấy chỉ có nét gạch. Ghi chú: đế điện thoại bàn bên trái có một vệt nhỏ hình \"m\" tối trên nền tối, không đọc được ở cỡ thường; nên xoá cho chắc. Đáp án 2 (こだま薬局, chắc chắn hơn) đúng: 200 + 150 = 350 万 ≥ 300 万, làm vụ chắc trước. Pass.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q25",
+    "hash": "f53034bd27f1531aeb241e0df4ea20e5f44f6ce2cad6188e19a939b75f9f2518",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Kaito ngồi áp ống nghe, nghiêng người lịch sự; trên bàn có tờ danh sách và tờ giới thiệu máy lọc nước. Khớp scene.vi. Nhưng tờ giới thiệu máy lọc nước đầy chữ giả: dải tiêu đề xanh lá kiểu \"COFT AIC\", các ô cam/xanh dương có chữ, khối chữ đen nhiều dòng ở góc dưới phải, nhãn cam góc dưới trái (x≈490–780, y≈510–610). Có chữ giả → fail. Đáp án 0 đúng theo audio.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q26",
+    "hash": "5aeed21e106af7b3b6f42c83cb7905b06bbb56ce8a68f3ee6128e983711979a7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito ngồi áp ống nghe, hơi cúi; laptop mở hiện ảnh vài hộp các-tông nâu; tay kia đặt trên sổ nhỏ đang mở. Khớp scene.vi. Ghi chú: thanh công cụ trình duyệt có vài icon và ký hiệu rất nhỏ, mờ (x≈140–360, y≈315–340), ở cỡ thường không đọc thành chữ; nên làm trơn hơn. Đáp án 2 (tìm công ty làm hộp) đúng theo audio; hình hộp giấy còn củng cố đáp án. Pass.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q27",
+    "hash": "311fdcaf37869c65b05fbbdb507c8510465a2d70457a16cbef92fc20d8759f79",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Kaito và Hina ngồi cạnh nhau trước một laptop; màn hình có ảnh sushi và ảnh phòng ăn có bàn; Hina chỉ vào màn hình. Lệch: Kaito cau mày, không gật đầu. Lỗi quyết định: trang web có tiêu đề chữ giả kiểu kanji (\"鮨 鍋…\") trên ảnh sushi, dòng chữ giả dưới ảnh, logo tròn màu xanh/cam ở góc trên trái và chữ ở góc trên phải (x≈380–670, y≈350–515). Có chữ giả và logo → fail. Đáp án 1 đúng theo audio. Ghi chú thêm: phòng ăn là bàn ghế cao, không phải bàn thấp (không ảnh hưởng).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q28",
+    "hash": "1417a95fd215ab1a53bc99f29ff8b0ea379b1a323c710254a635186e2be47855",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "scene.vi: nữ trưởng phòng đứng trao bìa hồ sơ cho nhân viên nam, cùng 2 người ngồi gần đó (tổng 4 người). Ảnh: người trao bìa là nhân vật tóc đen ngắn, mặt nam, mặc áo choàng nâu của Ouka, nên trông là nam chứ không phải nữ trưởng phòng; Ouka thật lại ngồi ở bàn bên trái; Hina đứng cầm điện thoại; nam vest navy ngồi giơ ngón cái. Tổng 5 người, giới tính người trao không rõ hoặc là nam. Trong khi audio là 女 thông báo. Sai giới tính và số người so với scene.vi → fail. Đáp án 0 đúng theo audio.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q29",
+    "hash": "4ec7ee8919bc1624d294f5dbdcb92b5594b9fb085e35e39db29a21441d3a221d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito (trưởng ban, nam) ngồi ở bàn ngẩng lên nghe; Hina đứng giơ tờ giấy có biểu đồ tròn. Đáp án 0 (kết quả khảo sát) đúng và được hình củng cố; các phương án khác sai rõ. Lệch so với scene.vi: biểu đồ có 4 màu (đỏ, xanh lá, xanh dương, đỏ cam) chứ không phải 3, và tay kia của Hina để trước ngực chứ không chỉ vào biểu đồ. Vài nét nhỏ trên ve áo Hina chỉ là nét nguệch ngoạc, không đọc thành chữ. Pass; nên chỉnh scene.vi hoặc hình.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q30",
+    "hash": "0bf77f1f9d07555042227bcffbcd31a623784eb648591e44546fdd9b013e0317",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka (nữ trưởng phòng) ngồi ở bàn, ngẩng lên, giơ một ngón tay dặn dò; nam trẻ vest navy đứng cầm laptop mở, màn hình quay về phía cô, chỉ có các thanh xám. Khớp scene.vi. Đồng hồ treo tường chỉ có vạch, không có số. Ghi chú: Ouka có thêm laptop riêng trên bàn (không ảnh hưởng). Đáp án 3 (viết bản nháp thư mời, đưa trưởng phòng duyệt) đúng theo audio. Pass.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q02",
+    "hash": "e660beb729e48709929a91e86dc1a1053d5d201cbfae09aa56d0905e1ab75bc7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đáp án 2 đúng: nữ ứng viên ngồi đối diện hai người phỏng vấn (nữ tóc trắng, nam trung niên đeo kính) đều ngồi, không ai đưa giấy. Giấy trên bàn chỉ có vạch xám.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q03",
+    "hash": "17fb8326b66858c1e197b6979ae9149090831546a89bd99552455072fecf4583",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đáp án 1 đúng: nữ nhân viên mới đứng cúi chào, nam vest xám than cà vạt đỏ đứng mở tay giới thiệu, hai người ngồi (nữ tóc tím đeo kính, nam trẻ) vỗ tay. Các phương án khác sai rõ. Lệch nhỏ: cô ôm một cuốn sổ xanh trước người.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q04",
+    "hash": "4936719b046f944b5c27e92b4e4fffdd599fca5173b2a5f82414a8e62237815c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đáp án 2 đúng: nữ tóc tím kính tròn cầm tờ giấy, chỉ tay, nhìn về màn hình laptop. Không có máy in, máy huỷ giấy; cũng không có máy tính bỏ túi (khác mô tả nhưng khiến phương án 0 càng sai). Giấy chỉ vạch xám.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q05",
+    "hash": "14c0fd9765c04c4279480ba32800c997c2f9c54e9f26be26e24a2821c5976126",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đáp án 1 đúng với ảnh (nữ đứng sau chỉ catalogue, nam gõ bàn phím). Lỗi mục 3: catalogue mở ở góc dưới phải có nhãn sản phẩm mang nét chữ giả trên các hộp/chai (khoảng x≈600–900, y≈500–580) và số trang màu đỏ giống \"19\" ở góc dưới phải trang (khoảng x≈855, y≈605).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q07",
+    "hash": "fafd3767dd6c1d5234cdcf076fdd9e8dad765727d8904e5be3555605ae614663",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: 課長 trung niên đeo kính ngồi giơ linh kiện kim loại nhỏ, nhân viên nam đứng cầm sổ nghe. Đáp án 1 đúng (承知しました。明日から行ってきます).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q09",
+    "hash": "3c583efdc8183d18e6a5ecbf022638912b0476b1e571b59b7eaa13ea3c6f6ecc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ tóc nâu kẹp mầm cây gõ laptop, nam đứng cạnh nhìn màn hình nói. Đáp án 1 đúng kính ngữ (弊社 + お立ち寄りいただき). Ghi chú: trên bìa xấp giấy có vệt mờ rất nhạt, không đọc được.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q13",
+    "hash": "d7326787c62ca5884ff8b43dec33092301c96d305161b0cbd169e6af6933f270",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ mới đứng cầm bảng phân công dạng lưới trơn, chỉ tay; đàn chị tóc đen buộc thấp vest be ngồi ngẩng nhìn. Đáp án 1 đúng (代わっていただけないでしょうか).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q18",
+    "hash": "eca75c975d6eea94c4a41a1330d756f7f7867053a1758a1d838053672e8625ca",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: 課長 nữ tóc trắng ngồi lo lắng, nam đeo khẩu trang khoanh tay như lạnh, có nét run. Đáp án 1 đúng (元気になってから、システムで出す). Phù hiệu trên ngực áo là hình khiên, không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q20",
+    "hash": "28e63dd4425717548482d0cf56ff94aeb034fdffd25cd16c404aa237fabf9e59",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ tóc tím kính tròn giơ điện thoại có hình bình giữ nhiệt, nam navy ngồi cạnh, bình thật trên bàn. Đáp án 3 đúng hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q22",
+    "hash": "a9b11b6682c38509ceeade761d60234426f81dbf8565aef291581af5b0d2de1f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: 課長 trung niên đeo kính ngồi nói, nữ tóc tím đứng trước bàn. Đáp án 0 đúng. Lệch nhỏ: cô đang cầm một tờ giấy nhỏ thay vì hai tay đan trước người.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q25",
+    "hash": "9996a4b6cc34e9b98f70440693527620cc5acb49945377b58d9fdbd5cbd21688",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đáp án 0 đúng hội thoại. Lỗi mục 3: cổ tay áo trái của người nam đặt trên bàn (khoảng x≈570–595, y≈478–490) có cụm nét giống chữ giả (\"ON\"/\"O7l\"), không phải nút tròn. Lệch nhỏ: cầm điện thoại di động chứ không phải ống nghe điện thoại bàn; tờ giới thiệu máy lọc nước chỉ có hình thiết bị, không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q27",
+    "hash": "55898f40f7358a674352fd4621e407d65c4979a08d44d44d015ae409b78ecab1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nam và nữ ngồi cạnh nhau, laptop hiện ảnh khay sushi và phòng ăn riêng bàn thấp, nữ chỉ màn hình. Đáp án 1 đúng. Ghi chú: thanh địa chỉ trình duyệt có vài vệt rất nhỏ không đọc được.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q28",
+    "hash": "c1388e9dd49bbcfe29b1b26ac8be2c62fcab29bef79bf37e7885411c474370c4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ trưởng phòng trao bìa hồ sơ tối màu cho nam đứng cạnh bàn mình (chồng giấy, cốc, chậu cây), hai đồng nghiệp ngồi cười, nam giơ ngón cái; không thùng đồ/va li. Đáp án 0 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q30",
+    "hash": "0a6c17949ad3fa427c38bfa9087c3d93504455c5c050e62e15073b0b14c5ec13",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ảnh khớp: nữ trưởng phòng ngồi giơ một ngón tay dặn dò, nam đứng cầm laptop mở, màn hình chỉ vạch xám. Đáp án 3 đúng (soạn bản nháp thư mời trước). Lệch nhỏ: màn hình laptop quay về phía người xem chứ không hẳn về phía chị.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q01",
+    "hash": "0de56703c1edf1438036d61003d76c0cef74b6d19ffc45b929ada57c824b1534",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Hai nhân vật đúng (Kaito chỉ tay vào lịch, Ouka cầm tờ giới thiệu có ảnh nhà máy, cả hai đứng) nên đáp án 2 đúng và các phương án nhiễu sai. Nhưng đầu tấm lịch có chữ giả đọc được: \"実庫\" ở góc trái và \"月\", \"⊢\", \"用\" ở góc phải → vi phạm luật không chữ. Cần tạo lại hoặc xoá dòng tiêu đề lịch.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q02",
+    "hash": "117331d215d896944df42786cebc0999d5961fc409c6c01f34e4706ec05aec59",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Vai bị đảo: người NỮ (Rin, tóc tím, kính tròn) đang cầm tờ giấy đọc, còn người NAM tóc muối tiêu lại đang gõ laptop. Đáp án 2 \"女の人がパソコンを使っている向かいで、男の人が書類を読んでいます\" vì vậy SAI với ảnh. Kệ cốc gốm, cả hai ngồi, không có hộp các-tông thì đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q03",
+    "hash": "5665380ac5e7fc424bca886a9ddca7ae494616d9317001bd8922eaeebb477c3b",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Mặt sau laptop của Hina có logo quả táo (Apple) rõ ràng → logo bị cấm. Ngoài ra Hina đang ngồi gõ một laptop đang mở trên bàn (trái scene.vi: bàn trống, tay đưa ra nhận); vật chị đồng nghiệp đưa là một tấm mỏng màu đen, trông giống máy tính bảng hơn laptop gập, nên đáp án 0 (手渡し ノートパソコン) kém rõ. Chậu cây, thẻ nhân viên có dây đúng; không ai tưới cây, không có hộp.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q04",
+    "hash": "d5a4fc335f4198a2bedd837a781e9cdb71b5c118a2c4ac8b643588637f104ef1",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Vai bị đảo: người NỮ (Rin) chỉ tay vào bản hợp đồng, người NAM cầm bút ghi vào sổ. Đáp án 3 \"男性が書類を指さし、女性はそれを見ながらメモを取っています\" SAI với ảnh. Thêm nữa đầu bản hợp đồng có chữ giả kiểu kanji (\"…契約書\") → vi phạm luật không chữ. Máy tính bỏ túi nằm trên bàn, không điện thoại, không con dấu thì đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q05",
+    "hash": "0cabf08e3ea04c7ea249ee27071dc7dbf523496b7d83f522f06319cee3826b9c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kệ kim loại gần như trống, hai hộp các-tông ở ngăn dưới; Hina chỉ tay và nói với nhân viên nam trẻ (tóc nâu, vest navy) đang cầm bảng kẹp hồ sơ. Đáp án 3 đúng, các nhiễu (kệ đầy, xe đẩy, đưa hộp) đều sai rõ. Ghi chú: Hina chỉ vào ngăn giữa (trống) hơn là vào hai hộp, và chân cô như đứng trên ngăn dưới cùng của kệ — chỉ là lỗi bố cục. Cổ tay áo nam chỉ là cúc, không phải chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q06",
+    "hash": "6b216dc7d2a1a68c9e151da07ea7bcb362de20f96d7adb14e31b551a2a0c6682",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora (băng đô xanh nhạt, áo xanh dương) ngồi sau quầy nhận tấm thiệp từ khách nam trung niên tóc muối tiêu, kính chữ nhật, vest xám → khớp tình huống. Đáp án 2 đúng về ngôn ngữ. Lệch nhỏ: scene.vi nói Sora đứng, ảnh là ngồi; tóc Sora dài thả chứ không thấy buộc hai bên rõ. Đồng hồ treo tường chỉ có vạch, phóng to thấy vạch 12/6 hơi giống số La Mã nhưng không đọc được — chấp nhận, nên kiểm tra lại khi chỉnh.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q07",
+    "hash": "08d31cddfcc7704f08ff24f1fa5c3a7ae1ff29d607881983f62b4e6d822a84cc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Có Hina và Ouka (課長) ở bàn kiểm tra, có linh kiện nhựa nứt. Nhưng vai lệch so với scene.vi: chính Ouka cầm linh kiện nứt, còn Hina cầm bảng kẹp và đưa tay như đang giải thích. Vẫn đọc được là Hina đang báo cáo cho 課長, đáp án 3 (少しよろしいですか。原因がわかりました) vẫn duy nhất đúng. Đề nghị tác giả chỉnh scene.vi hoặc tạo lại cho Hina cầm linh kiện. Điện thoại bàn có phím không số.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q08",
+    "hash": "11cc5d48fe9e4fedd75c998c296e5c4933fe3c541bff55784eee1158f1ecdd35",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nội dung chính đúng: 課長 nam tóc muối tiêu chỉ vào cột cao nhất của biểu đồ cột không chữ, Rin cầm sổ. Nhưng tờ lịch treo góc trên bên trái có tiêu đề và các ô chứa chữ/số giả, tấm áp phích bên dưới có nhiều dòng chữ giả; đồng hồ góc phải có vạch giống số La Mã → vi phạm luật không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q09",
+    "hash": "af85ca5ccf2a8564110a75ed23471b50dd5367ccadaa351cc4c18e9ecdc7452d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hành lang có hai cánh cửa phòng; Kaito cầm bút chỉ vào tờ chương trình trắng (không chữ) do đồng nghiệp nữ tóc đen buộc đuôi ngựa thấp, vest be mở bằng hai tay. Khớp scene.vi, không chữ. Đáp án 3 (手分けしませんか…) đúng, nhiễu 2 (出てあげてください) sai kính ngữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q10",
+    "hash": "1bb50b9da5915455b8825f9ed1ce5000a44e54ddc2e5e6446c760973b3d554ee",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina ngồi một mình gõ laptop, màn hình chỉ các dòng xám; lịch để bàn bên cạnh với ô trống và vài ô tô màu. Phóng to thấy vài nét chấm rất mờ trong ô lịch, không đọc được → chấp nhận. Lệch nhỏ: Hina nhìn màn hình chứ không liếc sang lịch. Đáp án 1 (木曜日の午後はいかがでしょうか) đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q11",
+    "hash": "d8f71fecd7130e03dc458356ee3ce49fc1a523ac9a2ee886650c6c5e414f1182",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito ngồi một mình trước laptop có webcam, màn hình quay đi, mặt luống cuống, đổ mồ hôi → khớp. Ghi chú: hai tay đặt trên hai con chuột khác nhau trên bàn phím (lỗi vật thể nhỏ, không ảnh hưởng). Không chữ. Đáp án 1 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q12",
+    "hash": "953fef6d0afdd52e8bb7c4403b35185dd05fa547268f8778ea60415a5785c94f",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Sora cầm khay tròn trống, khách nam trẻ tóc nâu vest navy ngồi tay đặt trên tập hồ sơ, bàn không có tách → khớp. Nhưng đồng hồ treo tường có số Ả Rập đọc được (6, 7, 9…) và cổ tay áo Sora có chữ giả giống \"LOGO/Lom\" → vi phạm luật không chữ. Ngoài ra Sora đeo thứ giống tai nghe ở hai bên (ghi chú). Đáp án 1 (どちらになさいますか) đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q13",
+    "hash": "a26ae538fc05d5bef82cb505e083e06885aada89ed9d3b55c918543252340d0c",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Vai đảo so với scene.vi: Hina ngồi gõ máy tính, chị đồng nghiệp đứng ôm máy tính bảng (scene.vi: chị ngồi xoay ghế, Hina đứng ôm hồ sơ). Không làm hỏng đáp án (câu phát ngôn), nhưng có chữ giả: áp phích biểu đồ phía sau có dòng tiêu đề kiểu kanji và lịch nhỏ có số giả; cổ tay áo Hina có chữ giả kiểu \"KIKUA\"; hai đồng hồ có vạch giống số La Mã → fail theo luật không chữ. Đáp án 3 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q14",
+    "hash": "e9b6f2d727897327ac1e8b248a57417f2fbccbdb772adbe0c53b59db59658e28",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito (課長) ngồi ở bàn quay sang, Hina đứng cạnh bàn ôm vật phẳng màu xám (giống máy tính bảng hơn là laptop gập), mặt nhẹ nhõm → đủ ý. Giấy trên bàn chỉ có dòng kẻ, cúc tay áo không phải chữ. Lệch nhỏ: tay Kaito đặt trên bàn chứ không trên tay vịn. Đáp án 1 (先方にご了承いただきました) đúng kính ngữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q15",
+    "hash": "be131e52241deb21de8e90f4cc546fb1110b0751da52ecbc6c330fb43e4d8bd2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sảnh thang máy, cửa đóng; 部長 nam tóc muối tiêu kính chữ nhật vest xám và Hina ôm sổ/hồ sơ màu nâu, mỉm cười nói → khớp. Điện thoại nội bộ trên tường có phím nhưng không đọc được số. Đáp án 1 (お目にかかりたいとおっしゃっています) đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q16",
+    "hash": "b0cf751fe85ea0e1c0808619239c93d103a72a7b072841ab5cd5d76d6a6fbb60",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka (課長) ngồi một bên bàn tròn, Kaito ngồi đối diện giơ hai cuốn bìa xanh và cam, không chữ → khớp scene.vi. Đáp án 3 đến từ hội thoại; ảnh không làm nhiễu nào đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q17",
+    "hash": "689f42caa825edb86048acd4f42959b3c34fdbfbe73912789a3713247c74f985",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Ảnh có BA người: Rin cầm cốc, một nhân viên nam tóc nâu vest navy đang ghim tờ thông báo, và thêm một nhân viên nam tóc nâu vest navy thứ hai (bản sao) đứng cầm cốc bên phải. scene.vi chỉ có hai người (nam ghim thông báo, Rin hỏi) → sai số người. Tờ thông báo chỉ có dòng kẻ, không chữ. Đáp án 1 (月曜日の正午) đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q18",
+    "hash": "0b153caf0e8800eba8635a489d2bb05f44c9a9786d55bc7b5b4f366a8bdaa76f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina và nhân viên nam trẻ ngồi cạnh nhau trước laptop có văn bản dòng xám, Hina chỉ vào màn hình; có đồng hồ hẹn giờ nhỏ, phóng to chỉ thấy vạch, không số. Lệch nhỏ: người nam cầm đồng hồ hẹn giờ trong tay, kèm một hộp đen không rõ là gì. Đáp án 1 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q19",
+    "hash": "a71b8bf82586a4cafa2e4e0e093ae4e1c5f1eb5d75d61dc06a63017d2fd9d947",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Sai người và hành động: Kaito (không đội mũ) cầm bình chữa cháy và giơ tay chỉ, không ai chạm chốt an toàn vàng; người nam tóc muối tiêu đội mũ bảo hộ đứng nghe, và có thêm một người nam tóc muối tiêu thứ hai (bản sao) → bốn người thay vì ba. Nhãn vàng trên bình có chữ giả, thẻ tên trên ngực Kaito có chữ giả → vi phạm luật không chữ. Đáp án 0 (安全ピンを抜く) vẫn đúng theo lời thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q20",
+    "hash": "9501258ec6e4258d84384c19d14ed2d71c2022b5c3b2ad7a02d53bea486ecf23",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "課長 nam tóc muối tiêu đang áp điện thoại vào tai (scene.vi: đã hạ xuống), Hina cầm tờ phiếu chỉ có dòng kẻ, đang nói; không có thùng hàng trên bàn. Lệch nhỏ về điện thoại, không ảnh hưởng. Đáp án 2 đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q21",
+    "hash": "51f80c814d080855ce7b40b7f1c7422c18f92db11877a2b1e14e16d1c980d1e7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka và người nam tóc nâu vest navy ngồi cùng bàn, màn hình treo tường hiện bố cục web với hai ô logo trống, không chữ; Ouka cầm bút trên sổ mở. Lệch nhỏ: hai người nhìn nhau chứ không nhìn màn hình, và ngồi hai đầu bàn. Đáp án 0 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q22",
+    "hash": "2a1bcdf4a68636dae769ebafaf763bb8e6c7c2d2b7a676cc45458bc2a5916245",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Góc bình nước; Ouka cầm cốc giấy và phong bì trắng, đang nói; nhân viên nam trẻ gãi má, cười ngượng → khớp. Lệch nhỏ: người nam không cầm cốc. Giấy trên tường chỉ có dòng kẻ mờ. Đáp án 0 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q23",
+    "hash": "bc1ff6d051d213f4ff3fcd64b4f12e46a36310024f5610175fb535354ade16c1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "部長 tóc muối tiêu và Rin ở bàn, máy tính bảng hiện các thanh màu không chữ, không số → khớp. Lệch nhỏ: Rin ngồi phía bên kia bàn và cả hai cùng cầm máy tính bảng. Cổ tay áo Rin có vài nét nhỏ hơi giống chữ, rất mờ — coi là nét vẽ, nên dọn khi chỉnh. Đáp án 3 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q24",
+    "hash": "39937638afde28208187dddf2dbe0cd2ffa4acfdbdbc4c3ea0015e6f423d0ea2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Phòng riêng nhà hàng, bàn dài với các ly rỗng, chưa có đồ ăn; Ouka cầm tờ chương trình chỉ có dòng kẻ, nhân viên nam trẻ đứng cạnh. Lệch: người nam giơ một ngón trỏ chứ không phải ba ngón. Không ảnh hưởng đáp án 3 (đến từ hội thoại).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q25",
+    "hash": "497166d988bb8f5277f5258b8cba284cbe8514eb2788ef9cd1fe2e0c79ab186c",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Kaito và nữ khách hàng (tóc đen buộc đuôi ngựa thấp, vest be, tay chống cằm) ngồi đối diện, catalogue mở có ảnh bàn ghế không chữ → nội dung khớp. Nhưng đồng hồ treo tường góc trên bên phải có số đọc được (2, 0, 1, 6, 8…) → vi phạm luật không chữ/số.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q26",
+    "hash": "3830330947c1e1607b9627a7f62ada5134fd3520a4e2521a85a63f69fdc135c0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin và 課長 tóc muối tiêu đeo kính ngồi đối diện bàn nhỏ, không máy tính, không điện thoại. Lệch rõ với scene.vi: không có hai tập hồ sơ đóng giữa bàn; mỗi người có một bảng kẹp giấy trắng, 課長 cầm bút chỉ vào bảng của mình. Đáp án 0 (どちらの提案書を送るか) đến từ hội thoại, ảnh không làm nhiễu nào đúng → pass, nhưng nên chỉnh scene.vi hoặc tạo lại để có hai tập hồ sơ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q27",
+    "hash": "d03f53b345954cca9bcb666a46b200511b30d7203b4b268ff1e8e018d7cf079c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka giơ hộp cơm nhựa có nắp nứt rõ, nhân viên nam vest navy nhìn nghiêm túc, trên bàn có ba hộp cơm đóng, không máy móc/lò vi sóng → khớp. Lệch nhỏ: Ouka giơ cả hộp chứ không chỉ chiếc nắp. Đáp án 3 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q28",
+    "hash": "0869dadd30d0e9c4f9dd4844a65a7a0efdebb50ef113e5501ca784e92952c081",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Xưởng có băng chuyền dài dừng, trống, không công nhân; Kaito đứng một mình, mắt nhắm, cúi đầu như xin lỗi, không lửa khói → khớp. Lỗi vật thể: Kaito cầm HAI điện thoại, mỗi tay áp một bên tai — không làm sai đáp án nhưng nên tạo lại. Bảng ghim phía sau chỉ có nét vạch mờ. Đáp án 0 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q29",
+    "hash": "5ecd8c348a378f1e189e0502c9e6245b65aa8e00c4a3bd61dffa826374cd0725",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sảnh sáng, cửa sổ lớn; Sora cầm sổ nhỏ và bút ghi chép, khách nam trung niên tóc muối tiêu kính vest xám đang nói, bàn tay mở → khớp, không bàn, không điện thoại. Cổ tay áo Sora có nét nhỏ rất mờ, không đọc được. Đáp án 2 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q30",
+    "hash": "74861990830077d18d355be31fed6b4168c8e6368ea25c890b244087a0f1fe80",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin đứng trước quầy giơ điện thoại thông minh, nhân viên nam vest navy sau quầy chỉ về phía điện thoại (bằng ngón trỏ thay vì xoè bàn tay); trên quầy có hoá đơn nhỏ chỉ có nét mờ; không máy hút bụi, máy tính hay đơn đăng ký. Đồng hồ phía sau bị che một phần, không thấy số. Đáp án 2 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q01",
+    "hash": "b4530ce440e39a524d66e69ffa723e549812a91b242538609558686c1df715aa",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: hai người đứng, người nam chỉ vào ô lịch và nói, người nữ cầm tờ giới thiệu có ảnh nhà máy. Lịch ô trống, không chữ. Chỉ đáp án C đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q02",
+    "hash": "155226b9fdb9b22c99009ba0a004dded9c250ce7cfa6efa3d5911a8210fc8f8a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: người nam ngồi đọc giấy (chỉ dòng kẻ), người nữ ngồi đối diện gõ laptop, kệ cốc phía sau, không hộp các-tông. Chỉ C đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q03",
+    "hash": "8d9999978f1a584074d9163f65bbf1310609deca2a230548066f8bfb29b6940b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: chị đồng nghiệp đứng trao laptop gập cho cô nhân viên mới đang ngồi; có chậu cây và thẻ có dây đeo. Ghi chú nhỏ: thẻ nhân viên trên bàn có vài vệt nét li ti, không đọc được thành chữ; thêm một tờ giấy trên bàn không có trong mô tả. Chỉ A đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q04",
+    "hash": "27a48591968b17b20b49caa515e54b258aad96409203fa1e60e96cb513fe7e52",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: hai người ngồi cùng phía, người nam chỉ vào hợp đồng, người nữ cầm bút ghi sổ; máy tính bỏ túi nằm yên, phím và màn hình không có số. Chỉ D đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q08",
+    "hash": "280cc1bc89d82d7f29de1627bf60ff21683864b98a8b76d1bf09f149632c23d2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: trưởng ban chỉ vào cột cao nhất của biểu đồ không chữ/số, nhân viên nữ cầm sổ. Ảnh chỉ làm bối cảnh; câu kính ngữ/đề xuất A tự nhiên, đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q12",
+    "hash": "b1d81b0c1323fa3d3ff7258973e83fc0902260b7e0220cc54fbb09510f38faa6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp vai: nhân viên nữ đứng cầm khay trống, khách nam ngồi tay trên tập hồ sơ, chưa có tách. Ghi chú nhỏ: băng đô vẽ giống tai nghe trùm tai, khay chìa ra chứ không ôm trước ngực. Đáp án なさいますか đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q13",
+    "hash": "b1d24ef41dbc3114149eaf42dbe5ddfb911d70c32740b2f3013c69b7e1488766",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: chị đi trước ngồi ở bàn quay đầu lại nói, bạn đứng ôm tập hồ sơ mỏng, mặt vui. Ghi chú nhỏ: chị không xoay hẳn ghế, chỉ quay đầu. Đáp án D đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q17",
+    "hash": "dfefdfeb4a1c16200f349b30b88c76820e85e198988c1df25dc78d06f6872719",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: nhân viên nam ghim tờ thông báo chỉ có dòng kẻ lên bảng bần, nhân viên nữ cầm cốc quay sang hỏi. Ghi chú nhỏ: đinh ghim đỏ vẽ quá to. Đáp án 月曜日の正午 đúng với hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q18",
+    "hash": "3b18dbca483fe6c22e027718d84251aa6779d7bc0b69e5576142f4a9f6e1220d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: hai người ngồi cạnh nhau xem laptop (chỉ vạch xám), người nữ chỉ màn hình. Ghi chú: đồng hồ hẹn giờ vẽ như đồng hồ báo thức có kim và vạch chia, không có số nên chấp nhận được. Đáp án B đúng với hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q19",
+    "hash": "9c5df18fe73c5b4afc28e9404123ff13b4125628ecc548c50f2713c832199f5c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ghi chú lệch nhỏ: ông hướng dẫn cầm bình bằng một tay, tay kia chỉ về phía hai nhân viên chứ không chạm chốt an toàn vàng như mô tả; sân trông như khoảng tường kín. Không ảnh hưởng đáp án (nghe hội thoại). Không chữ trên bình. Đáp án A đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q25",
+    "hash": "60346bdcad63feb3688adf36125aba81763c4e40c3073daa749bcc1a906d69de",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: nhân viên nam xoè tay về phía catalogue mở (ảnh bàn ghế, không chữ), nữ khách chống tay lên cằm cân nhắc. Đáp án D đúng với hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d5-q28",
+    "hash": "07b212a954c427c2a7840065a48fae0b7bb8e61d863189d6e8fbf7989de6f7e6",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Ảnh lệch mô tả rõ: Kaito đứng NGAY TRÊN băng chuyền (giữa hai thanh ray, giữa khung hình), không phải đứng cạnh dây chuyền — không hợp lý trong nhà máy và dễ gây hiểu sai. Xưởng chỉ là căn phòng trống. Vẻ mặt nhíu mày cáu kỉnh hơn là cúi đầu xin lỗi. Cần tạo lại: người đứng bên cạnh băng chuyền.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q01",
+    "hash": "b65b21a656e6670ba3c1d42bf9d1d6f7d42e573180410df3ffe94af4167634ab",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nam nhân viên (tóc đen dựng, vest than, cà vạt đỏ) đứng cạnh va li trên vỉa hè, áp điện thoại lên tai — hành động đúng đáp án 4. Nhưng đuôi xe có biểu tượng hãng (logo tròn kiểu emblem thật), một huy hiệu chữ giả hai dòng bên trái và chữ giả 'HD' bên phải cốp: logo/chữ giả đọc được → vi phạm quy tắc không chữ. Ngoài ra xe là sedan trắng thường, không có đèn/biển taxi nên khó nhận ra là タクシー. Cần vẽ lại xe không logo/huy hiệu, thêm dấu hiệu taxi (đèn mui trơn).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q02",
+    "hash": "367f03e62005c64d7853bd917f7f2b897eaf67f11ec280dc7999e54d69037544",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ trưởng ban Ouka (tóc trắng, sừng vàng, áo nâu) ngồi viết vào sổ; nam tóc nâu vest navy ngồi giơ áp phích ảnh nhóm nhân viên cười về phía cô; laptop đóng trên bàn. Khớp đáp án 2 (ポスターを広げて持っていて、女の人はノートに書いています); các phương án khác (dán tường, cả hai đứng, dùng PC/điện thoại) rõ sai. Không chữ/số.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q03",
+    "hash": "1698c67f09c2747bd614dee11a19def5088e362118a6f6f1c9697ce14687fac9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc tím kính tròn đứng cạnh ghế đẩy ra, áp ống nghe điện thoại bàn lên tai, tay đặt ngực; nữ tóc đen đuôi ngựa vest be ngồi gõ laptop. Khớp đáp án 1. Ghi chú: người đứng chỉ hơi cúi/nghiêng đầu, chưa thật rõ động tác 頭を下げて như scene.vi 'cúi đầu thật sâu' — vẫn là phương án gần nhất vì 3 phương án kia (ngồi ghi sổ, hai người cúi chào khách, đưa ống nghe) rõ sai. Có thêm 2 laptop thừa; trên gáy laptop xanh có vài nét mờ nhỏ không đọc được (chấp nhận).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q04",
+    "hash": "e2b7ac056486001397b97a2ac94261c684f50b6c008c8be8180168cc20b44b8f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ Hina (tóc nâu bob, mầm lá, áo xanh lá) đội mũ bảo hộ trắng, chìa hộp nhựa xanh lấy từ kệ cho trưởng ban tóc muối tiêu kính chữ nhật, đội mũ trắng, khoanh tay. Khớp đáp án 1 (腕を組んでいる男性に見せています). Không ai vận hành máy, không ghi chép, cả hai đội mũ → các phương án còn lại sai. Không chữ/số.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q05",
+    "hash": "e5aca89707a6b662ea81ac6b9275c80b4bbb57f2ffc02d1156d4b0489b076626",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc xanh đậm buộc hai bên, băng đô xanh nhạt, áo xanh dương ấn ghim áp phích tiệc nướng lên bảng gỗ bần; nam Kaito-style (tóc đen dựng, mắt đỏ, vest than, cà vạt đỏ) dừng lại nhìn. Khớp đáp án 3. Ghi chú lệch scene.vi: người nam cầm HAI cốc cà phê (mỗi tay một cốc) thay vì một — không ảnh hưởng: người nữ không cầm cốc, không ai uống/gỡ áp phích. Không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q06",
+    "hash": "b82166ab7444a17b1bb90bd4ac40dced06166381a033860739c56fa5da5b5d1a",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nữ tóc tím kính tròn đứng ở cửa ôm laptop/tablet — đúng. Nhưng trong phòng có BA người ngồi (nam tóc nâu vest navy, một nữ tóc đen đuôi ngựa vest đen, một nữ tóc đen đuôi ngựa vest be) trong khi scene.vi chỉ có hai; nhân vật nữ tóc đen bị nhân đôi (hai bản gần giống nhau). Số người trái scene.vi. Thêm: ngực áo vest đen có huy hiệu tròn hoa văn tím kiểu logo. Đáp án lời nói (予約しているんですが) vẫn đúng, nhưng cần vẽ lại đúng 2 người, bỏ huy hiệu.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q07",
+    "hash": "76f9f3c78181570075cebe311c1ffd8f238e766424c19bd3b48da472cd435af1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ lễ tân tóc xanh đậm, băng đô xanh nhạt đứng sau quầy, tay đặt cuốn sổ khách mở; khách nam trung niên tóc muối tiêu kính chữ nhật vest xám. Câu hỏi là lời nói nhờ ghi tên → đáp án 2 ご記入いただけますか đúng, các phương án kính ngữ sai rõ. Ghi chú lệch scene.vi: ông khách ĐÃ cầm bút và đang viết vào sổ (scene.vi nói chưa cầm bút) — nên chỉnh scene.vi hoặc vẽ lại nếu muốn khớp tình huống 'muốn nhờ viết'; không có cặp. Máy điện thoại/thiết bị bên phải có màn hình hồng và vài nét mờ không đọc được; nút tay áo vẽ thành nét nguệch ngoạc (chấp nhận).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q08",
+    "hash": "32d96f3663eb67771460ce7775f0646c8c96588ee41e485484ced8e75b32379c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam Kaito (tóc đen dựng, mắt đỏ, vest than, cà vạt đỏ) ngồi ghế xoay ra lối đi, giơ tay cười gọi; Hina (tóc nâu bob, mầm lá, áo xanh lá) ôm sổ/hồ sơ xanh dừng lại nhìn. Câu hỏi lời nói → đáp án 4 教えてもらえますか đúng. Ghi chú: màn hình laptop trống trơn (không có bảng ô như scene.vi) — không ảnh hưởng; dấu logo nhỏ trên viền laptop chỉ là chấm mờ không đọc được.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q09",
+    "hash": "252fe05385540392b9f0f958ef695bfac57348d60c2f0dac4e94e4a39f3b4225",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Ouka (tóc trắng, sừng vàng, áo nâu) ngồi gõ laptop, màn hình chỉ có dòng kẻ xám — đúng. Nhưng tấm thiệp mời cạnh laptop có dòng tiêu đề chữ giả (ký tự giống chữ Nhật/Latin) và dòng chữ nhỏ phía dưới, cùng một con dấu/logo màu cam góc phải: chữ giả và logo rõ khi nhìn → vi phạm quy tắc không chữ. Cần vẽ lại thiệp chỉ có ảnh máy pha cà phê, không chữ/logo.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q10",
+    "hash": "ca96b7b8ba245fe34de3c0e04444b72e913fdcbe081c02b743c3c62a02378408",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina (tóc nâu bob, mầm lá, áo xanh lá) đi bên cạnh trưởng ban tóc muối tiêu kính chữ nhật vest xám trong hành lang, hai tay cầm tờ báo cáo có dòng kẻ, quay đầu nói. Câu hỏi lời nói → đáp án 2 お送りしてもよろしいでしょうか đúng. Ghi chú: trưởng ban xách hai cuốn sổ ở hai tay thay vì kẹp một cuốn dưới nách — không ảnh hưởng. Không chữ/số.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q11",
+    "hash": "0eb16f312f92b33359806caf23a8442f92704a2b5d0125d69df3508e596d3aee",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Sai nhân vật/vai: theo scene.vi 'bạn' (leader) là nữ tóc xanh đậm buộc hai bên, băng đô xanh nhạt đứng đầu bàn cúi chào. Trong hình cô ấy lại NGỒI viết sổ, còn người đứng là một nhân vật lai lạ (tóc đen dựng kiểu Kaito nhưng có hai bím, áo xanh dương, cà vạt đỏ) đứng chắp tay, kích thước rất nhỏ như đứng trên mặt bàn trước màn chiếu — tỉ lệ sai. Có 4 người thay vì 3. Người xem không biết ai là leader đang chào. Cần vẽ lại đúng nữ leader đứng cúi chào, 2 người ngồi.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q12",
+    "hash": "01e8e92feae5d1147d372696f592ec53fc1323891c8d0282d988b537d8f8ebf9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina đội mũ bảo hộ trắng, hai tay chìa thêm một mũ trắng về phía nam tóc nâu vest navy không đội mũ, có vạch sơn vàng trên sàn, máy móc phía sau. Câu hỏi lời nói → đáp án 1 かぶっていただけますか đúng; phương án 3 (đã đội mũ) rõ sai vì anh ấy đầu trần. Ghi chú: chiếc mũ chìa ra vẽ hơi giống quả cầu trắng; người nam đang với tay nhận mũ chứ không 'nhấc chân sắp bước qua vạch' — không ảnh hưởng. Bảng trên tường chỉ có ô màu, không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q13",
+    "hash": "ec23ce70be400ff3c0045daf83f354e4fd74f4a0f9aa50fcd06d47982acc9e31",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kho với kệ thùng các-tông; nữ tóc tím kính tròn đeo tạp dề, cầm bảng kẹp, vẻ áy náy; nam tóc nâu vest navy chìa thùng nhỏ. Câu hỏi lời nói → đáp án 1 đúng. Ghi chú lệch scene.vi: tay nữ đang đỡ dưới thùng như đang nhận hàng thay vì giơ lòng bàn tay từ chối — không làm phương án 3 (わかりました、明日の朝…) thành đúng vì quyết định nằm ở narration (mai ngừng xuất); nên chỉnh scene.vi hoặc để tác giả cân nhắc. Không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q14",
+    "hash": "d512dbdbb741033158ed3e58f7bd91190f90be78ce5f8e6d0df8e4f5aefecfcf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc xanh đậm buộc hai bên, băng đô xanh nhạt, áo xanh dương mặc đồ công sở ngồi ghế cạnh bàn ăn trong bếp, áp điện thoại di động lên tai, vẻ áy náy; tủ dưới bồn rửa mở, xô dưới ống nước, khăn trên sàn ướt. Khớp scene.vi. Câu hỏi lời nói → đáp án 3 đủ ý đúng. Không chữ/số.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q15",
+    "hash": "e2cf78f74fc02aa05bea75c79d79307ad2ae705ae256dd923c561bf5fa0609ff",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Vai bị đảo: theo scene.vi đàn chị (tóc đen đuôi ngựa, vest be) cầm cốc giấy + chồng hồ sơ, 'bạn' (tóc tím kính tròn) cầm sổ nhỏ cúi đầu nói. Trong hình nữ tóc tím lại đứng cạnh máy cà phê cầm HAI cốc giấy, còn nữ vest be cầm tablet/sổ và kẹp hồ sơ, vẻ mệt — người xem dễ hiểu ngược ai là đàn chị bận. Thêm: màn hình xanh của máy bên cạnh máy nước có khối chữ/biểu tượng giả kiểu UI. Đáp án lời nói 1 vẫn đúng nhưng hình nên vẽ lại đúng vai và bỏ màn hình có chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q16",
+    "hash": "fe0ee2da443177045cb073e0c33dbe7265abf0552b351344b5de9c7771b6ff06",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito (tóc đen dựng, mắt đỏ, vest than, cà vạt đỏ) đứng cạnh bàn đã dọn trống, cầm bó hoa nhỏ cười; Hina đứng trước mặt cười nói (ôm sổ xanh thay vì chắp tay — không ảnh hưởng). Không có thùng các-tông. Bàn trống phù hợp 机の片付けはもう終わりました → đáp án 3 部長にあいさつ không bị hình mâu thuẫn. Không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q17",
+    "hash": "f32373c7f34c6a3e554f8fdadb00a775d766b4b7c6a06e918e8b9ea087d33d26",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cửa hàng có kệ sổ màu; nam trung niên tóc muối tiêu kính chữ nhật vest xám và nữ tóc tím kính tròn. Ghi chú lệch scene.vi: cuốn sổ tay có nhãn tròn vàng lại do NỮ nhân viên cầm, người nam cầm một vật xám như vở/tablet; nữ mặc vest tím, không tạp dề. Đáp án do hội thoại quyết định (vở giảm 20%, sổ tay nhãn vàng giữ giá) — nhãn vàng vẫn thấy rõ, không phương án nhiễu nào thành đúng. Không chữ/số.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q18",
+    "hash": "233239d2068b1e0e48afb1a0dfc1926cdfcf0b33eea62ba5253af0935aa487d7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina đeo tai nghe micro, ngồi trước laptop hiện ảnh phòng khách sạn, tay trên chuột, vẻ lịch sự hơi thất vọng; cạnh laptop ba chai trắng không nhãn. Khớp scene.vi. Đáp án 3 (問い合わせを送る) do hội thoại quyết định. Hai biểu tượng nhỏ ở góc ảnh màn hình là ô vuông mờ không chữ (chấp nhận).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q19",
+    "hash": "f84a4093e7ae0b1515a2c15704579c50800d157f2178952cd64ea13d7014dd87",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc xanh đậm buộc hai bên, băng đô xanh nhạt, áo xanh dương ngồi áp ống nghe điện thoại bàn, vẻ ngạc nhiên suy nghĩ; laptop hiện chồng khăn trắng gấp. Khớp scene.vi. Đáp án 3 (社内で相談) do hội thoại. Chỉ có một thanh xanh nhỏ trơn ở góc màn hình, không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q20",
+    "hash": "4f062b7e35966b7f795ce5a31e45ef4430de1db94c5cd8fe9e77ff493bc2b9e0",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Kaito và nữ tóc đen đuôi ngựa vest be ngồi đối diện, hai tách trà xanh, không hộp quà — khớp nội dung. Nhưng đồng hồ treo tường có các ký hiệu giống chữ số ('11', '12', '0'...) ở vị trí giờ: đồng hồ có số → vi phạm quy tắc không chữ/số. Ngoài ra người nam đang cầm một vật đen không rõ trên bàn (scene.vi: hai tay trên đầu gối). Cần vẽ lại đồng hồ chỉ có vạch hoặc bỏ đồng hồ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q21",
+    "hash": "c8fcef4c2d47a60c370c7f58f66268f3dd466df350846bbfe83d30e1eec55a04",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka (tóc trắng, sừng vàng, áo nâu) ngồi bàn tròn, cười, chìa bàn tay ngửa gợi ý; Kaito ngồi đối diện cầm bút ghi vào sổ mở, lắng nghe. Khớp scene.vi. Đáp án 2 (来週水曜日の打ち合わせに出る) do hội thoại. Khung ảnh trên tường trơn, không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q22",
+    "hash": "86ed29d3ccdf5a77c828472e123d24abff06405892bda6668aa3aaefb1ec60a6",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Bảng tin góc trên trái có tờ áp phích với dòng tiêu đề chữ giả màu hồng (giống '〜月18') và nhiều dòng ký tự giả giống kanji; gói ruột bút người nam cầm có logo/chữ giả xanh. Vi phạm quy tắc không chữ. Nội dung khác: nam Kaito chìa gói ruột bút, nữ tóc đen đuôi ngựa vest be cầm bưu thiếp — khớp; nhưng người nam đứng trước quầy (cùng phía khách) chứ không sau quầy; nữ không cầm bút bạc cũ. Đáp án 3 vẫn do hội thoại, nhưng cần vẽ lại bỏ chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q23",
+    "hash": "6cf0089514f63f5b0f3706e79de1d5e20ccc147b08217fc58788f80661f420c8",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nữ tóc tím kính tròn chạm nút màn hình xanh lá cạnh cửa, nam tóc nâu vest navy kẹp laptop đứng xem — khớp. Nhưng trên tường bên trái có tờ giấy tiêu đề chữ giả kiểu kanji ('…予定表' giả) và một bảng lịch có cột ký tự/số giả, tờ giấy vàng có chữ giả nhỏ → vi phạm quy tắc không chữ/số. Ngoài ra có hai màn hình xanh (một trên tường, một trên cửa) gây rối. Cần vẽ lại tường trơn hoặc giấy chỉ có vạch mờ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q24",
+    "hash": "246f698c3eb9407e96b150f6d755b516c8b3b3f99b5d5bcbed2cf1de6a7d3f47",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina cầm bút chạm cằm suy nghĩ, nam tóc nâu vest navy khoanh tay đang nói; laptop hiện bản đồ thế giới màu không chữ. Khớp scene.vi. Đáp án 3 (日本時間午後5時、30分) đúng theo hội thoại; kiểm tra: giờ hè 16:00 JST = 9:00 Đức (lệch 7h), giờ đông lệch 8h → 8:00, lùi 1h thành 17:00 JST — logic đúng. Nhãn trắng trên hộp góc trái trơn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q25",
+    "hash": "52f5ba14e491b8a1e74202ada23f1dd37b84240a610ef578843db87f8415b4f2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Phỏng vấn ở bàn tròn: nam trung niên tóc muối tiêu kính chữ nhật vest xám và nữ tóc tím kính tròn áo tím, chỉ 2 người, không ai đứng. Ghi chú lệch scene.vi: vai cử chỉ bị đảo — nữ ứng viên đang cầm bút viết, còn người phỏng vấn giơ tay như đang nói. Không ảnh hưởng đáp án 4 (do hội thoại), nhưng tác giả nên chỉnh scene.vi hoặc vẽ lại cho tự nhiên. Nút tay áo là nét nguệch ngoạc không đọc được (chấp nhận).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q26",
+    "hash": "ee8ad647d4d7bdc19f5f61f1f5c64a88bd520fde695e9e9161a63d61437da0fb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kho hàng: thùng các-tông bẹp rách một góc trên bàn, nam tóc nâu vest navy giơ smartphone chụp, Hina ôm bảng kẹp/sổ xanh nhìn và nói. Đáp án 1 (運送会社にメールで知らせるため) do hội thoại; hình không làm phương án nhiễu thành đúng. Ghi chú: hai chiếc đĩa trắng trông còn nguyên, chỉ có một mảnh vỡ/giấy vụn ở giữa — chưa thể hiện rõ 'hai đĩa bị vỡ' như hội thoại; nên vẽ đĩa nứt/vỡ cho khớp.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q27",
+    "hash": "266c71acdf754e02fb40504167ff3e9a06622e8be71b2b2bea068e5d5c486eac",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito và nữ tóc đen đuôi ngựa vest be ngồi đối diện; giữa bàn có một chồng danh thiếp lớn (phía người nam) và một chồng nhỏ, tay người nữ đặt lên chồng nhỏ; laptop mở; không có ca-ta-lô. Khớp scene.vi và đáp án 3 (カタログがほしいと言った客 = chồng nhỏ). Danh thiếp trắng trơn, không chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q28",
+    "hash": "cfdf29da553ff0b3e9c22588a0e73e7cf6200677749d1b56deacccf3f2576827",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Nữ lễ tân tóc xanh đậm buộc hai bên, băng đô xanh nhạt ngồi nhìn laptop; nam tóc nâu vest navy đứng tay đưa ra sau gáy, bối rối — khớp. Nhưng màn hình laptop hiện lịch tháng có thanh tiêu đề chữ giả (ký tự giống kanji/hangul), ô đỏ có chữ, và các con số nhỏ trong từng ô ngày: lịch có số/chữ giả → vi phạm. Điện thoại bàn có màn hình nhỏ trơn (chấp nhận). Cần vẽ lại lịch chỉ là lưới ô trống.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q29",
+    "hash": "bc9c4cc51120c2f21846d5fcbe6691ebe500edee22cb2e5ab38c3a8a97f71288",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nữ tóc tím kính tròn ngồi bàn trái, laptop hiện bố cục email bằng các dòng kẻ xám; Kaito ngồi bàn phải, tay che miệng ngạc nhiên nhìn sang. Không ai đứng, không giấy tờ. Đáp án 1 (資料が付いていないと知らせる) do hội thoại. Ghi chú: laptop chưa xoay hẳn về phía anh ấy — không ảnh hưởng. Tờ giấy dán trên bảng góc phải chỉ có vạch mờ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q30",
+    "hash": "f138ed262e481c59ea6feab21d11c945fdac8f18d14251ef64b1d175645584b4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka (tóc trắng, sừng vàng, áo nâu viền vàng) khoanh tay nghiêm túc; nam tóc nâu vest navy cầm bút dạ chỉ vào thanh đỏ trên bảng trắng; các thanh ngang không chữ/số. Đáp án 3 (お客様に聞く) do hội thoại. Ghi chú lệch scene.vi: thanh đỏ dài bằng các thanh khác (scene.vi: dài hơn hẳn) và có một thanh rỗng trên cùng — không ảnh hưởng đáp án; có thể chỉnh scene.vi.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q01",
+    "hash": "ff5dcc56b640a10354b241e7484931caff63202723bdc39c56bd8674bca5a607",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: taxi đỗ sát lề, cửa và cốp đóng, trong xe không người; người nam đứng cạnh, áp điện thoại lên tai, tay đặt trên tay cầm va li đứng cạnh chân. Không chữ trên xe. Chỉ D đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q06",
+    "hash": "fcb423f2aa6599d6142a16d2584f0bd60e8c43477a37e85e41328a1458d87860",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: bạn đứng ở cửa ôm laptop gập, cười khó xử; hai người trong phòng ngồi có giấy tờ (vạch xám), ngẩng lên nhìn. Đáp án C đúng, tự nhiên.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q07",
+    "hash": "97b55bae5ed5361e16d200e965ea248416a683f4c4f47711d7dd29bb67986bd5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: khách nam cầm cặp đứng trước quầy, lễ tân sau quầy đặt sổ mở có dòng kẻ trống và bút về phía ông, ông chưa cầm bút. Ghi chú nhỏ: băng đô vẽ giống tai nghe. Đáp án ご記入いただけますか đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q09",
+    "hash": "c554e471176dea223188933ea762501bf72a63532175ee8c63423f4b1d68eea1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp chính: bạn ngồi gõ laptop (màn hình vạch xám), cạnh laptop có tấm thiệp in hình máy pha cà phê. Ghi chú nhỏ: phong bì vẽ dính trên cùng tờ thiệp chứ không tách riêng; máy pha cà phê trông hơi giống dập ghim. Đáp án D đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q11",
+    "hash": "80ea77eefb56be2719d01a7d56d841298858132751f4d7123820dccb9d1f36c4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp vai: bạn đứng ở đầu bàn chắp tay, hai người ngồi có sổ và bút. Ghi chú: băng đô vẽ thành tai nghe có micro (lạ trong buổi họp); không thấy rõ động tác cúi chào. Dấu ở cổ tay áo là 3 cúc tròn, không phải chữ. Đáp án 務めさせていただく đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q15",
+    "hash": "8cab30d05211bf489d75135b09a21c94e872ce68bf80e08c559cca01a003ef7e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: đàn chị đứng cạnh máy pha cà phê cầm cốc giấy và kẹp chồng hồ sơ dày, vẻ mệt; bạn đứng cầm sổ nhỏ. Không ai ngồi, không bàn. Đáp án A đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q17",
+    "hash": "7fa76c830fa4c036a250b86ef477138af20656a6ccdb1406ca81c74b0e6e47e4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: khách nam cầm vở xanh và sổ tay có nhãn tròn vàng, giơ về phía nhân viên nữ đang chắp tay cười. Ghi chú: nhân viên không thấy rõ tạp dề (váy đen); gáy một cuốn sách vàng ở kệ trái trên có vệt nét li ti, không đọc được ở cỡ thường. Đáp án B đúng với hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q20",
+    "hash": "ec0243a6a297f50406c0e278747d4437ee80582366fb972e31f62f79dd0472ff",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: nữ khách và nhân viên nam ngồi đối diện, hai tách trà xanh, không hộp quà. Ghi chú nhỏ: tay người nam đặt trên bàn chứ không trên đầu gối. Đáp án A đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q22",
+    "hash": "39ee124585519b4cc44e24c68153b53a1731eaabecf1784eecfdde48c1221bb6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: nữ khách cầm bút bạc và bưu thiếp, nhân viên nam chìa gói ruột bút nhỏ (không chữ). Ghi chú nhỏ: tủ kính bày bút đặt trên quầy chứ không phía sau quầy. Đáp án C đúng với hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q23",
+    "hash": "4f6fc36ebc687f65e13bb507cbb6446d272f4670693ef23e9de7328c440f5cbf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: nhân viên nữ chạm ngón tay vào nút xanh trên màn hình cạnh cửa đóng, quay sang nói với nhân viên nam cầm laptop. Ghi chú nhỏ: laptop cầm bên hông chứ không kẹp nách. Không chữ. Đáp án C đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q28",
+    "hash": "023bcf4ef683c667f4142a5eb48e6859a1696c862c3944642ca214b1adfd63c4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: lễ tân ngồi sau quầy nhìn laptop có bảng ô trống, nhân viên nam đứng gãi đầu bối rối. Không điện thoại. Ghi chú: tay đặt lên đỉnh đầu hơn là sau gáy. Đáp án B đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q01",
+    "hash": "648d824739635da70c9ec3130b20b79374a95c1cfc0fbb961c06301c14043a08",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin và khách trung niên tóc muối tiêu ngồi đối diện, mỗi người một danh thiếp trắng nằm trên bàn, không ai cầm; Rin đặt tay lên sổ, khách đan tay. Đáp án 3 đúng, 0/1/2 sai rõ. Không có chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q02",
+    "hash": "86a8b2c01a2e262e6dfe81b77597a50520f43dc2750e3fb6f7feb718128dbcdd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora đeo khẩu trang, mặc áo khoác nâu, đeo túi, đứng cạnh bàn; nam trẻ vest navy ngồi vẫy tay, không áo khoác. Lệch nhẹ: laptop của cô vẫn mở và tay cô chạm lên bàn cạnh laptop, nhưng cô đang đứng nên phương án 0 (席でパソコンを使っています) vẫn sai. Đồng hồ treo tường chỉ có vạch, không số. Đáp án 3 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q03",
+    "hash": "465a8b032ba103e7c4add2308dd823a8697e5c18b77ad5c80933eb8fb46127ec",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito đứng ở lối đi, tay ôm bụng, nhăn mặt nói; Ouka đứng đối diện ôm tập hồ sơ đóng. Không có nhiệt kế, thuốc, cốc. Đáp án 0 đúng, các phương án khác sai rõ. Màn hình/poster nền chỉ là khối màu.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q04",
+    "hash": "f536ed78c56ba5955fd9ee40c93ad8ced82c52b64a9767cac2bfaefeacf6fe03",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam trẻ vest navy đứng, chắp hai tay trước mặt, cúi đầu nhờ Rin đang ngồi; bento gói khăn chưa mở trên bàn, ống nghe đặt trên máy. Ghi chú: Rin cũng chắp tay trước cằm (không làm sai đáp án vì câu 0 nói về 男性), trên bàn có hai máy điện thoại bàn. Phím điện thoại chỉ là nét mờ. Đáp án 0 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q05",
+    "hash": "9bbc44df08045d5299aecbb2fd0eb7224aec06e53567e7d04fe0fa4a12b598e9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina ngồi ghế tàu, gõ laptop mở trên bàn gập; ghế/băng cạnh cửa sổ có áo khoác be gấp; ngoài cửa sổ đồng quê mờ, không có hành khách khác, không đồ ăn. Ghi chú: Hina nhắm mắt (trông như nháy mắt), bố cục ghế hơi lạ nhưng vẫn đọc được cô ngồi phía lối đi, áo ở chỗ sát cửa sổ. Phương án 0 sai vì laptop đang mở. Đáp án 2 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q06",
+    "hash": "8c1fb649ed029f885e0c64941653f4e00d401adfe19a2dd76898e6a9f602e798",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora ngồi ở bàn cạnh laptop và chồng khoảng 7 phong bì trắng dán kín; đồng nghiệp tóc đen đuôi ngựa thấp, vest be đứng cạnh mỉm cười hỏi; không ai cầm phong bì. Không có chữ. Đáp án 1 (いいえ、まだです…) khớp.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q07",
+    "hash": "b28f6623df8e1340a67ef273811ff04d9ae3d370c709143e0a3a167579e13412",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina (mầm cây, áo xanh lá) đứng ở lối đi, hai tay chắp trước ngực, lễ phép; Rin đứng sau bàn, mỉm cười, trên bàn laptop mở và cốc. Hina chắp tay hơn là cúi chào, không ảnh hưởng. Đồng hồ chỉ có vạch, không số. Đáp án 1 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q08",
+    "hash": "be2bc767bc4bca38bf658f278eb94c6edf808ca5c1736edc537c85895a78ade7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khách trung niên tóc muối tiêu, kính chữ nhật đứng đưa phong bì trắng bằng hai tay; Ouka đứng nhận bằng hai tay; laptop gập trên bàn nhỏ; không ai ngồi. Không có chữ. Đáp án 3 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q09",
+    "hash": "6c644293a9b2a225c5a516dcea982c757c598a9225540f2d08f44fc2607cf8e2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin ngồi ở bàn, áp ống nghe lên tai, tay cầm tờ đơn chỉ có dòng kẻ và ô bảng; laptop mở hiện hộp thư dạng dòng kẻ xám (chỉ có vài nét mờ ở thanh tiêu đề, không đọc được). Không ghi chú. Đáp án 2 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q10",
+    "hash": "f9c958ce2141647cd6d66c7020edb7798e6f249e25c81bb70d7a43b25df1480f",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đảo vai: Hina (nhân viên = あなた, áo xanh lá) lại là người cầm cuốn sách hướng dẫn và nhăn mặt khó hiểu, còn khách (tóc đen đuôi ngựa, vest be) ngồi đặt tay trên bàn. Hình mâu thuẫn với đề \"お客様が商品と説明書を持って窓口に来ました\" và scene.vi. Ngoài ra trang sách hướng dẫn có các dòng chữ giả đậm (tiêu đề dạng chữ) và thiết bị trắng có nhãn chữ nhỏ. Phần tiếng Nhật/đáp án 0 vẫn đúng; cần vẽ lại cho khách cầm sách.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q11",
+    "hash": "e8684291ebf076202b9d59119f99d63906f034704c329c45791882f935a004d4",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đảo vai: Kaito (あなた, người báo cáo) lại ngồi ở bàn như cấp trên, còn người nam tóc muối tiêu kính chữ nhật (課長) đứng trước bàn cầm bảng kẹp hồ sơ, mũ bảo hộ trắng ở cạnh hông anh ta. Hình cho thấy 課長 đang báo cáo cho Kaito, trái scene.vi và tình huống \"課長に伝えます\". Bảng kẹp chỉ có dòng kẻ. Phần tiếng Nhật/đáp án 3 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q12",
+    "hash": "a390c9963c2706ddc2ae341392b4106dc1cb2d5730ba3184aad62102170f1c3e",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Sai người và vai: có 3 người thay vì 2 — thêm một cô gái tóc nâu đội mũ bảo hộ không có trong scene.vi, chính cô này giơ bàn tay mở như người hướng dẫn. Sora (あなた, người hướng dẫn) không đội mũ bảo hộ, lại tựa lên lan can và vươn tay qua về phía dây chuyền như người sắp chạm; khách nam vest navy chỉ đặt tay lên lan can, không vươn về linh kiện. Hành động \"khách sắp chạm sản phẩm\" không rõ ở người khách. Phần tiếng Nhật/đáp án 1 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q13",
+    "hash": "64f6a79bd772363317acc0ccc94e360ec3fbb5a22f0c36ee623c84990bd3414e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Trưởng phòng tóc muối tiêu đứng ở cửa mở, tay đặt lên cánh cửa; Rin ở bàn với một chồng phiếu cao và một chồng thấp, tay đặt lên một tờ phiếu (dòng kẻ, ô đánh dấu). Lệch: Rin có vẻ đang ngồi chứ không đứng; chồng thấp trông như sách bìa màu; góc dưới tờ phiếu có nét nguệch ngoạc rất mờ, không đọc được. Không ảnh hưởng đáp án 0.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q14",
+    "hash": "c800b43737529d6f6129b5e6cae95c81e8120aa2a5fffab45553e13bf24d805e",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đảo vai/đồ vật: Kaito (あなた, 松田) đứng cạnh ghế ôm máy tính bảng tắt, còn Ouka (部長) ngồi ở bàn cầm điện thoại hiện lịch ô màu — ngược với scene.vi (部長 đứng ôm tablet, bạn ngồi xem lịch trên điện thoại). Hình khiến người xem hiểu 部長 là người đang tra lịch, Kaito là người đến hỏi. Lịch trên điện thoại chỉ có nét mờ, không đọc được. Phần tiếng Nhật/đáp án 0 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q15",
+    "hash": "d2ec56c104cb9a4c03e026fc73106ab2f4de1b4b3b4e65843445204393bec32e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina ngồi một mình trước laptop (màn hình quay đi) gắn webcam, đeo tai nghe có micro, mỉm cười, giơ bàn tay mở trấn an. Cạnh laptop có hai vật trắng dẹt (sổ/chuột?), không có chữ. Đáp án 0 đúng; phương án 3 sai kính ngữ (お切りしていただいて).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q16",
+    "hash": "232b259aed40b6c97e7896630ec4bd129bbc0e40774f0ff516f623906e0c6ac3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito và Hina ngồi đối diện ở bàn tròn, Kaito cầm tờ bảng ô trống hướng về Hina, Hina viết vào sổ nhỏ; hai cốc cà phê giấy. Không có chữ, không điện thoại. Hình trung tính, đáp án 1 (11時半から) đến từ hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q17",
+    "hash": "9aa3735d717ae91f69f92dfde31340b9647652bb22fc8e32154dec3895c57851",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin gõ laptop (màn hình quay đi), nam trẻ vest navy ngồi bàn đối diện qua vách thấp cầm sổ lịch dạng ô kẻ hướng về cô; không ai đứng (nam hơi nhổm). Poster trên tường và màn hình nền có vài dòng nguệch ngoạc rất nhỏ, không đọc được. Hình trung tính, đáp án 2 đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q18",
+    "hash": "3ed14fb133296ef77525e5067add4355a023ac551b138d8d4aac78cc44c9beaa",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka ngồi ở bàn, bản báo cáo mở, tay dán giấy nhớ vàng, tay kia cầm bút đỏ, cười áy náy; Kaito đứng cạnh bàn cúi nhìn trang giấy. Thiếu chi tiết giấy nhớ thò ra mép trang (có 2 tờ để rời trên bàn). Phím điện thoại chỉ là nét mờ. Đáp án 1 (明日の朝) đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q19",
+    "hash": "3877827648431bbfd838deff631a2f5dda988cf13b2332f9e6ccd0ffdfa543cf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina và 課長 tóc muối tiêu ngồi đối diện ở bàn vuông; trên bàn có ba tờ giấy với khối màu xanh dương, xanh lá, cam (thêm một tờ trắng nhỏ). Hina cầm bút giải thích, tay chạm nhẹ một tờ; 課長 chống cằm suy nghĩ. Không có chữ. Đáp án 2 đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q20",
+    "hash": "6fe3c9901f2e39315c3edc4386d902e99c7ba1177afe5d603b1fb8466ff8239a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kaito ngồi ở bàn có laptop xám cũ trầy và laptop bạc mới; nhân viên IT tóc đen đuôi ngựa, vest be đứng ôm bảng kẹp giải thích; có thùng các-tông mở. Lệch: có 3 laptop (thêm một chiếc ở giữa Kaito đang gõ), 2 thùng các-tông, Kaito không đặt tay trên đùi. Không ảnh hưởng đáp án 3 (theo hội thoại).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q21",
+    "hash": "983f96152daafd7b96021dd6696941ff224514426ec6d0bb56ab0a537df3b510",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Sora và nam trẻ vest navy đứng đối diện ở bàn đứng cao, không ghế; mỗi người cầm một tờ dự thảo dòng kẻ, Sora cầm bút để trên tờ của mình. Đồng hồ treo tường chỉ có vạch. Góc trên tờ của Sora có vài nét nguệch ngoạc nhỏ như chữ, không đọc được — nên lưu ý. Đáp án 1 đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q22",
+    "hash": "6121a8509a205e86c10f93ce6d636c2d515e2bd2791a231b85d508e0b944cd49",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Hina ngồi sau quầy có cân bưu kiện (màn hình trống); nam trẻ vest navy đứng cạnh xe đẩy chở ba thùng các-tông cùng cỡ dán kín, không thùng nào trên cân. Đồng hồ chỉ có vạch; phím điện thoại có nét mờ không đọc được. Lệch nhỏ: Hina ngồi, không đứng. Đáp án 2 (2,000円) đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q23",
+    "hash": "0f51b246d325083cdb892776a5f0384fe2740c8cc4c3f9de3c2f480d7a52f9a4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin ngồi với bản dự thảo hợp đồng (dòng kẻ), cầm bút; nam trẻ vest navy ngồi đối diện giơ tablet hiện biểu đồ đường đi lên. Không máy tính bỏ túi, không hàng mẫu. Ghi chú: mặt đồng hồ treo tường có vài nét xám mờ giống số (khoảng vị trí 12, 3, 9) — rất nhỏ, không đọc được, nhưng nên kiểm lại nếu tạo lại. Đáp án 1 đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q24",
+    "hash": "f4a310900719a31e2fa4c72c60fc4388efa68a48e9f83c9d469a16f3ebf254fb",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Màn hình treo tường có thanh taskbar giả lập (biểu tượng, khay hệ thống với chữ nhỏ) và trên viền màn hình có tấm logo thương hiệu giả cùng ký hiệu chữ ở góc phải — vi phạm quy tắc không chữ/logo. Phần còn lại đúng: Kaito đứng xoè tay về bản đồ Nhật (một số vùng xanh, còn lại xám), Ouka ngồi khoanh tay suy nghĩ. Đáp án 0 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q25",
+    "hash": "68bac64c341449ed260146c090c5506d313624da9fb4ef20496945d62d97fe61",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Nam trẻ vest navy đứng cầm xấp thẻ trắng trơn, hào hứng nói; Sora đứng đối diện, tay chống cằm, tay kia xoè ra, vẻ ngần ngừ. Không ai ngồi, không đồ uống. Poster trên tường chỉ có dòng kẻ mờ. Đáp án 0 đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q26",
+    "hash": "ca506d213c1d7060bdda4733e11c2122577751ed4434d46b2f831b2ff1a2fbc8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin ngồi viết trên phiếu đặt hàng kẻ dòng, bên cạnh ca-ta-lô văn phòng phẩm có hình bút, băng dính, tập hồ sơ (chỉ khối màu, không chữ); nam trẻ vest navy đứng giơ hộp cắt băng dính. Lệch nhỏ: Rin nhìn lên người nam chứ không hẳn nhìn hộp; có một laptop ở bàn phía sau. Đáp án 2 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q27",
+    "hash": "53edf6f3e8e357bd4107bc74798d3bae8dc6e3adfc241572cf780219e9f8aed6",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Ca-ta-lô Hina cầm có 2–3 dòng chữ giả màu đen rõ ở đầu trang và một dải chữ trên nền xanh ở mép dưới; máy lọc nước có nhãn dán với các dòng chữ giả. Vi phạm quy tắc không chữ. Ngoài ra ca-ta-lô vẽ chai nước chứ không phải máy lọc nước (chỉ là ghi chú). Nhân vật đúng: Hina đứng mở ca-ta-lô, khách trung niên tóc muối tiêu khoanh tay cân nhắc. Đáp án 3 (五千円) đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q28",
+    "hash": "436d422ec186303b1b9fbdb294f16bf25826686b012d72dfbcece1104f1f7e28",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ouka ngồi xổm cạnh ngăn kệ thấp nhất đầy chai trà xanh giống nhau, cầm một chai, nhíu mày; Kaito đứng cạnh cầm bảng kẹp (dòng kẻ). Không người khác. Đáp án 0 đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q29",
+    "hash": "bfd1909408a8dc24c386c7fc5a55dc59f6faef9a4fd266b828a7b60c1cda8d75",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ba người quanh bàn với 4 túi gyoza trơn và kính lúp; Hina cầm bảng kẹp viết. Lệch: Kaito là người chống hai tay lên bàn, còn người trung niên tóc muối tiêu đứng khoanh tay (ngược scene.vi), nhưng câu hỏi chỉ dựa vào hội thoại nên đáp án 3 không bị ảnh hưởng. Không chữ trên bao bì.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q30",
+    "hash": "02586407c9e578e65ed505ccf1c33595faac982ea4b232ba92242aed5d896d4d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Rin ngồi, hai tay đặt trên bàn, cúi đầu áy náy; người nam trung niên tóc muối tiêu cầm sát mắt một linh kiện đen nhỏ; linh kiện giống hệt trên khay nhỏ. Qua cửa kính thấy nhà máy. Không mũ bảo hộ, không laptop, không chữ. Đáp án 2 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q02",
+    "hash": "c5ac66cfd0ac6b0addc540f554a6acef502e783f5e5beaa6e4e04db9814c1ad3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: người nữ đeo khẩu trang, áo khoác dài nâu cài cúc, xách túi, đứng; người nam ngồi xoay ghế vẫy tay, không áo khoác. Ghi chú nhỏ: laptop trên bàn người nữ có vẻ vẫn mở (thấy mặt sau màn hình) — không làm đáp án A đúng vì cô đứng. Chỉ D đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q03",
+    "hash": "147a7cf8ec0ad9f78238a5e7f9324c8392a7226f7eb4a65f08bdba3371061367",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: người nam đứng ở lối đi, hai tay ôm bụng, ghế đẩy ra sau, đang nói; nữ trưởng ban ôm tập hồ sơ đóng. Không cốc/thuốc/nhiệt kế. Ghi chú: nét mặt trông cáu hơn là đau. Chỉ A đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q07",
+    "hash": "c0503462d05cf0a1a423ca4f504094e44ce46fd8a7a0033ee2fddaddecf5aefe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: nhân viên mới cúi chào, bạn đứng cạnh ghế mỉm cười; bàn có laptop mở và cốc. Đáp án こちらこそ đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q10",
+    "hash": "e35959e6f59f538ade2df569e49a9eeb39a67683c533aa8efea5597df0bd6c44",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: khách ngồi mở sách hướng dẫn (hình vẽ và dòng kẻ), thiết bị hộp trắng giữa bàn, nhân viên ngồi đối diện hai tay trên bàn. Đáp án ご説明いたします đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q11",
+    "hash": "480432369d3903991ef50358bb33198f1173fc72494f13ac763c3b92d8036415",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: trưởng ban ngồi ở bàn cười hỏi, bạn đứng kẹp mũ bảo hộ trắng dưới nách và cầm bảng kẹp hồ sơ (vạch xám); cửa kính sau thấy máy móc. Đáp án 行かせていただけないでしょうか đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q12",
+    "hash": "31e79ae169c62604bcae665fdda4a9d945fe59f2b3406c28f3ae50990011e1fd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp chính: khách đội mũ bảo hộ đứng ở lan can vàng, vươn tay tới linh kiện trên băng chuyền; hướng dẫn viên đội mũ, giơ bàn tay mở. Ghi chú: vị trí lan can/băng chuyền hơi khó đọc phối cảnh; tay khách gần như đã chạm linh kiện; hướng dẫn viên đeo tai nghe có micro (hợp lý khi dẫn tham quan). Đáp án B đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q14",
+    "hash": "0e4cef3ab18c79f6fcb11f53dd8e9fec02922319c6a5bdae9b096b8501a518f3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: nữ trưởng phòng đứng cầm máy tính bảng tắt, bạn ngồi cầm điện thoại hiện lịch dạng ô màu, vẻ khó xử. Dấu ở cổ tay áo là cúc tròn. Đáp án A đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q17",
+    "hash": "7572d379a680b8982c9bfb1e862d1868a640157b153b7fe50e0b3c1e273b8d10",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: hai bàn đối diện có vách thấp, người nữ gõ laptop, người nam ngồi nghiêng qua vách cầm sổ lịch ô kẻ. Không ai đứng. Đáp án C đúng với hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q23",
+    "hash": "0986195005eb0bd1c4af161e7121ef34d8180baa415dd04b87ef48d4dec9e8f6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp: người phụ trách nữ ngồi trước bản hợp đồng (dòng kẻ) cầm bút, nhân viên nam giơ máy tính bảng hiện mũi tên/đường đi lên. Không máy tính bỏ túi. Đáp án B đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q24",
+    "hash": "5ec43eff477e1aedbbe8b7c677b73a8e4adb9840b66900a4c3f9902f0683b69c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp chính: nhân viên nam đứng cạnh màn hình bản đồ Nhật Bản xoè tay, nữ trưởng phòng ngồi khoanh tay. Ghi chú nhỏ: gần như cả bản đồ tô xanh, chỉ một mảng nhỏ màu xám. Không chữ. Đáp án A đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d7-q27",
+    "hash": "0a2f18abbe15a9373d6950184ccd51758330e8630c94c60860b699641139a1d4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khớp chính: máy lọc nước có bình xanh, nhân viên nữ đứng mở catalogue có hình máy lọc (không chữ), khách nam đứng khoanh tay. Ghi chú: bình nước đặt xuôi (không úp) và có một sợi dây mảnh lạ từ trần xuống nắp bình; tấm nhãn trên máy trơn. Không ảnh hưởng đáp án 五千円.",
+    "date": "2026-12-18"
   }
 ]

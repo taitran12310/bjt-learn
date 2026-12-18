@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MOCK_SCENES } from '../scripts/art-prompts.mjs';
 import { sceneJob, nextBatch, MAX_KLEIN } from '../scripts/lib/queue.mjs';
-import { buildVastJobs, importVastResults, bundleSecretErrors, vastSeed, VAST_MODEL, BUNDLE_SCRIPTS } from '../scripts/lib/vast.mjs';
+import { buildVastJobs, importVastResults, bundleSecretErrors, vastSeed, VAST_MODEL, BUNDLE_SCRIPTS, MAX_SEEDS } from '../scripts/lib/vast.mjs';
 import { imageSize } from '../src/lib/images.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -283,4 +283,52 @@ test('AC-10-6: README trong gói ghi đủ bước: chọn máy, chép gói, set
   const spec = readFileSync(join(root, 'docs', 'specs', 'SPEC-10-tao-hinh-gpu-thue-vast.md'), 'utf8');
   const guide = spec.slice(spec.indexOf('## Thuê GPU'), spec.indexOf('## Luồng chạy'));
   for (const s of ['vast pack', 'RTX 4090', 'scp', 'bash setup.sh', 'run.sh --limit 3', 'rsync', 'destroy', 'vast import']) assert.ok(guide.includes(s), s);
+});
+
+test('AC-8-11: vast --seeds N: N việc mỗi khoá, ứng viên 1 như --seeds 1, seed riêng; import nhận mọi ứng viên hợp lệ, một lần tạo', () => {
+  const q = queue();
+  const one = buildVastJobs(q);
+  const three = buildVastJobs(q, { seeds: 3 });
+  assert.equal(three.length, one.length * 3);
+  const mine = three.filter((j) => j.key === k3b);
+  assert.deepEqual(mine.map((j) => j.file), [`${k3b}-2.png`, `${k3b}-2c2.png`, `${k3b}-2c3.png`]);
+  assert.deepEqual(mine[0], one.find((j) => j.key === k3b), 'ứng viên 1 trùng --seeds 1');
+  assert.deepEqual(mine.map((j) => j.seed), [vastSeed(k3b, 2), vastSeed(k3b, '2c2'), vastSeed(k3b, '2c3')]);
+  assert.equal(new Set(mine.map((j) => j.seed)).size, 3);
+  assert.ok(mine.every((j) => j.prompt === mine[0].prompt));
+  for (const bad of [0, MAX_SEEDS + 1, 1.5, NaN]) assert.throws(() => buildVastJobs(q, { seeds: bad }), /--seeds/);
+  assert.equal(buildVastJobs(q, { seeds: MAX_SEEDS, limit: 1 }).length, MAX_SEEDS, '--limit đếm theo khoá');
+
+  // import: ứng viên 2 sai cỡ bị bỏ, ứng viên 1 và 3 vẫn nhập; một lần markGenerated
+  const files = new Map(mine.map((j) => [j.file, ok(j)]));
+  files.set(mine[1].file, { ...ok(mine[1]), size: { type: 'png', width: 512, height: 512 } });
+  const res = importVastResults(q, mine, files, { date: '2026-12-18' });
+  assert.deepEqual(res.imported.map((x) => x.file), [mine[0].file, mine[2].file]);
+  assert.match(res.skipped.map((s) => s.reason).join(), /sai cỡ/);
+  const got = res.queue.items.find((i) => i.key === k3b);
+  assert.deepEqual([got.state, got.attempts, got.kleinAttempts, got.file], ['generated', 2, 2, `tools/art/out/scene/${mine[0].file}`]);
+  assert.deepEqual(got.candidates, [mine[0], mine[2]].map((j) => `tools/art/out/scene/${j.file}`));
+  // chỉ ứng viên c3 hợp lệ: file = c3
+  const only3 = importVastResults(q, mine, new Map([[mine[2].file, ok(mine[2])]]), { date: '2026-12-18' });
+  assert.equal(only3.queue.items.find((i) => i.key === k3b).file, `tools/art/out/scene/${mine[2].file}`);
+  // ứng viên prompt cũ bị bỏ
+  const stale = importVastResults(q, mine, new Map([[mine[0].file, ok(mine[0], { prompt: 'cũ' })], [mine[2].file, ok(mine[2])]]), { date: '2026-12-18' });
+  assert.deepEqual(stale.imported.map((x) => x.file), [mine[2].file]);
+  // nhập lại không tăng lần
+  const again = importVastResults(res.queue, mine, files, { date: '2026-12-18' });
+  assert.equal(again.imported.length, 0);
+  assert.equal(again.queue.items.find((i) => i.key === k3b).attempts, 2);
+  assert.deepEqual(again.skipped.filter((x) => x.key === k3b && x.reason === 'đã nhập').map((x) => x.file), [mine[0].file, mine[2].file], 'nhập lại theo candidates');
+  // nhập lại khi file đang là ứng viên c3: vẫn "đã nhập"
+  const again3 = importVastResults(only3.queue, mine, new Map([[mine[2].file, ok(mine[2])]]), {});
+  assert.equal(again3.imported.length, 0);
+  assert.equal(again3.skipped.find((x) => x.file === mine[2].file).reason, 'đã nhập');
+  assert.equal(again3.queue.items.find((i) => i.key === k3b).attempts, 2);
+  // mọi ứng viên hỏng: trạng thái không đổi
+  const allBad = importVastResults(q, mine, new Map(mine.map((j) => [j.file, { ...ok(j), meta: null }])), {});
+  assert.equal(allBad.imported.length, 0);
+  assert.deepEqual(allBad.queue, q);
+  // tên ứng viên ngoài 2..MAX_SEEDS không nhận
+  const weird = { ...mine[1], file: `${k3b}-2c9.png` };
+  assert.match(importVastResults(q, [weird], new Map([[weird.file, ok(weird)]]), {}).skipped[0].reason, /không phải lần tạo kế tiếp/);
 });
