@@ -3942,5 +3942,261 @@
     "result": "pass",
     "notes": "Đã bỏ khung lệch số kiểm kê của d11-q10: giờ là chặn đồng nghiệp lấy hàng chưa 検品 để xuất gấp, chỉ sang kệ đã kiểm; khác d6-q13 (ngừng xuất vì kiểm kê) và d14 câu kệ C-3/B-12 (vị trí hệ thống). Đáp án 3 tự nhiên, nhiễu sai rõ (xuất trước kiểm sau, trái dữ kiện, hoãn không cần). Giải thích đúng. Góp ý nhỏ: hình (giơ lòng bàn tay chặn + chỉ kệ bên) khá gợi đáp án, chấp nhận được vì không ủng hộ nhiễu.",
     "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q01",
+    "hash": "ed83787ad55a1e5043fe54ea6ee3010c867392f8bdfc25866dc271e903f4bd3f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q02",
+    "hash": "8e8a19ff681c88cb82fcf1e394722843fcc9ecaef41c51abd8c1e7083149a1b8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q03",
+    "hash": "026251e0eaf85aca2e2f0d3f3a9fbcae653dd75ae96be0da2b0a29d0bd814b01",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q04",
+    "hash": "b5f60e17312948660aa560d55323c8afee8ecf0ede2a8d1398e485b6d2cdebf9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q05",
+    "hash": "3ac82a2f209a7bfa11a7c2f10b4e062929df1c007970d4609cf5b1bc7b715fdc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass. Lưu ý khi sinh ảnh: hộp danh thiếp phải thấy rõ đang đóng và hai danh thiếp nằm trên nắp, để phân biệt với phương án しまっています.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q06",
+    "hash": "0eddd8149121b5aa5b15c28fa18688be4cc7ecd7bb275a6dceb4d6eb201b3f8d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q07",
+    "hash": "725e59c7d3a79758c8fc86490129011b8586f123a9699e3021d8084f35322dd2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q08",
+    "hash": "9f1510cce8f738902c4145ea0649203aa7a84652ef702495468938359aa1b5ce",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q09",
+    "hash": "86b48a66456705d3b4a5d034755313482aeee84e43b5258a3a6666ac798dce49",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q10",
+    "hash": "84d725babb51e21a76523a71961f04f0ea8fc50c8f37c65a74ae237ca7f1f9d5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q11",
+    "hash": "14111af70b2aab8f9941ad8fad71879daaec86ec10b7aaef5d341af42a069e60",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q12",
+    "hash": "01cb1d555e5614384f2646a910dce7a65aa116efa06fde90889cf0bf601d5f92",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q13",
+    "hash": "8c297dea9f5ba17be491a2fb4cb527f7efc35c40ba6b3e26b6c6ad62d08e382d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q14",
+    "hash": "81926296eb55d78569a0c26680553a1f0fef63363b7d45179ccb7de2564fbf85",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q15",
+    "hash": "03c8db169133ff7390c683c3438b8323cbc198c9a79930d7798f89843f61ca08",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q16",
+    "hash": "eff4863bacfe5ebcbf958b67bd766e6d5759a5bfd6122e16459c58bf6870247c",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "trùng khung + điểm kiểm với d12-q19 (cùng tên 森さん, người nữ nhờ 森 xem tài liệu, 森 nói 「ごめん、…会議なんだ」 rồi đổi cách chuyển tài liệu; hỏi người nữ làm gì với tài liệu). Viết lại câu đã sửa khung d2-q16 lại rơi vào d12-q19. Sửa: đổi tình huống/điểm kiểm (không phải 'cấp trên sắp đi họp, chỉ cách giao tài liệu'), ít nhất đổi tên người và điểm kiểm sang thứ khác (vd. nội dung cần sửa, thời hạn).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q17",
+    "hash": "394dba415cd8e0db0a2c0383b23cb7e9b21218e9070908dc3fe59f2322cf93b2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q18",
+    "hash": "8fea96a725f55e071fd146df132e000ca24d7e84a29ade997f2c6ba5b68b6af4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q19",
+    "hash": "920bbee933c8bd05eb17a4e2b590a9e502b5d1f69f037c7f76af7d978ff54651",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q20",
+    "hash": "d164eea605c00eea9cadb46cc09115282d6cc3a3c36e7a6492836e058771eb40",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q21",
+    "hash": "073f02e566dda265417ea251a39af29adaec01a38e6bab97ae115cc7bc8b58dc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q22",
+    "hash": "77339eb3af67de91b2c77fb4bca2b220e47bd2aebffc583b747fc98895d4ee57",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q23",
+    "hash": "3d84699c95ff6bf205cf6b7f63901ab5631cca0682a7ca6df3ad70f42843a737",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q24",
+    "hash": "901a33e7fac1ae14e02468b8dcdaea799af47e775bbbb5aabcdad297b2bd2c36",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q25",
+    "hash": "cbbb11fd558154f4d44cd66a98dc990f7ef8c9658b43047f08c1975fa80038d3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass. Gần khung d12-q29 (PR nhờ phóng viên điều gì, câu hỏi gần như cùng dạng) nhưng nội dung nhờ khác hẳn (không xem bản thảo, chỉ kiểm dữ kiện vs cấm đăng trước giờ); chấp nhận được, góp ý đổi cách hỏi để bớt giống.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q26",
+    "hash": "e6ebf691a9c826bac1970c70ceef635ee232fe45e1ef08a14d44168beb8f3005",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q27",
+    "hash": "fe1a2364fbb708f69140dbb02ea4acd790d33bde9e0aa20ca3bbd582a6cc2087",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q28",
+    "hash": "84e890bd9a3b28d1de0545870d2349ac971c7e99762855cb570c661537380ce0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q29",
+    "hash": "edd56c2338643694ef9cc39d9f9ac368a92969dab509410866a095d753492c60",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q30",
+    "hash": "a1d2b6485051ce4c20c7ffa5d6da369c0f278d4b804a22e17d9bd61967142b99",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q16",
+    "hash": "6c2760a62cf05b273149e5db51e70c9ebcaf7d23fcdde33b3c6a65aa9f337b22",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Đã thoát d12-q19/d2-q16 nhưng nay trùng khung + điểm kiểm với d9-q29 (trong similar): nhờ đồng nghiệp/cấp trên xem tài liệu; người xem nói vài phần để nguyên (d9: 表やグラフはこのままで大丈夫; q16: 表紙の写真はあれでいい, 説明はそのままでいい), chỉ một chỗ phải sửa (d9: kết luận lên đầu; q16: giá trang 3); hỏi 「〜をどうしますか」; nhiễu = sửa phần được giữ / không sửa. Ghi chú: nearest/frameSuspect trong gói còn là lời khai của bản cũ (giờ + nơi gặp), không khớp câu hiện tại. Chữ, kính ngữ, furigana (3ページ, 4月しがつ, 替える), đáp án, giải thích, scene.vi/p2 (2 người, sảnh thang máy) đều ổn. Sửa: đổi điểm kiểm khỏi 'phần nào cần sửa trong số các phần được nhận xét', vd. kiểm thời hạn/người nhận sau khi sửa (sửa xong thì gửi cho ai, trước khi nào, vì anh đi vắng), hoặc phải suy luận (giá đổi từ tháng 4 → phải sửa mọi trang có giá, không chỉ trang 3).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d15-q16",
+    "hash": "c3d3f6b6b8610b8314239d2530d2510f9c25a7a255ac8174a1104bc188e75994",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đã đổi điểm kiểm theo góp ý r2: nay là 'sửa xong thì làm gì trước' (anh đi công tác đến thứ Sáu, thứ Hai đưa in → nhờ trưởng ban Yamamoto xem, được mới gửi in). Khác d9-q29 (phần nào cần sửa), d2-q16 (giờ hẹn), d4-q16 (giao việc làm catalog). Một đáp án đúng (0); nhiễu 1/2/3 bị bác rõ bằng 見られない / 課長がいいと言ったら / 間に合わない. Tiếng Nhật J4 tự nhiên, furigana đúng (山本課長, 戻り, 原稿). Giải thích đúng. scene.vi và p2 khớp (2 người, sảnh thang máy, nam trước cửa, nữ phía sau ôm tài liệu); hình không ảnh hưởng đáp án. Ghi chú: frameSuspect trong gói (d2-q16) vẫn là của bản cũ.",
+    "date": "2026-12-18"
   }
 ]

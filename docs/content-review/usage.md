@@ -180,3 +180,66 @@ nghi, viết lại mà vẫn cùng khung), lặp điểm kiểm trong bộ 1 (q6
   SPEC-11 v6 thêm bậc rút: trích câu cũ cùng tình huống 600 → 400 ký tự (câu hỏi + phương án + đáp án vẫn giữ), p3 còn 89k. Ước tính
   cũ là Đề 20–30; bậc tiếp theo nếu lại vượt: chia phần 3 cho 2 người soạn.
 - **Đề 15:** `avoidSituations` vẫn giữ `business-card-customer-list`. Bỏ khi mã này cần dùng lại để cân độ lệch.
+
+## Đề 15 (SPEC-11 v6, gói người soạn ≤ 100k)
+
+Trước khi bắt đầu (2026-12-18 ~16:20 VN): hạn mức 5 giờ 50 %, tuần 27 %. Gói người soạn p1/p2/p3 = 89 846 / 93 593 / 88 602 ký tự
+(dưới 100k; p2 sát ngưỡng). Phiên điều phối mới, chỉ chạy `next` và giao agent.
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 (25 câu có hình) | 1 | 265 373 | check sạch; `nearest` đủ 25; 25 cảnh mới |
+| Soạn phần 2 (25 câu, 5 có hình) | 1 | 264 443 | check sạch; `nearest` đủ 25; q26 `sick-report-boss` viết khác khung đã cạn |
+| Soạn phần 3 (30 câu chữ) | 1 | 233 531 | check sạch; `nearest` đủ 30; tự đổi 3 điểm kiểm ngữ pháp đã có trong kho (q56, q65, q68) |
+| **Kiểm trùng khung** (`frames`: 80 câu mới, 1 184 câu cũ) | 1 | **207 138** | nghi 22 câu / 26 cặp (4 cặp chỉ "khá chắc") |
+| **Sửa 22 câu nghi trùng khung** | 1 | **167 814** | viết lại 12 (q07, q10, q16, q18, q20, q43, q45, q47, q49, q57, q71, q80), giữ 10 có lý do (`frames-fixed.md`) |
+| Duyệt vòng 1 (80 mục: 50 chữ + 30 prepass, gói 282k ký tự), 1 reviewer/cả gói | 2 | 541 732 | a 273 584 (fail 2), b 268 148 (fail 0); hợp: 2 câu |
+| Sửa 2 câu fail vòng 1 | 1 | 69 343 | q16 viết lại; q47 đổi mốc ngày; điều phối đổi mã q16 `quick-meeting-time` → `report-ask-senior-review` |
+| Duyệt vòng 2 (2 câu) | 2 | 143 438 | a 74 458 (fail q16), b 68 980 (fail q47) |
+| Sửa 2 câu fail vòng 2 | 1 | 69 735 | đổi điểm kiểm cả 2; tự cập nhật `nearest.json` của 2 câu |
+| Duyệt vòng 3 (2 câu) | 2 | 134 830 | a 65 886, b 68 944: pass |
+
+Sau giai đoạn chữ (2026-12-18 ~17:00 VN): hạn mức 5 giờ 78 % (+28), tuần 31 % (+4). Có phiên khác chạy song song trong cùng thư mục
+(SPEC-13/SPEC-16 giao diện), nên phần của riêng Đề 15 thấp hơn. Ngữ cảnh phiên điều phối cuối giai đoạn ~145k.
+
+Vòng 1 fail 2/80: **trùng khung bộ cũ 1** (q16 ≈ d12-q19; q16 là câu đã viết lại sau kiểm khung để tránh d2-q16), lặp dữ kiện trong bộ 1
+(q47 ≈ q39: cùng "hôm nay thứ Sáu, thứ Tư tuần sau, quy định 5営業日 nên quá hạn"; không tính là trùng câu cũ). 3 vòng duyệt: bản sửa vòng 1
+của q16 lại ≈ d9-q29, của q47 lại ≈ d13-q19, mỗi câu chỉ 1/2 reviewer bắt.
+
+Còn treo: q47 giữ mã `phone-inquiry-routing` (khách gọi đến, chuyển người phụ trách), nội dung hiện là nhân viên gọi trung tâm dịch nhờ dịch
+tài liệu. Lệch nhẹ, chưa có mã khớp hơn trong cùng chủ đề; xem lại khi cân mã cho Đề 16. Reviewer góp ý p2 q16 "apologetic smile" của
+người nam nên đổi thành "friendly smile": sửa khi làm hình.
+
+### Đánh giá giai đoạn chữ Đề 15 so với Đề 12, 13, 14 (AC-11-17)
+
+| Tiêu chí | Đề 12 | Đề 13 | Đề 14 | Đề 15 | Ngưỡng AC-11-17 | Đạt? |
+|---|---|---|---|---|---|---|
+| Token agent kiểm khung | — | 194k | 181k | **207k** | ≤ 160k | **không** (+29 %) |
+| Câu fail vì trùng khung bộ cũ ở vòng 1 | 6/80 | 3/80 | 2/80 | **1/80** | ≤ 2/80 | **đạt** |
+| Tổng token agent giai đoạn chữ | 1,81M | 2,17M | 1,84M | **2,10M** (soạn 763k + kiểm 207k + duyệt 820k + sửa 307k) | — | +14 % so với Đề 14 |
+| Fail vòng 1 / số vòng duyệt | 7 / 4 | 6 / 3 | 3 / 2 | **2 / 3** | — | fail vòng 1 thấp nhất, nhưng thêm 1 vòng |
+| Câu nghi trùng khung (agent kiểm) | — | 16 | 9 | **22** | — | nhiều nhất |
+| Hạn mức 5 giờ / tuần | +14 % / +2 % | +19 % / +2 % | +21 % / +3 % | +28 % / +4 % (có phiên khác chạy cùng) | — | không so được trực tiếp |
+
+- **Trùng khung vòng 1 tiếp tục giảm (1/80), nhưng vì agent kiểm nghi rộng hơn.** Agent nghi 22 câu (Đề 14: 9), nên phải sửa nhiều hơn
+  (168k, Đề 14: 141k). Kho câu cũ càng lớn (1 184 câu) thì càng nhiều câu mới gần một câu cũ nào đó.
+- **Token kiểm khung tăng lại (207k).** `frames-old.md` thêm 80 câu mỗi bộ; xu hướng 194k → 181k → 207k cho thấy không tự giảm được.
+- **Thêm 1 vòng duyệt vì câu viết lại rơi vào khung khác.** q16 viết lại 3 lần, mỗi lần tránh một câu cũ lại trùng câu cũ khác
+  (d2-q16 → d12-q19 → d9-q29). Đây là lỗ hổng (1) đã nêu ở Đề 13, 14: câu viết lại không được so khung lần nữa trước khi duyệt.
+- **`nearest` không cập nhật sau khi viết lại** (reviewer b vòng 1 nêu 12 câu). Người sửa vòng 2 tự cập nhật; prompt sửa nên yêu cầu.
+
+### Tổng kết 4 bộ Đề 12–15
+
+- **Token trung bình mỗi bộ (giai đoạn chữ): ~1,98M** (1,81 / 2,17 / 1,84 / 2,10M). Soạn ổn định ~760–790k; duyệt vòng 1 (gói 80 mục)
+  ~500–540k là khoản lớn thứ hai; kiểm + sửa khung ~320–370k từ khi thêm ở Đề 13.
+- **Xu hướng trùng khung vòng 1: 6 → 3 → 2 → 1 trên 80.** Bước khai `nearest` + agent kiểm khung có tác dụng rõ. Nhưng chi phí kiểm khung
+  tăng theo kho (1 024 → 1 104 → 1 184 câu cũ) và chưa bộ nào đạt ngưỡng 160k.
+- **Đề xuất cho Đề 16 trở đi:**
+  1. **Thu gọn `frames-old.md`:** mỗi câu cũ chỉ một dòng "việc + điểm kiểm" (bỏ trích lời thoại), hoặc chỉ đưa câu cũ cùng chủ đề/dạng với
+     câu mới. Mục tiêu ≤ 160k và không tăng theo số bộ.
+  2. **So khung lần 2 cho câu vừa viết lại** (sau sửa khung và sau mỗi vòng sửa): agent kiểm nhỏ chỉ với các câu đã đổi. Rẻ hơn một vòng
+     duyệt (~135–145k) và chặn kiểu q16 Đề 15, q08 Đề 14, q21 Đề 13.
+  3. **Prompt sửa câu yêu cầu cập nhật `nearest`** và nhắc kiểm mã tình huống khi đổi cảnh/việc (Đề 14: 3 mã lệch, Đề 15: 2).
+  4. **Check lặp dữ kiện trong bộ:** cảnh báo khi hai câu cùng bộ dùng cùng quy định/mốc ngày (q47 ≈ q39).
+  5. **Gói người soạn:** p2 Đề 15 đã 93,6k; thêm Đề 15 vào kho thì Đề 16 có thể vượt 100k. Chuẩn bị bậc rút tiếp theo (chia phần 3 hoặc rút
+     trích câu cũ 400 → 300) trước khi `start 16`.
