@@ -28,3 +28,13 @@ Mốc giữa (sau xây quy trình + soạn 80 câu, trước duyệt): hạn m�
 | Duyệt vòng 2 (9 câu) | 2 | 177 144 | a fail 1 (q76), b pass 9 |
 | Sửa q76 (vòng 2) | 1 | 61 130 | |
 | Duyệt vòng 3 (1 câu) | 2 | 124 008 | pass |
+
+Sau giai đoạn chữ (2026-12-18): hạn mức 5 giờ 42 % (+17 từ đầu), tuần 18 % (+3). Gồm cả xây quy trình SPEC-11 và phiên chính dài (~310k ngữ cảnh).
+
+### Đánh giá giai đoạn chữ Đề 11
+
+- Token agent giai đoạn chữ: soạn 600k + duyệt 3 vòng 897k + sửa 165k ≈ **1,66 triệu** — **không giảm** so với quy trình cũ
+  (~0,7M soạn + ~0,8–1M duyệt). Gói duyệt 275k ký tự, trong đó `compare` chiếm 46 %; mỗi reviewer ~130–175k token vì đọc cả gói.
+- Chất lượng: vòng 1 fail 9/80 (a 7 / b 8), ngang Đề 6–9 (8/4/10/2). Lỗi máy kiểm được (ruby số đếm, thứ trong tuần, trùng chữ) = 0
+  khi tới reviewer; lỗi còn lại đều là phán đoán (trùng khung 4, logic 1, lời giải 2, lộ đáp án 1, level 1). 3 vòng như cũ.
+- Theo hạn mức tuần: cả giai đoạn chữ + xây quy trình ≈ 3 %. Phiên chính dài là phần tốn hạn mức 5 giờ nhiều nhất.
