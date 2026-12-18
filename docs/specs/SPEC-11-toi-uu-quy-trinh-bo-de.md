@@ -1,6 +1,6 @@
 # SPEC-11: Tối ưu quy trình soạn bộ đề (giảm token, tăng chất lượng)
 
-- Trạng thái: Draft (v6 — AC-11-14 thêm bậc rút trích câu cũ cùng tình huống 600 → 400 ký tự, vì kho chạm ngưỡng 100 000 ở Đề 15 (gói p3 110k), sớm hơn ước tính Đề 20–30; v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
+- Trạng thái: Draft (v7 — 5 cải tiến sau đo Đề 12–15, người dùng "Làm ở đây" 2026-12-18: AC-11-18 thu gọn thẻ khung + agent kiểm đọc mỗi file một lần, AC-11-19 kiểm lại khung câu vừa viết lại, AC-11-20 người sửa cập nhật nearest + mã tình huống và check cả bộ kiểm nearest, AC-11-21 kiểm trùng dữ kiện trong cùng bộ, AC-11-22 thêm 2 bậc rút gói người soạn; v6 — AC-11-14 thêm bậc rút trích câu cũ cùng tình huống 600 → 400 ký tự, vì kho chạm ngưỡng 100 000 ở Đề 15 (gói p3 110k), sớm hơn ước tính Đề 20–30; v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
 - Task: BL-18 (tiếp BL-8, BL-12)
 - Dựa trên: SPEC-5 (khung 80 câu), SPEC-7 (phiếu giao việc, pre-pass, kiểm trùng), SPEC-8 (giai đoạn hình, prompt `p2` kiểu B, AC-8-12)
 
@@ -10,6 +10,9 @@
 > lượng mà phải tăng chất lượng lên)" — 2026-12-18
 >
 > "ok hãy thực hiện theo kế hoạch trên và tạo thử bộ đề 11 rồi đánh giá" — 2026-12-18
+>
+> (v7) Hỏi "có muốn làm 5 cải tiến này ngay tại đây trước khi soạn Đề 16 không?" (5 đề xuất của phiên Đề 15 trong
+> `docs/content-review/usage.md`) — người dùng: "Làm ở đây" — 2026-12-18
 
 Kế hoạch đã trình bày: (1) script hoá điều phối, mỗi bộ một phiên ngắn; (2) máy kiểm trước khi Opus duyệt; (3) lọc ảnh bằng máy;
 (4) chọn model theo việc; (5) bỏ phần lặp. Mục tiêu đặt ra: 5–10 lần ít token hơn mỗi bộ, chất lượng không giảm.
@@ -140,9 +143,9 @@ Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫ
   đúng một lần.
 - **AC-11-17 (agent kiểm trùng khung, v5)** Người dùng chọn thêm agent kiểm riêng (thử trên Đề 12 vòng 1: bắt 5/6 câu trùng thật, ~149k
   token, nêu thêm 19 cặp đáng ngờ). Với Đề ≥ 13, sau `merge` + `check` và trước vòng duyệt 1: `set-pipe frames <n>` ghi
-  `frames-new.md` (mọi câu của bộ) và `frames-old.md` (mọi câu bộ khác + câu luyện, theo dạng), mỗi câu một thẻ ≤ 135 ký tự (ý chính ≤ 90
-  + đáp án đúng ≤ 40); một agent Opus riêng theo `docs/pipeline/frame-check-brief.md` ghi `frames.json` = `[{id, old, why}]`.
-  `next` (4 trạng thái, theo thứ tự): chưa có frames.json → in lệnh frames + prompt agent kiểm; frames.json sai định dạng (id không thuộc
+  `frames-new.md` (mọi câu của bộ) và `frames-old.md` (mọi câu bộ khác + câu luyện, theo dạng), mỗi câu một thẻ (v5: ý chính ≤ 90
+  + đáp án đúng ≤ 40; v7 thu gọn theo AC-11-18); một agent Opus riêng theo `docs/pipeline/frame-check-brief.md` ghi `frames.json` = `[{id, old, why}]`.
+  `next` (4 trạng thái, theo thứ tự; v7 thêm lượt kiểm lại theo AC-11-19): chưa có frames.json → in lệnh frames + prompt agent kiểm; frames.json sai định dạng (id không thuộc
   bộ, old không phải câu cũ, thiếu why) → giao lại; có câu bị nghi mà chưa có `frames-fixed.md` → prompt 1 người soạn viết lại hoặc ghi
   lý do giữ (máy không chấm lý do; reviewer chấm vì câu bị nghi luôn có `frameSuspect` ở vòng 1); `[]` hoặc đã có frames-fixed.md → review 1.
   **Giới hạn compare (thay cho AC-11-8/13/16):** "câu đầu" = câu khai nearest (nếu có) + tối đa 2 câu bị nghi khác nhau; compare = câu đầu
@@ -150,8 +153,41 @@ Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫ
   ≤ 4. Mục bị nghi có `frameSuspect` = ["<old>: <why>"].
   Đạt (đo ở Đề 13, ghi `docs/content-review/usage.md`): agent kiểm ≤ 160k token; ≤ 2/80 câu fail vì trùng khung ở vòng 1 — phiên điều
   phối phân loại theo note fail của reviewer có nói giống/trùng một câu cũ (Đề 12: 6/80). Không đạt thì báo người dùng.
-  Test: framesErrors 3 ca âm + không phải mảng; frameCard ≤ 135; frames ghi đủ thẻ mọi câu; next đủ 4 trạng thái; review đưa câu nghi
+  Test: framesErrors 3 ca âm + không phải mảng; frameCard ≤ 135 (v7: ≤ 102); frames ghi đủ thẻ mọi câu; next đủ 4 trạng thái; review đưa câu nghi
   lên đầu compare, kèm frameSuspect, mục khác vẫn ≤ 2.
+
+### v7 — 5 cải tiến sau đo Đề 12–15
+
+Số đo (usage.md): agent kiểm khung 181k / 207k token (Đề 14 / 15), vượt ngưỡng 160k và tăng theo kho; Đề 15 q16 và q47 sau khi viết
+lại lại trùng khung câu cũ khác (thêm 1 vòng duyệt); q47 vòng 1 trùng dữ kiện với q39 cùng bộ; q16 người sửa không cập nhật mã tình
+huống; gói người soạn p2 Đề 15 = 93,6k, sát 100 000.
+
+- **AC-11-18 (thu gọn đầu vào agent kiểm)** Thẻ khung = ý chính ≤ 70 + " ⟶ " + đáp án đúng ≤ 28 (từ 90 + 40): `frames-old.md` nhỏ hơn
+  ≥ 5 % (đo trên kho hiện tại: 101 228 → 95 428 ký tự dòng thẻ). `frame-check-brief.md`: đọc mỗi file thẻ đúng một lần, cả file trong
+  một lần Read, không grep, không mở câu đầy đủ, ghi kết quả bằng một lần Write. Đạt (đo ở Đề 16, ghi usage.md): agent kiểm lượt đầu
+  ≤ 160k token. Không đạt thì báo người dùng kèm số đo (không tự hạ chất lượng). Test: frameCard ≤ 102; frames-old (dòng thẻ) ≤ 95 %
+  độ dài thẻ 90 + 40 trên cùng kho.
+- **AC-11-19 (kiểm lại khung câu vừa viết lại)** Đề ≥ 13. Người sửa ghi `frames-fixed.md` mỗi câu một dòng `- <id>: viết lại` hoặc
+  `- <id>: giữ: <lý do>`. (a) Trước vòng 1: câu ghi "viết lại" → `next` in `set-pipe frames <n> pre <id,…>` + prompt agent kiểm →
+  `frames-pre.json`; có câu nghi mà chưa có `frames-pre-fixed.md` → prompt người soạn; xong → review 1. (b) Sau vòng k ≥ 1: câu có
+  trong `fails-r<k>.md` và đã đổi hash → trước review k+1 kiểm lại tương tự với tag `r<k>` (`frames-r<k>.json`, `frames-r<k>-fixed.md`);
+  câu đổi hash mà không fail (vd có ảnh mới) không kiểm lại. Mỗi lượt kiểm lại chỉ một lần (sau đó đi tiếp dù vẫn còn nghi — reviewer
+  chấm). `frames <n> <tag> <ids>` ghi `frames-new-<tag>.md` = các câu đó + danh sách các câu khác của bộ (để so trong bộ, AC-11-21),
+  dùng chung `frames-old.md`; tag chỉ `pre` hoặc `r<k>`, id phải thuộc bộ. `frameSuspect` gộp mọi lượt (`frames.json`, `frames-pre.json`,
+  `frames-r<k>.json`), giới hạn compare giữ như AC-11-17. Test: next in đúng lệnh pre/r1 chỉ cho câu viết lại/câu fail đã sửa; câu
+  "giữ" không kiểm lại; có file kết quả rỗng → review; frameSuspect vòng 2 gồm cặp từ frames-r1.json.
+- **AC-11-20 (người sửa cập nhật nearest + mã tình huống)** Mọi prompt sửa (`next` sau kiểm khung và sau vòng k) yêu cầu: câu viết lại
+  thì cập nhật dòng của nó trong `nearest.json` và kiểm mã tình huống trong `_topics.json` (lệch nội dung thì đổi sang mã khớp, ≤ 3 câu/
+  chủ đề, nêu trong câu trả lời). `set-pipe check <n>` cả bộ (Đề ≥ 13, có `nearest.json`) chạy nearestErrors cho mọi câu. Máy không
+  chấm mã tình huống có khớp nội dung (reviewer chấm). Sửa kèm: `check` lỗi đặt `process.exitCode` thay cho `process.exit(1)` để không
+  cắt stdout qua pipe. Test: prompt có `nearest.json` và `_topics.json`; check cả bộ báo "thiếu nearest" và vẫn in dòng tổng.
+- **AC-11-21 (trùng dữ kiện trong cùng bộ)** `frame-check-brief.md`: so các câu mới với nhau; hai câu cùng bộ cùng dữ kiện (cùng quy
+  định, mốc ngày, việc) cũng ghi, `old` = id câu kia của bộ. `framesErrors` nhận `old` là câu cũ hoặc câu khác cùng bộ (không phải
+  chính nó). Prompt sửa nói rõ trường hợp này. Test: frames.json có cặp cùng bộ hợp lệ, cặp với chính nó lỗi; review đưa câu cùng bộ
+  lên đầu compare kèm frameSuspect.
+- **AC-11-22 (thêm bậc rút gói người soạn)** Bậc rút AC-11-14 thành 5 bậc [dòng khung, trích câu cũ]: [90, 600] → [60, 600] →
+  [60, 400] → [60, 300] → [45, 300]; vẫn vượt 100 000 thì `start` báo lỗi (như cũ, cần chia phần — để sau). Test: bậc 4 trích câu cũ
+  ≤ 300, bậc 5 dòng khung ≤ 45, mỗi bậc ngắn hơn bậc trước.
 
 ## Luồng chạy
 
@@ -162,18 +198,26 @@ flowchart TD
   A --> M[set-pipe merge n → de-n.json draft + cảnh p2]
   M --> V[validate --set + set-pipe check n cả bộ]
   V --> FR[Đề ≥ 13: set-pipe frames n → agent kiểm khung → frames.json]
-  FR -->|có câu nghi| FX[người soạn viết lại / ghi lý do giữ → frames-fixed.md] --> R
+  FR -->|có câu nghi| FX[người soạn viết lại / ghi lý do giữ → frames-fixed.md, cập nhật nearest + mã tình huống]
+  FX -->|có câu viết lại| FP[v7: kiểm lại khung câu viết lại → frames-pre.json → sửa 1 lần] --> R
+  FX -->|chỉ giữ| R
   FR -->|không nghi| R
   R[set-pipe review n k: 1 gói/reviewer gồm chữ + prepass + compare + lint]
   R --> RV[2 reviewer Opus độc lập, đọc 1 file, ghi 1 file]
   RV --> RC[set-pipe record n k]
-  RC -->|còn fail| F[sửa câu fail] --> V
+  RC -->|còn fail| F[sửa câu fail + nearest + mã tình huống] --> V
+  V -->|v7: vòng k ≥ 1, câu fail đã sửa| FK[kiểm lại khung câu đó → frames-r k .json → sửa 1 lần] --> R
   RC -->|đủ 2 pass chữ + prepass| G[gen-art queue run: ảnh p2 klein]
   G --> R
   RC -->|đủ 30/30 ảnh| SM[mẫu reviewer 3 đợt 3, 40 câu] --> REL[set-status, bỏ draft, README, test, build, commit] --> U[ghi usage.md]
 ```
 
 ## Rủi ro
+
+- (v7) Kiểm lại khung thêm agent → tốn thêm token mỗi bộ (ước 1–2 lượt nhỏ, file câu mới chỉ vài câu nhưng vẫn đọc frames-old). Bù: bớt 1 vòng duyệt 2 reviewer như Đề 15. Đo ở Đề 16. (trung bình)
+- (v7) Thẻ ngắn hơn làm agent kiểm bỏ sót khung. Giảm: vẫn còn reviewer với compare/similar; đo số câu trùng khung lọt vòng 1 ở Đề 16 so với Đề 13–15. (trung bình)
+- (v7) Dòng khung bậc 5 của gói người soạn (45 ký tự) giấu chi tiết khung → người soạn trùng khung nhiều hơn; chỉ dùng khi bậc 4 vẫn vượt, ghi bậc đã dùng vào usage.md khi xảy ra. (trung bình)
+- (v7) Chỉ đánh dấu "viết lại" theo lời người sửa → ghi sai thì bỏ qua lượt kiểm lại. Giảm: vòng k dựa vào fails + hash, không vào lời khai. (thấp)
 
 - (v5) Agent kiểm khung nghi oan (19 cặp ngoài 6 câu thật ở Đề 12) → người soạn sửa thừa. Giảm: được ghi "giữ: lý do", reviewer chấm. (trung bình)
 - (v5) Agent kiểm bỏ sót (5/6 ở Đề 12) → vẫn còn reviewer với compare/similar. (trung bình)

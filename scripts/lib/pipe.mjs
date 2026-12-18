@@ -134,10 +134,12 @@ export function nearestErrors(questions, nearest = {}, bankIds = new Set()) {
   return errs;
 }
 
-/** AC-11-17: thẻ khung một dòng cho agent kiểm: ý chính ≤ 90 + đáp án đúng ≤ 40. */
+/** AC-11-17/18: thẻ khung một dòng cho agent kiểm: ý chính ≤ 70 + đáp án đúng ≤ 28 (v7, trước 90 + 40). */
+export const CARD_GIST = 70;
+export const CARD_ANS = 28;
 export function frameCard(q) {
   const ans = plain(String(q.options?.[q.answer] ?? '')).replace(/\s+/g, ' ').trim();
-  return `${frameLine(q, 90)} ⟶ ${cut(ans, 40)}`;
+  return `${frameLine(q, CARD_GIST)} ⟶ ${cut(ans, CARD_ANS)}`;
 }
 
 /** AC-11-17: kết quả agent kiểm khung `[{id, old, why}]`; trả lỗi định dạng. */
@@ -147,7 +149,8 @@ export function framesErrors(list, newIds, oldIds) {
   const errs = [];
   for (const x of list) {
     if (!newIds.has(x?.id)) errs.push(`frames: id ${x?.id} không thuộc bộ`);
-    if (!oldIds.has(x?.old)) errs.push(`frames: ${x?.id} ~ ${x?.old} không phải câu cũ`);
+    // AC-11-21: `old` là câu cũ, hoặc câu khác cùng bộ (trùng dữ kiện/khung trong bộ).
+    if (!(oldIds.has(x?.old) || (newIds.has(x?.old) && x?.old !== x?.id))) errs.push(`frames: ${x?.id} ~ ${x?.old} không phải câu cũ hay câu khác cùng bộ`);
     if (!String(x?.why ?? '').trim()) errs.push(`frames: ${x?.id} thiếu why`);
   }
   return errs;

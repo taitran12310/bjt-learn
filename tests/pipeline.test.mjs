@@ -448,3 +448,112 @@ test('AC-11-17: frames ghi thẻ đủ câu; next: kiểm khung → sửa câu b
   rmSync(join(W, 'review-r1.json'));
   assert.match(pipe(tmp, 'next', String(NEW)), new RegExp(`review ${NEW} 1`));
 });
+
+// ---- SPEC-11 v7 ----
+const startWith = (max) => {
+  const t = tmpRoot();
+  execFileSync('node', [join(t, 'scripts/set-pipe.mjs'), 'start', String(NEW)], { cwd: t, stdio: 'pipe', env: { ...process.env, SET_PIPE_ROOT: t, SET_PIPE_PACK_MAX: String(max) } });
+  return readFileSync(join(t, `tools/work/de-${NEW}/pack-p3.md`), 'utf8');
+};
+
+test('AC-11-22: bậc rút 4 (trích câu cũ ≤ 300) và bậc 5 (dòng khung ≤ 45) trước khi báo lỗi', () => {
+  const sec = (txt) => txt.split('## Câu cũ cùng tình huống')[1].split('## Khung đã dùng')[0];
+  const longestOld = (txt) => Math.max(...sec(txt).split('\n').filter((l) => l.startsWith('- ')).map((l) => l.length));
+  const frameLines = (txt) => txt.split('## Khung đã dùng')[1].split('\n').filter((l) => /^- [a-z0-9]+-q\d+: /.test(l));
+  const full = startWith(10_000_000);
+  const at60 = startWith(full.length - 1);
+  const at400 = startWith(at60.length - 1);
+  const at300 = startWith(at400.length - 1);
+  assert.ok(at300.length < at400.length && longestOld(at300) <= 303, `bậc 4 ${longestOld(at300)}`);
+  const at45 = startWith(at300.length - 1);
+  assert.ok(at45.length < at300.length);
+  assert.ok(frameLines(at45).every((l) => l.length <= 47), 'bậc 5 dòng khung ≤ 45 (+ "- ")');
+});
+
+test('AC-11-18: thẻ khung ≤ 70 + 28; frames-old nhỏ hơn ≥ 5 % so với thẻ 90 + 40', async () => {
+  assert.ok(frameCard({ id: 'x', stem: 'あ'.repeat(300), options: ['い'.repeat(100)], answer: 0 }).length <= 102);
+  const tmp = tmpRoot();
+  const src = JSON.parse(readFileSync(join(tmp, 'src/content/mock-sets/de-12.json'), 'utf8'));
+  writeFileSync(join(tmp, `src/content/mock-sets/de-${NEW}.json`), JSON.stringify(JSON.parse(JSON.stringify({ ...src, id: `de-${NEW}`, name: `Đề ${NEW}` }).replace(/d12-q/g, `d${NEW}-q`))));
+  mkdirSync(join(tmp, `tools/work/de-${NEW}`), { recursive: true });
+  pipe(tmp, 'frames', String(NEW));
+  const od = readFileSync(join(tmp, `tools/work/de-${NEW}/frames-old.md`), 'utf8');
+  const { plain } = await import('../src/lib/html.mjs');
+  const { loadContent } = await import('../scripts/lib/load.mjs');
+  const c = loadContent(tmp);
+  const olds = [...c.sets.filter((x) => x.id !== `de-${NEW}`).flatMap((x) => x.questions), ...c.levels.flatMap((l) => l.questions)];
+  const wide = olds.map((q) => `- ${frameLine(q, 90)} ⟶ ${plain(String(q.options?.[q.answer] ?? '')).replace(/\s+/g, ' ').trim().slice(0, 40)}`).join('\n').length;
+  const lines = od.split('\n').filter((l) => /^- [a-z0-9]+-q\d+: /.test(l)).join('\n').length;
+  assert.ok(lines <= wide * 0.95, `${lines} vs ${wide}`);
+});
+
+test('AC-11-19/20/21: kiểm lại khung câu vừa viết lại (pre và r<k>), prompt sửa có nearest + mã tình huống, old được là câu cùng bộ', () => {
+  const tmp = tmpRoot();
+  const src = JSON.parse(readFileSync(join(tmp, 'src/content/mock-sets/de-12.json'), 'utf8'));
+  const set = JSON.parse(JSON.stringify({ ...src, id: `de-${NEW}`, name: `Đề ${NEW}` }).replace(/d12-q/g, `d${NEW}-q`));
+  const sp = join(tmp, `src/content/mock-sets/de-${NEW}.json`);
+  writeFileSync(sp, JSON.stringify(set));
+  const W = join(tmp, `tools/work/de-${NEW}`);
+  mkdirSync(W, { recursive: true });
+  writeFileSync(join(W, 'plan.md'), '');
+  const q = (i) => `d${NEW}-q${String(i).padStart(2, '0')}`;
+  // AC-11-21: old là câu khác cùng bộ → hợp lệ; chính nó → lỗi
+  writeFileSync(join(W, 'frames.json'), JSON.stringify([{ id: q(47), old: q(39), why: 'cùng mốc thứ Sáu' }, { id: q(17), old: 'd9-q24', why: 'đơn gấp' }]));
+  const out = pipe(tmp, 'next', String(NEW));
+  assert.match(out, /nghi 2 câu, 2 cặp/);
+  assert.match(out, /nearest\.json/);
+  assert.match(out, /_topics\.json/);
+  assert.deepEqual(framesErrors([{ id: q(1), old: q(1), why: 'x' }], new Set([q(1)]), new Set()).length, 1);
+  assert.deepEqual(framesErrors([{ id: q(1), old: q(2), why: 'cùng dữ kiện' }], new Set([q(1), q(2)]), new Set()), []);
+  assert.match(out, /cùng dữ kiện với câu khác cùng bộ/);
+  // sửa xong: 1 câu viết lại, 1 câu giữ → kiểm lại đúng câu viết lại (pre)
+  writeFileSync(join(W, 'frames-fixed.md'), `- ${q(47)}: viết lại\n- ${q(17)}: giữ: khác điểm kiểm\n`);
+  const pre = pipe(tmp, 'next', String(NEW));
+  assert.match(pre, new RegExp(`Kiểm lại khung 1 câu vừa viết lại \\(${q(47)}\\)`));
+  assert.match(pre, new RegExp(`frames ${NEW} pre ${q(47)};`));
+  pipe(tmp, 'frames', String(NEW), 'pre', q(47));
+  const nf = readFileSync(join(W, 'frames-new-pre.md'), 'utf8');
+  assert.ok(nf.includes(`] ${q(47)}: `) && nf.includes('# Các câu khác của bộ') && nf.includes(`] ${q(1)}: `));
+  assert.throws(() => pipe(tmp, 'frames', String(NEW), 'pre', 'd9-q24'), /không thuộc bộ/);
+  writeFileSync(join(W, 'frames-pre.json'), JSON.stringify([{ id: q(47), old: 'd13-q19', why: 'nhờ dịch tài liệu' }].filter(() => false)));
+  assert.match(pipe(tmp, 'next', String(NEW)), new RegExp(`review ${NEW} 1`));
+  // vòng 1: q47 fail, sửa (đổi hash) → kiểm lại r1 trước vòng 2; câu đổi hash mà không fail thì không kiểm lại
+  dropReviews(tmp, `d${NEW}-`);
+  pipe(tmp, 'review', String(NEW), '1');
+  const pack = JSON.parse(readFileSync(join(W, 'review-r1.json'), 'utf8'));
+  const it47 = pack.items.find((x) => x.itemId === q(47));
+  assert.deepEqual(it47.frameSuspect, [`${q(39)}: cùng mốc thứ Sáu`]);
+  assert.ok(it47.compare[0].startsWith(`${q(39)} `));
+  assert.ok(pack.items.find((x) => x.itemId === q(17)).frameSuspect);
+  for (const r of ['a', 'b']) writeFileSync(join(W, `r1-${r}.json`), JSON.stringify(pack.items.map((x) => ({ itemId: x.itemId, hash: x.hash, reviewer: `reviewer-${r}`, result: x.itemId === q(47) ? 'fail' : 'pass', notes: 'trùng', date: '2026-12-19' }))));
+  pipe(tmp, 'record', String(NEW), '1');
+  const fix1 = pipe(tmp, 'next', String(NEW));
+  assert.match(fix1, new RegExp(`Sửa 1 câu fail \\(${q(47)}\\)`));
+  assert.match(fix1, /nearest\.json/);
+  assert.match(fix1, /_topics\.json/);
+  const s2 = JSON.parse(readFileSync(sp, 'utf8'));
+  s2.questions[46].explanation.correct += ' (sửa)';
+  s2.questions[0].explanation.correct += ' (đổi khác)';
+  writeFileSync(sp, JSON.stringify(s2));
+  const r1 = pipe(tmp, 'next', String(NEW));
+  assert.match(r1, new RegExp(`Kiểm lại khung 1 câu vừa viết lại \\(${q(47)}\\)`));
+  assert.match(r1, new RegExp(`frames ${NEW} r1 ${q(47)};`));
+  writeFileSync(join(W, 'frames-r1.json'), JSON.stringify([{ id: q(47), old: 'd9-q24', why: 'vẫn cùng khung' }]));
+  assert.match(pipe(tmp, 'next', String(NEW)), /nghi 1 câu, 1 cặp/);
+  writeFileSync(join(W, 'frames-r1-fixed.md'), `- ${q(47)}: giữ: khác điểm kiểm\n`);
+  assert.match(pipe(tmp, 'next', String(NEW)), new RegExp(`review ${NEW} 2`));
+  pipe(tmp, 'review', String(NEW), '2');
+  const p2 = JSON.parse(readFileSync(join(W, 'review-r2.json'), 'utf8'));
+  // frameSuspect gộp mọi lượt kiểm (frames.json + frames-r1.json), tối đa 2
+  assert.deepEqual([...p2.items.find((x) => x.itemId === q(47)).frameSuspect].sort(), [`${q(39)}: cùng mốc thứ Sáu`, 'd9-q24: vẫn cùng khung'].sort());
+});
+
+test('AC-11-20: check cả bộ (Đề ≥ 13) báo câu thiếu dòng trong nearest.json', () => {
+  const tmp = tmpRoot();
+  const src = JSON.parse(readFileSync(join(tmp, 'src/content/mock-sets/de-12.json'), 'utf8'));
+  writeFileSync(join(tmp, `src/content/mock-sets/de-${NEW}.json`), JSON.stringify(JSON.parse(JSON.stringify({ ...src, id: `de-${NEW}`, name: `Đề ${NEW}` }).replace(/d12-q/g, `d${NEW}-q`))));
+  const W = join(tmp, `tools/work/de-${NEW}`);
+  mkdirSync(W, { recursive: true });
+  writeFileSync(join(W, 'nearest.json'), JSON.stringify({ [`d${NEW}-q01`]: 'd1-q38: khác điểm kiểm và việc xảy ra' }));
+  assert.throws(() => pipe(tmp, "check", String(NEW)), (e) => new RegExp(`d${NEW}-q02: thiếu nearest`).test(e.stdout) && /câu: 80;/.test(e.stdout));
+});
