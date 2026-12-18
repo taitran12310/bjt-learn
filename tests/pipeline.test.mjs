@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { counterRubyErrors, weekdayErrors, quoteWarnings, sceneTextRiskErrors } from '../scripts/lib/lint.mjs';
-import { makeAnswers, passedBoth, compareFor, mergeFragments, insertScenes, recordErrors, parsePlan, compactQ } from '../scripts/lib/pipe.mjs';
+import { makeAnswers, passedBoth, frameLine, similarLines, compareFor, mergeFragments, insertScenes, recordErrors, parsePlan, compactQ } from '../scripts/lib/pipe.mjs';
 import { p2Errors, scenePrompt } from '../scripts/art-prompts.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -188,14 +188,14 @@ test('AC-11-6: set-pipe check — cả bộ đã có ảnh sạch; mảnh có l�
   assert.match(out, /answer phải là 3/);
 });
 
-test('AC-11-5: set-pipe start — gói đủ ô, có mọi câu cũ cùng tình huống, ≤ 80 000 ký tự', () => {
+test('AC-11-5: set-pipe start — gói đủ ô, có mọi câu cũ cùng tình huống, ≤ 100 000 ký tự (v3)', () => {
   const tmp = tmpRoot();
   assert.match(pipe(tmp, 'start', '11'), /phiếu 80 ô, answers 0..3 = 20\/20\/20\/20/);
   const assign = JSON.parse(readFileSync(join(tmp, 'src/content/mock-sets/_topics.json'), 'utf8')).assign;
   let all = '';
   for (const p of [1, 2, 3]) {
     const t = readFileSync(join(tmp, `tools/work/de-11/pack-p${p}.md`), 'utf8');
-    assert.ok(t.length <= 80000, `p${p} ${t.length}`);
+    assert.ok(t.length <= 100000, `p${p} ${t.length}`);
     all += t;
   }
   for (let i = 1; i <= 80; i += 1) {
@@ -215,4 +215,115 @@ test('AC-11-1: số vi phạm cũ ở Đề 1–10 (chỉ báo, không chặn)',
   const old = c.sets.flatMap((s) => s.questions).flatMap((q) => [...counterRubyErrors(q), ...weekdayErrors(q)]);
   t.diagnostic(`vi phạm cũ AC-11-1/2: ${old.length} (${[...new Set(old.map((e) => e.split(':')[0]))].join(', ')})`);
   assert.ok(Array.isArray(old));
+});
+
+// ---- SPEC-11 v3 ----
+const dropD11Reviews = (tmp) => {
+  for (const f of ['reviewer-a', 'reviewer-b', 'prepass-a', 'prepass-b']) {
+    const p = join(tmp, `docs/content-review/${f}.json`);
+    writeFileSync(p, JSON.stringify(JSON.parse(readFileSync(p, 'utf8')).filter((x) => !x.itemId.startsWith('d11-'))));
+  }
+};
+
+test('AC-11-13: gói duyệt gọn — compare ≤ 2 (≤ 401 ký tự), similar ≤ 5 dòng; Đề 11 vòng 1 ≤ 85 % của 275 605; giữ được 4 câu trùng khung', async () => {
+  const tmp = tmpRoot();
+  dropD11Reviews(tmp);
+  const out = pipe(tmp, 'review', '11', '1');
+  const size = Number(/(\d+) ký tự/.exec(out)[1]);
+  const pack = JSON.parse(readFileSync(join(tmp, 'tools/work/de-11/review-r1.json'), 'utf8'));
+  assert.equal(pack.items.length, 80);
+  for (const x of pack.items) {
+    assert.ok(x.compare.length >= 1 && x.compare.length <= 2, x.itemId);
+    for (const c of x.compare) assert.ok(c.length <= 401, `${x.itemId} ${c.length}`);
+    assert.ok(x.similar.length <= 5 && x.similar.every((l) => l.length <= 90), x.itemId);
+  }
+  assert.ok(size <= 275605 * 0.85, `gói ${size} ký tự`);
+  // Bản vòng 1 gốc của 4 câu trùng khung (trước khi sửa) phải gặp câu cũ bị trùng trong compare/similar.
+  const { loadContent } = await import('../scripts/lib/load.mjs');
+  const c = loadContent(root);
+  const bank = [...c.sets.flatMap((s) => (s.id === 'de-11' ? [] : s.questions)), ...c.levels.flatMap((l) => l.questions)];
+  const assign = c.scale.topics.assign;
+  const v1 = JSON.parse(readFileSync(join(root, 'tests/fixtures/de11-r1-frame-dups.json'), 'utf8'));
+  for (const [id, dup] of [['d11-q41', 'd9-q34'], ['d11-q45', 'd4-q50'], ['d11-q75', 'd6-q71'], ['d11-q76', 'd6-q72']]) {
+    const q = v1[id];
+    const ids = [...compareFor(q, { bank, assign, limit: 2 }).map((x) => x.id), ...similarLines(q, { bank, assign, skip: 2, limit: 5 }).map((l) => l.split(':')[0])];
+    assert.ok(ids.includes(dup), `${id} không thấy ${dup}`);
+  }
+});
+
+test('AC-11-14: gói người soạn có mọi câu cùng dạng của bộ khác, ≤ 100 000 ký tự', async () => {
+  const tmp = tmpRoot();
+  pipe(tmp, 'start', '12');
+  const { loadContent } = await import('../scripts/lib/load.mjs');
+  const c = loadContent(tmp);
+  const bank = [...c.sets.flatMap((s) => s.questions), ...c.levels.flatMap((l) => l.questions)];
+  for (const p of [1, 2, 3]) {
+    const t = readFileSync(join(tmp, `tools/work/de-12/pack-p${p}.md`), 'utf8');
+    assert.ok(t.length <= 100000, `p${p} ${t.length}`);
+    const types = [...t.matchAll(/^\| d12-q\d+ \| ([^|]+) \|/gm)].map((m) => m[1].trim());
+    for (const q of bank.filter((x) => types.includes(x.type))) assert.ok(t.includes(`- ${q.id}: `), `p${p} thiếu ${q.id}`);
+  }
+  assert.ok(frameLine({ id: 'x', stem: 'あ'.repeat(200) }).length <= 90);
+});
+
+test('AC-11-15: set-pipe next theo trạng thái', () => {
+  const tmp = tmpRoot();
+  assert.match(pipe(tmp, 'next', '12'), /start 12/);
+  pipe(tmp, 'start', '12');
+  assert.match(pipe(tmp, 'next', '12'), /người soạn .*phần 1, 2, 3/);
+  // Đề 11 với hồ sơ duyệt bỏ trống: chưa có gói → check + review 1
+  dropD11Reviews(tmp);
+  assert.match(pipe(tmp, 'next', '11'), /review 11 1/);
+  pipe(tmp, 'review', '11', '1');
+  assert.match(pipe(tmp, 'next', '11'), /reviewer-a, reviewer-b/);
+  const W = join(tmp, 'tools/work/de-11');
+  const pack = JSON.parse(readFileSync(join(W, 'review-r1.json'), 'utf8'));
+  for (const r of ['a', 'b']) {
+    writeFileSync(join(W, `r1-${r}.json`), JSON.stringify(pack.items.map((x, i) => ({ itemId: x.itemId, hash: x.hash, reviewer: `reviewer-${r}`, result: i === 0 ? 'fail' : 'pass', notes: 'n', date: '2026-12-18' }))));
+  }
+  assert.match(pipe(tmp, 'next', '11'), /record 11 1/);
+  pipe(tmp, 'record', '11', '1');
+  assert.ok(existsSync(join(W, 'fails-r1.md')));
+  assert.match(pipe(tmp, 'next', '11'), /Sửa 1 câu fail \(d11-q01\)/);
+  const sp = join(tmp, 'src/content/mock-sets/de-11.json');
+  const set = JSON.parse(readFileSync(sp, 'utf8'));
+  set.questions[0].explanation.correct += ' ';
+  writeFileSync(sp, JSON.stringify(set, null, 2));
+  assert.match(pipe(tmp, 'next', '11'), /review 11 2/);
+});
+
+test('AC-11-14: vượt ngưỡng thì rút dòng khung còn 60 ký tự; vẫn vượt thì start báo lỗi', () => {
+  const tmp = tmpRoot();
+  pipe(tmp, 'start', '12');
+  const full = readFileSync(join(tmp, 'tools/work/de-12/pack-p3.md'), 'utf8');
+  const lines = full.split('\n').filter((l) => /^- [a-z0-9]+-q\d+: /.test(l));
+  const save = lines.reduce((s, l) => s + Math.max(0, l.length - 62), 0);
+  const cap = full.length - Math.floor(save / 2); // 90 → vượt, 60 → vừa
+  const t2 = tmpRoot();
+  execFileSync('node', [join(t2, 'scripts/set-pipe.mjs'), 'start', '12'], { cwd: t2, env: { ...process.env, SET_PIPE_ROOT: t2, SET_PIPE_PACK_MAX: String(cap) } });
+  const p3 = readFileSync(join(t2, 'tools/work/de-12/pack-p3.md'), 'utf8');
+  assert.ok(p3.length <= cap);
+  assert.ok(p3.split('\n').filter((l) => /^- [a-z0-9]+-q\d+: /.test(l)).every((l) => l.length <= 62));
+  const t3 = tmpRoot();
+  assert.throws(() => execFileSync('node', [join(t3, 'scripts/set-pipe.mjs'), 'start', '12'], { cwd: t3, stdio: 'pipe', env: { ...process.env, SET_PIPE_ROOT: t3, SET_PIPE_PACK_MAX: '20000' } }), /vượt 20000/);
+});
+
+test('AC-11-15: next — đủ mảnh chưa merge; xong chữ → tạo hình; câu giữ nguyên có keep-r<k>.md không kẹt', () => {
+  const tmp = tmpRoot();
+  pipe(tmp, 'start', '12');
+  for (const p of [1, 2, 3]) writeFileSync(join(tmp, `tools/work/de-12/frag-p${p}.json`), '[]');
+  assert.match(pipe(tmp, 'next', '12'), /merge 12/);
+  // Đề 11 thật: chữ đã đủ 2 pass, 30 câu chờ ảnh
+  assert.match(pipe(tmp, 'next', '11'), /Chữ xong\. Tạo hình|Chữ \+ hình đủ 2 pass/); // vẫn đúng khi Đề 11 đã đủ hình
+  // vòng có câu fail mà người soạn giữ nguyên
+  dropD11Reviews(tmp);
+  pipe(tmp, 'review', '11', '1');
+  const W = join(tmp, 'tools/work/de-11');
+  const pack = JSON.parse(readFileSync(join(W, 'review-r1.json'), 'utf8'));
+  for (const r of ['a', 'b']) writeFileSync(join(W, `r1-${r}.json`), JSON.stringify(pack.items.map((x, i) => ({ itemId: x.itemId, hash: x.hash, reviewer: `reviewer-${r}`, result: i === 0 ? 'fail' : 'pass', notes: 'n', date: '2026-12-18' }))));
+  assert.match(pipe(tmp, 'next', '11'), /record 11 1/);
+  pipe(tmp, 'record', '11', '1');
+  assert.match(pipe(tmp, 'next', '11'), /Sửa 1 câu fail/);
+  writeFileSync(join(W, 'keep-r1.md'), '- d11-q01: giữ vì ...\n');
+  assert.match(pipe(tmp, 'next', '11'), /review 11 2/);
 });

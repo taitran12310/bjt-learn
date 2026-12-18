@@ -17,14 +17,27 @@ const cut = (s, n) => (s.length > n ? `${s.slice(0, n)}…` : s);
 /** Câu rút gọn cho gói: bỏ ruby, giữ ý chính để so trùng. */
 export function compactQ(q, max = 700) {
   const p = (x) => plain(String(x ?? '')).replace(/\s+/g, ' ').trim();
+  // Thứ tự ưu tiên khi cắt: câu hỏi + phương án + đáp án trước (đủ để nhận ra điểm kiểm), rồi cảnh/tài liệu/bài/lời thoại.
   const parts = [`${q.id} [${q.type ?? ''}${q.level ? ` ${q.level}` : ''}]`];
+  if (q.stem) parts.push(`hỏi: ${p(q.stem)}`);
+  parts.push(`chọn: ${(q.options ?? []).map((o, i) => `${i}) ${p(o)}`).join(' ')} | đáp án ${q.answer}`);
   if (q.scene?.vi) parts.push(`cảnh: ${q.scene.vi}`);
   if (q.document) parts.push(`tài liệu: ${p(q.document.title)} ${p(JSON.stringify(q.document.rows ?? q.document.lines ?? ''))}`);
   if (q.passage) parts.push(`bài: ${p(q.passage.title)} ${p((q.passage.lines ?? []).join(' '))}`);
   if (q.audio) parts.push(`audio: ${q.audio.map((a) => `${a.speaker}: ${p(a.text)}`).join(' / ')}`);
-  if (q.stem) parts.push(`hỏi: ${p(q.stem)}`);
-  parts.push(`chọn: ${(q.options ?? []).map((o, i) => `${i}) ${p(o)}`).join(' ')} | đáp án ${q.answer}`);
   return cut(parts.join(' | '), max);
+}
+
+/** Câu giống tiếp theo sau `compare` (Jaccard), chỉ một dòng ý chính mỗi câu — phủ rộng mà rẻ (AC-11-13). */
+export function similarLines(q, { bank, assign = {}, skip = 2, limit = 5 }) {
+  return compareFor(q, { bank, assign, limit: skip + limit }).slice(skip).map((b) => frameLine(b));
+}
+
+/** AC-11-14: một dòng ý chính của câu (≤ 90 ký tự): dòng audio/bài/tài liệu đầu hoặc stem, bỏ ruby. */
+export function frameLine(q, max = 90) {
+  const p = (x) => plain(String(x ?? '')).replace(/\s+/g, ' ').trim();
+  const gist = q.audio?.find((a) => a.speaker !== 'ナレーター')?.text ?? q.passage?.lines?.[1] ?? q.passage?.title ?? q.document?.title ?? q.stem ?? '';
+  return cut(`${q.id}: ${p(gist)}`, max - 1);
 }
 
 /** Ô của phiếu giao việc, đọc từ bảng markdown của plan-set. */

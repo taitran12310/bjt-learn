@@ -5,13 +5,14 @@
 //   node scripts/set-pipe.mjs review <n> <k>       gói duyệt vòng k: review-r<k>.json (câu chưa đủ 2 pass đúng hash)
 //   node scripts/set-pipe.mjs record <n> <k>       ghi r<k>-a.json, r<k>-b.json vào hồ sơ duyệt (từ chối cả lượt nếu sai)
 //   node scripts/set-pipe.mjs status <n>           dòng set-status của bộ
+//   node scripts/set-pipe.mjs next <n>             bước kế tiếp của bộ (AC-11-15; xem docs/pipeline/runbook.md)
 // Không đọc .env, không gọi Workers AI (tạo hình vẫn là gen-art.mjs).
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadContent } from './lib/load.mjs';
-import { makeAnswers, compactQ, parsePlan, compareFor, mergeFragments, insertScenes, passedBoth, recordErrors } from './lib/pipe.mjs';
+import { makeAnswers, compactQ, frameLine, similarLines, parsePlan, compareFor, mergeFragments, insertScenes, passedBoth, recordErrors } from './lib/pipe.mjs';
 import { lintQuestion, sceneTextRiskErrors } from './lib/lint.mjs';
 import { itemHash, pendingScene } from '../src/lib/canonical.mjs';
 import { sceneShas, CHARACTERS, EXTRAS } from '../src/lib/art.mjs';
@@ -30,6 +31,40 @@ const setFile = join(root, 'src/content/mock-sets', `de-${n}.json`);
 const fail = (msg) => { console.error(msg); process.exit(1); };
 const art = async () => import(join(root, 'scripts/art-prompts.mjs'));
 
+// Câu của bộ chưa có 2 pass (dòng mới nhất của từng reviewer) đúng hash hiện tại; câu chờ ảnh là prepass (AC-11-8, AC-11-13).
+function pendingItems(c) {
+  const shas = sceneShas(c.images, c.sceneFiles);
+  const set = c.sets.find((s) => s.id === `de-${n}`);
+  if (!set) fail(`Không có de-${n}.json`);
+  const R = (f) => (existsSync(join(root, 'docs/content-review', f)) ? rd(join(root, 'docs/content-review', f)) : []);
+  const [ra, rb, pa, pb] = ['reviewer-a.json', 'reviewer-b.json', 'prepass-a.json', 'prepass-b.json'].map(R);
+  const assign = c.scale.topics?.assign ?? {};
+  const bank = [...c.sets.flatMap((s) => (s.id === set.id ? [] : s.questions)), ...c.levels.flatMap((l) => l.questions)];
+  const items = [];
+  for (const q of set.questions) {
+    const { review, ...item } = q;
+    const pend = pendingScene(q, shas);
+    const prompt = q.scene ? c.mockScenes[q.scene.art] : undefined;
+    const kind = pend ? 'prepass' : 'question';
+    const hash = pend ? X.prepassHash(q, prompt) : itemHash(q, shas);
+    if (pend ? passedBoth(pa, pb, q.id, hash) : passedBoth(ra, rb, q.id, hash)) continue;
+    const entry = { itemId: q.id, hash, kind, item };
+    if (prompt) entry.prompt = prompt;
+    if (!pend && q.scene) entry.image = `src/assets/${c.sceneFiles[q.scene.art]}`;
+    const pool = [...bank, ...set.questions.filter((x) => x.id !== q.id)];
+    entry.compare = compareFor(q, { bank: pool, assign, limit: COMPARE_LIMIT }).map((x) => compactQ(x, COMPARE_CHARS));
+    entry.similar = similarLines(q, { bank: pool, assign, skip: COMPARE_LIMIT, limit: 5 });
+    const w = lintQuestion(q).warnings;
+    if (w.length) entry.lint = w;
+    items.push(entry);
+  }
+  return { set, items, pending: set.questions.filter((q) => pendingScene(q, shas)).length };
+}
+const COMPARE_LIMIT = 2;
+// Chỉ test hạ ngưỡng qua biến môi trường để chạy nhánh rút 60 ký tự / báo lỗi.
+const PACK_MAX = Number(process.env.SET_PIPE_PACK_MAX ?? 100000);
+const COMPARE_CHARS = 400;
+
 if (cmd === 'start') {
   const md = execFileSync('node', [join(root, 'scripts/plan-set.mjs'), '--set', `de-${n}`, '--write'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   writeFileSync(join(W, 'plan.md'), md);
@@ -44,7 +79,7 @@ if (cmd === 'start') {
   const { MOCK_SCENES } = await art();
   const p2Samples = Object.entries(MOCK_SCENES).filter(([, v]) => v.p2).slice(-2);
   const sizes = [];
-  for (const part of [1, 2, 3]) {
+  for (const part of [1, 2, 3]) for (const frameWidth of [90, 60]) {
     const rows = plan.filter((r) => r.part === part);
     const L = [`# Gói người soạn Đề ${n}, phần ${part} (SPEC-11)`, '',
       `Đọc kèm docs/pipeline/author-brief.md. Ghi kết quả vào tools/work/de-${n}/frag-p${part}.json, tự chạy`,
@@ -56,6 +91,11 @@ if (cmd === 'start') {
       const prev = Object.entries(assign).filter(([k, v]) => v === r.situationId && !k.startsWith(`d${n}-`)).map(([k]) => byId.get(k)).filter(Boolean);
       L.push(`### ${r.id} \`${r.situationId}\``, ...(prev.length ? prev.map((q) => `- ${compactQ(q, 600)}`) : ['- (chưa có)']), '');
     }
+    // AC-11-14: mọi câu cùng dạng ở bộ khác và câu luyện, mỗi câu một dòng ý chính — tránh trùng khung khác mã tình huống.
+    L.push('## Khung đã dùng (mọi câu cùng dạng ở bộ khác; câu mới phải khác khung và điểm kiểm)', '');
+    for (const t of [...new Set(rows.map((r) => r.type))]) {
+      L.push(`### ${t}`, ...bank.filter((q) => q.type === t).map((q) => `- ${frameLine(q, frameWidth)}`), '');
+    }
     L.push('## Câu mẫu định dạng (một câu đã phát hành cho mỗi dạng)', '');
     for (const t of [...new Set(rows.map((r) => r.type))]) {
       const q = example(t);
@@ -66,11 +106,13 @@ if (cmd === 'start') {
         '## Prompt cảnh mẫu (kiểu B, trường p2)', '', ...p2Samples.map(([k, v]) => `- \`${k}\`: ${JSON.stringify(v)}`), '');
     }
     const text = L.join('\n');
+    if (text.length > PACK_MAX && frameWidth === 90) continue; // AC-11-14: rút dòng khung còn 60 ký tự
     writeFileSync(join(W, `pack-p${part}.md`), text);
     sizes.push(text.length);
+    break;
   }
   console.log(`de-${n}: phiếu ${plan.length} ô, answers 0..3 = ${[0, 1, 2, 3].map((i) => answers.filter((a) => a === i).length).join('/')}, gói p1/p2/p3 = ${sizes.join('/')} ký tự → tools/work/de-${n}/`);
-  if (sizes.some((x) => x > 80000)) fail('Gói vượt 80 000 ký tự (AC-11-5)');
+  if (sizes.some((x) => x > PACK_MAX)) fail(`Gói vượt ${PACK_MAX} ký tự (AC-11-14): chia phần cho nhiều người soạn hơn`);
 } else if (cmd === 'check') {
   const c = loadContent(root);
   const { MOCK_SCENES, p2Errors, scenePrompt } = await art();
@@ -131,32 +173,10 @@ if (cmd === 'start') {
 } else if (cmd === 'review') {
   const k = Number(kArg);
   if (!Number.isInteger(k) || k < 1) fail('Cần số vòng');
-  const c = loadContent(root);
-  const shas = sceneShas(c.images, c.sceneFiles);
-  const set = c.sets.find((s) => s.id === `de-${n}`);
-  if (!set) fail(`Không có de-${n}.json`);
-  const R = (f) => (existsSync(join(root, 'docs/content-review', f)) ? rd(join(root, 'docs/content-review', f)) : []);
-  const [ra, rb, pa, pb] = ['reviewer-a.json', 'reviewer-b.json', 'prepass-a.json', 'prepass-b.json'].map(R);
-  const assign = c.scale.topics?.assign ?? {};
-  const bank = [...c.sets.flatMap((s) => s.questions.filter((q) => !(s.id === set.id))), ...c.levels.flatMap((l) => l.questions)];
-  const items = [];
-  for (const q of set.questions) {
-    const { review, ...item } = q;
-    const pend = pendingScene(q, shas);
-    const prompt = q.scene ? c.mockScenes[q.scene.art] : undefined;
-    const kind = pend ? 'prepass' : 'question';
-    const hash = pend ? X.prepassHash(q, prompt) : itemHash(q, shas);
-    if (pend ? passedBoth(pa, pb, q.id, hash) : passedBoth(ra, rb, q.id, hash)) continue;
-    const entry = { itemId: q.id, hash, kind, item };
-    if (prompt) entry.prompt = prompt;
-    if (!pend && q.scene) entry.image = `src/assets/${c.sceneFiles[q.scene.art]}`;
-    entry.compare = compareFor(q, { bank: [...bank, ...set.questions.filter((x) => x.id !== q.id)], assign }).map((b) => compactQ(b, 500));
-    const w = lintQuestion(q).warnings;
-    if (w.length) entry.lint = w;
-    items.push(entry);
-  }
+  const { set, items } = pendingItems(loadContent(root));
   const pack = { set: set.id, round: k, items };
-  wr(join(W, `review-r${k}.json`), pack);
+  // AC-11-13: JSON không thụt lề để gói gọn.
+  writeFileSync(join(W, `review-r${k}.json`), `${JSON.stringify(pack)}\n`);
   const cnt = (t) => items.filter((x) => x.kind === t).length;
   console.log(`de-${n} vòng ${k}: ${items.length} mục (question ${cnt('question')}, có ảnh ${items.filter((x) => x.image).length}, prepass ${cnt('prepass')}), ${JSON.stringify(pack).length} ký tự → tools/work/de-${n}/review-r${k}.json`);
 } else if (cmd === 'record') {
@@ -177,9 +197,41 @@ if (cmd === 'start') {
   }
   const fails = pack.items.map((x) => ({ id: x.itemId, f: ['a', 'b'].map((r) => res[r].find((y) => y.itemId === x.itemId)).filter((y) => y.result !== 'pass') }))
     .filter((x) => x.f.length);
+  writeFileSync(join(W, `recorded-r${k}.txt`), `${new Date().toISOString()}\n`);
+  writeFileSync(join(W, `fails-r${k}.md`), `# Câu fail vòng ${k} Đề ${n}\n\n${fails.flatMap((x) => x.f.map((y) => `- ${x.id} (${y.reviewer}): ${y.notes}`)).join('\n')}\n`);
   for (const x of fails) console.log(`${x.id}: ${x.f.map((y) => `${y.reviewer.slice(-1)}: ${y.notes.slice(0, 160)}`).join(' || ')}`);
   console.log(`de-${n} vòng ${k}: ghi ${pack.items.length}×2 dòng; fail ${fails.length} câu`);
+} else if (cmd === 'next') {
+  console.log(nextStep().join('\n'));
 } else if (cmd === 'status') {
   const out = execFileSync('node', [join(root, 'scripts/set-status.mjs')], { cwd: root, encoding: 'utf8' });
   console.log(out.split('\n').find((l) => l.startsWith(`de-${n} `)) ?? `de-${n}: chưa có`);
 } else fail(`Lệnh lạ: ${cmd}`);
+
+// AC-11-15: bước kế tiếp suy từ trạng thái file (đọc lại được ở phiên mới, không cần ngữ cảnh cũ).
+function nextStep() {
+  const cmdline = (x) => `node scripts/set-pipe.mjs ${x}`;
+  const w = (f) => `tools/work/de-${n}/${f}`;
+  if (!existsSync(setFile) && !existsSync(join(W, 'plan.md'))) return [`Chạy: ${cmdline(`start ${n}`)}`];
+  if (!existsSync(setFile)) {
+    const miss = [1, 2, 3].filter((p) => !existsSync(join(W, `frag-p${p}.json`)));
+    if (miss.length) return [`Giao người soạn (Opus, agent riêng, song song) phần ${miss.join(', ')}:`, `  prompt: "Bạn là người soạn phần <k> của Đề ${n}. Repo: ${root}. Làm đúng docs/pipeline/author-brief.md với gói ${w('pack-p<k>.md')}; kết quả ${w('frag-p<k>.json')}."`];
+    return [`Chạy: ${cmdline(`merge ${n}`)} rồi ${cmdline(`check ${n}`)}`];
+  }
+  let k = 0;
+  while (existsSync(join(W, `review-r${k + 1}.json`))) k += 1;
+  const { items, pending } = pendingItems(loadContent(root));
+  if (k === 0 && items.length) return [`Chạy: ${cmdline(`check ${n}`)} rồi ${cmdline(`review ${n} 1`)}`];
+  const miss = k ? ['a', 'b'].filter((r) => !existsSync(join(W, `r${k}-${r}.json`))) : [];
+  if (miss.length) return [`Giao reviewer ${miss.map((r) => `reviewer-${r}`).join(', ')} (Opus, agent riêng, độc lập):`, `  prompt: "Bạn là reviewer-<x>. Repo: ${root}. Làm đúng docs/pipeline/review-brief.md. Gói: ${w(`review-r${k}.json`)}. Ghi: ${w(`r${k}-<x>.json`)}. Ngày: <ngày>."`];
+  // Dấu ghi do `record` tạo sau khi ghi đủ cả hai reviewer (không suy từ nội dung file duyệt).
+  const recorded = !k || existsSync(join(W, `recorded-r${k}.txt`));
+  if (!recorded) return [`Chạy: ${cmdline(`record ${n} ${k}`)}`];
+  const last = new Map(k ? rd(join(W, `review-r${k}.json`)).items.map((x) => [x.itemId, x.hash]) : []);
+  // Người soạn giữ nguyên câu có lý do → ghi keep-r<k>.md, vòng sau reviewer xem lý do đó (không kẹt vòng sửa).
+  const unfixed = existsSync(join(W, `keep-r${k}.md`)) ? [] : items.filter((x) => last.get(x.itemId) === x.hash);
+  if (unfixed.length) return [`Sửa ${unfixed.length} câu fail (${unfixed.map((x) => x.itemId).join(', ')}): giao 1 người soạn (Opus, agent riêng),`, `  prompt: "Bạn là người soạn. Repo: ${root}. Đọc docs/pipeline/author-brief.md và ${w(`fails-r${k}.md`)}; sửa đúng các câu đó trong src/content/mock-sets/de-${n}.json (giữ id/type/level/answer), chạy ${cmdline(`check ${n}`)} tới ✓. Câu nào giữ nguyên có lý do thì ghi id + lý do vào ${w(`keep-r${k}.md`)}. Trả lời ≤ 10 dòng."`];
+  if (items.length) return [`Chạy: ${cmdline(`check ${n}`)} rồi ${cmdline(`review ${n} ${k + 1}`)}`];
+  if (pending) return [`Chữ xong. Tạo hình: node scripts/gen-art.mjs queue init && node scripts/gen-art.mjs queue run (hết hạn mức → chạy lại sau 7h VN)`, `Rồi pick từng ảnh "generated" (gen-art pick <file> scene-<khoá>) và ${cmdline(`review ${n} ${k + 1}`)}.`];
+  return ['Chữ + hình đủ 2 pass. Còn: mẫu reviewer 3 của đợt (samples.json, ≥ 10 % câu đợt, lỗi ≤ 5 %), bỏ draft, README, npm test + build nháp + build, commit.'];
+}

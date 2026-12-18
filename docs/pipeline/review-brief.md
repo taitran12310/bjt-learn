@@ -4,7 +4,9 @@ Bạn là reviewer độc lập (không phải người soạn, không phối h�
 
 ## Đầu vào / đầu ra
 - Gói `tools/work/de-<n>/review-r<k>.json`: `{items: [{itemId, hash, kind, item, prompt?, image?, compare, lint?}]}`. Đọc gói một lần.
-  `compare` = câu cũ gần nhất đã rút gọn (cùng tình huống trước, rồi giống chữ nhất). `lint` = cảnh báo máy (trích dẫn không thấy).
+  `compare` = 2 câu gần nhất đã rút gọn (cùng tình huống trước, rồi giống chữ nhất); `similar` = 5 câu giống tiếp theo, mỗi câu một dòng
+  ý chính — dòng nào nghe giống khung thì `grep -n '"id": "<id>"' -A40 src/content/mock-sets/de-*.json` xem câu đầy đủ.
+  `lint` = cảnh báo máy (trích dẫn không thấy).
 - `image` có → mở ảnh bằng Read (`/Users/taitran/MyWork/SourceCode/BJT-Learn/<image>`). `kind: prepass` = chưa có ảnh: duyệt chữ + prompt.
 - Máy đã kiểm: schema, furigana thiếu, ruby số đếm, thứ trong tuần, trùng chữ/gần trùng, vị trí đáp án, luật prompt. Không cần lặp lại;
   tập trung vào điều máy không làm được.
@@ -26,3 +28,5 @@ Bạn là reviewer độc lập (không phải người soạn, không phối h�
 
 ## Trả lời (≤ 6 dòng)
 Số pass/fail; mỗi câu fail một dòng (lý do ngắn). Chi tiết để trong notes.
+
+- Có `tools/work/de-<n>/keep-r<k-1>.md` thì đọc: người soạn giữ nguyên câu đó kèm lý do; đánh giá lý do, vẫn sai thì fail lại.

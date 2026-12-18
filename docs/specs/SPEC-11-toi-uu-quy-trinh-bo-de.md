@@ -1,6 +1,6 @@
 # SPEC-11: Tối ưu quy trình soạn bộ đề (giảm token, tăng chất lượng)
 
-- Trạng thái: Draft (v2 — sửa theo spec gate lần 1: bảng đổi âm AC-11-1 theo từng đơn vị, thêm AC-11-12 (targetSets, mẫu reviewer 3 đợt 3), `check` chạy trên cả bộ, lint nằm ở `scripts/lib/`; v1 — spec đầu)
+- Trạng thái: Draft (v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
 - Task: BL-18 (tiếp BL-8, BL-12)
 - Dựa trên: SPEC-5 (khung 80 câu), SPEC-7 (phiếu giao việc, pre-pass, kiểm trùng), SPEC-8 (giai đoạn hình, prompt `p2` kiểu B, AC-8-12)
 
@@ -81,7 +81,7 @@ Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫ
 - **AC-11-5 (`start`)** `set-pipe start <n>` ghi phiếu giao việc (gọi `plan-set --write`), đáp án vị trí (hạt giống = n, mỗi vị trí 20
   lần, không 4 câu liền cùng vị trí) và 3 gói người soạn `pack-p{1,2,3}.md`. Mỗi gói có: bảng giao việc của phần đó, mọi câu cũ cùng mã
   tình huống (dạng rút gọn: bỏ ruby, stem + options + vị trí đáp án + scene.vi), một câu mẫu định dạng cho mỗi dạng của phần, danh sách
-  nhân vật/extra, luật tay áo/plain. Gói ≤ 80 000 ký tự. Test: đáp án đúng luật và lặp lại được; gói có mọi câu cùng tình huống.
+  nhân vật/extra, luật tay áo/plain. Gói ≤ 80 000 ký tự (v3: ≤ 100 000, xem AC-11-14). Test: đáp án đúng luật và lặp lại được; gói có mọi câu cùng tình huống.
 - **AC-11-6 (`check`)** `set-pipe check <n> <file>` chạy trên một mảnh đề; `set-pipe check <n>` (không file) chạy trên cả
   `de-<n>.json` (bước V của lưu đồ, sau merge và sau mỗi lần sửa): các kiểm của `check-fragment` cũ (validateQuestion, furigana,
   khoá cảnh mới, trùng chéo trường, trùng gần) + AC-11-1 … AC-11-4 + vị trí đáp án đúng như `answers.json`. In `✓ không lỗi` hoặc từng lỗi
@@ -91,9 +91,9 @@ Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫ
   Test: ghép 2 lần cho cùng file; thiếu câu thì báo lỗi, không ghi.
 - **AC-11-8 (`review`)** `set-pipe review <n> <vòng>` tạo `review-r<vòng>.json`: đúng các câu của bộ chưa có 2 pass trên hash hiện tại.
   Câu có ảnh → `kind: question` (hash chính thức, có đường dẫn ảnh); câu chờ ảnh → `kind: prepass` (prepassHash, kèm prompt); câu chữ →
-  `kind: question`. "Đủ 2 pass" = dòng mới nhất của reviewer-a và của reviewer-b cho câu đều pass đúng hash (cùng luật `review-apply`).
-  Mỗi mục có `compare` (≤ 4 câu rút gọn từ kho, gồm cả câu khác cùng bộ: cùng mã tình huống trước, rồi câu gần nhất theo Jaccard 4-gram) và
-  `lint` (cảnh báo AC-11-3). Test: mục đã đủ 2 pass không vào; mục prepass có prompt; compare ≤ 4.
+  `kind: question` (v3: compare/similar theo AC-11-13). "Đủ 2 pass" = dòng mới nhất của reviewer-a và của reviewer-b cho câu đều pass đúng hash (cùng luật `review-apply`).
+  Mỗi mục có `compare` (v3: ≤ 2 câu rút gọn + `similar` 5 dòng, xem AC-11-13; rút gọn từ kho, gồm cả câu khác cùng bộ: cùng mã tình huống trước, rồi câu gần nhất theo Jaccard 4-gram) và
+  `lint` (cảnh báo AC-11-3). Test: mục đã đủ 2 pass không vào; mục prepass có prompt; compare ≤ 2 (v3).
 - **AC-11-9 (`record`)** `set-pipe record <n> <vòng>` đọc `r<vòng>-a.json`, `r<vòng>-b.json`, từ chối (không ghi gì) nếu thiếu mục, hash
   khác gói, reviewer sai tên, result ngoài pass/fail; nếu hợp lệ thì nối dòng vào `reviewer-*.json` (kind question) hoặc `prepass-*.json`
   (kind prepass) và in mỗi câu fail một dòng. Test: hash sai → từ chối, không đổi file; hợp lệ → số dòng tăng đúng.
@@ -108,6 +108,24 @@ Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫ
   (`samples.json`) ≥ 40 câu thuộc đợt 3, lỗi ≤ 5 % (`releasableSets` chặn nếu thiếu — không đổi luật này). Khi Đề 12–15 phát hành sau,
   mẫu đợt 3 được lấy lại có cả câu của chúng (`waveSample` chỉ dùng mẫu cuối: mẫu mới < 40 câu hoặc lỗi > 5 % sẽ gỡ cả Đề 11 —
   luật cũ, chấp nhận). Test: `releasableSets` hiện có (AC-7-7) phủ; thêm kiểm `targetSets` = 30.
+
+- **AC-11-13 (gói duyệt gọn, v3)** Mỗi mục của gói duyệt có `compare` ≤ 2 câu (cùng mã tình huống trước, rồi Jaccard), mỗi câu rút gọn
+  ≤ 400 ký tự theo thứ tự ưu tiên stem → phương án + đáp án → cảnh/tài liệu/bài/lời thoại (để không mất điểm kiểm khi cắt), cộng `similar`
+  = 5 câu giống tiếp theo, mỗi câu một dòng ý chính ≤ 90 ký tự (reviewer grep câu đầy đủ khi nghi trùng); JSON gói không thụt lề.
+  Đo trên Đề 11 vòng 1: phần câu hỏi + prompt (~145k ký tự) không cắt được, nên gói chỉ nhỏ hơn ~18 % (275 605 → ~226 000); AC yêu cầu
+  ≥ 15 %. Trên 4 câu trùng khung của vòng 1 Đề 11 (q41, q45, q75, q76), câu cũ bị trùng nằm trong `compare` hoặc `similar` (vị trí 3–4).
+  Test: compare ≤ 2, mỗi câu ≤ 401 ký tự, similar ≤ 5 dòng ≤ 90; gói Đề 11 ≤ 85 % của 275 605; 4 câu trùng khung có trong compare/similar.
+- **AC-11-14 (danh mục khung, v3)** Mỗi gói người soạn có mục "Khung đã dùng" liệt kê MỌI câu của các bộ khác và câu luyện cùng dạng với
+  các ô của phần đó, mỗi câu một dòng ≤ 90 ký tự (id + ý chính: dòng audio/bài đầu hoặc stem, bỏ ruby), để tránh trùng khung khác mã tình
+  huống (4/9 lỗi vòng 1 Đề 11). Gói ≤ 100 000 ký tự (nới từ 80 000 ở AC-11-5); vượt thì dòng khung rút còn 60 ký tự, vẫn vượt thì `start` báo lỗi và chia phần cho
+  nhiều người soạn hơn (ước tính kho chạm ngưỡng quanh Đề 20–30). Test: mọi câu cùng dạng của bộ khác có dòng trong gói; gói
+  ≤ 100 000.
+- **AC-11-15 (mỗi bộ một phiên, v3)** `set-pipe next <n>` đọc trạng thái (thư mục làm việc, mảnh đề, de-n.json, gói/kết quả duyệt từng vòng,
+  hàng đợi hình) và in đúng bước kế tiếp (lệnh cần chạy hoặc agent cần giao, kèm file đầu vào/ra), ≤ 6 dòng. `docs/pipeline/runbook.md`
+  ghi prompt mở phiên mới cho một bộ, thứ tự bước, luật báo cáo ngắn. Test: `next` trả đúng bước ở các trạng thái: chưa start → start;
+  thiếu mảnh → giao người soạn phần thiếu; đủ mảnh chưa merge → merge; có gói vòng k chưa có kết quả → giao 2 reviewer; có kết quả chưa
+  record → record; record còn fail → sửa câu fail; xong chữ → tạo hình / chờ hạn mức.
+- Đo lại ở Đề 12 (AC-11-10): so token agent và % hạn mức với Đề 11.
 
 ## Luồng chạy
 
@@ -132,7 +150,7 @@ flowchart TD
   Jaccard; `scaleErrors` vẫn chạy; reviewer vẫn được grep nếu nghi ngờ. (trung bình)
 - Bảng đổi âm AC-11-1 thiếu/thừa đơn vị → báo sai hoặc bỏ sót. Giảm: chạy trên Đề 1–10 đã duyệt, xem từng vi phạm cũ. (thấp)
 - Reviewer chỉ đọc gói nên kém cẩn thận hơn. Giảm: brief vẫn đủ 7 điểm kiểm; vẫn 2 reviewer Opus. (thấp)
-- Reviewer chỉ thấy ≤ 4 câu so sánh → trùng ý khác mã tình huống có thể lọt (scaleErrors chỉ bắt trùng chữ). Giảm: compare chọn theo
+- (v3) Reviewer thấy 2 câu so sánh đầy đủ + 5 dòng `similar` → trùng ý khác mã tình huống có thể lọt (scaleErrors chỉ bắt trùng chữ). Giảm: compare chọn theo
   cùng mã tình huống + Jaccard trên toàn kho; brief cho phép reviewer grep kho khi nghi ngờ; reviewer 3 lấy mẫu đợt. (trung bình)
 - Hạn mức Workers AI ngày: ảnh Đề 11 có thể phải chờ reset 7h sáng VN. (thấp)
 - Đo token chỉ chính xác ở phần agent (thông báo `subagent_tokens`); phần phiên chính ước theo % hạn mức (bước 1 %). (thấp)
