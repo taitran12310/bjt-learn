@@ -252,6 +252,18 @@ test('plan-set: mỗi tình huống ≤ 1 lần, chủ đề ≤ 3, ưu tiên t�
   assert.equal(planSet(Array.from({ length: 6 }, (_, i) => ({ id: `q${i}` })), t).filter((p) => !p.situation).length, 2, 'hết tình huống hợp lệ');
 });
 
+test('plan-set: tình huống trong avoid xếp sau cùng, vẫn được chọn khi hết lựa chọn', () => {
+  const t = catalogue();
+  t.assign = {};
+  const slots = Array.from({ length: 4 }, (_, i) => ({ id: `d2-q0${i + 1}` }));
+  const first = planSet(slots, t)[0].situation.id;
+  const ids = planSet(slots, t, { avoid: [first] }).map((p) => p.situation.id);
+  assert.notEqual(ids[0], first);
+  assert.ok(!ids.slice(0, 3).includes(first), 'tình huống tránh không chiếm ô đầu');
+  // t1 tối đa 3 câu nên ô thứ 4 chỉ còn s5 (t2): tránh s5 vẫn phải chọn s5
+  assert.deepEqual(planSet(slots, t, { avoid: ['s5'] }).map((p) => p.situation.id), ['s1', 's2', 's3', 's5']);
+});
+
 test('scaleErrors: thiếu tệp quy mô báo lỗi; targetSets phải là bội của 5', () => {
   const e = scaleErrors([mini('de-1', 1)], { topics: null, phrases: null, similarOk: null, plan: { targetSets: 33 }, samples: [] }).join('\n');
   assert.match(e, /_topics.json: thiếu/);

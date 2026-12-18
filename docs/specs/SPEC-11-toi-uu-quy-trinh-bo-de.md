@@ -1,6 +1,6 @@
 # SPEC-11: Tối ưu quy trình soạn bộ đề (giảm token, tăng chất lượng)
 
-- Trạng thái: Draft (v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
+- Trạng thái: Draft (v6 — AC-11-14 thêm bậc rút trích câu cũ cùng tình huống 600 → 400 ký tự, vì kho chạm ngưỡng 100 000 ở Đề 15 (gói p3 110k), sớm hơn ước tính Đề 20–30; v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
 - Task: BL-18 (tiếp BL-8, BL-12)
 - Dựa trên: SPEC-5 (khung 80 câu), SPEC-7 (phiếu giao việc, pre-pass, kiểm trùng), SPEC-8 (giai đoạn hình, prompt `p2` kiểu B, AC-8-12)
 
@@ -117,9 +117,10 @@ Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫ
   (v4/v5: câu khai nearest và câu bị nghi đứng đầu khi có; giới hạn compare theo AC-11-17.) Test: compare ≤ 2 khi không có nearest/frameSuspect, mỗi câu ≤ 401 ký tự, similar ≤ 5 dòng ≤ 90; gói Đề 11 ≤ 85 % của 275 605; 4 câu trùng khung có trong compare/similar.
 - **AC-11-14 (danh mục khung, v3)** Mỗi gói người soạn có mục "Khung đã dùng" liệt kê MỌI câu của các bộ khác và câu luyện cùng dạng với
   các ô của phần đó, mỗi câu một dòng ≤ 90 ký tự (id + ý chính: dòng audio/bài đầu hoặc stem, bỏ ruby), để tránh trùng khung khác mã tình
-  huống (4/9 lỗi vòng 1 Đề 11). Gói ≤ 100 000 ký tự (nới từ 80 000 ở AC-11-5); vượt thì dòng khung rút còn 60 ký tự, vẫn vượt thì `start` báo lỗi và chia phần cho
-  nhiều người soạn hơn (ước tính kho chạm ngưỡng quanh Đề 20–30). Test: mọi câu cùng dạng của bộ khác có dòng trong gói; gói
-  ≤ 100 000.
+  huống (4/9 lỗi vòng 1 Đề 11). Gói ≤ 100 000 ký tự (nới từ 80 000 ở AC-11-5); vượt thì dòng khung rút còn 60 ký tự, vẫn vượt thì
+  (v6) trích câu cũ cùng tình huống rút từ 600 còn 400 ký tự (giữ câu hỏi + phương án + đáp án trước), vẫn vượt thì `start` báo lỗi và chia phần cho
+  nhiều người soạn hơn (v3 ước tính kho chạm ngưỡng quanh Đề 20–30; thực tế chạm ở Đề 15: p3 110k → 89k sau bậc v6). Test: mọi câu cùng dạng của bộ khác có dòng trong gói; gói
+  ≤ 100 000; (v6) dòng khung 60 vẫn vượt thì mọi trích câu cũ ≤ 400 ký tự.
 - **AC-11-15 (mỗi bộ một phiên, v3)** `set-pipe next <n>` đọc trạng thái (thư mục làm việc, mảnh đề, de-n.json, gói/kết quả duyệt từng vòng,
   hàng đợi hình) và in đúng bước kế tiếp (lệnh cần chạy hoặc agent cần giao, kèm file đầu vào/ra), ≤ 6 dòng. `docs/pipeline/runbook.md`
   ghi prompt mở phiên mới cho một bộ, thứ tự bước, luật báo cáo ngắn. Test: `next` trả đúng bước ở các trạng thái: chưa start → start;

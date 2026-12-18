@@ -3686,5 +3686,261 @@
     "result": "pass",
     "notes": "Đã đổi điểm kiểm sang LÝ DO chưa đổi công ty ngay (làm khuôn mới mất 2 tháng, không kịp mùa cao điểm cuối năm) — khác d10-q26 (quyết định cách đặt hàng tiếp). Đáp án 0 duy nhất; nhiễu 1 (làm lại miễn phí) và 3 (không có mực) không nghe thấy, 2 ngược với lời phàn nàn của cửa hàng. Explanation đúng, trích đúng. Furigana đúng (化粧箱, 繁忙期, 混ぜ直す, 刷って). scene.vi và p2 nhất quán (hộp trên bàn nhạt hơn, hộp cầm đậm hơn), Exactly 2. Cảnh vẫn cùng cặp nhân vật với d10-q26 — chấp nhận được.",
     "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q01",
+    "hash": "b15ad138b80c2eb3458094935445ad10baebec12dbbed48b1d9f2349a456ea21",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: một người chia giấy, nhiễu đảo vai/hộp/cả hai ngồi rõ sai. Khác d11-q02 (trao hồ sơ).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q02",
+    "hash": "eb649da94a0202fa5d66a2ec2b44eecff24a697d04607faed1e953db5392b2fe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; hướng đưa hộp + cúi đầu rõ, hộp đóng loại nhiễu 1.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q03",
+    "hash": "d734a87eee1b7e39d9afde811fb7df1970912c0862e02140f8cbab1602ed783a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn. Góp ý: explanation.correct trích 「読み上げていて」 nhưng phương án ghi 「マイクで紙を読んでいて」 — nên trích đúng câu phương án.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q04",
+    "hash": "5ccca33d28d7b6fedf3581db8019d6a8c1233615b457e0fc6bfad955bb6c9204",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; khác d3-q01 (viết sổ) ở hành động nhập máy tính bảng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q05",
+    "hash": "5e368ff4e1724fd22385f4449a2a58912da6959335ee38aab37c55eb00c4afbc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q06",
+    "hash": "ff34dad273cece422846b074843a16a75bcd9b08cd3ecef6d9294659eaa7367c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn, đúng J4.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q07",
+    "hash": "4a9b2dbfcbdab4859726a5256700a5bfe57a82a12850c2b3d87664404f939f4d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; đáp án khớp nội dung loa.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q08",
+    "hash": "124ed5ebdc80e3336b2757652d15bc77b56f22456226d5e2da6b54ec51535f87",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Trùng khung + điểm kiểm với d11-q10: cùng cảnh lối đi kho, đồng nghiệp kiểm kê thấy lệch so với hệ thống, stem cùng mẫu 「あなたは、この棚に…ことを知っています。何と言いますか」, đáp án = chỉ ra dữ kiện trên kệ giải thích chênh lệch, nhiễu = sửa số hệ thống/đổ cho nhà sản xuất. Đổi 'hộp chưa mở → thiếu' thành 'hai màu chung hộp → thừa' chỉ là đảo dữ kiện. Sửa: bỏ khung kiểm kê lệch số; chọn tình huống kho khác (vd. nhờ đồng nghiệp ưu tiên lô hết hạn sớm, hoặc từ chối lấy hàng khỏi khu chờ kiểm) với điểm kiểm mới.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q09",
+    "hash": "7dd51a920bdd1bae1bbc649615e3b04d4417566ce0572e9ba55483156e36a302",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; từ chối + gợi ý Mori đúng dữ kiện, nhiễu 3 (nói đã nhờ) sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q10",
+    "hash": "3c080bf2b31996779d52e6a3012330fb839d0467c811c293a99af54cf4c8e465",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; お受けします vs お受けになります rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q11",
+    "hash": "7e4b2db1c18db8859fd41a1b16aed43bb96e9598444167ec29ce4c951f0d59db",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn. Lưu ý trùng điểm kiểm với q66 (xem q66).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q12",
+    "hash": "75973530d47cad1dd673268da700f315aa98b185e57288586906b6a0c5d20e92",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q13",
+    "hash": "c71dff3bdab38b4cf1f9c4020dc3fe6c38bc750b6ec3a237f350f6b56cab8146",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q14",
+    "hash": "7f37ee90228aa11d9f52585efe0916990a6210d24bace0d1885dd3b5a14b67b1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn, kính ngữ tự nhiên.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q15",
+    "hash": "ccc1c665f6891e82d7cf0560ba22544a67912bdc27da3c781f95d241f08a4a90",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; phương án 0 thành thật + tích cực, các nhiễu sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q16",
+    "hash": "725699e766ff91a746afeff9d0a040b364127cb00c3e473a648967b575bff05b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn, đúng J4.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q17",
+    "hash": "bcaa6b838298e4e70e834fc7f2f3078ebe1a9b5aa84187603761c2154e45a0a5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; mạch tối nay → sáng mai (thứ Bảy) → sáng thứ Hai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q18",
+    "hash": "4a1cacb09278b225336ea0c4089f7482bba185b9fdc874224ef6419149b1e71e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q19",
+    "hash": "9d597ac220e1785854394076738d4424f3196c2aa2eb9a7f006dc4b975301b66",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; khác d4-q14 ở cách gửi lại (URL do giới hạn dung lượng).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q20",
+    "hash": "eb43ecc0d8cb0b1fcd5b80aa6bdf04443d14d10f3913faf7a48054717dc5da17",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q21",
+    "hash": "2ffd7e130208cfc1bc47c13eccf456b75df3cf31f308dbd4f9141d0804de1101",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q22",
+    "hash": "17c1f1b35ab6e0d9da623870f2827f6d1b217086a2d849884af92852b8632ada",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q23",
+    "hash": "d7cb44e70cd7a014c060650a464b601ec3655930f2b10265a3387f4cb3f9cdc9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn sau khi viết lại; khác d7-q50. Gần d8-q43 (quên việc cho khách, báo trưởng ban, nhiễu 'gọi xin lỗi trước') nhưng điểm kiểm khác (xin lỗi phải đợi có ngày giao). Lưu ý: nearest còn ghi nội dung cũ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q24",
+    "hash": "2b1212f468bce812fbfa683e3506f14713b117177c3799b6d3656decea68ebb0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q25",
+    "hash": "faf5d3e69659b1285c7d13893dfe44901e9c5ec90922f9682e5788e5f85fbb7f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; 並行 rõ, loại phương án 1.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q26",
+    "hash": "87d7381659d0d7508a7111d6eba2b8f486d66aeabfd69ff5c97ed5bbf59e58e7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q27",
+    "hash": "e4d61545eea51e01ba6c2e54ae2f5a7bbe768e09aa3afc8a2a2bdbec4a548094",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; từ vựng 内定/返信 hơi cao cho J4 nhưng ngữ cảnh đủ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q28",
+    "hash": "c94fb5fef53d6c8d629757e392beb753fe1d7bf6443adc68d7090f128f3cac88",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn sau khi viết lại; khác d10-q43/d6-q26 (lỗi nội bộ → báo cáo nội bộ). Nearest còn ghi nội dung cũ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q29",
+    "hash": "7ed69056d6f9515ebfa22fb614ad79d80143f4b60fbfce221a241f5b3e4b56c7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q30",
+    "hash": "8d302ce24342eaee535f41ff07cb365d85c09d5b38f3bc38d9d7bb6a85c79d17",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn; cách đọc 10トン=じゅっ, 4トン=よん đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q04",
+    "hash": "f96083472b571d6c8a3d7ac69d10e2468e1016347ba3f98b725f24969d9125b7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khung mới (lễ tân nhận giữ áo khoác, 預かる/コート掛け) khác d12-q03 (kéo ghế mời ngồi), d3-q01/d11-q05 (đăng ký, 入館証); không câu cũ nào kiểm cảnh giữ áo. Một đáp án đúng; nhiễu sai rõ (đảo vai, ngồi sofa mặc áo, nữ mặc áo tiễn khách). scene.vi và p2 khớp, Exactly 2. Khi có ảnh cần kiểm: khách không mặc/không cầm áo khoác, không có sofa/ghế có người ngồi.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d14-q08",
+    "hash": "85d6ce5ca51635f68a2a77da3221a44585d53f86aec93b72d77a86f4f9668013",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đã bỏ khung lệch số kiểm kê của d11-q10: giờ là chặn đồng nghiệp lấy hàng chưa 検品 để xuất gấp, chỉ sang kệ đã kiểm; khác d6-q13 (ngừng xuất vì kiểm kê) và d14 câu kệ C-3/B-12 (vị trí hệ thống). Đáp án 3 tự nhiên, nhiễu sai rõ (xuất trước kiểm sau, trái dữ kiện, hoãn không cần). Giải thích đúng. Góp ý nhỏ: hình (giơ lòng bàn tay chặn + chỉ kệ bên) khá gợi đáp án, chấp nhận được vì không ủng hộ nhiễu.",
+    "date": "2026-12-18"
   }
 ]

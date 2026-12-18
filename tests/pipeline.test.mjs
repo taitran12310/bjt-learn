@@ -311,6 +311,23 @@ test('AC-11-14: vượt ngưỡng thì rút dòng khung còn 60 ký tự; vẫn 
   assert.throws(() => execFileSync('node', [join(t3, 'scripts/set-pipe.mjs'), 'start', String(NEW)], { cwd: t3, stdio: 'pipe', env: { ...process.env, SET_PIPE_ROOT: t3, SET_PIPE_PACK_MAX: '20000' } }), /vượt 20000/);
 });
 
+test('AC-11-14 (v6): dòng khung 60 vẫn vượt thì trích câu cũ cùng tình huống còn ≤ 400 ký tự', () => {
+  const sec = (txt) => txt.split('## Câu cũ cùng tình huống')[1].split('## Khung đã dùng')[0];
+  const run = (max) => {
+    const t = tmpRoot();
+    execFileSync('node', [join(t, 'scripts/set-pipe.mjs'), 'start', String(NEW)], { cwd: t, stdio: 'pipe', env: { ...process.env, SET_PIPE_ROOT: t, SET_PIPE_PACK_MAX: String(max) } });
+    return readFileSync(join(t, `tools/work/de-${NEW}/pack-p3.md`), 'utf8');
+  };
+  const full = run(10_000_000);
+  const at60 = run(full.length - 1); // bậc 2: khung 60, câu cũ vẫn 600
+  assert.ok(at60.length < full.length);
+  const at400 = run(at60.length - 1); // bậc 3: câu cũ ≤ 400
+  assert.ok(at400.length <= at60.length - 1);
+  const longest = (txt) => Math.max(...sec(txt).split('\n').filter((l) => l.startsWith('- ')).map((l) => l.length));
+  assert.ok(longest(at60) > 403, 'bậc 2 còn trích 600');
+  assert.ok(longest(at400) <= 403, 'bậc 3 trích ≤ 400 (+ "- " và "…")');
+});
+
 test('AC-11-15: next — đủ mảnh chưa merge; xong chữ → tạo hình; câu giữ nguyên có keep-r<k>.md không kẹt', () => {
   const tmp = tmpRoot();
   pipe(tmp, 'start', String(NEW));

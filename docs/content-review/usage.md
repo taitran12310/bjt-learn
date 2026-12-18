@@ -128,3 +128,55 @@ là trùng câu cũ), sai ngữ pháp が/に 1 (q26), sai furigana 閉/留 1 (q
   お知らせ + nhiễu gần y hệt). Agent kiểm nên so cả bộ nhiễu, không chỉ tình huống.
 - **Còn treo:** q21 vẫn gán `business-card-customer-list` trong `_topics.json` dù nội dung đã thành đi xem cửa hàng. Gán tình huống
   mới thì độ lệch số lần dùng tình huống tăng lên 5 và test fail (người sửa đã thử rồi hoàn tác). Cần quyết khi làm Đề 14.
+  **Đã xử lý ở Đề 14:** q21 → `market-research-new-product` (mã cũ, 4 lần); để giữ trần 3 câu/chủ đề của Đề 13, q50 (báo cáo kết quả
+  bán thử) → `sales-results-report`. Độ lệch vẫn ≤ 3, không đụng test.
+
+## Đề 14 (SPEC-11 v5, phiếu tránh mã khung đã cạn)
+
+Trước khi bắt đầu (2026-12-18 ~15:06 VN): hạn mức 5 giờ 22 %, tuần 23 %. Phiên điều phối mới, chỉ chạy `next` và giao agent.
+
+Chuẩn bị: sửa treo d13-q21 (xem mục Đề 13). `planSet` có thêm `avoid`: mã trong `_plan.json` `avoidSituations` xếp sau mọi mã khác,
+chỉ chọn khi hết lựa chọn (test `plan-set: tình huống trong avoid xếp sau cùng…`). Đặt `business-card-customer-list`. Phiếu Đề 14 không
+còn mã này; trước khi sửa, planner xếp nó vào d14-q10 vì đó là mã ít dùng nhất.
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 (25 câu có hình) | 1 | 283 930 | check sạch, 1 cảnh báo `nearest` để cố ý (q05 ↔ d4-q05); q09 `lunch-phone-duty-swap` giữ mã, viết khác |
+| Soạn phần 2 (25 câu, 5 có hình) | 1 | 275 326 | check sạch; `nearest` đủ 25; q42, q48 giữ mã, viết khác khung đã cạn |
+| Soạn phần 3 (30 câu chữ) | 1 | 214 069 | check sạch; `nearest` đủ 30 |
+| **Kiểm trùng khung** (`frames`: 80 câu mới, 1 104 câu cũ) | 1 | **180 761** | nghi 9 câu (q08, q23, q28, q35, q38, q39, q48, q73, q78); 2 cặp sát nhưng bỏ qua (q18 ~ d6-q28, q09 ~ d4-q13) |
+| **Sửa 9 câu nghi trùng khung** | 1 | **140 733** | viết lại cả 9; điều phối đổi mã q48 `sick-report-boss` → `leave-request` (xin nghỉ đi tái khám) |
+| Duyệt vòng 1 (80 mục: 50 chữ + 30 prepass, gói 278k ký tự), 1 reviewer/cả gói | 2 | 506 432 | a 262 397 (fail 2), b 244 035 (fail 3); hợp: 3 câu |
+| Sửa 3 câu fail vòng 1 | 1 | 92 514 | viết lại cả 3 (2 cảnh mới); điều phối đổi mã q04 → `guest-guide-to-room`, q08 → `line-inspection-safety` |
+| Duyệt vòng 2 (3 câu) | 2 | 143 785 | a 73 365, b 70 420: pass |
+
+Sau giai đoạn chữ (2026-12-18 ~15:40 VN): hạn mức 5 giờ 43 % (+21), tuần 26 % (+3). Con số 5 giờ gồm cả một phiên khác chạy song song
+trong cùng thư mục (SPEC-12 giao diện), nên mức của riêng Đề 14 thấp hơn. Ngữ cảnh phiên điều phối cuối giai đoạn ~155k.
+
+Vòng 1 fail 3/80: **trùng khung bộ cũ 2** (q04 ~ d3-q01 khách tự đăng ký ở lễ tân, chỉ reviewer b bắt; q08 ~ d11-q10, là câu agent kiểm đã
+nghi, viết lại mà vẫn cùng khung), lặp điểm kiểm trong bộ 1 (q66 ~ q11 おつなぎします, không tính là trùng câu cũ). 2 vòng duyệt.
+
+### Đánh giá giai đoạn chữ Đề 14 so với Đề 12, Đề 13 (AC-11-17)
+
+| Tiêu chí | Đề 12 | Đề 13 | Đề 14 | Ngưỡng AC-11-17 | Đạt? |
+|---|---|---|---|---|---|
+| Token agent kiểm khung | — | 194k | **181k** | ≤ 160k | **không** (+13 %) |
+| Câu fail vì trùng khung bộ cũ ở vòng 1 | 6/80 | 3/80 | **2/80** | ≤ 2/80 | **đạt** |
+| Tổng token agent giai đoạn chữ | 1,81M | 2,17M | **1,84M** (soạn 773k + kiểm 181k + duyệt 650k + sửa 233k) | — | −15 % so với Đề 13 |
+| Fail vòng 1 / số vòng duyệt | 7 / 4 | 6 / 3 | **3 / 2** | — | tốt nhất tới nay |
+| Hạn mức 5 giờ / tuần | +14 % / +2 % | +19 % / +2 % | +21 % / +3 % (có phiên khác chạy cùng) | — | không so được trực tiếp |
+
+- **Trùng khung đạt ngưỡng lần đầu (2/80), token kiểm khung vẫn vượt.** Kiểm khung tốn 181k, giảm 13k so với Đề 13 nhưng còn cao hơn
+  ngưỡng 160k khoảng 13 %. Lý do là `frames-old.md` tăng lên 1 104 câu cũ (Đề 13: 1 024). Nếu không cắt gói, cứ thêm mỗi bộ thì kiểm khung
+  lại đắt hơn.
+- **Ít câu nghi hơn nên rẻ hơn.** Agent kiểm nghi 9 câu (Đề 13: 16), sửa tốn 141k (Đề 13: 163k). Vòng 1 chỉ fail 3 nên vòng 2 nhỏ (3 câu,
+  144k), không có vòng 3. Tổng giai đoạn chữ về 1,84M, gần mức Đề 12.
+- **Hai lỗ hổng còn lại:** (1) q08 là câu agent kiểm đã nghi; người sửa viết lại mà vẫn cùng khung, giống q21 ở Đề 13. Gợi ý (2) của Đề 13
+  (cho agent kiểm so lần nữa chỉ các câu vừa viết lại) sẽ bắt được câu này trước vòng 1. (2) q04 (場面把握) không bị nghi; chỉ 1/2
+  reviewer bắt. Câu cảnh lễ tân có nhiều câu cũ cùng bố cục, nên agent kiểm cần so cả bố cục cảnh, không chỉ lời thoại.
+- **Mã tình huống lệch nội dung sau khi viết lại:** 3 lần ở Đề 14 (q04, q08, q48), điều phối tự đổi mã trong cùng chủ đề hoặc chủ đề còn chỗ.
+  Nên để `set-pipe` nhắc kiểm mã mỗi khi người sửa đổi cảnh hay tình huống.
+- **Gói người soạn chạm ngưỡng 100 000 ở Đề 15:** sau khi thêm Đề 14 vào kho, gói p3 của Đề 15 lên 110k ký tự (test AC-11-14/15/16 fail).
+  SPEC-11 v6 thêm bậc rút: trích câu cũ cùng tình huống 600 → 400 ký tự (câu hỏi + phương án + đáp án vẫn giữ), p3 còn 89k. Ước tính
+  cũ là Đề 20–30; bậc tiếp theo nếu lại vượt: chia phần 3 cho 2 người soạn.
+- **Đề 15:** `avoidSituations` vẫn giữ `business-card-customer-list`. Bỏ khi mã này cần dùng lại để cân độ lệch.

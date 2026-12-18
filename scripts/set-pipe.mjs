@@ -98,7 +98,9 @@ if (cmd === 'start') {
   const { MOCK_SCENES } = await art();
   const p2Samples = Object.entries(MOCK_SCENES).filter(([, v]) => v.p2).slice(-2);
   const sizes = [];
-  for (const part of [1, 2, 3]) for (const frameWidth of [90, 60]) {
+  // AC-11-14 (v6): bậc rút gọn khi gói vượt ngưỡng — dòng khung 90 → 60 ký tự, rồi trích câu cũ cùng tình huống 600 → 400 ký tự.
+  const TIERS = [[90, 600], [60, 600], [60, 400]];
+  for (const part of [1, 2, 3]) for (const [tier, [frameWidth, prevChars]] of TIERS.entries()) {
     const rows = plan.filter((r) => r.part === part);
     const L = [`# Gói người soạn Đề ${n}, phần ${part} (SPEC-11)`, '',
       `Đọc kèm docs/pipeline/author-brief.md. Ghi kết quả vào tools/work/de-${n}/frag-p${part}.json, tự chạy`,
@@ -108,7 +110,7 @@ if (cmd === 'start') {
       '## Câu cũ cùng tình huống (phải khác: việc xảy ra, điểm kiểm, bố cục hình)', ''];
     for (const r of rows) {
       const prev = Object.entries(assign).filter(([k, v]) => v === r.situationId && !k.startsWith(`d${n}-`)).map(([k]) => byId.get(k)).filter(Boolean);
-      L.push(`### ${r.id} \`${r.situationId}\``, ...(prev.length ? prev.map((q) => `- ${compactQ(q, 600)}`) : ['- (chưa có)']), '');
+      L.push(`### ${r.id} \`${r.situationId}\``, ...(prev.length ? prev.map((q) => `- ${compactQ(q, prevChars)}`) : ['- (chưa có)']), '');
     }
     // AC-11-14: mọi câu cùng dạng ở bộ khác và câu luyện, mỗi câu một dòng ý chính — tránh trùng khung khác mã tình huống.
     L.push('## Khung đã dùng (mọi câu cùng dạng ở bộ khác; câu mới phải khác khung và điểm kiểm)', '');
@@ -125,7 +127,7 @@ if (cmd === 'start') {
         '## Prompt cảnh mẫu (kiểu B, trường p2)', '', ...p2Samples.map(([k, v]) => `- \`${k}\`: ${JSON.stringify(v)}`), '');
     }
     const text = L.join('\n');
-    if (text.length > PACK_MAX && frameWidth === 90) continue; // AC-11-14: rút dòng khung còn 60 ký tự
+    if (text.length > PACK_MAX && tier < TIERS.length - 1) continue; // AC-11-14: rút bậc kế tiếp
     writeFileSync(join(W, `pack-p${part}.md`), text);
     sizes.push(text.length);
     break;

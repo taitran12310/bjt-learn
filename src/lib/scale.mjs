@@ -393,10 +393,12 @@ export function imageGate(statuses, samples, plan) {
  * Gán tình huống cho các ô (dạng × level) của một bộ mới: mỗi tình huống ≤ 1 lần, mỗi chủ đề ≤ 3 câu, ưu tiên tình huống ít dùng nhất
  * trên toàn ngân hàng; hoà thì theo thứ tự trong danh mục (xác định, chạy lại ra cùng kết quả).
  */
-export function planSet(slots, topics, { exclude = [] } = {}) {
+export function planSet(slots, topics, { exclude = [], avoid = [] } = {}) {
   const sits = isArr(topics?.situations) ? topics.situations : [];
   const uses = new Map(sits.map((s) => [s.id, 0]));
   const skip = new Set(exclude);
+  // avoid: tình huống tạm tránh (khung đã mòn, _plan.json avoidSituations) — xếp sau mọi tình huống khác, chỉ chọn khi hết lựa chọn.
+  const shun = new Set(avoid);
   for (const [qid, sid] of Object.entries(topics?.assign || {})) if (!skip.has(qid) && uses.has(sid)) uses.set(sid, uses.get(sid) + 1);
   const order = sits.map((s, i) => ({ s, i }));
   const usedSit = new Set();
@@ -404,7 +406,7 @@ export function planSet(slots, topics, { exclude = [] } = {}) {
   return slots.map((slot) => {
     const pick = order
       .filter(({ s }) => !usedSit.has(s.id) && (perTopic.get(s.topic) || 0) < TOPIC_CAP)
-      .sort((a, b) => uses.get(a.s.id) - uses.get(b.s.id) || (perTopic.get(a.s.topic) || 0) - (perTopic.get(b.s.topic) || 0) || a.i - b.i)[0];
+      .sort((a, b) => shun.has(a.s.id) - shun.has(b.s.id) || uses.get(a.s.id) - uses.get(b.s.id) || (perTopic.get(a.s.topic) || 0) - (perTopic.get(b.s.topic) || 0) || a.i - b.i)[0];
     if (!pick) return { ...slot, situation: null };
     usedSit.add(pick.s.id);
     perTopic.set(pick.s.topic, (perTopic.get(pick.s.topic) || 0) + 1);

@@ -21,11 +21,12 @@ const BAND_LEVEL = { 'J5–J4': 'J4' };
 const slots = Object.keys(QUESTION_TYPES).flatMap((type) => SET_BANDS.flatMap((band, j) => Array(SET_FRAME[type][j]).fill({ type, part: QUESTION_TYPES[type], level: BAND_LEVEL[band] || band })))
   .map((s, i) => ({ ...s, id: `${prefix}${String(i + 1).padStart(2, '0')}` }));
 const own = slots.map((s) => s.id);
-const plan = planSet(slots, topics, { exclude: own });
+const planCfg = JSON.parse(readFileSync(join(root, 'src/content/mock-sets/_plan.json'), 'utf8'));
+const plan = planSet(slots, topics, { exclude: own, avoid: planCfg.avoidSituations || [] });
 const missing = plan.filter((p) => !p.situation);
 if (missing.length) { console.error(`Không đủ tình huống cho ${missing.length} ô: thêm tình huống vào _topics.json`); process.exit(1); }
 // Danh mục phải đủ cho tới bộ mục tiêu sau khi thêm bộ này (AC-7-1): nếu không, không in/ghi phiếu.
-const target = Number(JSON.parse(readFileSync(join(root, 'src/content/mock-sets/_plan.json'), 'utf8')).targetSets);
+const target = Number(planCfg.targetSets);
 if (!Number.isInteger(target) || target < 1) { console.error('_plan.json: targetSets phải là số nguyên dương (SPEC-7 AC-7-1)'); process.exit(1); }
 const next = { ...topics, assign: { ...Object.fromEntries(Object.entries(topics.assign || {}).filter(([k]) => !own.includes(k))) } };
 for (const p of plan) next.assign[p.id] = p.situation.id;

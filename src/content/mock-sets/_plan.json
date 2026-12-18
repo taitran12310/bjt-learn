@@ -1,4 +1,8 @@
 {
   "targetSets": 30,
-  "note": "SPEC-11 AC-11-12 (2026-12-18): đặt lại 30 khi làm tiếp 20 bộ (Đề 11–30). Trước đó SPEC-7 v12 tạm dừng ở 10. Bội của 5."
+  "note": "SPEC-11 AC-11-12 (2026-12-18): đặt lại 30 khi làm tiếp 20 bộ (Đề 11–30). Trước đó SPEC-7 v12 tạm dừng ở 10. Bội của 5.",
+  "avoidSituations": [
+    "business-card-customer-list"
+  ],
+  "avoidNote": "BL-18 (2026-12-18): business-card-customer-list đã dùng 4 lần, khung mòn (d13-q21 bỏ mã này) — plan-set xếp sau cùng cho Đề 14/15."
 }
