@@ -82,3 +82,49 @@ nhân vật 1 (q26). 4 vòng duyệt (vòng 3–4 chỉ còn q38: bản viết l
 - **Gợi ý tiếp:** (1) sinh "Khung đã dùng" từ điểm kiểm của cả 11 đề (không chỉ rút 60), hoặc cho máy kiểm so `similar` khung với
   câu mới trước khi tới reviewer; (2) câu sửa ở vòng ≥ 3 chỉ cần 1 reviewer chuyên điểm đã fail + 1 duyệt nhanh, hoặc gộp vào vòng hình,
   để bỏ sàn ~120k/vòng; (3) thêm vào máy kiểm phép so ruby của một từ với cách đọc đã dùng ở các đề khác (棚卸 たなお khác 16 chỗ たなおろ).
+
+## Đề 13 (SPEC-11 v5: người soạn khai `nearest` + agent kiểm trùng khung trước vòng 1)
+
+Trước khi bắt đầu (2026-12-18 ~14:10 VN): hạn mức 5 giờ 2 %, tuần 21 %. Phiên điều phối mới, chỉ chạy `next` và giao agent.
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 (25 câu có hình) | 1 | 268 087 | check sạch; `nearest` đủ 25 |
+| Soạn phần 2 (25 câu, 5 có hình) | 1 | 277 345 | check sạch, 1 cảnh báo `nearest`; đề xuất đổi mã q43 → `working-hours-policy` (điều phối đã đổi) |
+| Soạn phần 3 (30 câu chữ) | 1 | 223 791 | check sạch; `nearest` đủ 30 |
+| **Kiểm trùng khung** (`frames`: 80 câu mới, 1 024 câu cũ) | 1 | **194 436** | nghi 16 câu (q09, q11, q16, q17, q21, q22, q24, q27, q31, q37, q43, q45, q46, q48, q75, q78) |
+| Sửa 16 câu nghi trùng khung | 1 | 163 098 | viết lại cả 16, không giữ câu nào |
+| Duyệt vòng 1 (80 mục: 50 chữ + 30 prepass, gói 271k ký tự), 1 reviewer/cả gói | 2 | 529 878 | a 255 757 (fail 4), b 274 121 (fail 2); hợp: 6 câu |
+| Sửa 6 câu fail vòng 1 | 1 | 96 286 | check sạch |
+| Duyệt vòng 2 (6 câu) | 2 | 184 801 | a 91 683 (fail q21), b 93 118 (fail q21, q24) |
+| Sửa q21, q24 (vòng 2) | 1 | 94 121 | q21 viết lại hẳn (cảnh mới `d13-store-visit-catalog`); q24 đổi câu hỏi |
+| Duyệt vòng 3 (2 câu) | 2 | 133 283 | a 64 896, b 68 387: pass |
+
+Sau giai đoạn chữ (2026-12-18 ~14:55 VN): hạn mức 5 giờ 21 % (+19), tuần 23 % (+2). Ngữ cảnh phiên điều phối cuối giai đoạn ~130k.
+
+Vòng 1 fail 6/80: **trùng khung bộ cũ 3** (q13 ~ d8-q11, q21 ~ d11-q24, q58 ~ d11-q06), lặp điểm kiểm trong bộ 1 (q24 ~ q17, không tính
+là trùng câu cũ), sai ngữ pháp が/に 1 (q26), sai furigana 閉/留 1 (q29). 3 vòng duyệt (vòng 2: q21 lại trùng d10-q23, q24 trùng d10-q26).
+
+### Đánh giá giai đoạn chữ Đề 13 so với Đề 12 (AC-11-17)
+
+| Tiêu chí | Đề 12 | Đề 13 | Ngưỡng AC-11-17 | Đạt? |
+|---|---|---|---|---|
+| Token agent kiểm khung | — | **194k** | ≤ 160k | **không** (+21 %) |
+| Câu fail vì trùng khung ở vòng 1 | 6/80 | **3/80** | ≤ 2/80 | **không** (giảm một nửa) |
+| Tổng token agent giai đoạn chữ | 1,81M | **2,17M** (soạn 769k + kiểm 194k + duyệt 848k + sửa 354k) | — | +20 % |
+| Fail vòng 1 / số vòng duyệt | 7 / 4 | 6 / 3 | — | tốt hơn |
+| Hạn mức 5 giờ / tuần | +14 % / +2 % | +19 % / +2 % | — | tệ hơn |
+
+- **Trùng khung giảm một nửa nhưng chưa đạt ngưỡng.** Agent kiểm bắt được 16 câu và tất cả đều được viết lại. Sau đó vẫn còn 3 câu lọt:
+  q13 bị agent kiểm xét rồi bỏ qua ("cùng chủ đề, điểm kiểm khác"); q58 (語彙・文法, trùng d11-q06) và q21 (trùng d11-q24) không bị nghi.
+  q21 là câu agent kiểm đã nghi (≈ d10-q23). Người sửa viết lại nhưng câu mới lại trùng một câu khác (d11-q24). Bản sửa sau vòng 1
+  quay về khung d10-q23, tới vòng 3 mới bỏ hẳn được bối cảnh danh thiếp. Khung "danh thiếp sau triển lãm" đã dùng 4 lần
+  (d5-q59, d6-q27, d10-q23, d11-q24) nên mã tình huống `business-card-customer-list` coi như đã cạn.
+- **Token tăng 20 %.** Phần thêm gồm kiểm khung 194k và sửa 16 câu 163k, cộng 357k, nhiều hơn phần bớt được nhờ ít vòng hơn
+  (duyệt vòng 2–3 tốn 318k, Đề 12 tốn 411k). Gói duyệt vòng 1 cũng lớn hơn (271k so với 239k ký tự), vì có thêm `nearest` và `frameSuspect`.
+- **Gợi ý tiếp:** (1) khoá mã tình huống đã dùng ≥ 4 lần (như `business-card-customer-list`) ngay từ phiếu, không để người soạn
+  hay người sửa rơi lại vào khung đó; (2) với câu đã viết lại, cho agent kiểm so lần nữa chỉ với các câu này, thay vì đợi reviewer; (3) cắt
+  `frames-old.md` theo mã tình huống hoặc chủ đề để agent kiểm về dưới 160k; (4) q58 cho thấy câu 語彙・文法 cũng trùng khung (cùng mẫu
+  お知らせ + nhiễu gần y hệt). Agent kiểm nên so cả bộ nhiễu, không chỉ tình huống.
+- **Còn treo:** q21 vẫn gán `business-card-customer-list` trong `_topics.json` dù nội dung đã thành đi xem cửa hàng. Gán tình huống
+  mới thì độ lệch số lần dùng tình huống tăng lên 5 và test fail (người sửa đã thử rồi hoàn tác). Cần quyết khi làm Đề 14.

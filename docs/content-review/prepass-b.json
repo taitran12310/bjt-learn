@@ -3390,5 +3390,301 @@
     "result": "pass",
     "notes": "Explanation đã sửa đúng người (người nữ không tên; Tanaka là người thứ ba quyết định). Đúng một đáp án (三人だけ呼ぶ形に書き直す); nhiễu sai rõ. scene.vi và p2 cùng một hình, hình trung tính không lộ/ủng hộ phương án nào. Ghi chú: d7-q21 cũng bàn bớt người họp nhưng khung (sửa luật bộ phận, thêm câu về biên bản) và điểm kiểm khác.",
     "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q01",
+    "hash": "29f2b8c0211fd79baeb9b35b7d5a03900445144aef75fcc537cb2b21fde0f88c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Cảnh/prompt khớp, một đáp án (nam nhận thẻ); nhiễu rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q02",
+    "hash": "7755a2040bcdeac750a91bac29cab45c0b02d22882a81cf05680d8e4c8440b01",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Đảo vai, đưa giấy, đứng ở cửa sổ đều sai rõ với hình.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q03",
+    "hash": "65529e6323246d891e6f92e0a5db9d99fccf237ec28ceea281b2b7581f31fc7c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. 見比べる/のぞき込む khớp mô tả; ống nghe đặt trên máy loại nhiễu gọi điện.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q04",
+    "hash": "8f52bb2fa1cda4fde7e62f3ddf010edd3eb4bee407bb792220df4de87ba7b8ec",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Khác d12-q04 (sân bốc dỡ). Nhiễu đảo vai/chất lên/đẩy xe sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q05",
+    "hash": "ced8825ce34307c1b306f7e54c830ebc3c79051bd7baf4706c5e4de239c3d3af",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Gấp văn bản + xếp phong bì đã dán; khác d8-q05.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q06",
+    "hash": "0a01663d75bb62b9f1e0bc2569b7288e99a0cb676392135c3c300d1bae809b1f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. 〜ませんか + lý do; nhiễu ra lệnh/ngược ý rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q07",
+    "hash": "c6e9841924701496da3083a485191d16fbbe5a4c784fa03af4df54ade4c9d3b2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Khác d10-q08 (khách xin thêm). ご案内です。よろしければ、どうぞ tự nhiên.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q08",
+    "hash": "5674d93649cb01ad3de1daf5cabffa53dbc07cb2b20e29f14494811f884c2279",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Báo đúng lý do (埋まっていた) và kết quả; nhiễu lý do ngược.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q09",
+    "hash": "a73bc2220f1bf99043f1c9cdfe36c7fcf4b57b4082ae6a8d529fcc9ddca585da",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. お置きください vs お置きする/お置きになられて/置いといて; khung đã viết lại, không còn trùng d3-q10.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q10",
+    "hash": "c54892d9380019c9412fbd88a4537a69d9a61c00882b042ece0b383675b24434",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. ウチ/ソト + đúng ngày (thứ Năm còn công tác, thứ Sáu đi làm). Prompt 'Exactly one person' khớp.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q11",
+    "hash": "b9c40b1a54f380b9c2925422c9842c6a89c8c0762f99c778d6700e2e2009e951",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Khác d8-q09 (Re: đổi tiêu đề) và d10-q45 (quy tắc 【】). Nhiễu bỏ trống tiêu đề rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q12",
+    "hash": "788d9281b027025d4a47a06a91f7c8b46e2457d9c06f8b0cf1a355e1bfcce4a2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Xin phép giảm giá (お認めいただけないでしょうか); nhiễu tự báo trước/hoãn/nhờ sếp đều sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q13",
+    "hash": "26640d620d41f663baf5e9ed37fa5639710f8c24d15b6f09eb51604940cea093",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Góp ý: khung 'đồng nghiệp đề xuất cắt chi phí, bạn phản đề xuất cách khác' gần d8-q11, nhưng điểm kiểm khác (bỏ hẳn một khoản thay vì cắt đều) — chấp nhận.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q14",
+    "hash": "25c18b68b0a4df133d2e12b8ff629c56861352e63b2885a52a8d34bced0c0773",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Tách phần đúng lịch và phần lùi; đáp án hơi dài nhất nhưng nhiễu 2 cũng dài, không thành mẹo.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q15",
+    "hash": "3478ce4c2bc3e64c3a505b5cc39ae5290cff70aca2d8317d7b45d6ce0007483f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. J1+ hợp lý; nhiễu đồng ý ký sau / cắt giao dịch / nhận giấy lúc bàn giao sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q16",
+    "hash": "a22b94634be050584cfb28267ee7c8eb645d8f1ed5fc356acb51edbfab8dc2a6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Chỉ thùng lớn đi 宅配便 = 1,000円; các nhiễu tính đúng như giải thích.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q17",
+    "hash": "897ea5cee38a36eac7522731aed4b22feacc7c6fa73c808c0a6b5492322c123c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Góp ý nhỏ: scene.vi ghi 'văn phòng phòng kinh doanh' trong khi người nữ là khách ことり雑貨 (cửa hàng); nên ghi 'văn phòng cửa hàng' cho khớp (không ảnh hưởng đáp án).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q18",
+    "hash": "db2696421689eed871eb6dfb66d1c57f7b69fbe0966c37d83f4e28c7ff0e1c87",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Kết luận cuối: cách nấu do khách gửi; khác d4-q20.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q19",
+    "hash": "3b623519a455ed8db0ef9d3bd7b480a3c804bd13da52dc4134597aa2b69e3eb6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Chỉ dịch chương 基本の操作 trước thứ Sáu; nhiễu rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q20",
+    "hash": "4fd298baa92c7e425e9a1adbba7c4e3dfda080dc3246eaae21937d607218b5b1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. 3 công ty chính đi cùng người kế nhiệm, còn lại email.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q21",
+    "hash": "b292b52245342e66dcd3b4a60a54eecc33994dd32e2a18f9f01136d9f8be0852",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Không đạt: trùng khung với d11-q24 (không có trong compare): sau triển lãm, danh thiếp, gửi email cảm ơn trong hôm nay trước, và khách đòi báo giá được xử lý riêng (mai mới làm báo giá) — cùng tình huống và gần cùng điểm kiểm 'email cảm ơn trước, báo giá để sau'. Khung danh thiếp sau triển lãm cũng đã dùng ở d6-q27, d10-q23. Lời khai nearest (d10-q23) bỏ sót d11-q24. Sửa: đổi hẳn tình huống (không phải danh thiếp/email cảm ơn sau triển lãm) hoặc ít nhất bỏ nhánh báo giá và đổi việc làm trước tiên sang thứ khác.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q22",
+    "hash": "3839830499c846acfec24e227b7d023c339343a674a5174acfb7b22cfd93b841",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Việc đầu tiên: hỏi 田村; nhiễu là phương án dự phòng/không ai nói.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q23",
+    "hash": "df86a54fd3de2d768dab3ab6dba5370126b8611294989ea2c3f779146ad51c60",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Chỉ lô tháng 5, công bố ngay, tiếp tục điều tra; khác d3-q25/d10-q25.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q24",
+    "hash": "67f597387f0e8a5a4b853a66a8169c2e7688f457146a8a7450e53f31c656cf13",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Chia theo màu (chỉ hộp đỏ sang さくら紙器); khác d10-q26 và d7-q65 (chia nửa). Scene/prompt khớp (hộp trên bàn nhạt hơn).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q25",
+    "hash": "3b50d6ef5abf9ecfcab757e25f9a831bf94d9a000295403372ae8bdfa7a486c9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Ngoại lệ quà chia nhau được; khác d6-q20.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q26",
+    "hash": "97a09f16bca074ea7f051512700079193e8a768eab9e75e2c47945ac24719323",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Nhờ trình bày thay ở cuộc họp; nhiễu rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q27",
+    "hash": "2b0a21a3dcc2a37844d8146e9d60c3704d0430fb104000ca99edd14f1372241b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Nộp đơn cho 人事部 trước khi thi; khác d6-q21.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q28",
+    "hash": "ff9cad9e13bd38308c883a9342e29ae00863ef0859deb5338c4e919ab36bf86e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Ăn thử trước rồi mới nghĩ tên; khác d10-q30.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q29",
+    "hash": "ad9c31876c56edb55d0413f8513515194df3c25968e0b510c11f6234972d4059",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Dán nắp, ghi số phòng trước 11 giờ; khác d7-q35.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q30",
+    "hash": "dbc9ca3d4c9effd26a0a3ba16c3c5b2b907c4c8fc66c88315cd1fa4fbee93567",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt. Gộp phiếu giấy, đếm lại; khác d3-q34.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q13",
+    "hash": "622abe5a84fd66669ddf2d0e9842d78e5cb185f47cec39b1aa4d0584d5d7ff64",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt: đã đổi điểm kiểm sang đề nghị ghi thêm số liệu làm lý do (số lượt hỏi thăm từ quảng cáo web), khác d8-q11 (cắt chi phí có chọn lọc). Một đáp án đúng, nhiễu rõ, kính ngữ/độ khó J2 ổn; scene.vi và p2 khớp (mỗi người một cốc, cô giơ tờ giấy). Góp ý: lời khai nearest còn tả bản cũ (thư quảng cáo giấy), nên cập nhật; cùng bộ có d13-q11 cũng dạng \"chỉ viết X là được nhỉ\" → đề nghị viết khác, nhưng tài liệu và điểm kiểm khác nên chấp nhận.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q21",
+    "hash": "b7dd59d0f9d1c119068e9f7ed078e9f3c0039d48bc4e0120f59842fa01039bf1",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Không đạt: vẫn khung \"đăng ký danh thiếp nhận ở triển lãm vào 顧客リスト, hỏi cách xử lý một nhóm danh thiếp ngoại lệ\" — trùng khung + điểm kiểm với d10-q23 (trong compare: số di động viết tay → ghi vào ô 備考; nhiễu \"リストには登録しないで…\") và chung tình huống với d11-q24, d5-q59, d7-q62. Lời khai nearest còn tả bản cũ (email cảm ơn trước), không khớp câu hiện tại. Sửa: bỏ khung danh thiếp/顧客リスト sau triển lãm; nếu muốn giữ ý \"đồ của đối thủ không vứt mà chuyển cho 企画部\" thì đặt vào việc khác (vd. catalogue/mẫu sản phẩm của đối thủ thu được khi đi khảo sát cửa hàng) và cập nhật scene/prompt.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q24",
+    "hash": "5f971503f53331fed05fedd80e5a7eb78448c2a90ae722e4842127158e51bea6",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Không đạt: trùng khung + điểm kiểm với frameSuspect d10-q26: nhà cung cấp lỗi lặp lại → sếp hỏi có nên đổi công ty khác → kết luận không đổi, giữ nhà cung cấp và thay đổi quy trình đặt hàng; câu hỏi cùng dạng \"注文をどうすることにしましたか\", có nhiễu \"別の会社に替える\"; cảnh cũng cùng cặp nhân vật (trưởng phòng tóc muối tiêu ngồi, Hina đứng cạnh bàn). Lý do không đổi (làm khuôn mất 2 tháng) và biện pháp (duyệt 色見本) khác nhưng điểm kiểm vẫn là \"quyết định cuối: giữ + sửa quy trình\". Sửa tối thiểu: đổi câu hỏi sang lý do không đổi công ty ngay (型を新しく作るのに二か月かかり、年末の繁忙期に間に合わないから) với nhiễu là các lý do khác nghe được/không nghe được, hoặc đổi hẳn tình huống không phải lỗi nhà cung cấp. Phần chữ, kính ngữ, scene.vi/p2 (hộp trên bàn nhạt hơn, hộp cầm đậm hơn) đều đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q26",
+    "hash": "292de3a829a0102561783daaca608a684dc99eb6238f76afb92509a29271e96f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt: đã sửa 「林さんに、会議で説明してもらえませんか」 và trích dẫn trong explanation khớp. Tiếng Nhật J4 tự nhiên, một đáp án đúng; khác d1-q38 (đọc bảng tổng đài). Cảnh (anh xách cặp, chị cầm tờ giấy) hỗ trợ đáp án, không ủng hộ nhiễu; scene.vi và p2 khớp, Exactly 2 people.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q29",
+    "hash": "11c829b91b59235f2365974e9285f6dd45556543b406855ce1e9fc376b9c45e1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đạt: furigana đã sửa thành {留|と}めて ở cả audio. Tiếng Nhật J3 tự nhiên (点検中, 運ぶ先), một đáp án đúng, nhiễu rõ; khác d7-q35 (mượn xe đẩy). Góp ý nhỏ: text prompt ghi \"six closed ... boxes\" còn p2 ghi nắp gập hờ, scene.vi ghi \"chưa dán nắp\" — nên thống nhất \"flaps folded but not taped\" để ảnh không trông như đã dán xong.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q21",
+    "hash": "94cd2914296366bebb7871d8b581f330fb7b4e900a868f412029b58bbc76a1d0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã đổi hẳn khung: đi vòng cửa hàng, catalogue đối thủ mang thẳng sang 商品開発部, không còn danh thiếp/顧客リスト; grep カタログ/他社/加湿器 các bộ cũ không thấy khung trùng (d6 là đính catalogue vào email, d7-q 加湿器 là thu hồi). Lời khai nearest khớp nội dung. Một đáp án đúng (2), nhiễu 0 bị phủ định bằng いや, 1/3 không ai nói; explanation đúng. scene.vi khớp p2, Exactly 2. Góp ý nhỏ: mở đầu 皆さん trong khi chỉ có 2 người (đọc như cuộc họp nhóm) và gọi người đối diện là 森さん hơi gián tiếp; có thể đổi 皆さん→林さん hoặc bỏ, không ảnh hưởng đáp án.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q24",
+    "hash": "e18df1e5457c29df2bdb05fdc4fa8954031fbc4c544e453de8ba945fdf373cea",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã đổi điểm kiểm theo góp ý vòng 2: hỏi LÝ DO chưa đổi công ty (khuôn mới mất 2 tháng, không kịp 年末の繁忙期) thay vì quyết định cuối như d10-q26 → khác điểm kiểm. Một đáp án đúng (0); nhiễu 1/3 không nghe thấy, 2 trái với lời cửa hàng phàn nàn; explanation chỉ nêu dữ kiện có trong audio. Kính ngữ/văn phong tự nhiên. scene.vi khớp p2 (hộp cầm đậm hơn, hộp trên bàn nhạt hơn), Exactly 2. Góp ý: phương án 0 dài nhất và lặp gần nguyên văn audio (型/二か月/年末) — chấp nhận được; cặp nhân vật/bố cục giống d10-q26, có thể đổi tư thế để ảnh bớt giống.",
+    "date": "2026-12-18"
   }
 ]

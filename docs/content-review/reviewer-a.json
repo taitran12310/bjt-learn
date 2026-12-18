@@ -12662,5 +12662,413 @@
     "result": "pass",
     "notes": "Đã sửa furigana {棚卸|たなおろ}し ở cả 4 chỗ (audio 男, ナレーター, stem). Logic: đổi B↔C bị gác vì văn phòng phẩm có lô xuất lớn ngày 22 (同じ日); chọn đưa B sang ngày 24 của khu D, D lên ngày 22 → đáp án 22日 (index 1) duy nhất; nhiễu 24日 (lịch gốc), 23日 (phương án bị gác), 21日 (khu A) sai rõ. Explanation đã ghi rõ ngày 22, chính xác. Furigana 入れ替え/差し支え/22日にじゅうににち/24日にじゅうよっか đúng. Khác điểm kiểm với d11-q29, d3-q71.",
     "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q31",
+    "hash": "2a1ee445d18a2ada882991359eb01f6da9795d64648bc77293c2229a5dc9102d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng; đã bỏ ngoại lệ của d8-q29.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q32",
+    "hash": "e123658c2f7346bbaf2f463c40e51890a75d691e75525eba7b7583b7f84651ae",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Quy đổi giờ đúng (London 7:00, SG 15:00, LA 23:00, Dubai 11:00).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q33",
+    "hash": "856b88000cbf8e95ace1ec1a629adfd4d574b770c40f1181a5737f31d7f31923",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q34",
+    "hash": "a7374e95423957e5bb7e9ecef6685287f7d72cee8de94894eec74e87f9476f60",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng; so lời nói với bản đăng ký.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q35",
+    "hash": "1b26c15bbc11c9038a8b258ac2d24624d5050b96fef4ed2c70e2587c5fc9e93b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng; lời thoại đổi phương án xử lý so với văn bản.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q36",
+    "hash": "1697db12893383d6bf3befd313417199bce22209ba974027ef8fb721e0cff5a9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "15,000+4,000+8,000=27,000; nhiễu tính sai hợp lý.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q37",
+    "hash": "2628579217687bc7f0229325a25dc32831be56856731f8fc8f300ad42752faa6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng; khác d5-q47.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q38",
+    "hash": "d77a722b267107d9e781c184bf98dbb0e9190b6bd8465ef9252a5968eaa1ef75",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ngoại lệ 面識 đọc đúng; đúng J1.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q39",
+    "hash": "adca2035fae0648c7d0774a7adf69a09bdd74c0546021b52430108729e62111d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng; khác d8-q38 (đổi thời điểm, không đổi nội dung).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q40",
+    "hash": "41537ee46846886e5f4efea0a2e7bedc5213e99fc6a69054c343fe751f8941b3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Áp đúng mục 1-3 quy định.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q41",
+    "hash": "9a1efa2238ed347b2cee8bf6c3d624514d692341a81c0be6b688a9726a04f173",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q42",
+    "hash": "a09b406085369fac42d0798b8804d53e9087a8efe4b1c6f8b7a1963236a00a89",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q43",
+    "hash": "2c54cedf7f6d220dade7b04223bd12577a54b30876ffbe5bdddc52921af45bfb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "7h+1h nghỉ, rời 15:30 → 7:30 đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q44",
+    "hash": "c4e11b8f10d758804cb2a1b52fadd2a413bc746c1fecfd00c85b0e52bc728bf5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng; khác d6-q35.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q45",
+    "hash": "4c6b4d7a990df615f64c1747e21b9e1bbb941ade5b1533da4fd1a0e9c62c765d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "4,800+800=5,600 ≥5,000 → miễn phí giao; nhiễu hợp lý.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q46",
+    "hash": "e88748d4984c5e66630b6515c9727afa37b36abafd931b4a53fb3eba0dc2915d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "12 người → スタンダード, thử 2 tuần; đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q47",
+    "hash": "2f8731f98035939a32d80fb5da70568745a3c70b37cd792746707bd958ec0921",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "96/90/88/90% → 飲料 đúng. Ghi chú: cùng kiểu lập luận với q50 cùng bộ (sếp bác chỉ số 'nhìn bề ngoài', đổi sang chỉ số khác rồi tính) — dữ kiện khác nên pass.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q48",
+    "hash": "1353bcfa41ad5f8b5dc91a09b1f8216c8988c155dd276ed805cb2540c3d35542",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng. Ghi chú: kết luận 'chia hai nhà cung cấp' gần q24 (đã fail) — nếu q24 đổi thì ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q49",
+    "hash": "f5a81edc10ccc27c3dd37fb703c2d0957af66ffb66e7000c30df4e0b02ba4157",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q50",
+    "hash": "8b026d3409c6c4df2993583257dede7fa6b81764dd0e5feadb93cf2d3b91474b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "20/110/85/65万 → コンビニ đúng. Xem ghi chú q47.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q51",
+    "hash": "7c521bbb5fdd208d4677e21e415de0d4512168464bf7038213194f29789b8ce5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q52",
+    "hash": "4065044211a94ff7a685d78f3f1e0ae24a7263f0dad265bde33f29f9b67e1f9d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q53",
+    "hash": "fdd6d3ca741f2c5bd5a3c7d3b4709a6365d668491d4d422466c58c2ba99bbb9d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q54",
+    "hash": "06ceb05f417f45594000f1387bc1ddc4e7492a3493e59c4c587f58ec6d47789c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q55",
+    "hash": "0151c1e72c343663d8fba235a8693f0aa8cf05fbd394dcff6c1dae926090437a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q56",
+    "hash": "d7ef17139b88210a3cdc775c53b68fb695a70c7433b2fb045c1bb3454449fac3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q57",
+    "hash": "e18ee1c30958facb9a30a9d16e0122b655b786ec605782c129ed9e3a5f52a498",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q58",
+    "hash": "7a27d1261f48d5401fb4d59e3b4363df9d2c7523b0b6189396af4aea7839517d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng; お知らせいただけますでしょうか.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q59",
+    "hash": "726ec15222d488fbbe0a3dd1433170e2ff1b488c621194ec73e482256014f62b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q60",
+    "hash": "dc3c8467d63846178203db916053cfbd6f356ddca5f135e06ad870f26aba8cb4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q61",
+    "hash": "18a0a21ec38ce7099be376df6411b64180037637649e789343ccba2d2400a2ec",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q62",
+    "hash": "694d7d8c99c3d4290319cf51d8b012dfa69b9b0ac96bf77740613cecf92220c7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q63",
+    "hash": "befd0bf2a0ca59120d479c309f49a0b6f173af0647f8b7f915106ae86a9a758d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q64",
+    "hash": "d247d4c45628f76f05b4247b061468000d668414d01850c2a164d9259ce331a3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng; できれば là lựa chọn duy nhất tự nhiên.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q65",
+    "hash": "9a513cc570ef4c5ebb55b11fe93f8af73d56d7a12accc6a66ab2c87785a7579d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q66",
+    "hash": "7687c402a80a49103d14058d627605f8053db2166467e44becaeaf2422c29148",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q67",
+    "hash": "1ca1d3415e74389c0af8fb8fc3da8b1f8ad947c7199ace695e0e9f4f13c0e29e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q68",
+    "hash": "f7a0a7e047001e1ef5c980d88007e7c1c7d9d9be97c2b2e00a9271bb69a093a0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng. Ghi chú: câu (dựa một nhà cung cấp) trùng chủ đề q48 nhưng không lộ đáp án.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q69",
+    "hash": "991aad5269d7cb997c803c08e5ea5b95e2617be050c2ea102fc177d766ad6b67",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q70",
+    "hash": "845a083ced2bf379eb584ae38e014eba4e8808c952c952fd732a02dfc89ffe15",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q71",
+    "hash": "3d0accd3576a99d91a453b3f963fffd1c0b6fe120b942f861f0aaf8e5b3a37f5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ngày/thứ khớp (14・21 thứ Bảy); hạn mới là thứ Sáu 20.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q72",
+    "hash": "d92f2f29ca7ca1869a51d246b6c5a5ee97e5e136494e4e55faacb300aa85ee49",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q73",
+    "hash": "a47886a3c552496f734a079358cb46384374a4fd44760bc5811ba29eb070a5dc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q74",
+    "hash": "e51a960c36c9b129af63954a8574861a965d11b8b7238d5d2d7f1fe1bf4716ee",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q75",
+    "hash": "506b08dfdf16e72898e5701d317aebdac7b6b0e583864189545a000224585f7a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q76",
+    "hash": "db810d5b8adee69d931dd99097f50786b94f5b3c559da034aabb9ab72f2f24a2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q77",
+    "hash": "7711ccb2062db86d547b4f3562a0c01d2838a618f4c856cf46fdd6860a90373d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q78",
+    "hash": "bcd181365f25ad9897017bcb8c9404fbd4c5cf21dfd35e5624cf8a29a6d877cd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q79",
+    "hash": "7603f1771e7e4fe64dd902083c12fe8a46483e5128ada6375f5f383bc74cf4f2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q80",
+    "hash": "87b2607e9487bf2991bc2b7e339b063dbcaff936e47ac5bd27c432b7f7c710d7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d13-q58",
+    "hash": "85efb246b1a2dfa385c348a13b406b687842481ab47f19db6da367dcfe6ceb4f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đã đổi điểm kiểm sang tôn kính ngữ hành động 'đến' của khách: お越しになります đúng; 伺います/参ります là khiêm nhường, お越しいたします sai kết hợp → một đáp án đúng. Khác d11-q06 và d8-q07. Ghi chú: j2-q10 dùng cùng bộ 参ります/お越しになります nhưng kiểm chiều ngược (sếp mình → 参ります), chấp nhận.",
+    "date": "2026-12-18"
   }
 ]
