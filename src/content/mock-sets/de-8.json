@@ -1,6 +1,5 @@
 {
   "id": "de-8",
-  "draft": true,
   "name": "Đề 8",
   "title": "Đề thi thử BJT số 8: 80 câu có giải thích",
   "metaDescription": "Đề thi thử BJT số 8 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
@@ -351,7 +350,16 @@
           "Đúng: cách gọi tên và kính ngữ đúng, đề nghị khách chờ vì anh Nakamura sắp nghe máy được."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "14089b3d4a9dc2458cca57a795c9f5debe726580241695e7d361d9ff6051671d"
+      }
     },
     {
       "id": "d8-q09",
@@ -1063,7 +1071,7 @@
       "level": "J2",
       "scene": {
         "art": "d8-two-sample-chairs",
-        "vi": "Phòng họp: hai chiếc ghế văn phòng mẫu (một chiếc màu đen, một chiếc màu xám) đặt cạnh nhau. Một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) ngồi thử trên chiếc ghế màu xám, hai tay đặt trên tay vịn. Một trưởng ban nam trung niên (tóc muối tiêu, kính chữ nhật, vest xám) đứng bên cạnh, cầm một cuốn ca-ta-lô đang mở có hình các loại ghế."
+        "vi": "Phòng họp: hai chiếc ghế văn phòng mẫu (một chiếc màu đen, một chiếc màu xám) đặt cạnh nhau. Một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) ngồi thử trên chiếc ghế màu xám, hai tay đặt trên tay vịn. Một trưởng ban nam trung niên (tóc muối tiêu, kính chữ nhật, vest xám) đứng bên cạnh, một tay đặt lên lưng chiếc ghế màu đen, nhìn cô."
       },
       "audio": [
         {
@@ -1108,7 +1116,16 @@
           "Sai: trong hội thoại không ai nói về thời gian giao hàng."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "62bccde6340e27a050eeaace681fe7ea72dc9fe924b12d39a01abff076e3ed74"
+      }
     },
     {
       "id": "d8-q23",
@@ -1420,7 +1437,7 @@
       "level": "J3",
       "scene": {
         "art": "d8-catalog-room-leaflet",
-        "vi": "Một phòng làm việc có chiếc bàn dài, trên bàn chất nhiều chồng ca-ta-lô và phong bì trắng. Một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) đứng cạnh bàn, hai tay cầm một tờ thực đơn có hình cơm nắm và bánh mì kẹp (không có chữ), giơ ra cho người đồng nghiệp xem. Một nhân viên nam trẻ (tóc nâu ngắn, vest xanh navy) đứng bên cạnh, một tay cầm một chiếc phong bì, nhìn tờ thực đơn. Không ai đang ăn, không có hộp cơm trên bàn."
+        "vi": "Một phòng làm việc có chiếc bàn dài, trên bàn chất nhiều thùng các-tông nâu đóng kín. Một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) đứng cạnh bàn, một tay chỉ về phía cánh cửa đang mở sang phòng họp bên cạnh (thấy một chiếc bàn trống), quay sang nói với đồng nghiệp. Một nhân viên nam trẻ (tóc nâu ngắn, vest xanh navy) đứng bên cạnh, hai tay ôm một thùng các-tông nhỏ, gật đầu. Không ai đang ăn, không có hộp cơm trên bàn."
       },
       "audio": [
         {
@@ -1461,7 +1478,7 @@
       ],
       "answer": 3,
       "explanation": {
-        "correct": "Mỗi người xong việc vào giờ khác nhau nên hai người quyết định đặt cơm nắm, bánh mì kẹp để ai rảnh tay thì ăn trước (手が空いた人から食べてもらう), và đặt đồ ăn ở phòng họp bên cạnh để ca-ta-lô không bị bẩn (隣の会議室に置いておきましょう). Trong hình, chị cầm tờ thực đơn có cơm nắm và bánh mì kẹp.",
+        "correct": "Mỗi người xong việc vào giờ khác nhau nên hai người quyết định đặt cơm nắm, bánh mì kẹp để ai rảnh tay thì ăn trước (手が空いた人から食べてもらう), và đặt đồ ăn ở phòng họp bên cạnh để ca-ta-lô không bị bẩn (隣の会議室に置いておきましょう). Trong hình, chị chỉ sang phòng họp bên cạnh, nơi sẽ đặt đồ ăn.",
         "options": [
           "Sai: chị nói cả nhóm ăn cùng một giờ là khó (みんなで同じ時間に食べるのは難しい), và ý đặt cơm hộp theo số người đã bị bỏ.",
           "Sai: không ai nói mỗi người tự ra quán ăn; hai người đặt đồ ăn về.",
@@ -1469,7 +1486,16 @@
           "Đúng: ai rảnh tay thì ăn trước, ăn ở phòng họp bên cạnh."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "541a0d668175406ca937a89508a3edf2bbbc0f62f46eb9c7e6196f7473b83bf6"
+      }
     },
     {
       "id": "d8-q29",

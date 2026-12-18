@@ -1,6 +1,5 @@
 {
   "id": "de-10",
-  "draft": true,
   "name": "Đề 10",
   "title": "Đề thi thử BJT số 10: 80 câu có giải thích",
   "metaDescription": "Đề thi thử BJT số 10 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
@@ -680,7 +679,16 @@
           "Sai: đổ lỗi cho phía IT rồi ra lệnh 〜してください, thiếu lịch sự và không có lý do hợp lý."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "a7cab3fb2550030fc6be49e6d151ba2ab86948f5b63b87637d389e31e356233c"
+      }
     },
     {
       "id": "d10-q16",
@@ -1514,7 +1522,16 @@
           "Đúng: nhập biểu mẫu, rồi in phiếu tham dự hiện ra (印刷して当日お持ちください)."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "f6d78890eb35a07ac4dee9a9483ede27b68417c78859477badc4490ffa428981"
+      }
     },
     {
       "id": "d10-q29",

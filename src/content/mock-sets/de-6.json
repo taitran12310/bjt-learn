@@ -1,6 +1,5 @@
 {
   "id": "de-6",
-  "draft": true,
   "name": "Đề 6",
   "title": "Đề thi thử BJT số 6: 80 câu có giải thích",
   "metaDescription": "Đề thi thử BJT số 6 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
@@ -468,7 +467,16 @@
           "Đúng: 務めさせていただく là cách nói khiêm nhường đúng khi nhận vai trưởng nhóm."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "148e8e464d4d108561a2c862234ae70f52c5edfb66c2aaebdfaea28ab5de64c2"
+      }
     },
     {
       "id": "d6-q12",
@@ -757,7 +765,16 @@
           "Sai: hàng có nhãn vàng không thuộc diện giảm (対象外), dù mua trước giờ đóng cửa."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "67a361cde7dfcbd73e6d736fd2dafd4d91c85d7ffe7fa2ece45a8df767b5900a"
+      }
     },
     {
       "id": "d6-q18",

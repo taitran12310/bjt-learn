@@ -1,6 +1,5 @@
 {
   "id": "de-4",
-  "draft": true,
   "name": "Đề 4",
   "title": "Đề thi thử BJT số 4: 80 câu có giải thích",
   "metaDescription": "Đề thi thử BJT số 4 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
@@ -38,7 +37,16 @@
           "Sai: chỉ người nam đứng cạnh cửa sổ; người nữ ngồi ở bàn nhìn màn hình."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "09fdd6f28a966a1de93e9110bce1d665120efb11e3ecbd8aaa1c722211af1984"
+      }
     },
     {
       "id": "d4-q02",

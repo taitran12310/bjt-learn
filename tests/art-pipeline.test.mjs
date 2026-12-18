@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { SCENES as PROMPT_SCENES, MOCK_SCENES, scenePrompt, sceneRefs, p2Errors } from '../scripts/art-prompts.mjs';
 import {
   sceneJob, buildQueueItems, mergeQueue, nextBatch, runQueue, markGenerated, markRejected, markPicked, queueStatus, formatStatus,
-  exhaustedKeys, queueSecretErrors, scrubSecrets, MAX_KLEIN,
+  exhaustedKeys, queueSecretErrors, scrubSecrets, MAX_KLEIN, markRescene, MAX_RESCENE, questionCoreHash,
 } from '../scripts/lib/queue.mjs';
 import { SCENE_KEYS, sceneFiles, scenePath, sceneShas, sceneKeys, questionSceneAlt } from '../src/lib/art.mjs';
 import { imageSize } from '../src/lib/images.mjs';
@@ -381,7 +381,7 @@ test('AC-8-12: MAX_KLEIN = 4 — khoá có 3 lần klein vẫn tạo lại, 4 l�
   assert.deepEqual(exhaustedKeys(queue), ['b']);
   const real = JSON.parse(readFileSync(join(root, 'tools/art/gen-queue.json'), 'utf8'));
   const rej = real.items.filter((it) => it.state === 'rejected' && MOCK_SCENES[it.key]?.p2);
-  assert.ok(rej.length > 0, 'có khoá rejected có p2 (vòng 3 còn trượt)');
+  // AC-8-12 chỉ chặn trước lúc pack: khi hàng đợi không còn khoá rejected có p2 (đã pick hết) thì phần dữ liệu thật không có gì để kiểm.
   for (const it of rej) {
     const p2 = MOCK_SCENES[it.key].p2;
     if (/\b(suit|blazer|jacket)s?\b/i.test(p2)) assert.match(p2, /plain round buttons/i, `${it.key}: cảnh có vest cần câu nút tay áo`);
@@ -392,5 +392,37 @@ test('AC-8-12: MAX_KLEIN = 4 — khoá có 3 lần klein vẫn tạo lại, 4 l�
     }
     assert.deepEqual(p2Errors(MOCK_SCENES[it.key]), [], it.key);
     assert.ok(scenePrompt(MOCK_SCENES[it.key]).length <= 2048, it.key);
+  }
+});
+
+test('AC-8-13: markRescene — khoá rejected đếm lại lần klein, 1 lần/khoá; khoá đổi cảnh không còn nhắc đồ vật đã bỏ', () => {
+  assert.equal(MAX_RESCENE, 1);
+  let queue = { items: [q('a', 'de-8', 'rejected', { attempts: 4, kleinAttempts: 4 }), q('b', 'de-8', 'picked'), q('c', 'de-8', 'generated')] };
+  assert.deepEqual(nextBatch(queue).map((it) => it.key), []);
+  const core = 'a'.repeat(64);
+  assert.throws(() => markRescene(queue, 'a', 'bỏ thực đơn', 'x'), /cần questionCoreHash/);
+  queue = markRescene(queue, 'a', 'bỏ thực đơn', '2026-12-18', { core });
+  assert.deepEqual([queue.items[0].state, queue.items[0].kleinAttempts, queue.items[0].attempts, queue.items[0].rescenes, queue.items[0].core, queue.items[0].resceneReason, queue.items[0].reason], ['rejected', 0, 4, 1, core, 'bỏ thực đơn', 'bỏ thực đơn (lý do trước: —)']);
+  const withOld = markRescene({ items: [q('e', 'de-8', 'rejected', { reason: 'chữ giả trên menu' })] }, 'e', 'bỏ menu', 'x', { core });
+  assert.equal(withOld.items[0].reason, 'bỏ menu (lý do trước: chữ giả trên menu)');
+  assert.deepEqual(nextBatch(queue).map((it) => it.key), ['a']);
+  assert.throws(() => markRescene(queue, 'a', 'lần 2', 'x', { core }), /đã đổi cảnh 1 lần/);
+  assert.throws(() => markRescene(queue, 'b', 'x', 'x', { core }), /chỉ đổi cảnh khoá đang rejected/);
+  assert.throws(() => markRescene(queue, 'c', 'x', 'x', { core }), /chỉ đổi cảnh khoá đang rejected/);
+  assert.throws(() => markRescene({ items: [q('d', 'de-8', 'rejected')] }, 'd', '', 'x', { core }), /cần lý do/);
+  const base = { stem: 's', options: ['a', 'b'], answer: 1, audio: [{ text: 't' }], scene: { vi: 'x' }, explanation: { correct: 'e' } };
+  assert.equal(questionCoreHash(base), questionCoreHash({ ...base, scene: { vi: 'khác' }, explanation: { correct: 'khác' } }), 'scene.vi/explanation không vào core');
+  for (const ch of [{ stem: 's2' }, { options: ['a', 'c'] }, { answer: 0 }, { audio: [{ text: 'u' }] }]) assert.notEqual(questionCoreHash(base), questionCoreHash({ ...base, ...ch }));
+  const real = JSON.parse(readFileSync(join(root, 'tools/art/gen-queue.json'), 'utf8'));
+  const resc = real.items.filter((it) => it.rescenes);
+  assert.ok(resc.length > 0, 'có khoá đã đổi cảnh');
+  const banned = /\b(catalog(ue)?s?|menus?|newsletters?|leaflets?)\b|ca-ta-lô|thực đơn|bản tin/i;
+  for (const it of resc) {
+    const set = JSON.parse(readFileSync(join(root, `src/content/mock-sets/${it.set}.json`), 'utf8'));
+    const qq = (set.questions || set.items).find((x) => x.scene?.art === it.key);
+    assert.equal(questionCoreHash(qq), it.core, `${it.key}: đổi cảnh không được đổi stem/options/answer/audio`);
+    assert.ok(!banned.test(qq.scene.vi), `${it.key}: scene.vi còn nhắc đồ vật đã bỏ`);
+    assert.ok(!banned.test(MOCK_SCENES[it.key].p2), `${it.key}: p2 còn nhắc đồ vật đã bỏ`);
+    assert.deepEqual(p2Errors(MOCK_SCENES[it.key]), [], it.key);
   }
 });

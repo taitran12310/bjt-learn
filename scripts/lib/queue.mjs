@@ -1,6 +1,7 @@
 // Hàng đợi tạo hình nhiều ngày (SPEC-8 mục 3, AC-8-1, AC-8-2): hàm thuần + vòng chạy nhận hàm tạo ảnh từ ngoài (test dùng API giả).
 // File tools/art/gen-queue.json chỉ chứa khoá, trạng thái, đường dẫn ảnh nháp, model, ngày, số lần, lý do — KHÔNG chứa account id,
 // token hay URL API (AC-8-7): mọi chuỗi ghi vào đều qua scrubSecrets, và queueSecretErrors chặn trước khi ghi file.
+import { createHash } from 'node:crypto';
 import { isQuotaError } from './gen.mjs';
 import { SCENES, MOCK_SCENES, scenePrompt, sceneRefs } from '../art-prompts.mjs';
 
@@ -86,6 +87,18 @@ export const markGenerated = (queue, key, { file, model, date, candidates }) => 
   attempts: (it.attempts || 0) + 1, kleinAttempts: (it.kleinAttempts || 0) + (isKlein(model) ? 1 : 0), lastError: null,
 }));
 export const markRejected = (queue, key, reason, date) => update(queue, key, (it) => ({ ...it, state: 'rejected', reason: scrubSecrets(reason), date }));
+/** (SPEC-8 v9) Đổi cảnh: khoá `rejected` đã viết lại `scene.vi` + `p2` (bỏ đồ vật hay bị vẽ chữ) được đếm lại lần klein từ 0, tối đa 1 lần mỗi khoá. */
+export const MAX_RESCENE = 1;
+/** Hash phần câu hỏi không được đổi khi đổi cảnh: stem, options, answer, audio. */
+export const questionCoreHash = (q) => createHash('sha256').update(JSON.stringify([q.stem ?? null, q.options, q.answer, q.audio ?? null])).digest('hex');
+export const markRescene = (queue, key, reason, date, { core } = {}) => update(queue, key, (it) => {
+  if (it.state !== 'rejected') throw new Error(`${key}: chỉ đổi cảnh khoá đang rejected (đang ${it.state})`);
+  if ((it.rescenes || 0) >= MAX_RESCENE) throw new Error(`${key}: đã đổi cảnh ${MAX_RESCENE} lần`);
+  if (!reason) throw new Error(`${key}: cần lý do đổi cảnh`);
+  if (!/^[0-9a-f]{64}$/.test(core || '')) throw new Error(`${key}: cần questionCoreHash của câu lúc đổi cảnh`);
+  return { ...it, kleinAttempts: 0, rescenes: (it.rescenes || 0) + 1, core, resceneReason: scrubSecrets(reason),
+    reason: scrubSecrets(`${reason} (lý do trước: ${it.reason || '—'})`), date };
+});
 export const markPicked = (queue, key, { file, date, model }) => update(queue, key, (it) => ({
   ...it, state: 'picked', file: scrubSecrets(file), date, model: scrubSecrets(model ?? it.model), reason: null,
 }));

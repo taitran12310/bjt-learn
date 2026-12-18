@@ -1,6 +1,5 @@
 {
   "id": "de-3",
-  "draft": true,
   "name": "Đề 3",
   "title": "Đề thi thử BJT số 3: 80 câu có giải thích",
   "metaDescription": "Đề thi thử BJT số 3 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
@@ -81,7 +80,16 @@
           "Sai: không ai ngồi ghế; một người quỳ, một người đứng."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "becb12ef447b331bf475df1ed14b91d691202ee25315a1faa9906bba6ef3c7b5"
+      }
     },
     {
       "id": "d3-q03",
@@ -1522,7 +1530,16 @@
           "Sai: không ai nói tiền taxi đắt; vấn đề chỉ là ngày tháng."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "4169cf182c162adc81f94fe11d834ed99b59a61b0dddf118247824ebec8f86e3"
+      }
     },
     {
       "id": "d3-q29",

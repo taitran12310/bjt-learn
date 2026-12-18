@@ -11544,5 +11544,141 @@
     "result": "fail",
     "notes": "Logo/chữ giả: góc trên phải mặt trước máy in để bàn (bên phải ảnh) có wordmark xám kiểu 'Lxxxxx' đọc được như chữ khi phóng to. Phần nội dung khớp: một người, nữ tóc tím kính tròn áo tím, áp điện thoại lên tai, laptop mở (màn hình quay đi), máy in nhỏ cạnh laptop.",
     "date": "2026-12-18"
+  },
+  {
+    "itemId": "d8-q08",
+    "hash": "ec685e0ffe63207af501011413b636dc6bd45032baea57c70ee3f52035863674",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Ảnh không khớp mô tả ở điểm vô lý dễ thấy: nhân viên nữ (bên trái) vừa đeo tai nghe headset có mic vừa áp một điện thoại di động lên tai (hai thiết bị cùng lúc); cả hai người cầm điện thoại di động chứ không phải ống nghe điện thoại bàn như scene.vi, trên bàn không có điện thoại bàn. Người nam có áo choàng đỏ sau lưng (không có trong mô tả). Đáp án 3 vẫn đúng với nội dung, tiếng Nhật và kính ngữ đúng, không có chữ giả.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d8-q22",
+    "hash": "38a1c0c8bda3eb61d07cbefc6dfc5ab2070b0e2fe15b757d951a16a5d2c0b0df",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Đáp án 1 (B社, tính cả thu hồi thì rẻ hơn: 840.000 > 800.000 yên) đúng, ảnh trung tính nên không làm phương án nhiễu nào thành đúng; scene.vi mới khớp vai (nữ ngồi ghế xám, trưởng ban đứng đặt tay lên lưng ghế đen); furigana 40脚 よんじゅっきゃく, 二社 にしゃ đúng; explanation đúng. Lỗi: cổ tay áo trái người nữ (khoảng x≈680, y≈450) có cúc áo vẽ thành nét cong giống ký tự giả kiểu \"ợb\", nhìn rõ khi phóng to. Lệch nhỏ: hai tay cô đặt trên đùi và ôm một bìa hồ sơ xanh chứ không đặt trên tay vịn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d8-q28",
+    "hash": "541a0d668175406ca937a89508a3edf2bbbc0f62f46eb9c7e6196f7473b83bf6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "scene.vi mới khớp ảnh: bàn dài có 3 thùng các-tông đóng kín, nữ (kẹp tóc mầm cây, áo xanh lá) chỉ tay về cửa mở sang phòng họp bên cạnh (thấy bàn và ghế trống), nam vest navy ôm thùng nhỏ. Không có đồ ăn nên ảnh không làm phương án 0 (ăn cơm hộp cùng giờ ở phòng họp) hay 2 (ăn trong phòng làm việc) thành đúng; đáp án 3 đúng theo hội thoại. Explanation sửa lại đúng, trích dẫn chuẩn; furigana đúng (一段落 いちだんらく, 十人 じゅうにん). Ghi chú: trên thùng có ký hiệu nhỏ dạng biểu tượng trong ô vuông, không đọc được thành chữ; phòng họp có ghế chứ không chỉ \"bàn trống\" — lệch nhỏ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d9-q03",
+    "hash": "ad566dd49dde76c3043686f8086af2afbfb20f5015e1daaaa867b9b45be0c271",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Hành động then chốt của đáp án 0 (ドアを開けたまま押さえて) không có trong ảnh: khung cửa trống, không thấy cánh cửa nào; người nữ đứng cách khung cửa khá xa, một tay nắm hờ chạm tường, tay kia xoè ra, không giữ cửa. Khách đi vào phòng thì đúng. Mô tả scene.vi (một tay giữ cánh cửa đang mở) không khớp. Giấy dán tường chỉ có vạch xám, không chữ giả.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d9-q08",
+    "hash": "2499cf24271535bef01cd7aa6d39baff8aa9d8bcdc07be9a8eaccc324e57a114",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "scene.vi mới khớp ảnh: nữ (kẹp tóc mầm cây, áo xanh lá) đứng chắp tay trước ngực mỉm cười nhờ việc; nam (tóc đen dựng, vest xám than, cà vạt đỏ) kéo vali nhỏ, gãi đầu vẻ khó xử; không ai ngồi, không ai cầm điện thoại. Vẻ khó xử và vali không làm phương án nhiễu nào thành đúng (C \"いいですよ\" trái với vẻ mặt; A, D vô lý). Đáp án 1 đúng; tiếng Nhật tự nhiên, furigana đúng (社内報 しゃないほう); explanation đúng. Ghi chú: người nam có áo choàng đỏ sau lưng không có trong mô tả (lệch nhỏ, không ảnh hưởng đáp án); màn hình nền trống, không có chữ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d9-q29",
+    "hash": "ac543d656ae7f4ec964fe4fce0e5c2825b845fc6ef48a67aa92270a6e814e116",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Ảnh không thể hiện chi tiết mà explanation viện dẫn: người nữ cầm tài liệu quay về phía mình, đầu bút chạm khoảng giữa/trái trang chứ không gõ vào phần TRÊN CÙNG, và không giơ trang về phía người nam; trên bàn không có các tờ tài liệu khác. Câu \"Trong hình, chị gõ bút vào phần trên cùng của trang đầu\" vì vậy sai với ảnh. Thêm: cổ tay áo của cả hai (nữ x≈340,y≈440; nam x≈720,y≈445) có nét cong giống ký tự giả; áo tím có hoa văn thêu dạng nét chữ ở ve áo và vạt áo. Đáp án 1 vẫn đúng theo hội thoại.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d10-q15",
+    "hash": "a7cab3fb2550030fc6be49e6d151ba2ab86948f5b63b87637d389e31e356233c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng cảnh: máy in trên giá, nam IT (vest navy) khoanh tay, nữ (kẹp tóc mầm cây, áo xanh lá) đỡ laptop mở, nắp máy in đóng, không có giấy ra. Bảng điều khiển máy in chỉ có khối/vạch xám, không đọc được chữ. Đáp án 2 đúng, kính ngữ tự nhiên; explanation đúng. Ghi chú: nét mặt người nam giống cau có hơn là áy náy; người nữ đỡ laptop bằng một tay, tay kia gõ phím — lệch nhỏ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d10-q28",
+    "hash": "f6d78890eb35a07ac4dee9a9483ede27b68417c78859477badc4490ffa428981",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng cảnh: một nữ (tóc tím dài, kính tròn, áo tím) ngồi bàn, áp điện thoại lên tai, laptop mở (thấy mặt sau, không thấy màn hình), có máy in để bàn bên cạnh, không có ai khác. Ảnh không làm phương án nhiễu nào thành đúng; đáp án 3 đúng; furigana đúng (東西 とうざい, 承 うけたまわ, 受講票 じゅこうひょう). Ghi chú: hai huy hiệu tròn trên ve áo có hoa văn rối, không đọc được thành chữ; có thêm một bàn phím rời; máy in trông hơi giống thùng máy tính; cô nhìn ra phía người xem chứ không nhìn laptop — lệch nhỏ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q02",
+    "hash": "becb12ef447b331bf475df1ed14b91d691202ee25315a1faa9906bba6ef3c7b5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nam mặc vest xanh đậm quỳ trên sàn sát bàn, cắm cáp vào thân máy tính; nữ đứng bên phải ôm laptop gập. Đáp án 1 đúng và duy nhất (0: nữ không cắm cáp; 2: laptop gập; 3: không ai ngồi). Lệch nhỏ: thân máy đặt trước mép bàn, người nam ở ngang gầm bàn hơn là hẳn bên dưới, nhưng vẫn là phương án duy nhất mô tả đúng. Cổng sau thân máy chỉ là ký hiệu, không chữ đọc được. Không lỗi giải phẫu.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d3-q28",
+    "hash": "4169cf182c162adc81f94fe11d834ed99b59a61b0dddf118247824ebec8f86e3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nam ngồi ghế trước màn hình quay sang; nữ đứng cạnh bàn cầm tờ phiếu lớn và tờ hoá đơn nhỏ, chỉ có vạch xám trơn, không chữ/số. Lệch nhỏ: nữ đeo tai nghe có mic, không chỉ tay rõ vào dòng ngày; không ảnh hưởng đáp án (câu dựa vào hội thoại). Tiếng Nhật, furigana, giải thích ổn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d4-q01",
+    "hash": "09fdd6f28a966a1de93e9110bce1d665120efb11e3ecbd8aaa1c722211af1984",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nam vest xám than, cà vạt đỏ đứng cạnh cửa sổ áp điện thoại lên tai; nữ tóc nâu ngắn ngồi ở bàn gõ laptop, màn hình hiện toà khách sạn, không nhìn ra cửa sổ. Đáp án 2 đúng và duy nhất. Không chữ giả (điện thoại, laptop, giấy trơn). Lệch nhỏ: không thấy kẹp tóc mầm cây trên tóc người nữ, không ảnh hưởng đáp án.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q11",
+    "hash": "148e8e464d4d108561a2c862234ae70f52c5edfb66c2aaebdfaea28ab5de64c2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nhân vật chính tóc xanh đậm buộc hai bên, áo xanh, đứng giữa đầu bàn hơi cúi, hai tay chắp trước người; nam vest xám cà vạt đỏ và nữ vest be đuôi ngựa thấp ngồi hai bên, có sổ mở và bút, không ai vỗ tay. Sổ chỉ có vạch trơn. Không thấy màn chiếu nhưng không cần cho câu hỏi. Lệch nhỏ: băng đô là tai nghe có mic. Kính ngữ: 務めさせていただく đúng, các phương án sai sai rõ ràng; giải thích đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d6-q17",
+    "hash": "67a361cde7dfcbd73e6d736fd2dafd4d91c85d7ffe7fa2ece45a8df767b5900a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Khách nam tóc muối tiêu, kính chữ nhật, vest xám giơ vở xanh và sổ tay nâu có nhãn vàng về phía nữ nhân viên tóc tím, kính tròn, tạp dề xanh sẫm. Kệ trắng trơn, không chữ; nhãn vàng không chữ. Lệch nhỏ: nhãn vàng hình chữ nhật thay vì tròn, nữ nhân viên để tay buông hai bên thay vì chắp tay; không ảnh hưởng đáp án. Đáp án 1 khớp hội thoại; giải thích đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d8-q08",
+    "hash": "14089b3d4a9dc2458cca57a795c9f5debe726580241695e7d361d9ff6051671d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hai bàn cạnh nhau, nữ (tóc xanh đậm buộc hai bên, áo xanh dương) và nam (tóc đen dựng, vest xám than, cà vạt đỏ) đều áp ống nghe điện thoại bàn có dây xoắn; giấy trên bàn chỉ có vạch xám, không chữ/số, không đồng hồ/lịch; tay đủ ngón. Câu 発言聴解 không dựa vào ảnh; tiếng Nhật và kính ngữ đúng (中村 không さん, 出ております, お待ちいただけますでしょうか), furigana và explanation đúng. Lệch nhỏ: băng đô xanh nhạt của người nữ trông giống tai nghe chụp tai; dây ống nghe của cô vắt qua ngực áo thành nét xoắn sẫm (không phải chữ); không thấy rõ người nam đang nói/gật đầu.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d8-q22",
+    "hash": "62bccde6340e27a050eeaace681fe7ea72dc9fe924b12d39a01abff076e3ed74",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ghế đen và ghế xám cạnh nhau; nữ tóc nâu ngắn, kẹp mầm cây, áo xanh lá ngồi trên ghế xám; nam tóc muối tiêu, kính chữ nhật, vest xám đứng, một tay đặt lên lưng ghế đen. Không chữ/số (tờ giấy chỉ vạch xám), không lỗi giải phẫu. Duyệt lại chữ: tiếng Nhật tự nhiên, 40脚=よんじゅっきゃく, 1脚=いっきゃく đúng; phép tính A 21.000 > B 20.000/ghế, đáp án 1 đúng, explanation đúng. Lệch nhỏ cần sửa scene.vi: viết 'hai tay đặt trên tay vịn' nhưng trong ảnh hai tay cô đặt trên tờ giấy trên đùi và kẹp một bìa hồ sơ xanh lá trước ngực, tay vịn trống; nên đổi thành 'ôm bìa hồ sơ xanh lá, hai tay đặt trên tờ giấy để trên đùi'. Không ảnh hưởng đáp án (総合聴解).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d9-q03",
+    "hash": "dbcb634b45bc4d9339df01a3464def4eb3c8134b5ee05ff21627153b680c1251",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Ảnh không khớp các điểm câu hỏi dựa vào: (1) cánh cửa vàng ở giữa ảnh hiện ra chính diện như đang đóng, tay phải cô chỉ chạm mép trái cánh cửa (phía tay nắm) nên không đọc được là 'giữ cửa đang mở'; (2) tay kia cô xoè ra về phía TRÁI ảnh, ngược hướng người khách đang đi, không hướng vào phòng; (3) chỗ người khách bước tới là một dải tấm phẳng màu xám kim loại bên phải cánh cửa, trông giống cửa thang máy chứ không thấy bên trong phòng, không có bàn ghế như scene.vi mô tả — dễ làm người học phân vân với phương án 1 (エレベーター). Tiếng Nhật, furigana, explanation đều đúng; chỉ cần tạo lại ảnh: cửa mở rõ (thấy cánh cửa xoay vào, khe cửa), tay mời hướng vào trong phòng, thấy bàn ghế bên trong.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d9-q29",
+    "hash": "81ac45d86e6104885d4ef9f5ffcd0108a9f68bb88ceed2ec9a86ed727f9a3099",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Phòng họp nhỏ vách kính; nữ tóc tím dài, kính tròn, áo tím giơ trang đầu quay về phía nam, đầu bút đặt ở góc trên cùng của trang; nam tóc nâu ngắn, vest navy, cà vạt xám nghiêng người nhìn, cầm cuốn sổ nhỏ. Trang giấy chỉ có khối xanh trơn ở đầu và vạch xám, không chữ/số; không laptop/điện thoại; tay đủ ngón. Tiếng Nhật, furigana, đáp án 1 và explanation đúng. Lệch nhỏ: không thấy rõ hai người đang ngồi và không thấy biểu đồ cột hay tập giấy bấm ghim trên bàn; khối xanh đậm đầu trang hơi chói nhưng không phải chữ.",
+    "date": "2026-12-18"
   }
 ]

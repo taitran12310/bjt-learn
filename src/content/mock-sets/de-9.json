@@ -313,7 +313,7 @@
       "level": "J3",
       "scene": {
         "art": "d9-newsletter-ask",
-        "vi": "Văn phòng mở: một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) đứng, hai tay mở một tờ bản tin nội bộ có vài tấm ảnh (không có chữ) hướng về phía bạn, mỉm cười như đang nhờ việc. Bạn là nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) đứng đối diện, một tay xách cặp công tác, nhìn tờ bản tin. Không ai ngồi, không ai cầm điện thoại."
+        "vi": "Văn phòng mở: một nhân viên nữ (tóc nâu ngắn, kẹp tóc mầm cây, áo xanh lá) đứng, hai tay chắp trước ngực, mỉm cười như đang nhờ việc. Bạn là nhân viên nam (tóc đen dựng, vest xám than, cà vạt đỏ) đứng đối diện, một tay kéo một chiếc vali nhỏ như sắp đi công tác, nhìn cô với vẻ hơi khó xử. Không ai ngồi, không ai cầm điện thoại."
       },
       "audio": [
         {
@@ -342,7 +342,16 @@
           "Sai: người nữ là người nhờ bạn viết về sở thích của bạn; nhờ cô ấy viết thay là không hợp."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "2499cf24271535bef01cd7aa6d39baff8aa9d8bcdc07be9a8eaccc324e57a114"
+      }
     },
     {
       "id": "d9-q09",
@@ -1556,7 +1565,16 @@
           "Sai: góp ý là đưa kết luận lên đầu, không phải nhờ trưởng ban đọc từ trang cuối."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "81ac45d86e6104885d4ef9f5ffcd0108a9f68bb88ceed2ec9a86ed727f9a3099"
+      }
     },
     {
       "id": "d9-q30",

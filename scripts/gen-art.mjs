@@ -19,7 +19,8 @@
 //      node scripts/gen-art.mjs queue status     số khoá theo trạng thái và theo bộ
 //      node scripts/gen-art.mjs queue run [--limit N] [--dry]   mỗi khoá todo/rejected 1 ảnh → tools/art/out/scene/<khoá>-<lần>.*,
 //                                                ghi trạng thái sau MỖI ảnh, dừng khi hết hạn mức; chạy lại hôm sau (sau 7h VN) tiếp đúng chỗ
-//      node scripts/gen-art.mjs queue reject <khoá> "<lý do>"   ảnh bị reviewer loại → tạo lại ở lượt sau (tối đa 3 lần klein)
+//      node scripts/gen-art.mjs queue reject <khoá> "<lý do>"   ảnh bị reviewer loại → tạo lại ở lượt sau (tối đa MAX_KLEIN = 4 lần klein)
+//      node scripts/gen-art.mjs queue rescene <khoá> "<lý do>"  (SPEC-8 v9) đã viết lại scene.vi + p2 → đếm lại lần klein từ 0, 1 lần/khoá
 //      node scripts/gen-art.mjs pick tools/art/out/scene/<khoá>-1.png scene-<khoá>   chọn ảnh: WebP 1024×640 ≤ 220 KB + manifest,
 //                                                khoá thành picked
 //   7. node scripts/gen-art.mjs icon <tên|all>     icon riêng của web (512×512, không dùng 5 nhân vật) → tools/art/out/icon/
@@ -42,7 +43,7 @@ import { CHARACTERS, CHARACTER_IDS, EXTRAS } from '../src/lib/art.mjs';
 import { isQuotaError, missingKeys } from './lib/gen.mjs';
 import { SCENES, MOCK_SCENES, ICONS, HEROES, LOOK as SCENE_LOOK, iconPrompt } from './art-prompts.mjs';
 import {
-  sceneJob, buildQueueItems, mergeQueue, nextBatch, runQueue, markRejected, markPicked, formatStatus, queueSecretErrors, scrubSecrets,
+  sceneJob, buildQueueItems, mergeQueue, nextBatch, runQueue, markRejected, markRescene, questionCoreHash, markPicked, formatStatus, queueSecretErrors, scrubSecrets,
 } from './lib/queue.mjs';
 import { loadContent } from './lib/load.mjs';
 import { buildVastJobs, importVastResults, bundleSecretErrors, BUNDLE_SCRIPTS, REF_MAX } from './lib/vast.mjs';
@@ -415,7 +416,22 @@ async function queueCmd(sub, arg, rest, { dry }) {
     saveQueue(markRejected(queue, arg, reason, today()));
     return console.log(`${arg} → rejected (${reason}); tạo lại ở lượt queue run sau`);
   }
-  if (sub !== 'run') throw new Error('queue init | status | run [--limit N] [--dry] | reject <khoá> "<lý do>"');
+  if (sub === 'rescene') {
+    const reason = rest[0];
+    if (!arg || !reason) throw new Error('queue rescene <khoá> "<lý do>"');
+    const it = queue.items.find((x) => x.key === arg);
+    if (!it) throw new Error(`Khoá "${arg}" không có trong hàng đợi`);
+    // core lấy từ bản đã commit (HEAD) và phải trùng bản đang sửa: đổi cảnh không được đổi stem/options/answer/audio.
+    const find = (raw) => { const s = JSON.parse(raw); return (s.questions || s.items).find((x) => x.scene?.art === arg); };
+    const rel = `src/content/mock-sets/${it.set}.json`;
+    const head = find(execFileSync('git', ['show', `HEAD:${rel}`], { cwd: root, encoding: 'utf8' }));
+    const now = find(readFileSync(join(root, rel), 'utf8'));
+    if (!head || !now) throw new Error(`${arg}: không thấy câu dùng khoá này trong ${it.set}`);
+    if (questionCoreHash(head) !== questionCoreHash(now)) throw new Error(`${arg}: stem/options/answer/audio khác bản HEAD — đổi cảnh chỉ được sửa scene.vi, explanation`);
+    saveQueue(markRescene(queue, arg, reason, today(), { core: questionCoreHash(head) }));
+    return console.log(`${arg}: đổi cảnh (SPEC-8 v9), đếm lại lần klein từ 0 (${reason})`);
+  }
+  if (sub !== 'run') throw new Error('queue init | status | run [--limit N] [--dry] | reject <khoá> "<lý do>" | rescene <khoá> "<lý do>"');
   const limit = Number(flag('limit')) || Infinity;
   if (dry) {
     for (const it of nextBatch(queue, { limit })) {

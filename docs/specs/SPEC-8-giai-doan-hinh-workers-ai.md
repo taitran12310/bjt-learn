@@ -1,6 +1,8 @@
 # SPEC-8: Giai đoạn hình Đề 1–10 bằng Workers AI
 
-- Trạng thái: Draft (v8 — lượt klein thứ 4 chạy bằng Workers AI `queue run`, 1 ảnh/khoá, người dùng chọn 2026-12-18; v7 — sau vòng 3 (prompt `p2`, 3 ứng viên/khoá) còn 23/108 khoá trượt, 9 khoá Đề 3–6 đã đủ 3 lần klein, Đề 3 và
+- Trạng thái: Draft (v9 — sau vòng 4 còn 13 khoá trượt; người dùng được báo (sai) là cả 13 đã đủ 4 lần klein và Đề 8, 9 mỗi bộ 3 khoá vượt trần
+  2 ảnh `flux-2-dev` — thực tế chỉ 5 khoá Đề 3–6 đủ 4 lần, 8 khoá Đề 8–10 mới 3 lần; người dùng chọn (2026-12-18) sửa cảnh rồi tạo lại: khoá trượt vì đồ vật hay bị vẽ chữ mà đáp án không cần được viết lại `scene.vi` + `p2`, đếm lại lần
+  klein (mục 10, AC-8-13); v8 — lượt klein thứ 4 chạy bằng Workers AI `queue run`, 1 ảnh/khoá, người dùng chọn 2026-12-18; v7 — sau vòng 3 (prompt `p2`, 3 ứng viên/khoá) còn 23/108 khoá trượt, 9 khoá Đề 3–6 đã đủ 3 lần klein, Đề 3 và
   Đề 4 mỗi bộ 3 khoá vượt trần 2 ảnh `flux-2-dev`; người dùng chọn (2026-12-18) thêm một lượt klein thay vì nới trần: MAX_KLEIN = 4, lượt 4
   dùng `p2` viết lại theo lý do trượt và có câu khẳng định cho lỗi lặp (cổ tay áo, mặt máy/xe) (mục 10, AC-8-12); v5 — Đề 3–10 vòng 1 trượt 108/240; thí nghiệm mù 12 cảnh × 3 seed: prompt cũ đạt 8/36, prompt viết lại kiểu B đạt 29/36;
   người dùng chọn B (2026-12-18): khoá bị loại của Đề 3–10 dùng prompt `p2` khẳng định, gọi người bằng ngoại hình + vị trí, 3 seed mỗi lần
@@ -99,8 +101,19 @@ tạo hình có thể đổi sau (ví dụ thuê GPU cho các ảnh klein làm k
      màu (cụm "plain" trong cùng câu với vật đó). MAX_KLEIN = 4 áp cho mọi khoá là chủ ý (một hằng số), không chỉ 9 khoá Đề 3–6. (v8, người dùng 2026-12-18: chỉ 23
      khoá nên không thuê GPU) lượt 4 chạy `queue run` Workers AI, 1 ảnh/khoá, không có bước chọn trước; ảnh vẫn `pick` rồi 2 reviewer như trên. Khoá vẫn trượt sau lần 4: `flux-2-dev` trong trần 2 ảnh/bộ; vượt trần hoặc vẫn trượt thì báo người dùng.
      Khoá đã pick giữ nguyên `p2` (manifest.prompt khớp ảnh, AC-8-10).
+   - **(v9) Đổi cảnh** (người dùng chọn 2026-12-18 thay vì nới trần `flux-2-dev` cho Đề 8, 9): khoá trượt vì một đồ vật hay bị vẽ chữ
+     (catalogue, thực đơn, bản tin…) mà đáp án không cần nhìn đồ vật đó thì viết lại cảnh: bỏ đồ vật đó khỏi `scene.vi` và `p2`, sửa
+     luôn lỗi phụ đã nêu trong lý do trượt (vd. hai cặp → một vali), sửa `explanation` nếu có nhắc hình; `stem`, phương án, đáp án, lời
+     thoại giữ nguyên (kiểm bằng `questionCoreHash` ghi vào hàng đợi lúc đổi cảnh). Câu đổi cảnh được 2 reviewer duyệt lại cả chữ lẫn ảnh (hash đổi).
+     `queue rescene <khoá> "<lý do>"`: khoá phải đang `rejected`, đếm lại `kleinAttempts` từ 0, ghi `rescenes` (tối đa 1 lần/khoá), `core`
+     = `questionCoreHash` của câu ở bản HEAD (CLI báo lỗi nếu bản đang sửa khác HEAD ở stem/options/answer/audio), `resceneReason` = lý do đổi
+     cảnh, giữ lý do trượt cũ trong `reason`; đổi cảnh được làm ở bất kỳ lần klein nào (không cần đủ MAX_KLEIN); khoá đã đổi cảnh mà vẫn trượt sau MAX_KLEIN lần: `flux-2-dev`; rồi
+     tạo bằng `queue run` (Workers AI) như khoá thường. Lượt này đổi cảnh 3 khoá: d8-two-sample-chairs (bỏ catalogue), d8-catalog-room-leaflet
+     (bỏ thực đơn và chồng catalogue), d9-newsletter-ask (bỏ bản tin). 5 khoá Đề 8–10 còn lại mới 3 lần klein: chạy lần klein thứ 4 cùng
+     lượt (`queue run`). 5 khoá Đề 3, 4, 6 đã đủ 4 lần: `flux-2-dev` (Đề 3: 2, Đề 4: 1, Đề 6: 2, trong trần). Khoá nào còn trượt sau lượt
+     này mới dùng `flux-2-dev`, mỗi bộ ≤ 2 ảnh.
 
-Không làm: đổi nội dung câu hỏi/đáp án (trừ `scene.vi` như mục 6), Đề 11–30, đổi icon/banner, so sánh model trên GPU (thuê GPU để chạy
+Không làm: đổi nội dung câu hỏi/đáp án (trừ `scene.vi` như mục 6, (v9) `explanation` khi đổi cảnh), Đề 11–30, đổi icon/banner, so sánh model trên GPU (thuê GPU để chạy
 klein được phép theo SPEC-10, mục 1).
 
 ## Tiêu chí chấp nhận
@@ -137,6 +150,10 @@ klein được phép theo SPEC-10, mục 1).
   không phân biệt hoa thường, tính cả số nhiều; "câu" = đoạn tách theo dấu chấm. Khoá đã đủ 4 lần klein vẫn bị kiểm (chủ ý, vô hại).
   Việc `p2` sửa đúng lý do trượt kiểm bằng tay (bước chọn trước và 2 reviewer), không có test tự động.
   (Khoá đã tạo lượt 4 chuyển `generated` nên ra khỏi phạm vi test — đúng ý: chỉ chặn trước lúc pack.) Test: art-pipeline, vast.
+- **AC-8-13** (v9) `markRescene`: chỉ nhận khoá `rejected`, đặt `kleinAttempts` = 0, `rescenes` +1, ghi `core` và lý do (kèm lý do cũ); khoá
+  đang trạng thái khác, khoá đã đổi cảnh 1 lần, thiếu lý do, thiếu `core` thì báo lỗi; `questionCoreHash` đổi khi `stem`/`options`/`answer`/
+  `audio` đổi và không đổi khi chỉ `scene.vi`/`explanation` đổi; câu của khoá có `rescenes` có `questionCoreHash` = `core`; sau đổi cảnh khoá vào lại `nextBatch`. Khoá có `rescenes` trong hàng đợi thì `scene.vi` của
+  câu và `p2` không nhắc đồ vật đã bỏ (catalogue/catalog, thực đơn/menu, bản tin/newsletter). Test: art-pipeline.
 - **AC-8-8** Câu luyện: 9 khoá còn chờ có ảnh pick và được duyệt (gồm `alt` viết tay khớp ảnh); content test 16 hết TODO (25 câu ↔ 25 khoá). Test: content.
 
 ## Luồng chạy
@@ -153,6 +170,7 @@ flowchart TD
   V -- fail --> D{Sửa scene.vi là đủ?}
   D -- có --> E[Sửa scene.vi, duyệt lại câu] --> V
   D -- không --> X{Đã MAX_KLEIN lần klein? v7: 4}
+  X -- chưa hoặc rồi, v9: đồ vật hay vẽ chữ mà đáp án không cần --> RS[Đổi cảnh, tối đa 1 lần/khoá: sửa scene.vi + p2, queue rescene, duyệt lại chữ; trượt lại sau MAX_KLEIN lần thì F] --> R
   X -- chưa --> J[rejected; v5 Đề 3–10: thêm p2 kiểu B; v7: viết lại p2 theo lý do trượt] --> N2[Đề 3–10, p2: vast pack --seeds 3, GPU thuê] --> C2{Người làm chọn trước: có ứng viên dùng được?}
   C2 -- có --> K
   C2 -- không --> J2[queue reject] --> X
