@@ -63,7 +63,7 @@ export function layout(ctx, { page, title, description, body, hero = '', jsonLd 
   const style = accent ? ` style="--accent:${esc(accent)}"` : '';
 
   return `<!DOCTYPE html>
-<html lang="vi"${hero ? ' class="snap-home"' : ''}>
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="viewport" content="width=device-width, initial-scale=1">

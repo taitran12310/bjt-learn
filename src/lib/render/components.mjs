@@ -120,14 +120,14 @@ export function vocabList(vocab) {
 }
 
 /** FAQ; câu có `chart: "levels"` kèm biểu đồ thang điểm (chữ trả lời giữ nguyên để khớp JSON-LD). */
-export function faqSection(items, { heading = 'Câu hỏi thường gặp', ctx, collapsible = false, cls = '', more = '', intro = '' } = {}) {
+export function faqSection(items, { heading = 'Câu hỏi thường gặp', ctx, collapsible = false, cls = '', more = '', intro = '', num = '' } = {}) {
   const charts = { levels: scoreScale, structure: structureDonuts, review: reviewCards };
   const extra = (f) => (ctx && charts[f.chart] ? charts[f.chart](ctx) : '');
   // collapsible (trang chủ, v16): câu hỏi thu gọn, mở ra thấy câu trả lời + biểu đồ; chữ giữ nguyên để khớp JSON-LD FAQPage.
   const item = (f, i) => (collapsible
     ? `<details class="faq-item"${i === 0 ? ' open' : ''}><summary><h3>${esc(f.q)}</h3></summary><p>${esc(f.a)}</p>${extra(f)}</details>`
     : `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>${extra(f)}</div>`);
-  return `<section id="faq" class="faq${cls ? ` ${cls}` : ''}" aria-labelledby="faq-h">${intro ? `<div class="faq-wrap faq-cols"><div class="faq-intro">${intro}<h2 id="faq-h">${esc(heading)}</h2>${more}</div><div class="faq-list">${items.map(item).join('')}</div></div>` : `<div class="faq-wrap"><h2 id="faq-h">${esc(heading)}</h2>${items.map(item).join('')}${more}</div>`}</section>`;
+  return `<section id="faq" class="faq${cls ? ` ${cls}` : ''}" aria-labelledby="faq-h">${intro ? `<div class="faq-wrap faq-cols"><div class="faq-intro">${intro}<h2 id="faq-h">${esc(heading)}</h2>${more}</div><div class="faq-list">${items.map(item).join('')}</div></div>` : `<div class="faq-wrap"><h2 id="faq-h">${num ? `<span class="sec-no" aria-hidden="true">${num}</span> ` : ''}${esc(heading)}</h2>${items.map(item).join('')}${more}</div>`}</section>`;
 }
 
 const J5_COLOR = '#6b7280';
@@ -175,45 +175,47 @@ export function reviewCards(ctx) {
     + `<p class="review-legend"><span class="can">Xanh</span>: được xem lại và sửa đáp án trong thời gian của phần. <span class="cannot">Đỏ</span>: làm lần lượt theo âm thanh, đã qua là không sửa được.</p>`;
 }
 
-/**
- * "BJT trong 30 giây" (v16, AC-1-33): 4 thẻ số liệu HTML/CSS thay infographic canvas; mọi số lấy từ facts.json.
- * Thanh màu chỉ trang trí (aria-hidden); chữ trong thẻ mang đủ thông tin.
- */
-/**
- * Lưới khối "BJT trong 30 giây" (v17, AC-1-35): 80 câu (3 phần + 3 dạng câu), quay lại sửa, ~2 giờ (dòng thời gian), 0–800 (thanh 6 ô + mốc).
- * Mọi số lấy từ facts.json; chữ thật trong HTML (bot, trình đọc màn hình, bản in đọc được).
- */
-export function quickGrid(ctx) {
-  const { facts, levels } = ctx;
-  const parts = facts.structure.parts;
-  const short = { 1: 'Nghe', 2: 'Nghe + đọc', 3: 'Đọc' };
-  const no = parts.filter((p) => !p.canReturn).map((p) => p.part);
-  const yes = parts.filter((p) => p.canReturn).map((p) => p.part);
-  const hours = /Khoảng (\d+) giờ/.exec(facts.structure.duration);
-  if (!hours) throw new Error('facts.structure.duration phải có dạng "Khoảng N giờ"');
-  const noBreak = /không có giờ nghỉ/i.test(facts.structure.duration);
-  return `<div class="q-grid">
-  <article class="q-box q-80"><p class="q-big"><b>${facts.structure.total}</b> câu · ${parts.length} phần · trắc nghiệm 4 lựa chọn</p>
-    <ul class="q-parts" style="grid-template-columns:${parts.map((p) => `${p.count}fr`).join(' ')}">${parts.map((p) => `<li style="--c:${PART_COLORS[p.part]}"><b>Phần ${p.part} · ${short[p.part]} · ${p.count} câu</b><span lang="ja">${p.types.map((t) => esc(t.ja)).join(' · ')}</span></li>`).join('')}</ul>
-    <p class="q-note">${parts.reduce((n, p) => n + p.types.length, 0)} dạng câu, mỗi phần ${parts[0].types.length} dạng, xếp theo đúng thứ tự trên.</p></article>
-  <article class="q-box q-back"><p class="q-title">Quay lại sửa?</p><p class="q-note">Chỉ phần ${yes.join(', ')} được quay lại</p>
-    <ul class="q-rows"><li class="no"><span>Phần ${no.join(', ')}</span><b>Không</b></li><li class="yes"><span>Phần ${yes.join(', ')}</span><b>Được</b></li></ul></article>
-  <article class="q-box q-time"><p class="q-big"><b>~${hours[1]}</b> giờ, ${noBreak ? 'không có giờ nghỉ' : 'có giờ nghỉ'}</p>
-    <ul class="q-line" style="grid-template-columns:${parts.map((p) => `${p.minutes}fr`).join(' ')}">${parts.map((p) => `<li style="--c:${PART_COLORS[p.part]}">Phần ${p.part} · ${p.minutes} phút</li>`).join('')}</ul>
-    <p class="q-note">Phần 1–2 chạy theo âm thanh; thời gian là khoảng.</p></article>
-  <article class="q-box q-score"><p class="q-big"><b>0–${SCORE_MAX}</b> điểm IRT, ${facts.levels.items.length} level</p>${scaleBar(facts, levels, { ticks: true })}</article>
-</div>`;
-}
-
-/** Thanh 6 ô thang điểm theo đúng khoảng facts.json (J5 đến J1+), có nhãn level trong ô; ticks: mốc số đặt đúng min/800 dưới ranh giới ô. */
-export function scaleBar(facts, levels, { ticks = false } = {}) {
-  const color = Object.fromEntries(levels.map((l) => [l.factLevel, l.color]));
+/** Mục 01 trang chủ (SPEC-16): dải level J5 đến J1+, mốc đặt đúng min/800; J4…J1+ liên kết tới trang level, J5 là chữ. */
+export function levelTrack(ctx) {
+  const { facts, levels, urls } = ctx;
+  const byFact = Object.fromEntries(levels.map((l) => [l.factLevel, l]));
   const scale = [...facts.levels.items].sort((a, b) => a.min - b.min);
   const pct = (n) => `${+(n / SCORE_MAX * 100).toFixed(3)}%`;
-  const end = (l) => (l.max >= SCORE_MAX ? SCORE_MAX : l.max + 1);
-  const cells = scale.map((l) => `<span style="width:${pct(end(l) - l.min)};--c:${esc(color[l.id] || J5_COLOR)}">${esc(l.id)}</span>`).join('');
-  const marks = ticks ? `<p class="q-ticks" aria-hidden="true">${[...scale.map((l) => l.min), SCORE_MAX].map((t) => `<span style="left:${pct(t)}">${t}</span>`).join('')}</p>` : '';
-  return `<p class="q-scale" aria-label="${esc(`Thang điểm 0–${SCORE_MAX}: ${scale.map((l) => `${l.id} ${l.min}–${l.max}`).join(', ')}`)}">${cells}</p>${marks}`;
+  const color = (l) => esc(byFact[l.id]?.color || J5_COLOR);
+  const range = (l, i) => (i === 0 || l.max >= SCORE_MAX ? `${l.min}–${l.max}` : `${l.min}+`);
+  const items = scale.map((l, i) => {
+    const lv = byFact[l.id];
+    const inner = `<b>${esc(l.id)}</b><span>${range(l, i)}</span>`;
+    return `<li style="left:${pct(l.min)};--c:${color(l)}">${lv
+      ? `<a href="${urls.path(`${lv.id}/`)}" aria-label="Luyện ${esc(l.id)} (${l.min}–${l.max} điểm)">${inner}</a>`
+      : `<span class="lv-pt">${inner}</span>`}</li>`;
+  }).join('');
+  const grad = `linear-gradient(90deg, ${scale.map((l) => `${color(l)} ${pct(l.min)}`).join(', ')})`;
+  return `<div class="lv-wrap"><p class="lv-top"><span>Thang điểm 0–${SCORE_MAX} · ${scale.length} level</span><b>Mục tiêu cao nhất: ${esc(scale.at(-1).id)}</b></p>
+  <ol class="lv-track" style="--g:${grad}">${items}</ol>
+  <p class="lv-note">Level trên trang là mức mục tiêu để luyện, không phải điểm ước lượng. Điểm BJT tính theo IRT nên không phải số câu đúng.</p></div>`;
+}
+
+/** Thẻ "Cấu trúc đề thi BJT" (SPEC-16 AC-16-4): mọi số lấy từ facts.structure. */
+export function structureCard(ctx) {
+  const { facts, urls } = ctx;
+  const s = facts.structure;
+  const parts = s.parts;
+  const sum = parts.reduce((n, p) => n + p.minutes, 0);
+  const back = parts.filter((p) => p.canReturn).map((p) => p.part).join(', ');
+  return `<article class="home-card"><p class="hc-kicker">BJT là gì?</p>
+  <h3>Cấu trúc đề thi BJT <span class="hc-meta">${s.total} câu · ${parts.length} phần · khoảng ${sum} phút</span></h3>
+  <ul class="part-tiles">${parts.map((p) => `<li style="--c:${PART_COLORS[p.part]}"><b lang="ja">${esc(p.ja)}</b><span>${esc(p.vi)}</span><small>${p.count} câu · ${esc(p.time)}</small></li>`).join('')}</ul>
+  <p class="hc-foot">Thang điểm 0–${SCORE_MAX}, không có đậu/rớt · chỉ phần ${back} được quay lại sửa · <a href="${urls.path('bjt-la-gi/')}">BJT là gì ${chev()}</a></p></article>`;
+}
+
+/** Thẻ "Chiến lược" (SPEC-16 AC-16-5): chip là tiêu đề hướng dẫn chính thức trong facts.strategy. */
+export function strategyCard(ctx) {
+  const { facts, urls } = ctx;
+  return `<article class="home-card"><p class="hc-kicker">Chiến lược đạt điểm cao</p>
+  <h3>Phân bổ thời gian và mẹo theo từng phần</h3>
+  <ul class="chips">${facts.strategy.official.map((r) => `<li>${esc(r.title)}</li>`).join('')}</ul>
+  <p class="hc-foot"><a href="${urls.path('chien-luoc/')}">Chiến lược làm bài ${chev()}</a></p></article>`;
 }
 
 export const SCORE_MAX = 800;

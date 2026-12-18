@@ -70,6 +70,9 @@ Tài liệu này không tạo hình nào. Phần 4 là kế hoạch để ngư�
 | C3 | `src/assets/img/icon/search.png` | Ô tìm bộ đề (SPEC-12) | 256×256 → 20 px | `a magnifying glass with a gold rim and purple lens` | Chỉ làm nếu muốn biểu tượng trong ô tìm |
 | D1 | `src/assets/og.png` (thay) | Ảnh chia sẻ Facebook/Zalo | 1200×630 PNG → nén ≤ 200 KB (hiện 608 KB) | Dùng lại banner trang chủ, ghép logo và chữ "Luyện thi BJT J4–J1+" bằng công cụ dựng (không để AI viết chữ) | Chỉ hậu kỳ, không cần sinh mới; giảm dung lượng là chính |
 | D2 | `src/assets/img/hero/home-portrait.webp` | Banner trang chủ trên điện thoại dọc (hiện cắt 24 % từ ảnh ngang) | 900×1600, ≤ 110 KB | `vertical composition, Mount Fuji at top, five-storey pagoda and sakura tree at bottom right, full moon, purple dusk, large calm sky in the middle for a headline` | `<picture>` với `media="(orientation: portrait)"`; giữ cảnh như banner hiện tại |
+| E1 | `src/assets/img/deco/pagoda-line.svg` (hoặc `.webp` nền trong) | Trang trí mép trái mục 01 trang chủ (SPEC-16, theo ảnh mẫu) | 480×560, ≤ 25 KB; nét một màu, nền trong suốt | `minimal monoline line art, five-storey Japanese pagoda with Mount Fuji behind and a few birds, thin even white strokes, no fill, no shading, transparent background, lots of empty space` | Đặt ở `::after` của `.band`, `opacity: .08` (tối) / `.12` màu tím (sáng), `pointer-events: none`, ẩn ≤ 1240 px; nếu AI ra nét không đều thì vector hoá (potrace) rồi tối ưu SVG |
+| E2 | `src/assets/img/deco/sakura-line.svg` | Trang trí mép phải mục 01 (cành anh đào, mây) | 520×420, ≤ 25 KB | `minimal monoline line art, a cherry blossom branch entering from the top right, small clouds and distant mountains, thin even strokes, no fill, transparent background` | Cùng cách đặt E1, đối xứng bên phải |
+| E3 | `src/assets/img/deco/sparkle.svg` | Ngôi sao bốn cánh trang trí góc mục 02 | 96×96, ≤ 2 KB | Vẽ tay SVG (không cần AI): hình sao bốn cánh cong | Có thể làm ngay bằng SVG viết tay; đặt `opacity: .5` |
 
 ### 4.3 Thứ tự làm
 
@@ -79,6 +82,7 @@ Tài liệu này không tạo hình nào. Phần 4 là kế hoạch để ngư�
 4. A1–A4
 5. C2–C3
 6. C1 (chỉ làm nếu cần)
+7. E1–E2: nét mảnh trang trí trang chủ (SPEC-16), sinh cùng lượt thuê với nhóm A; E3 vẽ tay, không cần GPU
 
 ### 4.4 Lưu ý
 

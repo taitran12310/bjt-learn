@@ -1,7 +1,7 @@
 // Nội dung từng trang (phần <main>, và banner của trang chủ); khung chung ở layout.mjs.
 import { esc } from '../html.mjs';
 import { sourceNote } from './layout.mjs';
-import { chev, quickGrid, scaleBar, levelCards, PART_COLORS, levelIcon, LEVEL_STAGE, scoreTable, scoreScale, structureDonuts, faqSection, questionCard, vocabList, typeNames, assetImg } from './components.mjs';
+import { chev, levelTrack, structureCard, strategyCard, levelCards, PART_COLORS, levelIcon, LEVEL_STAGE, scoreTable, scoreScale, structureDonuts, faqSection, questionCard, vocabList, typeNames, assetImg } from './components.mjs';
 import { icon, starRow } from '../../assets/js/icons.mjs';
 import { HERO_PATH } from '../art.mjs';
 import { buildRealExam, secondsPerQuestion, partSeconds, HISTORY_KEY, HISTORY_MAX } from '../../assets/js/core.mjs';
@@ -36,14 +36,15 @@ export function homeHero(ctx) {
     <p class="hero-actions"><a class="btn light" href="#levels">Bắt đầu luyện ${chev()}</a><a class="btn ghost" href="${urls.path('thi-thu/')}">${icon('clock')} Thi thử tính giờ</a></p>
     <ul class="hero-points">${HERO_POINTS.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
   </div>
-  <a class="hero-down" href="#levels" aria-label="Xuống mục chọn level">${chev('down')}</a>
 </section>`;
 }
 
-/** Các mục của trang chủ dạng landing page (v16, AC-1-33): id, nhãn cho dải chấm điều hướng. */
+/** Các mục trang chủ theo thứ tự ảnh mẫu (SPEC-16 AC-16-2): id, nhãn cho dải chấm điều hướng. */
 export const HOME_SECTIONS = Object.freeze([
-  ['top', 'Đầu trang'], ['levels', 'Chọn level mục tiêu'], ['quick', 'BJT trong 30 giây'], ['mock', 'Thi thử'], ['faq', 'Câu hỏi thường gặp'],
+  ['top', 'Đầu trang'], ['about', 'BJT là gì và chiến lược'], ['mock', 'Đề thi thử'], ['levels', 'Luyện theo level'], ['faq', 'Câu hỏi thường gặp'],
 ]);
+/** Tiêu đề mục đánh số "01." (SPEC-16): số chỉ trang trí, CSS in hoa chữ. */
+const secTitle = (id, n, title) => `<h2 id="${id}-h"><span class="sec-no" aria-hidden="true">0${n}.</span> ${title}</h2>`;
 
 /** Nguồn thu gọn: một dòng "Nguồn", mở ra đủ liên kết và ngày đối chiếu (v16). */
 const sourceMore = (facts, keys, checked) => `<details class="src-more"><summary>Nguồn</summary>${sourceNote(facts, keys, checked)}</details>`;
@@ -61,7 +62,9 @@ function homeSetCard(ctx, n, released) {
   const act = released
     ? `<a class="btn ${n === 1 ? 'light' : 'ghost'}" href="${urls.path(`thi-thu/${released.id}/`)}">Bắt đầu ${esc(name)}</a>`
     : '<span class="set-soon">Sắp phát hành</span>';
-  return `<li class="set-tile${released ? '' : ' is-soon'}"><b class="set-name">${esc(name)}</b>${bar}${meta}${act}</li>`;
+  const types = parts.reduce((n, p) => n + p.types.length, 0);
+  const tags = `<span class="set-tags"><span>${types} dạng câu</span><span>Có giải thích</span></span>`;
+  return `<li class="set-tile${released ? '' : ' is-soon'}"><b class="set-name">${esc(name)}</b>${bar}${meta}${tags}${act}</li>`;
 }
 
 export function homeMain(ctx, { sets = [] } = {}) {
@@ -72,42 +75,31 @@ export function homeMain(ctx, { sets = [] } = {}) {
   const hi = facts.levels.items[0].id;
   const byId = Object.fromEntries(sets.map((st) => [st.id, st]));
   const setCards = Array.from({ length: HOME_SET_COUNT }, (_, i) => homeSetCard(ctx, i + 1, byId[`de-${i + 1}`])).join('');
-  return `<section id="levels" class="home-sec levels-section" aria-labelledby="levels-h">
-  <div class="sec-head">
-    <div><p class="sec-kicker">Bước 1</p>
-    <h2 id="levels-h">Chọn level mục tiêu</h2>
-    <p class="sec-lead">Mỗi level là một chặng học, từ cuốn sổ tay nhập môn đến cuốn sách tinh thông. Chọn mức điểm bạn muốn đạt, rồi luyện từng dạng câu.</p></div>
-    <div class="scale-card"><p class="scale-head"><b>Thang điểm BJT</b><span>0–800 · ${nLevels} level</span></p>${scaleBar(facts, levels)}
-    <p class="scale-text">Level trên trang là mức mục tiêu để luyện, không phải điểm ước lượng. Điểm BJT tính theo IRT nên không phải số câu đúng.</p></div>
+  return `<section id="about" class="home-sec band" aria-labelledby="about-h">
+  ${secTitle('about', 1, 'BJT là gì &amp; chiến lược ôn luyện')}
+  <p class="sec-lead">Hiểu cấu trúc bài thi, thang điểm ${nLevels} level ${esc(lo)}–${esc(hi)} và lộ trình luyện từ J4 đến J1+.</p>
+  ${levelTrack(ctx)}
+  <div class="home-cards">${structureCard(ctx)}${strategyCard(ctx)}</div>
+  ${sourceMore(facts, [...facts.overview.src, ...facts.structure.src, ...facts.rules[1].src, ...facts.levels.src], facts.structure.checked)}
+</section>
+<section id="mock" class="home-sec mock-sec" aria-labelledby="mock-h" data-home>
+  <div class="sec-head row">
+    <div>${secTitle('mock', 2, 'Đề thi thử chuẩn format BJT')}
+    <p class="sec-lead">Mỗi bộ đề ${facts.structure.total} câu theo đúng cấu trúc kỳ thi, mỗi phần một đồng hồ. Phần nghe đi tuần tự, phần đọc quay lại sửa được. Nộp bài xem ngay kết quả theo từng phần và dạng câu.</p></div>
+    <p class="streak" data-streak hidden>${icon('flame')} <span data-streak-text></span></p>
   </div>
+  <div class="info-strip"><p class="ok-line">Không cần đăng nhập · Lưu kết quả trên trình duyệt này (<a href="${urls.path('lich-su/')}">Xem lịch sử</a>)</p>
+    <p class="audio-check" hidden>Kiểm tra âm thanh: <span data-audio-status aria-live="polite">chưa kiểm tra</span> <button type="button" class="btn small" data-audio-check>Nghe thử</button></p></div>
+  <ul class="set-grid">${setCards}<li class="set-tile set-quick"><b class="set-name">Thi nhanh</b><span class="set-meta">Ít thời gian? Làm một đề rút gọn trộn câu từ mọi phần, có đồng hồ và kết quả theo từng phần.</span><a class="btn" href="${urls.path('thi-thu/')}">Vào thi thử</a></li></ul>
+  <div class="recent" data-recent hidden><p class="recent-h"><b>Lịch sử thi thử trên trình duyệt này</b><a href="${urls.path('lich-su/')}">Xem chi tiết</a></p><ol class="recent-list" data-recent-list></ol></div>
+</section>
+<section id="levels" class="home-sec levels-section band" aria-labelledby="levels-h">
+  ${secTitle('levels', 3, 'Luyện theo level')}
+  <p class="sec-lead">Mỗi level là một chặng học, từ cuốn sổ tay nhập môn đến cuốn sách tinh thông. Chọn mức điểm bạn muốn đạt, rồi luyện từng dạng câu.</p>
   ${levelCards(ctx)}
   ${sourceMore(facts, facts.levels.src, facts.levels.checked)}
 </section>
-<section id="quick" class="home-sec quick-sec" aria-labelledby="quick-h">
-  <div class="sec-head row">
-    <div><p class="sec-kicker">Hiểu kỳ thi</p>
-    <h2 id="quick-h">BJT trong 30 giây</h2>
-    <p class="sec-lead">Bài thi tiếng Nhật thương mại, không có đậu/rớt: điểm 0–800, xếp vào ${nLevels} level ${esc(lo)}–${esc(hi)}.</p></div>
-    <p class="sec-actions"><a class="btn" href="${urls.path('bjt-la-gi/')}">BJT là gì</a><a class="btn primary" href="${urls.path('chien-luoc/')}">Chiến lược làm bài ${chev()}</a></p>
-  </div>
-  ${quickGrid(ctx)}
-  ${sourceMore(facts, [...facts.overview.src, ...facts.structure.src, ...facts.rules[1].src], facts.structure.checked)}
-</section>
-<section id="mock" class="home-sec mock-sec" aria-labelledby="mock-h">
-  <div class="sec-head row">
-    <div><p class="sec-kicker">Bước 2</p>
-    <h2 id="mock-h">Thi thử như thi thật</h2>
-    <p class="sec-lead">Mỗi bộ đề ${facts.structure.total} câu theo đúng cấu trúc kỳ thi, mỗi phần một đồng hồ. Phần nghe đi tuần tự, phần đọc quay lại sửa được.</p></div>
-    <p class="streak" data-streak hidden>${icon('flame')} <span data-streak-text></span></p>
-  </div>
-  <ul class="set-grid">${setCards}<li class="set-tile set-quick"><b class="set-name">Thi nhanh</b><span class="set-meta">Ít thời gian? Làm một đề rút gọn trộn câu từ mọi phần, có đồng hồ và kết quả theo từng phần.</span><a class="btn gold" href="${urls.path('thi-thu/')}">Vào thi thử</a></li></ul>
-  <ul class="mock-points">
-    <li>${icon('clock')}<b>Đồng hồ riêng từng phần</b><span>Hết giờ tự sang phần sau, như phòng thi.</span></li>
-    <li>${icon('trophy')}<b>Kết quả theo từng phần</b><span>Biết ngay phần và dạng câu nào yếu để luyện tiếp ở trang level.</span></li>
-    <li>${icon('history')}<b>Lưu lịch sử trên máy bạn</b><span>Không cần tài khoản; <a href="${urls.path('lich-su/')}">Xem lịch sử</a>.</span></li>
-  </ul>
-</section>
-${faqSection(facts.faq.slice(0, 4), { ctx, collapsible: true, cls: 'home-sec', intro: '<p class="sec-kicker">Hỏi nhanh</p>', more: `<p class="sec-lead">Bốn câu người mới hay hỏi nhất. Câu trả lời đầy đủ, kèm nguồn chính thức, nằm ở trang BJT là gì.</p><p class="faq-more"><a class="btn" href="${urls.path('bjt-la-gi/')}#faq">Xem tất cả câu hỏi ${chev()}</a></p>` })}
+${faqSection(facts.faq.slice(0, 4), { ctx, collapsible: true, cls: 'home-sec', num: '04.', more: `<p class="faq-more"><a class="btn" href="${urls.path('bjt-la-gi/')}#faq">Xem tất cả câu hỏi ${chev()}</a></p>` })}
 <nav class="sec-dots" aria-label="Các mục trang chủ">${dots}</nav>`;
 }
 
