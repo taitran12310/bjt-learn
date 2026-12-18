@@ -429,7 +429,11 @@ test('AC-11-17: frames ghi thẻ đủ câu; next: kiểm khung → sửa câu b
   writeFileSync(join(W, 'frames.json'), JSON.stringify([{ id: `d${NEW}-q17`, old: 'd99-q01', why: 'x' }]));
   assert.match(pipe(tmp, 'next', String(NEW)), /sai định dạng/);
   writeFileSync(join(W, 'frames.json'), JSON.stringify([{ id: `d${NEW}-q17`, old: 'd9-q24', why: 'đơn gấp, làm thêm giờ' }]));
-  assert.match(pipe(tmp, 'next', String(NEW)), /nghi 1 câu \(d\d+-q17\)/);
+  assert.match(pipe(tmp, 'next', String(NEW)), /nghi 1 câu, 1 cặp \(d\d+-q17\)/);
+  // một câu nghi trùng 2 câu cũ: đếm 1 câu, 2 cặp
+  writeFileSync(join(W, 'frames.json'), JSON.stringify([{ id: `d${NEW}-q17`, old: 'd9-q24', why: 'a' }, { id: `d${NEW}-q17`, old: 'd2-q23', why: 'b' }]));
+  assert.match(pipe(tmp, 'next', String(NEW)), /nghi 1 câu, 2 cặp \(d\d+-q17\)/);
+  writeFileSync(join(W, 'frames.json'), JSON.stringify([{ id: `d${NEW}-q17`, old: 'd9-q24', why: 'đơn gấp, làm thêm giờ' }]));
   writeFileSync(join(W, 'frames-fixed.md'), `- d${NEW}-q17: giữ: khác điểm kiểm\n`);
   assert.match(pipe(tmp, 'next', String(NEW)), new RegExp(`review ${NEW} 1`));
   pipe(tmp, 'review', String(NEW), '1');
