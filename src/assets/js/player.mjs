@@ -8,7 +8,7 @@ export const SPEECH_RATES = Object.freeze([0.7, 0.9, 1, 1.2]);
 const clampIdx = (k, n) => Math.max(0, Math.min(n - 1, Math.trunc(Number(k) || 0)));
 
 /** Trạng thái ban đầu: n lời, đứng ở lời 0, đã dừng. status: stopped | playing | paused | ended. */
-export function playerInit(n, rate = 0.9) {
+export function playerInit(n, rate = 1) {
   return { n: Math.max(0, n | 0), index: 0, frac: 0, status: 'stopped', rate };
 }
 /** Phát: từ lời đang đứng; đã hết bài thì phát lại từ đầu. */
@@ -46,6 +46,14 @@ export function playerBoundary(s, charIndex, length) {
 }
 export function playerSetRate(s, rate) {
   return SPEECH_RATES.includes(rate) ? { ...s, rate } : s;
+}
+/** Người nói của lời i (SPEC-15 AC-15-3): who có một ký tự m/f mỗi lời của data-speak; câu dẫn chèn ở đầu
+ *  (SPEC-14) không có ký tự nên tính từ cuối. */
+export const whoAt = (who, n, i) => who[i - n + who.length];
+/** Giọng tiếng Nhật nam (SPEC-15 AC-15-4); null nếu không có hoặc trùng giọng mặc định (khi đó hạ cao độ). */
+export function maleVoice(voices, dflt) {
+  const v = voices.find((x) => /^ja/i.test(x.lang) && /Otoya|Hattori|Ichiro|Keita|Daichi|Naoki/.test(x.name));
+  return v && v.name !== dflt?.name ? v : null;
 }
 /** Bắt đầu một lượt đọc mới (sau mỗi lần cancel): sự kiện của lượt cũ mang số lượt khác nên bị bỏ qua. */
 export function playerRun(s) {
@@ -85,10 +93,12 @@ if (typeof document !== 'undefined' && !document.querySelector('link[data-player
   document.head.append(l);
 }
 const RATE_LABEL = (r) => `${String(r).replace('.', ',')}×`;
-let uid = 0; // tên nhóm radio tốc độ riêng mỗi trình phát
+// tên nhóm radio tốc độ riêng mỗi trình phát
+let uid = 0;
 /** Nhóm chọn tốc độ: radio gốc (bàn phím, trình đọc màn hình) trong nhóm viên thuốc (SPEC-13, AC-13-3). */
-export const speedGroup = (id) => `<div class="pspeed" role="radiogroup" aria-label="Tốc độ đọc">${SPEECH_RATES.map((r) => `<label><input type="radio" name="pr${id}" value="${r}"${r === 0.9 ? ' checked' : ''}><span>${RATE_LABEL(r)}</span></label>`).join('')}</div>`;
-let active = null; // trình phát đang chạy (chỉ một câu hỏi phát một lúc)
+export const speedGroup = (id) => `<div class="pspeed" role="radiogroup" aria-label="Tốc độ đọc">${SPEECH_RATES.map((r) => `<label><input type="radio" name="pr${id}" value="${r}"${r === 1 ? ' checked' : ''}><span>${RATE_LABEL(r)}</span></label>`).join('')}</div>`;
+// trình phát đang chạy (chỉ một câu hỏi phát một lúc)
+let active = null;
 
 function playerUI(btn, lines) {
   const n = lines.length;
@@ -103,7 +113,7 @@ function playerUI(btn, lines) {
   box.setAttribute('role', 'group');
   box.setAttribute('aria-label', 'Trình phát lời thoại');
   btn.closest('.listen-row').after(box);
-  return { box, btn, lines, s: playerInit(n), voice: null,
+  return { box, btn, lines, s: playerInit(n), voice: null, who: btn.dataset.who || '',
     transcript: btn.closest('.q-card')?.querySelectorAll('.transcript li') || [] };
 }
 
@@ -133,7 +143,8 @@ function speakFrom(p) {
   if (p.s.status !== 'playing') return render(p);
   const on = (ev) => {
     const next = playerEvent(p.s, my, ev);
-    if (next === p.s) return; // sự kiện bị bỏ qua (lượt cũ, đã dừng): không vẽ lại, không ghi đè thông báo lỗi
+    // sự kiện bị bỏ qua (lượt cũ, đã dừng): không vẽ lại, không ghi đè thông báo lỗi
+    if (next === p.s) return;
     p.s = next;
     if (p.s.failed) {
       // Lỗi thật: huỷ các lời còn trong hàng đợi (lượt mới), vẽ lại rồi mới hiện thông báo để không bị "Tạm dừng" ghi đè.
@@ -149,7 +160,10 @@ function speakFrom(p) {
     const u = new SpeechSynthesisUtterance(p.lines[i]);
     u.lang = 'ja-JP';
     u.rate = p.s.rate;
-    if (p.voice) u.voice = p.voice;
+    // lời nam: giọng nam nếu có, không thì giọng mặc định hạ cao độ (SPEC-15)
+    const m = whoAt(p.who, p.lines.length, i) == 'm', mv = m && maleVoice(synth.getVoices(), p.voice);
+    if (mv || p.voice) u.voice = mv || p.voice;
+    if (m && !mv) u.pitch = 0.7;
     u.onstart = () => on({ type: 'start', i });
     u.onboundary = (e) => on({ type: 'boundary', i, charIndex: e.charIndex, length: p.lines[i].length });
     u.onend = () => on({ type: 'end', i });

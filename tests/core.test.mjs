@@ -190,7 +190,7 @@ test('resolveTheme: lựa chọn đã lưu thắng, không thì theo hệ điề
 test('trình phát lời thoại: phát, tạm dừng, phát tiếp từ đầu câu, dừng, tua, hết bài (AC-1-32)', async () => {
   const P = await import('../src/assets/js/player.mjs');
   let s = P.playerInit(3);
-  assert.deepEqual([s.status, s.index, s.rate, P.playerProgress(s)], ['stopped', 0, 0.9, 0]);
+  assert.deepEqual([s.status, s.index, s.rate, P.playerProgress(s)], ['stopped', 0, 1, 0]); // SPEC-15 AC-15-1: mặc định 1×
   s = P.playerPlay(s);
   assert.equal(s.status, 'playing');
   s = P.playerBoundary(s, 5, 10);
@@ -217,7 +217,8 @@ test('trình phát lời thoại: phát, tạm dừng, phát tiếp từ đầu 
   s = P.playerStop(P.playerPlay(P.playerSeek(s, 2)));
   assert.deepEqual([s.status, s.index], ['stopped', 0]);
   assert.equal(P.playerSetRate(s, 1.2).rate, 1.2);
-  assert.equal(P.playerSetRate(s, 3).rate, 0.9); // tốc độ lạ bị bỏ
+  assert.equal(P.playerSetRate(s, 3).rate, 1); // tốc độ lạ bị bỏ
+  assert.equal(P.playerSetRate(s, 0.9).rate, 0.9);
   // Sự kiện của lượt đọc đã huỷ (cancel vẫn bắn end/error) bị bỏ qua; lỗi thật thì tạm dừng + failed.
   let r = P.playerRun(P.playerPlay(P.playerInit(3)));
   const old = r.run;

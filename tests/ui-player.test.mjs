@@ -57,13 +57,13 @@ test('AC-13-2: phần tô = vị trí nút kéo (index / (n − 1)); n = 1 → 0
   assert.match(src('src/assets/js/player.mjs'), /setProperty\('--p', `\$\{playerSeekPct\(s\)\.toFixed\(1\)\}%`\)/);
 });
 
-test('AC-13-3: nhóm radio tốc độ — radiogroup có nhãn, 4 radio cùng tên riêng, mặc định 0,9×, không còn <select>', () => {
+test('AC-13-3: nhóm radio tốc độ — radiogroup có nhãn, 4 radio cùng tên riêng, mặc định 1× (SPEC-15 AC-15-1), không còn <select>', () => {
   const html = speedGroup(7);
   assert.match(html, /^<div class="pspeed" role="radiogroup" aria-label="Tốc độ đọc">/);
   const radios = [...html.matchAll(/<input type="radio" name="([^"]+)" value="([^"]+)"( checked)?>/g)];
   assert.deepEqual(radios.map((m) => Number(m[2])), [...SPEECH_RATES]);
   assert.deepEqual(new Set(radios.map((m) => m[1])), new Set(['pr7']));
-  assert.deepEqual(radios.filter((m) => m[3]).map((m) => m[2]), ['0.9']);
+  assert.deepEqual(radios.filter((m) => m[3]).map((m) => m[2]), ['1']);
   assert.deepEqual([...html.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]), ['0,7×', '0,9×', '1×', '1,2×']);
   assert.notEqual(speedGroup(1).match(/name="([^"]+)"/)[1], speedGroup(2).match(/name="([^"]+)"/)[1], 'mỗi trình phát một nhóm');
   const js = src('src/assets/js/player.mjs');

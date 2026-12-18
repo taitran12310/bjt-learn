@@ -68,6 +68,9 @@ export function questionCard(ctx, q, { index, names, mode = 'practice', intro })
   const hasIntro = mode === 'mock' && Boolean(intro) && q.audio?.[0]?.text === intro;
   const speak = q.audio ? q.audio.slice(hasIntro ? 1 : 0).map((a) => reading(a.text)) : [];
   if (q.part === 1) q.options.forEach((o, i) => speak.push(`${i + 1}。${reading(o)}`));
+  // Người nói từng lời (SPEC-15 AC-15-2): m = 男, f = còn lại (女, ナレーター, phương án); chỉ ghi khi có lời 男.
+  const who = q.audio?.some((a) => a.speaker === '男')
+    ? q.audio.slice(hasIntro ? 1 : 0).map((a) => (a.speaker === '男' ? 'm' : 'f')).join('').padEnd(speak.length, 'f') : '';
   // Chế độ thi (SPEC-9): lời thoại, chú thích hình chỉ xem trong phần đáp án sau khi nộp; ảnh có alt không tả cảnh;
   // phần 1 chỉ nghe (SPEC-14 AC-14-3; chữ câu hỏi và lựa chọn ẩn bằng CSS khi máy thi chạy, mock.css).
   const mock = mode === 'mock';
@@ -79,7 +82,7 @@ export function questionCard(ctx, q, { index, names, mode = 'practice', intro })
     </details>` : '';
   const audio = q.audio ? `
     <div class="listen-row">
-      <button type="button" class="btn listen" data-speak="${esc(JSON.stringify(speak))}"${hasIntro ? ` data-intro="${esc(reading(intro))}"` : ''}>${icon('listen')} Nghe</button>
+      <button type="button" class="btn listen" data-speak="${esc(JSON.stringify(speak))}"${hasIntro ? ` data-intro="${esc(reading(intro))}"` : ''}${who ? ` data-who="${who}"` : ''}>${icon('listen')} Nghe</button>
       <span class="tts-msg" role="status"></span>
     </div>${listenOnly ? '\n    <p class="listen-hint">Nghe rồi chọn số 1–4.</p>' : ''}${mock ? '' : transcript}` : '';
   // Khoá chờ ảnh (SPEC-5) chỉ lọt qua schema ở bản nháp: hiện ô giữ chỗ thay ảnh.
