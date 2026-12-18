@@ -30,3 +30,5 @@ Bạn là reviewer độc lập (không phải người soạn, không phối h�
 Số pass/fail; mỗi câu fail một dòng (lý do ngắn). Chi tiết để trong notes.
 
 - Có `tools/work/de-<n>/keep-r<k-1>.md` thì đọc: người soạn giữ nguyên câu đó kèm lý do; đánh giá lý do, vẫn sai thì fail lại.
+- `nearest` = lời khai của người soạn: câu cũ gần khung nhất (đứng đầu `compare`) và điểm khác. Kiểm lời khai đó; cùng việc + cùng điểm kiểm thì fail. Lời khai chỉ là gợi ý: vẫn xét các câu khác trong `compare`/`similar`.
+- `frameSuspect` = câu cũ mà agent kiểm khung nghi trùng (đã nằm đầu `compare`) và lý do; người soạn đã viết lại hoặc giữ (xem `tools/work/de-<n>/frames-fixed.md`). Tự phán xét: cùng việc + cùng điểm kiểm thì fail.

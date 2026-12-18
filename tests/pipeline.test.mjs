@@ -1,12 +1,12 @@
 // SPEC-11: máy kiểm (lint) và set-pipe.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, cpSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, cpSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { counterRubyErrors, weekdayErrors, quoteWarnings, sceneTextRiskErrors } from '../scripts/lib/lint.mjs';
-import { makeAnswers, passedBoth, frameLine, similarLines, compareFor, mergeFragments, insertScenes, recordErrors, parsePlan, compactQ } from '../scripts/lib/pipe.mjs';
+import { makeAnswers, passedBoth, frameLine, similarLines, compareFor, mergeFragments, insertScenes, recordErrors, parsePlan, compactQ, nearestErrors, framesErrors, frameCard } from '../scripts/lib/pipe.mjs';
 import { p2Errors, scenePrompt } from '../scripts/art-prompts.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -220,12 +220,13 @@ test('AC-11-1: số vi phạm cũ ở Đề 1–10 (chỉ báo, không chặn)',
 });
 
 // ---- SPEC-11 v3 ----
-const dropD11Reviews = (tmp) => {
+const dropReviews = (tmp, prefix) => {
   for (const f of ['reviewer-a', 'reviewer-b', 'prepass-a', 'prepass-b']) {
     const p = join(tmp, `docs/content-review/${f}.json`);
-    writeFileSync(p, JSON.stringify(JSON.parse(readFileSync(p, 'utf8')).filter((x) => !x.itemId.startsWith('d11-'))));
+    writeFileSync(p, JSON.stringify(JSON.parse(readFileSync(p, 'utf8')).filter((x) => !x.itemId.startsWith(prefix))));
   }
 };
+const dropD11Reviews = (tmp) => dropReviews(tmp, 'd11-');
 
 test('AC-11-13: gói duyệt gọn — compare ≤ 2 (≤ 401 ký tự), similar ≤ 5 dòng; Đề 11 vòng 1 ≤ 85 % của 275 605; giữ được 4 câu trùng khung', async () => {
   const tmp = tmpRoot();
@@ -328,4 +329,101 @@ test('AC-11-15: next — đủ mảnh chưa merge; xong chữ → tạo hình; c
   assert.match(pipe(tmp, 'next', '11'), /Sửa 1 câu fail/);
   writeFileSync(join(W, 'keep-r1.md'), '- d11-q01: giữ vì ...\n');
   assert.match(pipe(tmp, 'next', '11'), /review 11 2/);
+});
+
+// ---- SPEC-11 v4 ----
+test('AC-11-16: nearestErrors bắt thiếu, id không phải câu cũ, lý do ngắn', () => {
+  const qs = [{ id: 'd13-q01' }, { id: 'd13-q02' }, { id: 'd13-q03' }, { id: 'd13-q04' }];
+  const ids = new Set(['d9-q24', 'j1-q07']);
+  const e = nearestErrors(qs, { 'd13-q01': 'd9-q24: khác việc xảy ra: hủy đơn chứ không thêm đơn', 'd13-q02': 'd99-q01: khác hẳn điểm kiểm tra', 'd13-q03': 'j1-q07: khác' }, ids);
+  assert.equal(e.length, 3);
+  assert.match(e.join('\n'), /d13-q02: nearest d99-q01 không phải câu cũ/);
+  assert.match(e.join('\n'), /d13-q03: lý do nearest quá ngắn/);
+  assert.match(e.join('\n'), /d13-q04: thiếu nearest/);
+});
+
+test('AC-11-16: check mảnh Đề ≥ 13 thiếu nearest thì exit 1; merge ghi nearest.json; review đưa câu khai lên đầu compare', async () => {
+  const tmp = tmpRoot();
+  pipe(tmp, 'start', String(NEW));
+  const q = JSON.parse(readFileSync(join(root, 'src/content/mock-sets/de-1.json'), 'utf8')).questions[0];
+  const fp = join(tmp, `tools/work/de-${NEW}/frag-x.json`);
+  writeFileSync(fp, JSON.stringify({ questions: [{ ...q, id: `d${NEW}-q01` }] }));
+  assert.throws(() => pipe(tmp, "check", String(NEW), `tools/work/de-${NEW}/frag-x.json`), (e) => /d\d+-q01: thiếu nearest/.test(e.stdout));
+  // lời khai id có thật nhưng xa → cảnh báo
+  writeFileSync(fp, JSON.stringify({ questions: [{ ...q, id: `d${NEW}-q01` }], nearest: { [`d${NEW}-q01`]: 'j1-q07: khác hẳn việc xảy ra và điểm kiểm' } }));
+  assert.throws(() => pipe(tmp, 'check', String(NEW), `tools/work/de-${NEW}/frag-x.json`), (e) => /! d\d+-q01: nearest j1-q07 không thuộc 10 câu gần nhất/.test(e.stdout) && !/thiếu nearest/.test(e.stdout));
+  // merge Đề 12 từ mảnh thật, có nearest → nearest.json
+  const W = join(tmp, 'tools/work/de-12');
+  mkdirSync(W, { recursive: true });
+  const { MOCK_SCENES } = await import(join(tmp, 'scripts/art-prompts.mjs'));
+  const all12 = JSON.parse(readFileSync(join(tmp, 'src/content/mock-sets/de-12.json'), 'utf8')).questions;
+  [all12.slice(0, 25), all12.slice(25, 50), all12.slice(50)].forEach((qs, i) => {
+    const scenes = Object.fromEntries(qs.filter((x) => x.scene).map((x) => [x.scene.art, MOCK_SCENES[x.scene.art]]));
+    const nearest = Object.fromEntries(qs.map((x) => [x.id, 'd1-q38: khác điểm kiểm và việc xảy ra']));
+    writeFileSync(join(W, `frag-p${i + 1}.json`), JSON.stringify({ questions: qs, scenes, nearest }));
+  });
+  pipe(tmp, 'merge', '12');
+  const near = JSON.parse(readFileSync(join(W, 'nearest.json'), 'utf8'));
+  assert.equal(Object.keys(near).length, 80);
+  const set = JSON.parse(readFileSync(join(tmp, 'src/content/mock-sets/de-12.json'), 'utf8'));
+  assert.ok(!('nearest' in set) && set.questions.every((x) => !('nearest' in x)));
+  dropReviews(tmp, 'd12-');
+  pipe(tmp, 'review', '12', '1');
+  const pack = JSON.parse(readFileSync(join(W, 'review-r1.json'), 'utf8'));
+  for (const x of pack.items) {
+    assert.equal(x.nearest, 'd1-q38: khác điểm kiểm và việc xảy ra');
+    assert.ok(x.compare[0].startsWith('d1-q38 '), x.itemId);
+    assert.equal(x.compare.filter((c) => c.startsWith('d1-q38 ')).length, 1);
+    assert.ok(x.compare.length <= 3);
+  }
+});
+
+// ---- SPEC-11 v5: agent kiểm khung ----
+test('AC-11-17: framesErrors bắt id lạ, câu cũ lạ, thiếu why; frameCard ≤ 135 ký tự', () => {
+  const nw = new Set(['d13-q01']); const od = new Set(['d9-q24']);
+  assert.deepEqual(framesErrors([{ id: 'd13-q01', old: 'd9-q24', why: 'cùng khung' }], nw, od), []);
+  assert.equal(framesErrors([{ id: 'd13-q09', old: 'd9-q24', why: 'x' }, { id: 'd13-q01', old: 'd99-q1', why: 'x' }, { id: 'd13-q01', old: 'd9-q24', why: ' ' }], nw, od).length, 3);
+  assert.match(framesErrors({}, nw, od)[0], /mảng/);
+  assert.ok(frameCard({ id: 'x', stem: 'あ'.repeat(300), options: ['い'.repeat(100)], answer: 0 }).length <= 135);
+});
+
+test('AC-11-17: frames ghi thẻ đủ câu; next: kiểm khung → sửa câu bị nghi → review 1; review đưa câu nghi vào compare', async () => {
+  const tmp = tmpRoot();
+  // giả Đề NEW (≥ 13) đã ghép: chép de-12 đổi id
+  const src = JSON.parse(readFileSync(join(tmp, 'src/content/mock-sets/de-12.json'), 'utf8'));
+  const ren = (s) => s.replace(/d12-q/g, `d${NEW}-q`);
+  const set = JSON.parse(ren(JSON.stringify({ ...src, id: `de-${NEW}`, name: `Đề ${NEW}` })));
+  writeFileSync(join(tmp, `src/content/mock-sets/de-${NEW}.json`), JSON.stringify(set));
+  const W = join(tmp, `tools/work/de-${NEW}`);
+  mkdirSync(W, { recursive: true });
+  writeFileSync(join(W, 'plan.md'), '');
+  assert.match(pipe(tmp, 'next', String(NEW)), /frames \d+; giao 1 agent kiểm khung/);
+  pipe(tmp, 'frames', String(NEW));
+  const nw = readFileSync(join(W, 'frames-new.md'), 'utf8');
+  assert.ok(nw.split('\n').filter((l) => l.startsWith('- [')).every((l) => l.replace(/^- \[[^\]]+\] /, '').length <= 135));
+  const od = readFileSync(join(W, 'frames-old.md'), 'utf8');
+  const { loadContent } = await import('../scripts/lib/load.mjs');
+  const cc = loadContent(tmp);
+  for (const q of [...cc.sets.filter((x) => x.id !== `de-${NEW}`).flatMap((x) => x.questions), ...cc.levels.flatMap((l) => l.questions)]) assert.ok(od.includes(`- ${q.id}: `), q.id);
+  for (const q of set.questions) assert.ok(nw.includes(`] ${q.id}: `), q.id);
+  assert.ok(readFileSync(join(W, 'frames-old.md'), 'utf8').includes('- d9-q24: '));
+  writeFileSync(join(W, 'frames.json'), '[{"id": ');
+  assert.match(pipe(tmp, 'next', String(NEW)), /sai định dạng[\s\S]*không phải JSON hợp lệ/);
+  writeFileSync(join(W, 'frames.json'), JSON.stringify([{ id: `d${NEW}-q17`, old: 'd99-q01', why: 'x' }]));
+  assert.match(pipe(tmp, 'next', String(NEW)), /sai định dạng/);
+  writeFileSync(join(W, 'frames.json'), JSON.stringify([{ id: `d${NEW}-q17`, old: 'd9-q24', why: 'đơn gấp, làm thêm giờ' }]));
+  assert.match(pipe(tmp, 'next', String(NEW)), /nghi 1 câu \(d\d+-q17\)/);
+  writeFileSync(join(W, 'frames-fixed.md'), `- d${NEW}-q17: giữ: khác điểm kiểm\n`);
+  assert.match(pipe(tmp, 'next', String(NEW)), new RegExp(`review ${NEW} 1`));
+  pipe(tmp, 'review', String(NEW), '1');
+  const pack = JSON.parse(readFileSync(join(W, 'review-r1.json'), 'utf8'));
+  const it = pack.items.find((x) => x.itemId === `d${NEW}-q17`);
+  assert.ok(it.compare[0].startsWith('d9-q24 ') && it.compare.length === 3);
+  assert.deepEqual(it.frameSuspect, ['d9-q24: đơn gấp, làm thêm giờ']);
+  assert.ok(pack.items.filter((x) => x.itemId !== it.itemId).every((x) => x.compare.length <= 2 && !x.frameSuspect));
+  // không có câu nghi: frames.json [] → thẳng review
+  writeFileSync(join(W, 'frames.json'), '[]');
+  rmSync(join(W, 'frames-fixed.md'));
+  rmSync(join(W, 'review-r1.json'));
+  assert.match(pipe(tmp, 'next', String(NEW)), new RegExp(`review ${NEW} 1`));
 });

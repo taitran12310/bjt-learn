@@ -11,7 +11,7 @@ Không mở cả bộ đề cũ. Khi nghi trùng, `grep -rn "<cụm>" src/conten
 kết quả của bạn. Không chép hay phỏng theo đề BJT thật. Không emoji.
 
 ## Kết quả
-`tools/work/de-<n>/frag-p<k>.json` = `{"questions": [...đúng thứ tự id...], "scenes": {"d<n>-<slug>": {...}}}`. Viết cả file một lần
+`tools/work/de-<n>/frag-p<k>.json` = `{"questions": [...đúng thứ tự id...], "scenes": {"d<n>-<slug>": {...}}, "nearest": {...}}`. Viết cả file một lần
 (Write), rồi chạy `node scripts/set-pipe.mjs check <n> tools/work/de-<n>/frag-p<k>.json`, sửa bằng Edit tới khi in `✓ không lỗi`.
 Dòng `!` là cảnh báo: sửa nếu đúng là trích sai, nếu cố ý thì nêu trong câu trả lời.
 
@@ -36,6 +36,10 @@ Dòng `!` là cảnh báo: sửa nếu đúng là trích sai, nếu cố ý thì
 8. Trong phần của bạn: không hai câu cùng dữ kiện, cùng lý do, cùng bố cục hình; không hai câu "chọn dòng bảng thỏa điều kiện" liền nhau;
    tên công ty đa dạng.
 9. `author`: "bjt-learn-author". Không có trường `review`. Trong mỗi dạng, level dễ → khó (phiếu đã xếp).
+
+10. (Đề ≥ 13) Với MỖI câu, tìm trong mục "Khung đã dùng" của gói (đọc hết mục của dạng đó, và lướt các dạng gần) câu cũ có khung gần nhất,
+   rồi ghi vào frag `"nearest": {"d<n>-qNN": "<id cũ>: <khác ở việc xảy ra / điểm kiểm thế nào>"}`. Nếu thấy cùng việc + cùng điểm kiểm thì
+   viết lại câu trước khi ghi. Reviewer sẽ đọc câu cũ đó đầy đủ cạnh câu của bạn: trùng khung là lỗi hay gặp nhất (6/80 ở Đề 12).
 
 ## Câu có hình (場面把握, 発言聴解, 総合聴解 phần 1, 状況把握)
 - Khoá cảnh mới riêng `d<n>-<slug>`; `scene.vi` tả đúng hình (ngoại hình, không tên nhân vật); hình quyết định đáp án và không ủng hộ

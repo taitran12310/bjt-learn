@@ -1,6 +1,6 @@
 # SPEC-11: Tối ưu quy trình soạn bộ đề (giảm token, tăng chất lượng)
 
-- Trạng thái: Draft (v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
+- Trạng thái: Draft (v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
 - Task: BL-18 (tiếp BL-8, BL-12)
 - Dựa trên: SPEC-5 (khung 80 câu), SPEC-7 (phiếu giao việc, pre-pass, kiểm trùng), SPEC-8 (giai đoạn hình, prompt `p2` kiểu B, AC-8-12)
 
@@ -91,9 +91,9 @@ Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫ
   Test: ghép 2 lần cho cùng file; thiếu câu thì báo lỗi, không ghi.
 - **AC-11-8 (`review`)** `set-pipe review <n> <vòng>` tạo `review-r<vòng>.json`: đúng các câu của bộ chưa có 2 pass trên hash hiện tại.
   Câu có ảnh → `kind: question` (hash chính thức, có đường dẫn ảnh); câu chờ ảnh → `kind: prepass` (prepassHash, kèm prompt); câu chữ →
-  `kind: question` (v3: compare/similar theo AC-11-13). "Đủ 2 pass" = dòng mới nhất của reviewer-a và của reviewer-b cho câu đều pass đúng hash (cùng luật `review-apply`).
+  `kind: question` (v3: compare/similar theo AC-11-13; v4: + câu khai nearest, AC-11-16). "Đủ 2 pass" = dòng mới nhất của reviewer-a và của reviewer-b cho câu đều pass đúng hash (cùng luật `review-apply`).
   Mỗi mục có `compare` (v3: ≤ 2 câu rút gọn + `similar` 5 dòng, xem AC-11-13; rút gọn từ kho, gồm cả câu khác cùng bộ: cùng mã tình huống trước, rồi câu gần nhất theo Jaccard 4-gram) và
-  `lint` (cảnh báo AC-11-3). Test: mục đã đủ 2 pass không vào; mục prepass có prompt; compare ≤ 2 (v3).
+  `lint` (cảnh báo AC-11-3). Test: mục đã đủ 2 pass không vào; mục prepass có prompt; compare ≤ 2 khi không có nearest/frameSuspect (v5: giới hạn compare theo AC-11-17).
 - **AC-11-9 (`record`)** `set-pipe record <n> <vòng>` đọc `r<vòng>-a.json`, `r<vòng>-b.json`, từ chối (không ghi gì) nếu thiếu mục, hash
   khác gói, reviewer sai tên, result ngoài pass/fail; nếu hợp lệ thì nối dòng vào `reviewer-*.json` (kind question) hoặc `prepass-*.json`
   (kind prepass) và in mỗi câu fail một dòng. Test: hash sai → từ chối, không đổi file; hợp lệ → số dòng tăng đúng.
@@ -114,7 +114,7 @@ Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫ
   = 5 câu giống tiếp theo, mỗi câu một dòng ý chính ≤ 90 ký tự (reviewer grep câu đầy đủ khi nghi trùng); JSON gói không thụt lề.
   Đo trên Đề 11 vòng 1: phần câu hỏi + prompt (~145k ký tự) không cắt được, nên gói chỉ nhỏ hơn ~18 % (275 605 → ~226 000); AC yêu cầu
   ≥ 15 %. Trên 4 câu trùng khung của vòng 1 Đề 11 (q41, q45, q75, q76), câu cũ bị trùng nằm trong `compare` hoặc `similar` (vị trí 3–4).
-  Test: compare ≤ 2, mỗi câu ≤ 401 ký tự, similar ≤ 5 dòng ≤ 90; gói Đề 11 ≤ 85 % của 275 605; 4 câu trùng khung có trong compare/similar.
+  (v4/v5: câu khai nearest và câu bị nghi đứng đầu khi có; giới hạn compare theo AC-11-17.) Test: compare ≤ 2 khi không có nearest/frameSuspect, mỗi câu ≤ 401 ký tự, similar ≤ 5 dòng ≤ 90; gói Đề 11 ≤ 85 % của 275 605; 4 câu trùng khung có trong compare/similar.
 - **AC-11-14 (danh mục khung, v3)** Mỗi gói người soạn có mục "Khung đã dùng" liệt kê MỌI câu của các bộ khác và câu luyện cùng dạng với
   các ô của phần đó, mỗi câu một dòng ≤ 90 ký tự (id + ý chính: dòng audio/bài đầu hoặc stem, bỏ ruby), để tránh trùng khung khác mã tình
   huống (4/9 lỗi vòng 1 Đề 11). Gói ≤ 100 000 ký tự (nới từ 80 000 ở AC-11-5); vượt thì dòng khung rút còn 60 ký tự, vẫn vượt thì `start` báo lỗi và chia phần cho
@@ -126,6 +126,31 @@ Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫ
   thiếu mảnh → giao người soạn phần thiếu; đủ mảnh chưa merge → merge; có gói vòng k chưa có kết quả → giao 2 reviewer; có kết quả chưa
   record → record; record còn fail → sửa câu fail; xong chữ → tạo hình / chờ hạn mức.
 - Đo lại ở Đề 12 (AC-11-10): so token agent và % hạn mức với Đề 11.
+- **AC-11-16 (khai câu gần khung nhất, v4)** Đo Đề 12: 6/80 câu trùng khung dù cả 6 câu cũ đều có trong "Khung đã dùng" (người soạn
+  không đối chiếu); n-gram không tách được (10 cặp trùng thật có Jaccard 4-gram 0,03–0,19, trong khi câu sạch có trung vị 0,05, p95 0,21);
+  một agent kiểm riêng bắt 5/6 nhưng tốn ~149k token và nêu thêm 19 cặp đáng ngờ. Nên với Đề ≥ 13: mảnh đề có `nearest`
+  = `{ "<id câu>": "<id câu cũ>: <khác ở đâu, ≥ 10 ký tự>" }` cho MỌI câu; `check <n> <frag>` (chỉ dạng có file mảnh; `check <n>` cả bộ
+  không kiểm) báo lỗi khi thiếu, khi id không phải id của một câu thuộc bộ khác hoặc câu luyện, hoặc lý do quá ngắn; và CẢNH BÁO (`!`) khi id
+  khai không nằm trong 10 câu gần nhất máy tìm (cùng mã tình huống rồi Jaccard) — lời khai có thể đối phó, reviewer xem kỹ; `merge` ghi `nearest.json` vào thư mục làm việc (không vào de-n.json); `review` đặt câu cũ
+  đó (rút gọn ≤ 400 như AC-11-13) đứng đầu `compare` (giới hạn compare theo AC-11-17) và kèm `nearest` = lời khai; `similar` 5 dòng giữ
+  nguyên để reviewer không chỉ nhìn câu người soạn chọn. Lời khai buộc người soạn đối chiếu; việc phát hiện trùng khung bằng máy là
+  AC-11-17 (agent kiểm riêng, người dùng chọn ở v5). Test: nearestErrors bắt thiếu / id lạ / lý do ngắn; check frag Đề ≥ 13 thiếu nearest
+  thì exit 1, khai câu ngoài top 10 thì cảnh báo; merge ghi nearest.json (de-n.json không có `nearest`); review đưa câu khai lên đầu compare
+  đúng một lần.
+- **AC-11-17 (agent kiểm trùng khung, v5)** Người dùng chọn thêm agent kiểm riêng (thử trên Đề 12 vòng 1: bắt 5/6 câu trùng thật, ~149k
+  token, nêu thêm 19 cặp đáng ngờ). Với Đề ≥ 13, sau `merge` + `check` và trước vòng duyệt 1: `set-pipe frames <n>` ghi
+  `frames-new.md` (mọi câu của bộ) và `frames-old.md` (mọi câu bộ khác + câu luyện, theo dạng), mỗi câu một thẻ ≤ 135 ký tự (ý chính ≤ 90
+  + đáp án đúng ≤ 40); một agent Opus riêng theo `docs/pipeline/frame-check-brief.md` ghi `frames.json` = `[{id, old, why}]`.
+  `next` (4 trạng thái, theo thứ tự): chưa có frames.json → in lệnh frames + prompt agent kiểm; frames.json sai định dạng (id không thuộc
+  bộ, old không phải câu cũ, thiếu why) → giao lại; có câu bị nghi mà chưa có `frames-fixed.md` → prompt 1 người soạn viết lại hoặc ghi
+  lý do giữ (máy không chấm lý do; reviewer chấm vì câu bị nghi luôn có `frameSuspect` ở vòng 1); `[]` hoặc đã có frames-fixed.md → review 1.
+  **Giới hạn compare (thay cho AC-11-8/13/16):** "câu đầu" = câu khai nearest (nếu có) + tối đa 2 câu bị nghi khác nhau; compare = câu đầu
+  rồi câu máy tìm (AC-11-13), không lặp id, tối đa min(4, số câu đầu + 2). Vậy: không nearest/không nghi ≤ 2; có nearest ≤ 3; có câu nghi
+  ≤ 4. Mục bị nghi có `frameSuspect` = ["<old>: <why>"].
+  Đạt (đo ở Đề 13, ghi `docs/content-review/usage.md`): agent kiểm ≤ 160k token; ≤ 2/80 câu fail vì trùng khung ở vòng 1 — phiên điều
+  phối phân loại theo note fail của reviewer có nói giống/trùng một câu cũ (Đề 12: 6/80). Không đạt thì báo người dùng.
+  Test: framesErrors 3 ca âm + không phải mảng; frameCard ≤ 135; frames ghi đủ thẻ mọi câu; next đủ 4 trạng thái; review đưa câu nghi
+  lên đầu compare, kèm frameSuspect, mục khác vẫn ≤ 2.
 
 ## Luồng chạy
 
@@ -135,7 +160,10 @@ flowchart TD
   P --> A[3 người soạn Opus, mỗi người 1 gói, tự chạy set-pipe check tới ✓]
   A --> M[set-pipe merge n → de-n.json draft + cảnh p2]
   M --> V[validate --set + set-pipe check n cả bộ]
-  V --> R[set-pipe review n k: 1 gói/reviewer gồm chữ + prepass + compare + lint]
+  V --> FR[Đề ≥ 13: set-pipe frames n → agent kiểm khung → frames.json]
+  FR -->|có câu nghi| FX[người soạn viết lại / ghi lý do giữ → frames-fixed.md] --> R
+  FR -->|không nghi| R
+  R[set-pipe review n k: 1 gói/reviewer gồm chữ + prepass + compare + lint]
   R --> RV[2 reviewer Opus độc lập, đọc 1 file, ghi 1 file]
   RV --> RC[set-pipe record n k]
   RC -->|còn fail| F[sửa câu fail] --> V
@@ -146,6 +174,10 @@ flowchart TD
 
 ## Rủi ro
 
+- (v5) Agent kiểm khung nghi oan (19 cặp ngoài 6 câu thật ở Đề 12) → người soạn sửa thừa. Giảm: được ghi "giữ: lý do", reviewer chấm. (trung bình)
+- (v5) Agent kiểm bỏ sót (5/6 ở Đề 12) → vẫn còn reviewer với compare/similar. (trung bình)
+- (v4) Lời khai `nearest` cho có → cảnh báo khi ngoài top 10; agent kiểm độc lập. (thấp)
+- (v5) Đo trên một bộ (Đề 13) và phân loại theo note reviewer có thể lệch → đo tiếp Đề 14–15 trước khi kết luận. (thấp)
 - Gói ngữ cảnh thiếu câu cũ quan trọng (khung giống nhưng khác mã tình huống) → trùng lọt. Giảm: `compare` thêm câu gần nhất theo
   Jaccard; `scaleErrors` vẫn chạy; reviewer vẫn được grep nếu nghi ngờ. (trung bình)
 - Bảng đổi âm AC-11-1 thiếu/thừa đơn vị → báo sai hoặc bỏ sót. Giảm: chạy trên Đề 1–10 đã duyệt, xem từng vi phạm cũ. (thấp)

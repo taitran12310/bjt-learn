@@ -117,3 +117,38 @@ export function recordErrors(pack, rows, reviewer) {
   for (const id of want.keys()) if (!seen.has(id)) errs.push(`${id}: thiếu kết quả`);
   return errs;
 }
+
+/**
+ * AC-11-16: người soạn tự khai câu cũ gần khung nhất cho mỗi câu (từ mục "Khung đã dùng") và điểm khác.
+ * `nearest` = { "d13-q01": "d9-q24: <khác ở đâu>" }. Trả lỗi cho câu thiếu, id cũ không có, hoặc lý do < 10 ký tự.
+ */
+export function nearestErrors(questions, nearest = {}, bankIds = new Set()) {
+  const errs = [];
+  for (const q of questions) {
+    const v = nearest?.[q.id];
+    const m = /^([a-z0-9]+-q\d+):\s*(.+)$/.exec(String(v ?? '').trim());
+    if (!m) { errs.push(`${q.id}: thiếu nearest ("<id cũ>: <khác ở đâu>") — tìm trong mục Khung đã dùng`); continue; }
+    if (!bankIds.has(m[1]) || m[1] === q.id) errs.push(`${q.id}: nearest ${m[1]} không phải câu cũ`);
+    if (m[2].trim().length < 10) errs.push(`${q.id}: lý do nearest quá ngắn`);
+  }
+  return errs;
+}
+
+/** AC-11-17: thẻ khung một dòng cho agent kiểm: ý chính ≤ 90 + đáp án đúng ≤ 40. */
+export function frameCard(q) {
+  const ans = plain(String(q.options?.[q.answer] ?? '')).replace(/\s+/g, ' ').trim();
+  return `${frameLine(q, 90)} ⟶ ${cut(ans, 40)}`;
+}
+
+/** AC-11-17: kết quả agent kiểm khung `[{id, old, why}]`; trả lỗi định dạng. */
+export function framesErrors(list, newIds, oldIds) {
+  if (list?.bad) return [`frames.json không phải JSON hợp lệ: ${list.bad}`];
+  if (!Array.isArray(list)) return ['frames.json phải là mảng'];
+  const errs = [];
+  for (const x of list) {
+    if (!newIds.has(x?.id)) errs.push(`frames: id ${x?.id} không thuộc bộ`);
+    if (!oldIds.has(x?.old)) errs.push(`frames: ${x?.id} ~ ${x?.old} không phải câu cũ`);
+    if (!String(x?.why ?? '').trim()) errs.push(`frames: ${x?.id} thiếu why`);
+  }
+  return errs;
+}
