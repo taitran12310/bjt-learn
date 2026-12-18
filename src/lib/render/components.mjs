@@ -62,14 +62,16 @@ export function documentBlock(doc) {
 /** Alt ảnh cảnh ở chế độ thi: không tả cảnh để không lộ đáp án (SPEC-9 mục 2). */
 export const MOCK_SCENE_ALT = 'Hình minh hoạ của câu hỏi; mô tả bằng chữ có trong phần đáp án sau khi nộp bài.';
 
-export function questionCard(ctx, q, { index, names, mode = 'practice' }) {
+export function questionCard(ctx, q, { index, names, mode = 'practice', intro }) {
   // Giọng máy đọc theo furigana đã duyệt (kana) để tránh đọc sai chữ Hán.
-  const speak = q.audio ? q.audio.map((a) => reading(a.text)) : [];
+  // Câu dẫn chung của dạng (SPEC-14 AC-14-5): bỏ khỏi từng câu, máy thi đọc một lần ở lần nghe đầu của dạng.
+  const hasIntro = mode === 'mock' && Boolean(intro) && q.audio?.[0]?.text === intro;
+  const speak = q.audio ? q.audio.slice(hasIntro ? 1 : 0).map((a) => reading(a.text)) : [];
   if (q.part === 1) q.options.forEach((o, i) => speak.push(`${i + 1}。${reading(o)}`));
   // Chế độ thi (SPEC-9): lời thoại, chú thích hình chỉ xem trong phần đáp án sau khi nộp; ảnh có alt không tả cảnh;
-  // 場面把握 chỉ nghe (chữ câu hỏi và lựa chọn ẩn bằng CSS khi máy thi chạy, mock.css).
+  // phần 1 chỉ nghe (SPEC-14 AC-14-3; chữ câu hỏi và lựa chọn ẩn bằng CSS khi máy thi chạy, mock.css).
   const mock = mode === 'mock';
-  const listenOnly = mock && q.type === '場面把握';
+  const listenOnly = mock && q.part === 1;
   const transcript = q.audio ? `
     <details class="transcript">
       <summary>Xem lời thoại</summary>
@@ -77,9 +79,9 @@ export function questionCard(ctx, q, { index, names, mode = 'practice' }) {
     </details>` : '';
   const audio = q.audio ? `
     <div class="listen-row">
-      <button type="button" class="btn listen" data-speak="${esc(JSON.stringify(speak))}">${icon('listen')} Nghe</button>
+      <button type="button" class="btn listen" data-speak="${esc(JSON.stringify(speak))}"${hasIntro ? ` data-intro="${esc(reading(intro))}"` : ''}>${icon('listen')} Nghe</button>
       <span class="tts-msg" role="status"></span>
-    </div>${listenOnly ? '\n    <p class="listen-hint">Nghe câu hỏi và 4 lựa chọn, rồi chọn số.</p>' : ''}${mock ? '' : transcript}` : '';
+    </div>${listenOnly ? '\n    <p class="listen-hint">Nghe rồi chọn số 1–4.</p>' : ''}${mock ? '' : transcript}` : '';
   // Khoá chờ ảnh (SPEC-5) chỉ lọt qua schema ở bản nháp: hiện ô giữ chỗ thay ảnh.
   // Khoá bộ đề có ảnh pick (SPEC-8): đường dẫn theo manifest (.webp), alt = scene.vi của câu.
   const art = q.scene && sceneKeys(ctx.sceneFiles).includes(q.scene.art)

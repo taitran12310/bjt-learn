@@ -153,6 +153,10 @@ document.addEventListener('click', async (e) => {
   try { mod = await loadPlayer(); } catch { return fallback(btn, 'Không tải được trình phát.'); }
   // trong lúc chờ đã chuyển câu hỏi (thi thử): không phát câu đã ẩn
   if (!btn.offsetParent) return;
+  // câu dẫn của dạng (SPEC-14): chỉ đọc ở lần nghe đầu trong một lần thi; máy thi xoá data-heard khi bắt đầu.
+  // Tự phát không có thao tác người dùng (hết giờ phần) có thể bị chặn: khi đó chưa tính là đã nghe.
+  const m = btn.closest('[data-mock]'), t = btn.dataset.intro;
+  if (t && m && !(m.dataset.heard || '').includes(t)) { lines.unshift(t); if (navigator.userActivation?.isActive !== false) m.dataset.heard = (m.dataset.heard || '') + t; }
   mod.play(btn, lines, voice, () => fallback(btn, 'Không đọc được.'));
 });
 let playerMod = null;

@@ -494,10 +494,14 @@ test('màn thi thử: thanh trạng thái, vạch tiến độ, đồng hồ, gh
     assert.ok(c.indexOf('class="stem"') > c.search(/class="(?:document|passage)"/), 'tài liệu đứng trước câu hỏi');
   }
   const grids = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{[^{}]*grid-template-columns:/g)].map((m) => m[1].trim());
-  assert.deepEqual(grids, ['.q-card[data-mode="mock"]:not([hidden]):has(> .scene)'], 'chỉ câu có hình cảnh mới xếp lưới 2 cột');
+  // SPEC-14 AC-14-6: hàng 4 nút số của câu chỉ nghe là lưới của danh sách phương án, không phải lưới thẻ câu
+  assert.deepEqual(grids.filter((g) => !/ \.options$/.test(g)), ['.q-card[data-mode="mock"]:not([hidden]):has(> .scene)'], 'chỉ câu có hình cảnh mới xếp lưới 2 cột');
+  assert.deepEqual(grids.filter((g) => / \.options$/.test(g)), ['.mock-js .q-card[data-listen-only]:not(.is-correct, .is-wrong) .options']);
   assert.match(css, /\.q-card\[data-mode="mock"\]:has\(> \.scene\) > :is\(\.document, \.passage\) \{ grid-column: 1;/);
   assert.doesNotMatch(css, /> :is\([^)]*\.transcript/, 'lời thoại nằm trong phần đáp án, không có ô lưới riêng (SPEC-9 AC-9-5)');
-  assert.match(css, /@media \(max-width: 719px\) \{[\s\S]*?\.mock-nav:not\(\[hidden\]\) \{ position: sticky; bottom: 0;/);
+  // SPEC-14 AC-14-6: hàng nút dính đáy ở mọi bề rộng (luật ngoài @media), màn hẹp chỉ thêm lề âm
+  assert.match(css.slice(0, css.indexOf('@media')), /\.mock-nav:not\(\[hidden\]\) \{ position: sticky; bottom: 0;/);
+  assert.match(css, /@media \(max-width: 719px\) \{[\s\S]*?\.mock-nav:not\(\[hidden\]\) \{ margin: 0 -12px;/);
   assert.match(css, /\.opt \{[^}]*min-height: 56px/);
   const app = readFileSync(join(root, 'src/assets/js/study.mjs'), 'utf8'); // v18: màn thi thử ở study.mjs (tải lười)
   assert.match(app, /partTicks\(cur\.ids\.length, state\.q\)/);
@@ -964,15 +968,16 @@ test('chế độ thi: không có chú thích hình tiếng Việt và lời tho
   assert.ok(!lv.includes('scene-note') && !lv.includes(MOCK_SCENE_ALT) && !lv.includes('data-listen-only') && !lv.includes('listen-hint'));
 });
 
-test('chế độ thi: 場面把握 chỉ nghe khi máy thi chạy, dạng khác giữ chữ; không JS chữ vẫn hiện (SPEC-9 AC-9-3)', async () => {
+test('chế độ thi: phần 1 (場面把握, 発言聴解, 総合聴解) chỉ nghe khi máy thi chạy, phần 2–3 giữ chữ; không JS chữ vẫn hiện (SPEC-9 AC-9-3, SPEC-14 AC-14-3)', async () => {
   const { files } = await releaseBuild(2);
   const cards = cardsOf(files['thi-thu/de-1/index.html']);
-  const scene = cards.filter((c) => /data-type="場面把握"/.test(c));
-  const other = cards.filter((c) => !/data-type="場面把握"/.test(c));
+  const scene = cards.filter((c) => /data-part="1"/.test(c));
+  const other = cards.filter((c) => !/data-part="1"/.test(c));
   assert.ok(scene.length > 0 && other.length > 0);
+  assert.deepEqual([...new Set(scene.map((c) => /data-type="([^"]+)"/.exec(c)[1]))].sort(), ['場面把握', '発言聴解', '総合聴解'].sort(), 'đủ 3 dạng phần 1');
   for (const c of scene) {
     assert.match(c, /data-mode="mock" data-listen-only>/);
-    assert.ok(c.includes('<p class="listen-hint">Nghe câu hỏi và 4 lựa chọn, rồi chọn số.</p>'));
+    assert.ok(c.includes('<p class="listen-hint">Nghe rồi chọn số 1–4.</p>'));
     assert.ok(!/<button[^>]*class="opt"[^>]*aria-label/.test(c), 'nút lựa chọn không có aria-label cố định');
     assert.ok(c.includes('class="stem"') && /class="opt"[^>]*><span class="num">/.test(c), 'chữ vẫn có trong HTML (không JS đọc được)');
   }
@@ -987,4 +992,29 @@ test('chế độ thi: 場面把握 chỉ nghe khi máy thi chạy, dạng khác
   const js = readFileSync(join(root, 'src/assets/js/study.mjs'), 'utf8');
   assert.match(js, /classList\.add\('mock-js'\)/);
   assert.match(js, /card\.classList\.add\(ok \? 'is-correct' : 'is-wrong'\)/);
+});
+
+test('chế độ thi: câu dẫn chung của 場面把握 tách khỏi từng câu, lời thoại sau khi nộp vẫn đủ (SPEC-14 AC-14-5)', async () => {
+  // bộ đề thật (releaseBuild dùng bộ giả từ câu luyện, không có câu dẫn chung)
+  const { loadContent } = await import('../scripts/lib/load.mjs');
+  const { buildSite } = await import('../src/lib/site.mjs');
+  const c = loadContent(root);
+  assert.ok(c.sets.some((st) => st.id === 'de-1'), 'có bộ đề thật de-1');
+  const files = Object.fromEntries(buildSite(c, { siteUrl: SUB }).map((f) => [f.path, f.content]));
+  const cards = cardsOf(files['thi-thu/de-1/index.html']);
+  const attr = (c, n) => { const m = new RegExp(` ${n}="([^"]*)"`).exec(c); return m && m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'); };
+  const scene = cards.filter((c) => /data-type="場面把握"/.test(c));
+  const intros = new Set(scene.map((c) => attr(c, 'data-intro')));
+  assert.equal(intros.size, 1, 'một câu dẫn chung cho mọi câu 場面把握');
+  const intro = [...intros][0];
+  assert.match(intro, /^しゃしんをみてください。/);
+  for (const c of scene) {
+    const speak = JSON.parse(attr(c, 'data-speak'));
+    assert.ok(!speak.includes(intro), 'data-speak không còn câu dẫn');
+    assert.match(speak[0], /^1。/, 'câu 場面把握 chỉ còn 4 lựa chọn');
+    assert.ok(/class="transcript"[\s\S]*写真<rt>しゃしん<\/rt><\/ruby>を/.test(c), 'lời thoại sau khi nộp vẫn có câu dẫn');
+  }
+  for (const c of cards.filter((x) => /data-type="(発言聴解|総合聴解|状況把握|資料聴読解|総合聴読解)"/.test(x))) assert.equal(attr(c, 'data-intro'), null, 'dạng có lời đầu khác nhau: không có câu dẫn');
+  // trang luyện level không có câu dẫn tách riêng
+  assert.ok(!files['j4/index.html'].includes('data-intro'));
 });

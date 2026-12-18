@@ -212,20 +212,31 @@ function mockRules(urls) {
   return `<ul class="facts-list rules">
       <li>Phần 1 và 2: làm lần lượt, <b>không quay lại</b> câu trước. Có thể bỏ qua câu.</li>
       <li>Phần 3: được quay lại sửa trước khi nộp.</li>
-      <li>Câu nghe có nút ${icon('listen')} Nghe; trang không giới hạn số lần nghe. Lời thoại xem trong phần đáp án sau khi nộp bài.</li>
+      <li>Câu nghe tự phát khi hiện câu; bấm ${icon('listen')} Nghe để nghe lại. Câu dẫn của một dạng chỉ đọc ở lần nghe đầu. Phần 1 chỉ nghe: chữ câu hỏi và lựa chọn hiện sau khi nộp. Lời thoại xem trong phần đáp án sau khi nộp bài.</li>
+      <li>Phím tắt: mũi tên phải sang câu tiếp, mũi tên trái về câu trước (phần 3), phím 1–4 chọn đáp án.</li>
       <li>Có nút nộp bài sớm (hỏi xác nhận). Kết quả là số câu đúng, <b>không phải điểm BJT</b> (điểm thật tính theo IRT trên 80 câu).</li>
       <li>Mỗi lần thi xong được lưu ở <a href="${urls.path('lich-su/')}">Lịch sử</a> trên máy bạn (tối đa ${HISTORY_MAX} lần gần nhất).</li>
     </ul>`;
+}
+
+/** Câu dẫn chung của dạng (SPEC-14 AC-14-5): mọi câu của dạng (≥ 2 câu) mở đầu bằng cùng một lời ナレーター. */
+export function typeIntros(qs) {
+  const by = {};
+  for (const q of qs) (by[q.type] ??= []).push(q.audio?.[0]);
+  const out = {};
+  for (const [t, a] of Object.entries(by)) if (a.length > 1 && a.every((x) => x?.speaker === 'ナレーター' && x.text === a[0].text)) out[t] = a[0].text;
+  return out;
 }
 
 /** Khung máy thi thử dùng chung cho /thi-thu/ và trang bộ đề: màn bắt đầu, thanh trạng thái, các câu, điều hướng, kết quả. */
 function mockShell(ctx, { attrs, start, sectionsPlan, byId, resultNote }) {
   const { urls, facts } = ctx;
   const names = typeNames(facts);
+  const intros = typeIntros(sectionsPlan.flatMap((p) => p.ids.map((id) => byId.get(id))));
   let index = 0;
   const sections = sectionsPlan.map((p) => `<section class="mock-part" data-part="${p.part}" aria-label="Phần ${p.part}">
   <h3>Phần ${p.part}</h3>
-  ${p.ids.map((id) => questionCard(ctx, byId.get(id), { index: ++index, names, mode: 'mock' })).join('\n')}
+  ${p.ids.map((id) => questionCard(ctx, byId.get(id), { index: ++index, names, mode: 'mock', intro: intros[byId.get(id).type] })).join('\n')}
 </section>`).join('\n');
   const data = Object.entries(attrs).map(([k, v]) => ` data-${k}="${esc(typeof v === 'string' ? v : JSON.stringify(v))}"`).join('');
   return `<div class="mock" data-mock${data}>

@@ -148,8 +148,9 @@ if (mock) {
     if (state.finished) return finish();
     const cur = plan[state.p];
     const id = mockCurrentId(state);
-    // chỉ dừng khi đổi câu hỏi, không dừng khi chọn đáp án
-    if (id !== shownId) stopSpeech();
+    // chỉ dừng, cuộn, tự phát khi đổi câu hỏi; chọn đáp án thì không (SPEC-14 AC-14-2, AC-14-4)
+    const changed = id !== shownId;
+    if (changed) stopSpeech();
     shownId = id;
     visibleOnly([id]);
     const card = cards[id];
@@ -163,10 +164,12 @@ if (mock) {
     ticksEl.style.setProperty('--done', `${Math.round(((state.q + 1) / cur.ids.length) * 100)}%`);
     noBackEl.textContent = cur.part === 3 ? '' : `Phần ${cur.part} không quay lại câu trước.`;
     startTimer();
+    if (!changed) return;
     const head = card.querySelector('.q-head');
     head.setAttribute('tabindex', '-1');
     head.focus({ preventScroll: true });
     barEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+    card.querySelector('[data-speak]')?.click();
   }
 
   function finish() {
@@ -197,6 +200,7 @@ if (mock) {
   function start(m) {
     stopSpeech();
     shownId = null;
+    mock.dataset.heard = '';
     mode = m;
     plan = plans[m];
     Object.values(cards).forEach(resetCard);
@@ -246,6 +250,14 @@ if (mock) {
     }
     if (e.target.closest('[data-prev]')) { state = mockPrev(state); return show(); }
     return undefined;
+  });
+  // phím tắt khi đang thi (SPEC-14 AC-14-7): mũi tên phải câu tiếp, mũi tên trái câu trước, 1–4 chọn
+  document.addEventListener('keydown', (e) => {
+    if (!state || state.finished || barEl.hidden || e.ctrlKey || e.altKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const k = e.key;
+    const b = k === 'ArrowRight' ? nextBtn : k === 'ArrowLeft' ? !prevBtn.hidden && !prevBtn.disabled && prevBtn
+      : /^[1-4]$/.test(k) && $$('.opt', cards[mockCurrentId(state)])[k - 1];
+    if (b) { e.preventDefault(); b.click(); }
   });
   visibleOnly([]);
 }
