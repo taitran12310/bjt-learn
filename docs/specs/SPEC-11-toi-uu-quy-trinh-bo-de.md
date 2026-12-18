@@ -1,0 +1,142 @@
+# SPEC-11: Tối ưu quy trình soạn bộ đề (giảm token, tăng chất lượng)
+
+- Trạng thái: Draft (v2 — sửa theo spec gate lần 1: bảng đổi âm AC-11-1 theo từng đơn vị, thêm AC-11-12 (targetSets, mẫu reviewer 3 đợt 3), `check` chạy trên cả bộ, lint nằm ở `scripts/lib/`; v1 — spec đầu)
+- Task: BL-18 (tiếp BL-8, BL-12)
+- Dựa trên: SPEC-5 (khung 80 câu), SPEC-7 (phiếu giao việc, pre-pass, kiểm trùng), SPEC-8 (giai đoạn hình, prompt `p2` kiểu B, AC-8-12)
+
+## Yêu cầu (lời người dùng)
+
+> "hãy phân tích xem có thể tối ưu ở đâu để giảm token cần dùng xuống 10-100 lần nhưng kết quả vẫn tương tự không (không được giảm chất
+> lượng mà phải tăng chất lượng lên)" — 2026-12-18
+>
+> "ok hãy thực hiện theo kế hoạch trên và tạo thử bộ đề 11 rồi đánh giá" — 2026-12-18
+
+Kế hoạch đã trình bày: (1) script hoá điều phối, mỗi bộ một phiên ngắn; (2) máy kiểm trước khi Opus duyệt; (3) lọc ảnh bằng máy;
+(4) chọn model theo việc; (5) bỏ phần lặp. Mục tiêu đặt ra: 5–10 lần ít token hơn mỗi bộ, chất lượng không giảm.
+
+## Hiện trạng đo được (Đề 1–10)
+
+- Người soạn: 3 agent Opus/bộ, mỗi agent ~220–250k token. Phần lớn là đọc: `de-1.json`, `content-guide.md`, SPEC-5, lướt Đề 1–9,
+  `art-prompts.mjs`, README lỗi cũ, rồi tự grep câu cùng tình huống. Mỗi lượt gọi công cụ đọc lại toàn bộ ngữ cảnh đã mở.
+- Reviewer: 2 reviewer × (hàng đợi chữ ~120 KB + pre-pass ~110 KB) × 2–4 vòng, tự tìm câu cũ để so trùng; `corpus.txt` 1,9 MB.
+- Vòng 1 fail 2–13 câu/bộ; lỗi lặp lại: ruby số đếm, thứ trong tuần sai, lời giải trích câu không có, trùng khung bộ cũ, chữ giả trong hình.
+- Hình: vòng 1 hỏng 108/240 (prompt cũ); sau `p2` kiểu B tỉ lệ đạt ~85–90 %.
+- Script điều phối nằm ở scratchpad (`pipe.py`, `setup-set.sh`, `merge.py`, `check-fragment.mjs`), không có test, mất khi dọn máy.
+
+Đã thử và **không dùng**: OCR bằng macOS Vision để lọc chữ giả (2026-12-18). Trên 799 ứng viên cũ, chỉ 9 ảnh bị gắn cờ; các ảnh đã biết
+là fail vì chữ giả (d8-catalog-room-leaflet, d9-newsletter-ask, d8-two-sample-chairs) gần như đều 0 hộp chữ. Recall quá thấp để thay
+mắt reviewer, nên mục (3) của kế hoạch đổi thành: chặn đồ vật hay sinh chữ ngay ở prompt (AC-11-4).
+
+## Phạm vi
+
+1. `scripts/lib/lint.mjs` — luật máy kiểm cho câu và cảnh (AC-11-1 … AC-11-4).
+2. `scripts/set-pipe.mjs` — đưa quy trình scratchpad vào repo, có test: `start`, `check`, `merge`, `review`, `record`, `status`.
+   Thư mục làm việc `tools/work/de-<n>/` (gitignore). Mỗi lệnh in ngắn (≤ 15 dòng).
+3. `docs/pipeline/author-brief.md`, `docs/pipeline/review-brief.md` — brief cố định trong repo (để prompt agent ngắn và giống nhau giữa
+   các bộ). Gộp các bài học của Đề 4–10 đang nằm rải trong brief scratchpad.
+4. Gói ngữ cảnh: người soạn và reviewer nhận **một file** chứa đủ thứ cần đọc (câu cùng tình huống, câu gần nhất, ví dụ định dạng, nhân
+   vật, kết quả máy kiểm), thay vì tự mở và tìm trong cả kho.
+5. `docs/content-review/usage.md` — ghi token từng pha của mỗi bộ để đo.
+6. Chạy thử Đề 11 theo quy trình mới và đánh giá (AC-11-9, AC-11-10).
+
+Giữ nguyên (không nới): 2 reviewer Opus độc lập, khác người soạn, pass đúng hash cho mọi câu; người soạn Opus; pre-pass câu có hình;
+mọi kiểm tra của `validate.mjs` và `scaleErrors`; luật phát hành SPEC-7/SPEC-8.
+
+Không làm: đổi schema câu hỏi; chạy tạo hình trong `set-pipe` (vẫn là `gen-art.mjs`, đọc `.env`); sửa lại nội dung Đề 1–10 theo luật mới
+(chỉ báo số vi phạm cũ để tham khảo).
+
+## Tiêu chí chấp nhận
+
+- **AC-11-1 (ruby số đếm)** Trong stem/options/audio/document/passage, chữ số đứng ngay trước ruby `{…|…}` (số nằm ngoài ruby) là lỗi khi
+  phần đọc trong ruby không bắt đầu bằng cách đọc gốc của đơn vị, hoặc khi số đổi âm theo bảng (n = số, d = chữ số tận cùng):
+
+  | Đơn vị (đọc gốc) | Đổi âm khi |
+  |---|---|
+  | 分 ふん | d ∈ {1,3,4,6,8,0} |
+  | 時 じ | d ∈ {4,7,9} |
+  | 日 にち | n ∈ 1–10, 14, 20, 24 |
+  | 月 がつ | n ∈ {4,7,9} |
+  | 人 にん | n = 1, n = 2, hoặc d = 4 |
+  | 年 ねん | d = 4 |
+  | 回 かい, 個 こ, 件 けん, か月/ヶ月 かげつ | d ∈ {1,6,8,0} |
+  | 本 ほん, 杯 はい, 匹 ひき, 階 かい | d ∈ {1,3,6,8,0} |
+  | 泊 はく | d ∈ {1,3,4,6,8,0} |
+  | 足 そく | d ∈ {1,3,8,0} |
+  | 冊 さつ, 歳 さい, 週 しゅう | d ∈ {1,8,0} |
+  | 円 えん | d = 4 |
+
+  Đơn vị là ký tự đầu của phần gốc ruby, nên `{時間|じかん}`, `{日間|にちかん}` tính theo 時, 日.
+ Số ngoài ruby với cách đọc đều (`10{枚|まい}`, `11{時|じ}`) không lỗi.
+  Test: ca đúng/sai cho từng đơn vị; chạy trên Đề 1–10 in số vi phạm cũ (không chặn).
+- **AC-11-2 (thứ trong tuần)** Mọi cặp `M月D日（曜）` trong một câu (sau khi bỏ ruby) phải cùng khớp lịch của ít nhất một năm 2024–2030;
+  không có năm nào khớp thì lỗi. Test: một ca khớp 2026, một ca hai cặp mâu thuẫn nhau.
+- **AC-11-3 (lời giải trích dẫn)** Mỗi đoạn 「…」 trong `explanation` (bỏ ruby, bỏ khoảng trắng; bỏ qua đoạn có 〜/～/…) phải xuất hiện trong
+  stem/options/audio/document/passage của chính câu; không thấy thì **cảnh báo** (không chặn), đưa vào gói duyệt để reviewer xem.
+  Test: ca có, ca không có, ca 〜.
+- **AC-11-4 (cảnh không sinh chữ)** Mỗi khoá cảnh mới của bộ ≥ 11 phải có `p2`, `p2Errors` rỗng, prompt ≤ 2048 ký tự, câu tay áo và câu
+  "plain" theo luật AC-8-12, và không có từ chỉ đồ vật hay bị vẽ chữ (catalog(ue), menu, newsletter, leaflet, flyer, brochure, poster,
+  sign(board), whiteboard, blackboard, calendar, clock, notice, label, name tag, banner, magazine, newspaper; số nhiều cũng tính) trừ khi
+  đi kèm "blank"/"plain" trong cùng câu. Không có ngoại lệ "cần đồng hồ/lịch để trả lời": luật sẵn có (SPEC-6/SPEC-8) cấm câu cần đọc chữ/số
+  trong hình; giờ, ngày đưa vào lời thoại hoặc trường `document`. Test: ca đạt, ca có `calendar`, ca thiếu câu tay áo khi có suit.
+- **AC-11-5 (`start`)** `set-pipe start <n>` ghi phiếu giao việc (gọi `plan-set --write`), đáp án vị trí (hạt giống = n, mỗi vị trí 20
+  lần, không 4 câu liền cùng vị trí) và 3 gói người soạn `pack-p{1,2,3}.md`. Mỗi gói có: bảng giao việc của phần đó, mọi câu cũ cùng mã
+  tình huống (dạng rút gọn: bỏ ruby, stem + options + vị trí đáp án + scene.vi), một câu mẫu định dạng cho mỗi dạng của phần, danh sách
+  nhân vật/extra, luật tay áo/plain. Gói ≤ 80 000 ký tự. Test: đáp án đúng luật và lặp lại được; gói có mọi câu cùng tình huống.
+- **AC-11-6 (`check`)** `set-pipe check <n> <file>` chạy trên một mảnh đề; `set-pipe check <n>` (không file) chạy trên cả
+  `de-<n>.json` (bước V của lưu đồ, sau merge và sau mỗi lần sửa): các kiểm của `check-fragment` cũ (validateQuestion, furigana,
+  khoá cảnh mới, trùng chéo trường, trùng gần) + AC-11-1 … AC-11-4 + vị trí đáp án đúng như `answers.json`. In `✓ không lỗi` hoặc từng lỗi
+  một dòng, cảnh báo AC-11-3 in riêng. Test: mảnh có lỗi ruby, sai vị trí đáp án → in lỗi; mảnh sạch → ✓.
+- **AC-11-7 (`merge`)** `set-pipe merge <n>` ghép `frag-p{1,2,3}.json` thành `src/content/mock-sets/de-<n>.json` (`draft: true`, id
+  q01–q80 đúng thứ tự) và chèn cảnh vào `MOCK_SCENES` của `art-prompts.mjs` sau khối của bộ trước; chạy lại cho kết quả như nhau.
+  Test: ghép 2 lần cho cùng file; thiếu câu thì báo lỗi, không ghi.
+- **AC-11-8 (`review`)** `set-pipe review <n> <vòng>` tạo `review-r<vòng>.json`: đúng các câu của bộ chưa có 2 pass trên hash hiện tại.
+  Câu có ảnh → `kind: question` (hash chính thức, có đường dẫn ảnh); câu chờ ảnh → `kind: prepass` (prepassHash, kèm prompt); câu chữ →
+  `kind: question`. "Đủ 2 pass" = dòng mới nhất của reviewer-a và của reviewer-b cho câu đều pass đúng hash (cùng luật `review-apply`).
+  Mỗi mục có `compare` (≤ 4 câu rút gọn từ kho, gồm cả câu khác cùng bộ: cùng mã tình huống trước, rồi câu gần nhất theo Jaccard 4-gram) và
+  `lint` (cảnh báo AC-11-3). Test: mục đã đủ 2 pass không vào; mục prepass có prompt; compare ≤ 4.
+- **AC-11-9 (`record`)** `set-pipe record <n> <vòng>` đọc `r<vòng>-a.json`, `r<vòng>-b.json`, từ chối (không ghi gì) nếu thiếu mục, hash
+  khác gói, reviewer sai tên, result ngoài pass/fail; nếu hợp lệ thì nối dòng vào `reviewer-*.json` (kind question) hoặc `prepass-*.json`
+  (kind prepass) và in mỗi câu fail một dòng. Test: hash sai → từ chối, không đổi file; hợp lệ → số dòng tăng đúng.
+- **AC-11-10 (đo)** `docs/content-review/usage.md` có bảng theo bộ: token agent từng pha (soạn, duyệt chữ từng vòng, hình, gate), số vòng,
+  số câu fail vòng 1, % hạn mức 5 giờ/tuần trước–sau. Đề 11 có đủ dòng. Mốc so sánh: ước tính Đề 10 (~1,5 triệu token/bộ).
+- **AC-11-11 (chất lượng Đề 11)** Đề 11 qua đủ cổng như mọi bộ (2 reviewer pass mọi câu đúng hash, validate, test, build). Đánh giá báo
+  cáo: số câu fail vòng 1 so với Đề 6–10, token/bộ so với mốc. Đây là kết quả đo, không phải điều kiện ép số liệu.
+
+- **AC-11-12 (điều kiện phát hành Đề 11 theo luật cũ)** `_plan.json` `targetSets` = 30 (20 bộ người dùng định làm thêm; `planAhead` từ
+  11 tới 30 không thiếu tình huống — test AC-7-1 vẫn xanh). Giai đoạn hình chạy theo từng bộ như Đề 3–10 (quyết định "xong đề nào cho dùng
+  đề đó", BL-16), không chờ cả đợt; `imageGate` của `set-status` chỉ là thông tin. Trước khi bỏ `draft`, đợt 3 (Đề 11–15) có mẫu reviewer 3
+  (`samples.json`) ≥ 40 câu thuộc đợt 3, lỗi ≤ 5 % (`releasableSets` chặn nếu thiếu — không đổi luật này). Khi Đề 12–15 phát hành sau,
+  mẫu đợt 3 được lấy lại có cả câu của chúng (`waveSample` chỉ dùng mẫu cuối: mẫu mới < 40 câu hoặc lỗi > 5 % sẽ gỡ cả Đề 11 —
+  luật cũ, chấp nhận). Test: `releasableSets` hiện có (AC-7-7) phủ; thêm kiểm `targetSets` = 30.
+
+## Luồng chạy
+
+```mermaid
+flowchart TD
+  S[set-pipe start n] --> P[3 gói ngữ cảnh + đáp án + phiếu]
+  P --> A[3 người soạn Opus, mỗi người 1 gói, tự chạy set-pipe check tới ✓]
+  A --> M[set-pipe merge n → de-n.json draft + cảnh p2]
+  M --> V[validate --set + set-pipe check n cả bộ]
+  V --> R[set-pipe review n k: 1 gói/reviewer gồm chữ + prepass + compare + lint]
+  R --> RV[2 reviewer Opus độc lập, đọc 1 file, ghi 1 file]
+  RV --> RC[set-pipe record n k]
+  RC -->|còn fail| F[sửa câu fail] --> V
+  RC -->|đủ 2 pass chữ + prepass| G[gen-art queue run: ảnh p2 klein]
+  G --> R
+  RC -->|đủ 30/30 ảnh| SM[mẫu reviewer 3 đợt 3, 40 câu] --> REL[set-status, bỏ draft, README, test, build, commit] --> U[ghi usage.md]
+```
+
+## Rủi ro
+
+- Gói ngữ cảnh thiếu câu cũ quan trọng (khung giống nhưng khác mã tình huống) → trùng lọt. Giảm: `compare` thêm câu gần nhất theo
+  Jaccard; `scaleErrors` vẫn chạy; reviewer vẫn được grep nếu nghi ngờ. (trung bình)
+- Bảng đổi âm AC-11-1 thiếu/thừa đơn vị → báo sai hoặc bỏ sót. Giảm: chạy trên Đề 1–10 đã duyệt, xem từng vi phạm cũ. (thấp)
+- Reviewer chỉ đọc gói nên kém cẩn thận hơn. Giảm: brief vẫn đủ 7 điểm kiểm; vẫn 2 reviewer Opus. (thấp)
+- Reviewer chỉ thấy ≤ 4 câu so sánh → trùng ý khác mã tình huống có thể lọt (scaleErrors chỉ bắt trùng chữ). Giảm: compare chọn theo
+  cùng mã tình huống + Jaccard trên toàn kho; brief cho phép reviewer grep kho khi nghi ngờ; reviewer 3 lấy mẫu đợt. (trung bình)
+- Hạn mức Workers AI ngày: ảnh Đề 11 có thể phải chờ reset 7h sáng VN. (thấp)
+- Đo token chỉ chính xác ở phần agent (thông báo `subagent_tokens`); phần phiên chính ước theo % hạn mức (bước 1 %). (thấp)
+
+## Câu hỏi mở
+
+- Không có. Người dùng đã duyệt kế hoạch; mục tiêu 10–100 lần được báo trước là không đạt nếu giữ 2 reviewer Opus — đo và báo số thật.

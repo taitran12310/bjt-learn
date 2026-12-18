@@ -31,3 +31,6 @@ Thumbs.db
 # Bản build để xem thử ở máy
 /.preview/
 /tools/art/vast/
+
+# Thư mục làm việc của set-pipe (SPEC-11): gói, mảnh đề, kết quả reviewer theo vòng
+/tools/work/

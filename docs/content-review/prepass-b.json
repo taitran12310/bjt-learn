@@ -2870,5 +2870,269 @@
     "result": "pass",
     "notes": "Explanation quote 「2か月なら、社内で説明できます。では、その期間で進めましょう」 is verbatim from the audio (round-1 issue fixed); the other explanation claims (1か月ですと弊社も困ります, 3か月 in clause 8 and wanted by the woman, the man finds it long, no 半年) all match the audio. Answer 3 (2か月前まで) unique. Keigo (弊社/当社, いただきたいのですが, いかがでしょうか) natural; furigana ({第8条|だいはちじょう}, {3か月前|さんかげつまえ}, {1か月|いっかげつ}, {2か月|にかげつ}) correct. Scene vi = prompt (Rin + extra-senior, closed folder, no tablet/calculator), 2 people, no text needed. Not close to d2-q14 (payment-terms clause, pointing at draft) or d7-q23 (price review with tablet chart).",
     "date": "2026-12-14"
+  },
+  {
+    "itemId": "d11-q01",
+    "hash": "02fca736578a232fdb89554d6e3da782267903a2b889d52c0db8e2aa2936e4b8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án; phương án nhiễu sai rõ. Khung gọi điện xin lỗi cạnh va li giống d6-q01 nhưng điểm kiểm khác (ai gọi/ai ngồi).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q02",
+    "hash": "9e6421c20e6768d89e7af9ae01e9a70ffb5db867280843427310b01aae05d5f2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; scene.vi và p2 khớp, ghế giữa phòng trống loại PA3.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q03",
+    "hash": "8f8708bd735fc04097019b1664ac7bf6cb7eddcd30bdf211b3e3ad2820b62706",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; PA3 đảo giới tính người ngồi sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q04",
+    "hash": "7cd084e47b50afab5e08a131b957d2444a90767852da3e4032647dcae4cf796d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; đảo vai PA1 sai rõ, PA2 bị loại vì ghế trống.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q05",
+    "hash": "a79b2ddce027e43a0bc9fb26340f381d52db45c571c67865e6c9a4763984a5f1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; sổ khách gấp loại PA1, thẻ trong tay khách loại PA2. Khác điểm kiểm so với d3-q01.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q06",
+    "hash": "89211a22bf99565e1ba7987834119c52e4e2547b93010d141689f16ef1603472",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; お知らせください tự nhiên; PA2 お知らせいたしてください sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q07",
+    "hash": "1d9f8c035a5cdc57ce8265503171e56945c843fac0dd95b8ab1b95f93ab5233b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; báo cáo tự nhiên ở J4. Góp ý: có thể dùng 変更しました cho trang trọng hơn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q08",
+    "hash": "85c06df5357c484ed8fd8b722f36de03cce8881b3e939cc722edc193538ae83b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; お使いください đúng, các PA nhiễu sai về thời điểm/hành động.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q09",
+    "hash": "fdb61979484964b26c6912ac54e3e226cb86c17fd89aeee655431f254a349047",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; PA0 dùng khiêm nhường với đàn em và xin cho mình nghỉ, sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q10",
+    "hash": "49c33592d1568f1382f749a25209348b3ed13e0aacb74f394184fcc43c273d1d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; 10個入り chưa mở giải thích chênh 9 (10−1). Giải thích suy luận hợp lý từ dữ kiện.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q11",
+    "hash": "ebc1146dd97f4a4be0037be86cf3fe5c918f66ba25279e0298c9099d98f6485f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; 対応をお願いできますか đúng; てあげてもいい sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q12",
+    "hash": "ddc08d7ec0434b0cfa0b72c484a65c99767b13f5e2bc8288fdc75d80d3dee745",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn. Góp ý: với đồng nghiệp, 'このたびはご愁傷さまでした' cũng tự nhiên; câu hiện tại vẫn đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q13",
+    "hash": "460d18e6dc0f4f47bb25147d1889e2d03d2442f3bc163e7fde6604fab1044427",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; 置かせていただけないでしょうか đúng; お置きになって sai kính ngữ rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q14",
+    "hash": "1b9ee739e484d8a24e5f224d4610535baf5128d38dc5ab27ff5da27163083887",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail: mẹo độ dài/chữ lộ đáp án ở J1. PA2 dài gần gấp đôi các PA khác và chép gần nguyên văn stem (経緯はすべて引き継いで…今後は私が責任を持って担当). Sửa: rút gọn PA2 và diễn đạt khác stem (vd. 'これまでの経緯は前任から伺っております。今後は私が一貫して担当いたします'), làm PA nhiễu dài tương đương (vd. PA3 cũng xin lỗi + nêu việc khác).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q15",
+    "hash": "ca1e069ac2d616ca7194e48dec9d055d88750906d51e75a075e00ca5e62a5c26",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; PA2 diễn đạt lại ý stem (一年/黒字) không chép nguyên; độ dài cân.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q16",
+    "hash": "b897aeb0866071be18c5b022f8f2264bc92e780eaac153c04858e335e1261bee",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; hạn đặt 前の日の午後5時 rõ, 11時半 là giờ giao.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q17",
+    "hash": "0f28f0d8180b60d12bbedf4d2e2115856cfdce5034db0b39e733bf83a53e1efd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn. Ghi chú: hình cô đang đẩy bình nước gợi ý nhẹ đáp án, chấp nhận được.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q18",
+    "hash": "9908c079cddf421390a873b8365778e35c868b6a0d3024abaeb4eced21861681",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; 予定どおり出ます + 試作品を並べます rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q19",
+    "hash": "49807ae4b9572668d5bbbe9dcf8b5eac999a4c9d132041a4ea5eb6c61cb47aee",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; máy để bàn chỉ cần dán nhãn tên.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q20",
+    "hash": "2434fcb9d0c3f4e91d8dc0400676318e76f92e49c4e449a141be6f7a623e2d50",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; thủ tục mới rõ, PA2 nhầm 総務/受付 sai rõ.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q21",
+    "hash": "a775772419300cf3d09e3ee0f857fa97f97374cfd4f64a5a3222e30df6805cc7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; quyết định cuối là ネット通販で半年.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q22",
+    "hash": "2c8d340aab7430824314b5ad19f90dbca57902a8a0bdd3c6905a586debfc278f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; điều kiện 1日5時間から khớp, các PA khác trái dữ kiện.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q23",
+    "hash": "d0673475350d334941dcaabbb64f5d1348f86f9c4a9bce65d58cf43fb575a8ee",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; khách chọn nhận linh kiện, không đổi ghế.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q24",
+    "hash": "2397a9c4e4160ac7aafe6b8125062458a69822560024baaaca3f2f1170fa0810",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; email chỉ cảm ơn + gọi điện hỏi điều kiện.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q25",
+    "hash": "8d5466c58ee3c502a9aacb99614440143a9aeb4bd8a91ffc960415a23857bf97",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail: explanation PA2 sai dữ kiện. Lễ tân gọi '山下さん、…' tức Yamashita là nhân viên nam được hỏi, không phải lễ tân. Sửa: 'Sai: Yamashita-san là người nam mà lễ tân đang hỏi ý kiến, không phải người phụ trách việc kho.' Đáp án 3 (原田課長) đúng.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q26",
+    "hash": "984883a847e3c1ff825b6ae71e27118c65e54a7e17c15d3e082bcb990eebedb1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; 初めてご連絡いたします đúng, trích dẫn khớp audio.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q27",
+    "hash": "9c7f946f2a148eb0913fefbc985dafe7f01f24d0b6d499a4731df980b33768e3",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail: explanation trích '(そうします)' không có trong audio (người nữ nói 'わかりました。アドレスを待っています。'). Sửa trích dẫn thành (わかりました). Góp ý: 'アドレスをお待ちしています' tự nhiên hơn.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q28",
+    "hash": "8e659297cd6b94cd55444d2f79fff285ad6febfd9a7a34649e7056aadbbfb1fe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; nhiệm vụ 見て回って最後に出る rõ, đếm người do anh làm.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q29",
+    "hash": "833ea2e091ea4ebb2b39eb6b210e52eedcf966b4c8e0bb1518ac6232a4748043",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; 次の日 = thứ Năm, PA thứ Ba bị loại bởi 前の日は出荷が多い.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q30",
+    "hash": "da0418ec4663b41952207bc4af353ccc919fe2fd8b19ca33d35baa09a9f393cd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; việc hôm nay là tóm tắt và gửi cho đối tác.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q14",
+    "hash": "a5ed32cd01ea0907511a16f4de9ef6853770d58265414b7fcb9ba945f92fcfaa",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án (2): nói đã nghe tiền nhiệm kể + từ nay tự phụ trách; nhiễu sai rõ (biện minh quy định / đổ lỗi người cũ / đẩy cho cấp trên). scene.vi và p2 khớp (nam trái khoanh tay, nữ phải, 2 tách trà, Exactly 2). Khác d3-q14/d8-q15 ở điểm kiểm. Góp ý văn phong: 「以後は私が責任を持って担当させていただきます」 sát ý stem hơn 「最後までお引き受けいたします」.",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q25",
+    "hash": "3b4864c5c38e30518302489968a477b3cadf399e54d8d89c8c4e9d1195f3f200",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chuỗi suy luận rõ: việc kho → Matsuo (đang họp từ 2 giờ, giờ là 2:10) → cấp trên Harada (ngồi chỗ cả ngày). Imai đi nhà máy, Yamashita là người đang được hỏi. Khác d3-q41 (tra bảng). scene.vi và p2 khớp (Sora giữa giữ ống nghe, nam ở đầu quầy phải, khách trên sofa sau bên trái, Exactly 3).",
+    "date": "2026-12-18"
+  },
+  {
+    "itemId": "d11-q27",
+    "hash": "7423fdcaba9b37cda47a60e561d2311d0bb4d090623438556b7fc0bf434491de",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đáp án 1 đúng: không về kịp 1:30, được bảo tham gia bằng PC sau khi rời công ty khách. Nhiễu sai rõ. Hình laptop + webcam phù hợp, không ủng hộ nhiễu; scene.vi và p2 khớp, Exactly 2. Góp ý nhỏ: 「会議のアドレス」 tự nhiên hơn là 「会議のURL」 (không bắt buộc).",
+    "date": "2026-12-18"
   }
 ]
