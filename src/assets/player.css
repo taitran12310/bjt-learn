@@ -13,10 +13,17 @@
 .pi-prev::before, .pi-next::before { content: ""; position: absolute; top: -7px; width: 3px; height: 14px; background: currentColor; border-radius: 1px; }
 .pi-prev::before { left: -4px; }
 .pi-next::before { right: -4px; }
-.pseek { flex: 1 1 140px; min-width: 120px; height: 44px; margin: 0; accent-color: var(--accent); background: transparent; cursor: pointer; }
-.pseek::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--accent) var(--p, 0%), var(--track) var(--p, 0%)); }
-.pseek::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--accent) var(--p, 0%), var(--track) var(--p, 0%)); }
+.pseek { flex: 1 1 140px; min-width: 120px; height: 44px; margin: 0; -webkit-appearance: none; appearance: none; background: none; cursor: pointer; --t: linear-gradient(90deg, var(--accent) var(--p, 0%), color-mix(in srgb, var(--ink) 18%, transparent) 0); }
+.pseek::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: var(--t); }
+.pseek::-moz-range-track { height: 6px; border-radius: 6px; background: var(--t); }
+.pseek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--card); }
+.pseek::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--card); }
 .pcount { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 5.2em; }
-.pspeed { min-height: 44px; padding: 0 8px; border-radius: var(--r-sm); border: 2px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-weight: 700; }
+/* Chọn tốc độ: radio gốc ẩn trực quan trong nhóm viên thuốc (SPEC-13, AC-13-3/4). */
+.pspeed { position: relative; display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); }
+.pspeed input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pspeed span { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 99px; color: var(--muted); font-weight: 700; cursor: pointer; }
+.pspeed :checked + span { background: var(--grad); color: var(--on-accent); }
+.pspeed :focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .transcript li.is-reading { background: var(--sel); border-radius: 6px; outline: 4px solid var(--sel); }
 @media print { .player { display: none; } }

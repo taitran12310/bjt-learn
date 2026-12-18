@@ -84,7 +84,6 @@
   :root[data-theme="dark"] * { --ct: color-mix(in srgb, var(--c) 52%, #fff); }
   /* v22: đĩa kem trăng mờ sau icon để nét viền tím than #2e1065 không chìm vào nền tối; chỉ màn hình (in luôn sáng). */
   :root[data-theme="dark"] img.icon { background: color-mix(in srgb, #fef3c7 22%, transparent); border-radius: 50%; }
-  :root[data-theme="dark"] .level-hero-art::before { background: radial-gradient(circle, color-mix(in srgb, #fef3c7 22%, transparent) 0%, color-mix(in srgb, var(--c) 22%, transparent) 45%, transparent 70%); }
 }
 
 * { --ct: var(--c); }
@@ -267,9 +266,7 @@ html:not(.app-ready) .theme-toggle { display: none; }
 
 
 
-.level-hero .eyebrow { color: var(--ct); }
 
-.eyebrow { margin: 0; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: .04em; font-size: 1rem; }
 
 .lead { font-size: 1.12rem; }
 
@@ -315,20 +312,6 @@ a:hover > .chev-left, .btn:hover > .chev-left { transform: translateX(-3px); }
 
 
 
-.level-hero { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; border-radius: var(--r-lg); padding: 24px; margin-top: 24px; overflow: hidden;
-  background: linear-gradient(120deg, color-mix(in srgb, var(--c) 10%, var(--card)) 0%, var(--card) 60%); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--card)); box-shadow: var(--sh-1); }
-
-.level-hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--c); }
-
-.level-hero-art { position: relative; display: grid; place-items: center; }
-
-.level-hero-art::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent) 0%, transparent 70%); }
-
-.level-hero-icon { position: relative; width: 160px; height: 160px; object-fit: contain; }
-
-.level-hero h1 { margin-top: .2em; }
-
-.stage-pill { display: inline-block; margin-right: 6px; font-size: .78rem; letter-spacing: .08em; color: var(--ct); background: var(--card); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--card)); border-radius: 999px; padding: 1px 10px; vertical-align: .1em; }
 
 
 /* Lists and notes */
@@ -411,20 +394,6 @@ a:hover > .chev-left, .btn:hover > .chev-left { transform: translateX(-3px); }
 
 
 
-/* Vocab */
-.vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; }
-
-.vocab { background: var(--card); border-radius: var(--r-md); padding: 14px 16px; box-shadow: var(--sh-1); border: 1px solid var(--line); border-top: 4px solid var(--accent); }
-
-.vocab p { margin: .2em 0; }
-
-.vocab-word { font-size: 1.6rem; font-weight: 700; }
-
-.vocab-reading { color: var(--muted); }
-
-.vocab-meaning { font-weight: 700; }
-
-.vocab-ex { font-size: 1rem; }
 
 
 /* Question card */
@@ -501,13 +470,6 @@ a:hover > .chev-left, .btn:hover > .chev-left { transform: translateX(-3px); }
 
 .explain li.is-right { color: var(--right); font-weight: 600; }
 
-.score-bar { position: sticky; top: calc(var(--hdr, 64px) + 8px); scroll-margin-top: calc(var(--hdr, 64px) + 8px); z-index: 2; display: inline-flex; gap: 6px; align-items: center; background: var(--card); border-radius: 999px; padding: 6px 16px; box-shadow: var(--shadow); font-weight: 700; }
-
-.quiz-done { display: flex; gap: 16px; align-items: center; background: var(--card); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow); border: 3px solid var(--accent); }
-
-.quiz-done[hidden] { display: none; }
-
-.praise-icon { width: 72px; height: 72px; }
 
 .done-title { font-size: 1.3rem; font-weight: 800; margin: 0; }
 
@@ -593,13 +555,10 @@ a:hover > .chev-left, .btn:hover > .chev-left { transform: translateX(-3px); }
 
 @media (max-width: 720px) {
   body { font-size: 16.5px; }
-  .level-hero { grid-template-columns: minmax(0, 1fr); }
-  .level-hero-icon { width: 120px; height: 120px; }
   .header-row { flex-wrap: wrap; gap: 0 10px; padding: 4px 0 2px; }
-  .main-nav { order: 3; flex-basis: 100%; }
+  .main-nav { order: 3; flex-basis: 100%; padding-right: 16px; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
   .brand { margin-right: auto; }
   .main-nav a { flex: none; padding: 0 10px; }
-  .quiz-done { flex-direction: column; text-align: center; }
 }
 
 /* Điện thoại dọc: cắt ảnh về phía Phú Sĩ để chữ không đè lên chùa tháp (AC-1-28). */
@@ -611,7 +570,7 @@ a:hover > .chev-left, .btn:hover > .chev-left { transform: translateX(-3px); }
   .header-row { gap: 0 6px; }
   .lv-menu summary { padding: 0 8px; }
   .lv-menu ul { width: 7em; }
-  .brand span, .lv-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .brand span, .lv-word:has(~ .dot) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero-actions .btn { flex: 1 1 100%; }
 }
 

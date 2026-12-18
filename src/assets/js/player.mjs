@@ -64,7 +64,11 @@ export function playerEvent(s, run, ev) {
   if (ev.type === 'error' && ev.error !== 'interrupted' && ev.error !== 'canceled') return { ...playerPause(s), failed: true };
   return s;
 }
-/** Tiến độ cả bài 0–1 (để tô thanh kéo). */
+/** Phần tô thanh kéo (%) = vị trí nút kéo: index / (n − 1); một lời thì 0 hoặc 100 khi đã hết (SPEC-13, AC-13-2). */
+export function playerSeekPct(s) {
+  return s.status === 'ended' && s.n < 2 ? 100 : s.n < 2 ? 0 : (s.index / (s.n - 1)) * 100;
+}
+/** Tiến độ cả bài 0–1. */
 export function playerProgress(s) {
   if (!s.n) return 0;
   return s.status === 'ended' ? 1 : (s.index + s.frac) / s.n;
@@ -81,6 +85,9 @@ if (typeof document !== 'undefined' && !document.querySelector('link[data-player
   document.head.append(l);
 }
 const RATE_LABEL = (r) => `${String(r).replace('.', ',')}×`;
+let uid = 0; // tên nhóm radio tốc độ riêng mỗi trình phát
+/** Nhóm chọn tốc độ: radio gốc (bàn phím, trình đọc màn hình) trong nhóm viên thuốc (SPEC-13, AC-13-3). */
+export const speedGroup = (id) => `<div class="pspeed" role="radiogroup" aria-label="Tốc độ đọc">${SPEECH_RATES.map((r) => `<label><input type="radio" name="pr${id}" value="${r}"${r === 0.9 ? ' checked' : ''}><span>${RATE_LABEL(r)}</span></label>`).join('')}</div>`;
 let active = null; // trình phát đang chạy (chỉ một câu hỏi phát một lúc)
 
 function playerUI(btn, lines) {
@@ -92,7 +99,7 @@ function playerUI(btn, lines) {
     <button type="button" class="pbtn" data-act="next" aria-label="Lời sau" data-tip="Lời sau"><span class="pi pi-next" aria-hidden="true"></span></button>
     <input type="range" class="pseek" min="0" max="${Math.max(0, n - 1)}" step="1" value="0" aria-label="Tiến độ lời thoại">
     <span class="pcount" aria-hidden="true"></span>
-    <select class="pspeed" aria-label="Tốc độ đọc">${SPEECH_RATES.map((r) => `<option value="${r}"${r === 0.9 ? ' selected' : ''}>${RATE_LABEL(r)}</option>`).join('')}</select>`);
+    ${speedGroup(uid++)}`);
   box.setAttribute('role', 'group');
   box.setAttribute('aria-label', 'Trình phát lời thoại');
   btn.closest('.listen-row').after(box);
@@ -110,9 +117,9 @@ function render(p) {
   const seek = box.querySelector('.pseek');
   seek.value = String(s.index);
   seek.setAttribute('aria-valuetext', `Lời ${s.index + 1} trên ${s.n}`);
-  seek.style.setProperty('--p', `${(playerProgress(s) * 100).toFixed(1)}%`);
+  seek.style.setProperty('--p', `${playerSeekPct(s).toFixed(1)}%`);
   box.querySelector('.pcount').textContent = `Lời ${s.index + 1}/${s.n}`;
-  box.querySelector('.pspeed').value = String(s.rate);
+  box.querySelector(`.pspeed [value="${s.rate}"]`).checked = true;
   p.transcript.forEach((li, i) => li.classList.toggle('is-reading', (playing || s.status === 'paused') && i === s.index));
   const msg = p.btn.parentElement.querySelector('.tts-msg');
   if (msg) msg.textContent = playing ? 'Đang đọc…' : s.status === 'paused' ? 'Tạm dừng' : '';

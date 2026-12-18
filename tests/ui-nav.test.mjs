@@ -104,7 +104,7 @@ test('AC-12-3: luật CSS dropdown — hộp nổi căn phải, không tràn 100
   assert.match(css, /\.lv-menu summary::-webkit-details-marker \{ display: none; \}/);
   const m380 = css.slice(css.indexOf('@media (max-width: 380px)'));
   const block = m380.slice(0, m380.indexOf('\n}\n'));
-  assert.match(block, /\.brand span, \.lv-word \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect\(0 0 0 0\)/, 'chữ "Level" chỉ cho trình đọc (không display:none)');
+  assert.match(block, /\.brand span, \.lv-word:has\(~ \.dot\) \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect\(0 0 0 0\)/, 'chữ "Level" chỉ cho trình đọc khi có tên level đi kèm (SPEC-13 AC-13-6; không display:none)');
   assert.match(block, /\.lv-menu summary \{ padding: 0 8px; \}\n {2}\.lv-menu ul \{ width: 7em; \}/, '≤ 380px: nút hẹp, hộp 7em vẫn căn phải');
   assert.match(block, /\.header-row \{ gap: 0 6px; \}/);
   assert.doesNotMatch(css, /\.level-nav|\.chip\b|\.level-bar \{ position: sticky/, 'bỏ CSS dải level cũ');

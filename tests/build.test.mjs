@@ -174,6 +174,8 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
     }
     assert.ok(!html.includes('info30'), `${relative(dir, f)} còn infographic`);
     if (html.includes('assets/mock.css"')) files.push('assets/mock.css');
+    // SPEC-13: trang level tải level.css (lớp chỉ trang level dùng)
+    if (html.includes('assets/level.css"')) files.push('assets/level.css');
     if (html.includes('data-speak=')) { files.push('assets/js/player.mjs', 'assets/player.css'); seenSpeak = true; }
     if (/class="(?:[^"]* )?quiz[ "]| data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/study.mjs');
     if (/ data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/sets.mjs');
@@ -308,7 +310,7 @@ test('BL-6 (AC-1-24 v21–v22): icon level phong cách v3 — không gradient, m
     assert.ok(strokes.some((v) => v === '#2e1065'), `${id}: có nét viền`);
     assert.deepEqual(strokes.filter((v) => v !== 'none' && v !== '#2e1065'), [], `${id}: mọi stroke khác none là #2e1065`);
   }
-  for (const f of ['src/assets/style.css', 'src/assets/home.css']) {
+  for (const f of ['src/assets/style.css', 'src/assets/home.css', 'src/assets/level.css']) {
     assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /level-(hero-)?icon[^{]*\{[^}]*stroke/, `${f}: không đặt stroke cho icon level bằng CSS`);
   }
 });
@@ -316,6 +318,7 @@ test('BL-6 (AC-1-24 v21–v22): icon level phong cách v3 — không gradient, m
 test('BL-6 (v22): giao diện tối có đĩa kem trăng mờ 18–25 % sau img.icon, .level-art, .level-hero-art::before; chỉ màn hình', () => {
   const style = readFileSync(join(root, 'src/assets/style.css'), 'utf8');
   const home = readFileSync(join(root, 'src/assets/home.css'), 'utf8');
+  const level = readFileSync(join(root, 'src/assets/level.css'), 'utf8'); // SPEC-13: luật trang level tách sang level.css
   // khối @media screen { ... } (cân ngoặc) của mỗi file
   const screenBlocks = (css) => {
     const out = [];
@@ -326,7 +329,7 @@ test('BL-6 (v22): giao diện tối có đĩa kem trăng mờ 18–25 % sau img.
     }
     return out.join('\n');
   };
-  const rules = [[style, 'img.icon'], [home, '.level-art'], [style, '.level-hero-art::before']];
+  const rules = [[style, 'img.icon'], [home, '.level-art'], [level, '.level-hero-art::before']];
   for (const [css, sel] of rules) {
     const inScreen = screenBlocks(css);
     const esc = sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -495,7 +498,7 @@ test('dist không có emoji, ký tự biểu tượng hay ©; mã giao diện kh
     assert.ok(!s.includes('©'), `${relative(dir, f)}: có ©`);
   }
   const src = [...walk(join(root, 'src/lib/render')), join(root, 'src/lib/art.mjs'), join(root, 'src/lib/level-art.mjs'),
-    ...['app.mjs', 'study.mjs', 'core.mjs', 'icons.mjs', 'player.mjs', 'sets.mjs'].map((f) => join(root, 'src/assets/js', f)), join(root, 'src/assets/player.css'), join(root, 'src/assets/mock.css'), join(root, 'src/assets/home.css')];
+    ...['app.mjs', 'study.mjs', 'core.mjs', 'icons.mjs', 'player.mjs', 'sets.mjs'].map((f) => join(root, 'src/assets/js', f)), join(root, 'src/assets/player.css'), join(root, 'src/assets/mock.css'), join(root, 'src/assets/home.css'), join(root, 'src/assets/level.css')];
   for (const f of src) assert.doesNotMatch(readFileSync(f, 'utf8'), /[★☆✓✔✗✕✖⚠☎⏱⏭⏮⏯⏸⏹←→▶▷◀◁‖□■\p{Extended_Pictographic}]/u, relative(root, f));
 });
 
@@ -594,7 +597,7 @@ test('giao diện sáng/tối: script <head> trước stylesheet, nút giao di�
 
 test('CSS (style, home, player): không gõ cứng màu trắng ngoài khối biến, có khối tối trong @media screen (AC-1-31)', () => {
   // v15: CSS tách thành style.css (chung) + home.css (trang chủ, BJT là gì) + player.css (trình phát) — quét cả ba.
-  const css = ['style.css', 'home.css', 'player.css', 'mock.css'].map((f) => readFileSync(join(root, 'src/assets', f), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  const css = ['style.css', 'home.css', 'player.css', 'mock.css', 'level.css'].map((f) => readFileSync(join(root, 'src/assets', f), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
   assert.match(css, /:root\s*\{[^}]*color-scheme:\s*light/);
   assert.match(css, /@media screen\s*\{\s*:root\[data-theme="dark"\]\s*\{[^}]*color-scheme:\s*dark/);
   const outside = css.replace(/:root[^{]*\{[^}]*\}/g, '');
