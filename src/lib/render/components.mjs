@@ -93,6 +93,8 @@ export function questionCard(ctx, q, { index, names, mode = 'practice', intro })
   const sceneNote = q.scene ? `<b>Hình minh hoạ (mô phỏng):</b> ${esc(q.scene.vi)}` : '';
   const scene = q.scene ? `<figure class="scene">${art}${mock ? '' : `<figcaption>${sceneNote}</figcaption>`}</figure>` : '';
   const review = mock ? `${q.scene ? `\n    <p class="scene-note">${sceneNote}</p>` : ''}${transcript}` : '';
+  // Mức của câu cho bảng kết quả theo mức (SPEC-17): nhãn riêng của câu, không có thì level ngân hàng (bankLevel).
+  const lv = q.level || q.bankLevel;
   const level = q.level ? `<p class="q-level">Độ khó ước lượng: <b>${esc(q.level)}</b> (BJT-Learn gán, không phải dữ liệu của kỳ thi)</p>` : '';
   const passage = q.passage
     ? `<div class="passage" lang="ja">${q.passage.title ? `<p class="passage-title">${ruby(q.passage.title)}</p>` : ''}${q.passage.lines.map((l) => `<p>${ruby(l)}</p>`).join('')}</div>`
@@ -100,7 +102,7 @@ export function questionCard(ctx, q, { index, names, mode = 'practice', intro })
   const options = q.options.map((o, i) => `<li><button type="button" class="opt" data-i="${i}"><span class="num">${NUM[i]}</span> <span lang="ja">${ruby(o)}</span></button></li>`).join('');
   const explain = q.explanation.options.map((e, i) => `<li class="${i === q.answer ? 'is-right' : ''}"><b>${NUM[i]}</b> ${esc(e)}</li>`).join('');
 
-  return `<article class="q-card" id="${esc(q.id)}" data-id="${esc(q.id)}" data-answer="${q.answer}" data-part="${q.part}" data-type="${esc(q.type)}" data-mode="${mode}"${listenOnly ? ' data-listen-only' : ''}>
+  return `<article class="q-card" id="${esc(q.id)}" data-id="${esc(q.id)}" data-answer="${q.answer}" data-part="${q.part}" data-type="${esc(q.type)}"${lv ? ` data-level="${esc(lv)}"` : ''} data-mode="${mode}"${listenOnly ? ' data-listen-only' : ''}>
   <header class="q-head"><span class="q-no">Câu ${index}</span> <span class="badge">${esc(PART_LABEL[q.part])}</span> <span class="badge soft">${esc(q.type)} · ${esc(names[q.type] || '')}</span></header>
   ${scene}${join([audio, q.document ? documentBlock(q.document) : '', passage])}
   <p class="stem" lang="ja">${ruby(q.stem)}</p>

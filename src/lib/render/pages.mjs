@@ -293,7 +293,8 @@ export function mockMain(ctx, quickParts, { sets = [], bankReal = true } = {}) {
   const plans = mockPlans(ctx, quickParts);
   const quick = plans.quick;
   const real = bankReal ? plans.real : [];
-  const byId = new Map(ctx.levels.flatMap((l) => l.questions.map((q) => [q.id, q])));
+  // Mức của câu ngân hàng = level của ngân hàng chứa câu (SPEC-17 AC-17-1).
+  const byId = new Map(ctx.levels.flatMap((l) => l.questions.map((q) => [q.id, { ...q, bankLevel: l.name }])));
   const realSec = real.reduce((n, p) => n + p.seconds, 0);
   const q3 = quick.find((p) => p.part === 3);
   const partRows = real.map((p) => `<li>Phần ${p.part}: ${p.ids.length} câu × ${fmtMin(secondsPerQuestion(p.part) / 60)} phút = ${minutes(p.seconds)} phút</li>`).join('');
@@ -319,7 +320,7 @@ export function mockMain(ctx, quickParts, { sets = [], bankReal = true } = {}) {
     start,
     sectionsPlan: bankReal ? real : quick,
     byId,
-    resultNote: 'Đây là số câu đúng của bài tự soạn, <b>không phải điểm BJT</b>.',
+    resultNote: 'Đây là số câu đúng của bài tự soạn, <b>không phải điểm BJT</b>. Bảng theo mức chỉ đếm câu đúng ở từng mức, không quy ra level BJT (điểm thật 0–800 tính theo IRT); mức của câu là <b>level của ngân hàng chứa câu (ước lượng)</b>.',
   });
   const head = bankReal
     ? `<h1>Thi thử BJT: thi nhanh hoặc tính giờ như thi thật</h1>
@@ -354,7 +355,7 @@ ${mockShell(ctx, {
     start,
     sectionsPlan: plan,
     byId,
-    resultNote: `Đây là số câu đúng của bài tự soạn, <b>không phải điểm BJT</b>; nhãn độ khó từng câu là ước lượng của ${esc(site.name)}.`,
+    resultNote: `Đây là số câu đúng của bài tự soạn, <b>không phải điểm BJT</b>. Bảng theo mức chỉ đếm câu đúng ở từng mức, không quy ra level BJT (điểm thật 0–800 tính theo IRT); mức là độ khó người soạn gắn cho từng câu, là ước lượng của ${esc(site.name)}.`,
   })}
 <p class="link-row">${prev ? `<a class="btn" href="${urls.path(`thi-thu/${prev.id}/`)}" rel="prev">${chev('left')} Bộ trước: ${esc(prev.name)}</a> ` : ''}<a class="btn" href="${urls.path('thi-thu/')}">Chọn đề thi thử khác</a>${next ? ` <a class="btn" href="${urls.path(`thi-thu/${next.id}/`)}" rel="next">Bộ sau: ${esc(next.name)} ${chev()}</a>` : ''}</p>`;
 }

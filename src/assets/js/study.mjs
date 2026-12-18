@@ -1,7 +1,7 @@
 // Phần DOM chỉ cần ở trang level, thi thử và lịch sử (chấm câu, luyện tập, thi thử, lịch sử). app.mjs tải lười module này
 // bằng import() khi trang có .quiz / [data-mock] / [data-history], để trang chủ không tính nó vào ngân sách AC-1-18 (SPEC-1 v18, AC-1-35).
-import { stars, recordBest, mockInit, mockCurrentId, canGoBack, mockAnswer, mockNext, mockPrev, mockFinish, mockSkipPart, mockScore, partTicks, historyRecord, historyAdd, HISTORY_KEY, formatClock, formatDuration } from './core.mjs';
-import { icon, starRow } from './icons.mjs';
+import { mockInit, mockCurrentId, canGoBack, mockAnswer, mockNext, mockPrev, mockFinish, mockSkipPart, mockScore, partTicks, historyRecord, historyAdd, HISTORY_KEY, formatClock, formatDuration } from './core.mjs';
+import { icon } from './icons.mjs';
 
 /** Gắn mọi hành vi của trang; nhận các tiện ích dùng chung từ app.mjs. */
 export function init({ store, $$, el, txt, stopSpeech, touchStreak, synth }) {
@@ -39,48 +39,9 @@ function resetCard(card) {
   }
 }
 
-/* ---------- trang level ---------- */
+/* ---------- trang level: quiz.mjs, tải lười (trang thi thử không tải, SPEC-17 AC-17-6) ---------- */
 const quiz = document.querySelector('.quiz');
-if (quiz) {
-  const level = quiz.dataset.level;
-  const total = Number(quiz.dataset.total);
-  const scoreEl = quiz.querySelector('[data-score]');
-  const starsEl = quiz.querySelector('[data-stars]');
-  const doneEl = quiz.querySelector('[data-done]');
-  const doneBody = quiz.querySelector('[data-done-body]');
-  let correct = 0;
-  let answered = 0;
-  const update = () => {
-    scoreEl.textContent = String(correct);
-    starsEl.innerHTML = starRow(stars(correct, total));
-  };
-  quiz.addEventListener('click', (e) => {
-    const opt = e.target.closest('.opt');
-    if (!opt || opt.disabled) return;
-    const card = opt.closest('.q-card');
-    if (card.classList.contains('is-correct') || card.classList.contains('is-wrong')) return;
-    if (markCard(card, Number(opt.dataset.i))) correct += 1;
-    answered += 1;
-    update();
-    if (answered === total) {
-      store.set(`best:${level}`, recordBest(store.get(`best:${level}`), correct, total));
-      const s = touchStreak();
-      const n = stars(correct, total);
-      const praise = n === 3 ? 'Xuất sắc!' : n === 2 ? 'Rất tốt!' : n === 1 ? 'Khá lắm, cố thêm chút nữa!' : 'Đừng nản, xem giải thích rồi làm lại nhé!';
-      doneBody.innerHTML = `<p class="done-title">${praise} ${correct}/${total} câu đúng ${starRow(n)}</p>`
-        + `<p>Chuỗi học: ${s.count} ngày. Kết quả tốt nhất được lưu trên máy này.</p>`;
-      doneEl.hidden = false;
-    }
-  });
-  quiz.querySelector('[data-reset]')?.addEventListener('click', () => {
-    $$('.q-card', quiz).forEach(resetCard);
-    correct = 0;
-    answered = 0;
-    doneEl.hidden = true;
-    update();
-    quiz.scrollIntoView({ behavior: 'instant', block: 'start' });
-  });
-}
+if (quiz) import('./quiz.mjs').then((m) => m.mountQuiz(quiz, { store, $$, markCard, resetCard, touchStreak })).catch(() => {});
 
 /* ---------- thi thử: Thi nhanh / Thi giờ thật / bộ đề (AC-1-9, AC-1-22, AC-1-23, SPEC-5) ---------- */
 const mock = document.querySelector('[data-mock]');
@@ -180,7 +141,8 @@ if (mock) {
     barEl.hidden = true;
     navEl.hidden = true;
     const scores = mockScore(state, answerKey);
-    const byType = sx?.mockByType(state, answerKey, Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, c.dataset.type])));
+    const of = (k) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, c.dataset[k]]));
+    const byType = sx?.mockByType(state, answerKey, of('type'));
     const rec = historyRecord({ mode, set: mock.dataset.set || (mode === 'quick' ? 'quick' : ''), startedAt, finishedAt: Date.now(), timedOut, scores, byType });
     const saved = store.available() && store.set(HISTORY_KEY, historyAdd(store.get(HISTORY_KEY, []), rec));
     touchStreak();
@@ -188,7 +150,8 @@ if (mock) {
     resultEl.querySelector('[data-result-body]').innerHTML = `<p class="done-title">${rec.correct}/${rec.total} câu đúng · ${formatDuration(rec.durationSec)}${timedOut ? ' · có phần hết giờ' : ''}</p>`
       + `<div class="table-scroll"><table><thead><tr><th scope="col">Phần</th><th scope="col">Đúng</th><th scope="col">Đã trả lời</th></tr></thead><tbody>${rows}</tbody></table></div>`
       + (sx ? sx.byTypeTable(byType, JSON.parse(mock.dataset.types || '{}')) : '')
-      + `<p class="note">${saved ? `${icon('history')} Đã lưu vào lịch sử trên máy này.` : `${icon('warning')} Trình duyệt chặn lưu trữ nên không lưu được vào lịch sử.`}</p>`;
+      + `<p class="note">${saved ? `${icon('history')} Đã lưu vào lịch sử trên máy này.` : `${icon('warning')} Trình duyệt chặn lưu trữ nên không lưu được vào lịch sử.`}</p>`
+      + (sx ? sx.levelTable(sx.mockByLevel(state, answerKey, of('level'))) : '');
     // Xem lại: hiện mọi câu của bài kèm đáp án và giải thích.
     visibleOnly(plan.flatMap((p) => p.ids));
     for (const id of plan.flatMap((p) => p.ids)) markCard(cards[id], state.answers[id] ?? -1);

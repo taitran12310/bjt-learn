@@ -159,6 +159,7 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
   assert.ok(app.includes("import('./home.mjs')"), 'home.mjs (SPEC-16) tải lười ở trang chủ: cập nhật test nếu đổi tên');
   assert.ok(app.includes("import('./study.mjs')"), 'study.mjs (luyện tập, thi thử, lịch sử) tải lười, trang chủ không tải (AC-1-35 v18): cập nhật test nếu đổi tên');
   const study = readFileSync(join(dir, 'assets/js/study.mjs'), 'utf8');
+  assert.ok(study.includes("import('./quiz.mjs')"), 'quiz.mjs (luyện tập trang level, SPEC-17) tải lười: cập nhật test nếu đổi tên');
   assert.ok(study.includes("import('./sets.mjs')"), 'sets.mjs (SPEC-5) tải lười ở trang thi thử và lịch sử: cập nhật test nếu đổi tên');
   assert.ok(study.includes("import('./sets-ui.mjs')") && study.includes("import('./history.mjs')"), 'sets-ui.mjs (trang chọn bộ đề) và history.mjs (lịch sử) tải lười: cập nhật test nếu đổi tên');
   assert.ok(!existsSync(join(dir, 'assets/js/infographic.mjs')), 'v16 bỏ infographic.mjs');
@@ -181,6 +182,8 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
     if (html.includes('assets/level.css"')) files.push('assets/level.css');
     if (html.includes('data-speak=')) { files.push('assets/js/player.mjs', 'assets/player.css'); seenSpeak = true; }
     if (/class="(?:[^"]* )?quiz[ "]| data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/study.mjs');
+    // SPEC-17: luyện tập trang level tách ra quiz.mjs (study.mjs tải lười khi có .quiz)
+    if (/class="(?:[^"]* )?quiz[ "]/.test(html)) files.push('assets/js/quiz.mjs');
     if (/ data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/sets.mjs');
     // SPEC-7: trang chọn bộ đề (có thẻ bộ đề) tải thêm sets-ui.mjs, trang lịch sử tải history.mjs
     if (/ data-set-card=/.test(html)) files.push('assets/js/sets-ui.mjs');
@@ -516,7 +519,7 @@ test('dist không có emoji, ký tự biểu tượng hay ©; mã giao diện kh
     assert.ok(!s.includes('©'), `${relative(dir, f)}: có ©`);
   }
   const src = [...walk(join(root, 'src/lib/render')), join(root, 'src/lib/art.mjs'), join(root, 'src/lib/level-art.mjs'),
-    ...['app.mjs', 'study.mjs', 'core.mjs', 'icons.mjs', 'player.mjs', 'sets.mjs'].map((f) => join(root, 'src/assets/js', f)), join(root, 'src/assets/player.css'), join(root, 'src/assets/mock.css'), join(root, 'src/assets/home.css'), join(root, 'src/assets/level.css')];
+    ...['app.mjs', 'study.mjs', 'quiz.mjs', 'core.mjs', 'icons.mjs', 'player.mjs', 'sets.mjs'].map((f) => join(root, 'src/assets/js', f)), join(root, 'src/assets/player.css'), join(root, 'src/assets/mock.css'), join(root, 'src/assets/home.css'), join(root, 'src/assets/level.css')];
   for (const f of src) assert.doesNotMatch(readFileSync(f, 'utf8'), /[★☆✓✔✗✕✖⚠☎⏱⏭⏮⏯⏸⏹←→▶▷◀◁‖□■\p{Extended_Pictographic}]/u, relative(root, f));
 });
 
@@ -569,7 +572,7 @@ test('trang quyền riêng tư đủ ý (a)–(e), link ở chân trang, liệt 
   assert.match(html, /docs\.github\.com\/en\/site-policy\/privacy-policies/);
   for (const p of ALL_HTML()) assert.ok(read(dir, p).includes('href="/bjt-learn/quyen-rieng-tu/"'), p);
   // Mọi khoá app.mjs và study.mjs dùng (store.get/set/remove) phải có trong trang.
-  const app = ['app.mjs', 'study.mjs'].map((f) => readFileSync(join(root, 'src/assets/js', f), 'utf8')).join('\n');
+  const app = ['app.mjs', 'study.mjs', 'quiz.mjs'].map((f) => readFileSync(join(root, 'src/assets/js', f), 'utf8')).join('\n');
   const keys = new Set([...app.matchAll(/store\.(?:get|set|remove)\((?:'([^']+)'|`([^`:]+:)|HISTORY_KEY)/g)].map((m) => m[1] || m[2] || 'mock-history'));
   assert.ok(keys.size >= 4, [...keys].join());
   for (const k of keys) assert.ok(t.includes(`bjt-learn:${k}`), k);
