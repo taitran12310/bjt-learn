@@ -1143,18 +1143,14 @@
   },
   "scene-d3-cable-desk": {
     "file": "src/assets/img/scene/d3-cable-desk.webp",
-    "sha256": "b2367739a39125d3a2c899c787e9946470ea04ac42205421ca4922714f36c8a7",
-    "key": "d3-cable-desk",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office corner beside a desk. Exactly two people. On the LEFT: a young man with neat short brown hair, navy business suit and grey tie (reference image 2), kneeling on the floor under the desk, plugging one black cable into the back of a grey desktop PC tower standing under the desk. On the RIGHT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), standing beside the desk, holding one closed silver laptop flat against her chest with both arms, watching him. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "d069c103b0f29aeb48b22a79ef9116216db554829c4873171677e8f3936ed184",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office corner beside a wooden desk. Exactly two people. On the LEFT: a young man with neat short brown hair, navy business suit and grey tie (reference image 2), kneeling on the floor and reaching under the desk, plugging one black cable into the back of a desktop PC tower that stands on the floor under the desk. The PC tower is one smooth box whose whole front is a flat, plain matte grey panel. On the RIGHT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), standing beside the desk, holding one closed laptop flat against her chest with both arms, watching him. The closed laptop lid is smooth plain silver. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "hina",
-      "extra-man"
+      "tools/art/ref/hina.png",
+      "tools/art/ref/extra-man.png"
     ],
-    "seed": 744291435,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d3-call-client": {
     "file": "src/assets/img/scene/d3-call-client.webp",
@@ -1201,18 +1197,14 @@
   },
   "scene-d3-dinner-secret": {
     "file": "src/assets/img/scene/d3-dinner-secret.webp",
-    "sha256": "ebf8e84095f1c2288d611b5f3dd97decdf2fec800bbf459a8d1ec4a31ec10d27",
-    "key": "d3-dinner-secret",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Cozy restaurant table in the evening, warm lamp light, wooden walls, a few small dishes and two cups of tea. Exactly two people sitting face to face. On the LEFT: a young woman with black hair in a low ponytail, beige business suit and white blouse (reference image 2), a partner company manager, leaning forward over the table with a friendly smile, one hand raised beside her mouth as if whispering a question. On the RIGHT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), sitting upright, both hands resting on the table, with a polite but firm expression. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "9999344021e9de6cf092c7c77118aa590ec5a6c1143cf3592402f7909149e2d0",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Cozy restaurant table in the evening, warm lamp light, wooden walls, a few small dishes and two cups of tea. Exactly two people sitting face to face. On the LEFT: a young woman with black hair in a low ponytail, beige business suit and white blouse (reference image 2), a partner company manager, leaning forward over the table with a friendly smile, one hand raised beside her mouth as she whispers a question. On the RIGHT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), sitting upright, both hands resting on the table, with a polite but firm expression. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "hina",
-      "extra-woman"
+      "tools/art/ref/hina.png",
+      "tools/art/ref/extra-woman.png"
     ],
-    "seed": 1653189722,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d3-dizzy": {
     "file": "src/assets/img/scene/d3-dizzy.webp",
@@ -1231,18 +1223,14 @@
   },
   "scene-d3-expense-check": {
     "file": "src/assets/img/scene/d3-expense-check.webp",
-    "sha256": "b478446e0d34aa5636409c06459448d8c231bd09e1bff2919bcfc3a24630dc49",
-    "key": "d3-expense-check",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office desk. Exactly two people. On the LEFT: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 2), sitting on his office chair in front of a desktop monitor, turned sideways and looking up at her. On the RIGHT: a young woman with long dark-navy twin tails, a light-blue headband, blue blazer, yellow tie and dark skirt (reference image 1), standing beside his desk, holding one large sheet with thin grey stripes in her left hand and one small white paper receipt in her right hand, holding them side by side toward him and tapping one line of the sheet with the edge of the receipt. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "8745053511d7adf4e2a8f59e8792dd3d7e9e6c32029a4d768394006cad3bf03f",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office desk. Exactly two people. On the LEFT: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 2), sitting on his office chair, his whole body turned away from the desk monitor toward her, looking up at her face. The monitor behind him glows plain blue. On the RIGHT: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 1), standing beside his desk, holding one large sheet with thin grey stripes in her left hand and one small plain white paper slip with three thin grey stripes in her right hand, holding them side by side toward him and tapping one stripe of the large sheet with the edge of the small slip. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "sora",
-      "kaito"
+      "tools/art/ref/sora.png",
+      "tools/art/ref/kaito.png"
     ],
-    "seed": 592451083,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d3-interview-reason": {
     "file": "src/assets/img/scene/d3-interview-reason.webp",
@@ -1594,17 +1582,13 @@
   },
   "scene-d4-cold-call": {
     "file": "src/assets/img/scene/d4-cold-call.webp",
-    "sha256": "1135d2cf0111877c5a7890c819822bb90fd7ccfe26a70b03de2f75f9a1c21d78",
-    "key": "d4-cold-call",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Sales office desk. Exactly one person. In the CENTER: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 1), sitting at his desk, holding one smartphone to his right ear with his right hand, leaning forward politely with a gentle smile. On the desk in front of him lie a sheet with thin grey stripes and a white card with a large picture of a white office water purifier on a plain white background. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "866d219394d93555c9daabc39d3f844ed8f7eda4beb0e2ebf5e477e54370aec8",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Sales office desk. Exactly one person. In the CENTER: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 1), sitting at his desk, holding one smartphone to his right ear with his right hand, his left hand resting flat on the desk, leaning forward politely with a gentle smile. On the desk in front of him lie a sheet with thin grey stripes and a white card with one large simple drawing of a water purifier: a smooth plain white box shape on a plain white background. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "kaito"
+      "tools/art/ref/kaito.png"
     ],
-    "seed": 1589577245,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d4-complaint-call": {
     "file": "src/assets/img/scene/d4-complaint-call.webp",
@@ -1682,18 +1666,14 @@
   },
   "scene-d4-hotel-window": {
     "file": "src/assets/img/scene/d4-hotel-window.webp",
-    "sha256": "feec0bb2a6351474713d97cdecd3d8cace2dcaef508ff3b2c21e910369a88368",
-    "key": "d4-hotel-window",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Image 2 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Scene: Office: Kaito STANDS next to a large window, facing into the room, holding a smartphone to his ear with one hand and talking; his other hand is in his trouser pocket. A few steps away, Hina SITS alone at her desk, typing on an open laptop with both hands; the laptop screen shows a photo of a tall hotel building (no text, no logo). Hina looks at her screen, not at the window, and holds no phone. Exactly 2 people. Plain walls: no clocks, calendars, posters or signs unless named above. All paper, cards, books, folders, catalogues, boards, labels, boxes and screens are blank or show only colored shapes: no letters, no numbers, no logos. Clocks have no numerals. Each phone has one handset. Sleeves and cuffs are plain.",
+    "sha256": "0813fcb4793a34ba56f858031ba846958c9b803cfef23b3ea5373384b9ca2ef2",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office with a large window showing blue sky on the LEFT. Exactly two people. On the LEFT, beside the window: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 1), standing and facing into the room, his right hand holding one smartphone to his right ear, his left arm hanging relaxed at his side, talking. He has two arms. On the RIGHT, a few steps away: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 2), sitting alone at her desk, typing on an open laptop with both hands and looking at its screen. The laptop is seen from the side; its screen shows one simple picture of a tall white hotel building against blue sky. The laptop lid back is plain matte grey. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "kaito",
-      "hina"
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/hina.png"
     ],
-    "seed": 656839802,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d4-interview-answer": {
     "file": "src/assets/img/scene/d4-interview-answer.webp",
@@ -1788,18 +1768,14 @@
   },
   "scene-d4-order-catalog": {
     "file": "src/assets/img/scene/d4-order-catalog.webp",
-    "sha256": "038b1a8b8b7d5833cf3337e857f0909c66c98a91b642a2895963ea41f86789e6",
-    "key": "d4-order-catalog",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office desk with one laptop. Exactly two people. In the CENTER: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 1), sitting at his desk, typing on the open laptop with both hands, eyes on its screen. On the desk to the RIGHT of the laptop lies one large open product catalog with big pictures of boxes and bottles. Standing behind him on the RIGHT: a young woman with long dark-navy twin tails, a light-blue headband, blue blazer, yellow tie and dark skirt (reference image 2), leaning forward over his right shoulder and pressing one index finger onto a bottle picture in the open catalog. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "64dd778a0afc8d747e96234444bb0b9a4670a915fdeb073cbf134521d628da9f",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office desk with one laptop. Exactly two people. In the CENTER: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 1), sitting at his desk, typing on the open laptop with both hands, eyes on its screen. The laptop lid back is plain matte grey. On the desk to the RIGHT of the laptop lies one large open product catalog; each of its two white pages shows one big photo of a smooth plain white bottle and a smooth plain red box, simple single-colour shapes on white. Standing behind him on the RIGHT: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 2), leaning forward over his right shoulder and pressing one index finger onto the white bottle in the open catalog. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "kaito",
-      "sora"
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/sora.png"
     ],
-    "seed": 291006937,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d4-outage-notice": {
     "file": "src/assets/img/scene/d4-outage-notice.webp",
@@ -2358,17 +2334,13 @@
   },
   "scene-d5-stopped-line-call": {
     "file": "src/assets/img/scene/d5-stopped-line-call.webp",
-    "sha256": "9b26750a9cc7902c97697ea2dc9c1541af852c711552d4e2fce44445ed1c320f",
-    "key": "d5-stopped-line-call",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Factory hall with a long assembly line whose conveyor belt is stopped and empty. Exactly one person. In the CENTER: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 1), standing alone beside the stopped line, holding one smartphone to his right ear with his right hand and bowing his head slightly as if apologizing; his left hand hangs empty at his side. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "5e83d8fe9d0908a8e54c7c43d0ff6c22b3792741b1fe8d679733c7516d2bc13f",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Factory hall with grey machines along a long assembly line. The conveyor belt runs along the LEFT half of the picture, raised on metal legs at waist height; the belt is stopped and empty, and its side panels are plain smooth grey. Exactly one person. In the RIGHT half, standing on the concrete floor beside the conveyor, with the belt at his left side: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 1), standing alone, holding one smartphone to his right ear with his right hand, his head bowed and his eyes lowered with a sorry, apologetic face; his left hand hangs empty at his side. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "kaito"
+      "tools/art/ref/kaito.png"
     ],
-    "seed": 1106976915,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d5-tea-ask": {
     "file": "src/assets/img/scene/d5-tea-ask.webp",
@@ -2683,19 +2655,15 @@
   },
   "scene-d6-kickoff-bow": {
     "file": "src/assets/img/scene/d6-kickoff-bow.webp",
-    "sha256": "269912e3f1f60201fdfa59bf137b9bce71f599495a4d2ff186abb0f7a1a59981",
-    "key": "d6-kickoff-bow",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Meeting room with a long table. Exactly three people, each appearing once. In the CENTER, at the far head of the table: a young woman with long dark-navy twin tails, a light-blue headband, blue blazer, yellow tie and dark skirt (reference image 1), her ears showing, standing full height on the floor and bowing slightly, both hands together in front of her. Sitting along the table and looking at her, each with an open notebook and a pen in front of them: on the LEFT side a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 2), seated, and on the RIGHT side a young woman with black hair in a low ponytail, beige business suit and white blouse (reference image 3), seated. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "e6dc8e13aabea4cefceaca4b64b714b155e17d62a75be71f71544c7bbc2b014c",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Meeting room with a long table. Exactly three people, each appearing once. In the CENTER, at the far head of the table: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 1), her ears uncovered under her hair, standing full height on the floor and bowing slightly as she introduces herself, both hands together in front of her. Sitting along the table and looking at her, each with an open notebook and a pen in front of them: on the LEFT side a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 2), seated, and on the RIGHT side a young woman with black hair in a low ponytail, beige business suit and white blouse (reference image 3), seated. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "sora",
-      "kaito",
-      "extra-woman"
+      "tools/art/ref/sora.png",
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/extra-woman.png"
     ],
-    "seed": 2127969498,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d6-missing-file-notice": {
     "file": "src/assets/img/scene/d6-missing-file-notice.webp",
@@ -2835,18 +2803,14 @@
   },
   "scene-d6-store-sale-ask": {
     "file": "src/assets/img/scene/d6-store-sale-ask.webp",
-    "sha256": "9ec6adf9f2f788defa4b0b497f077e04944b018d21e9420f4c76b80a2148c338",
-    "key": "d6-store-sale-ask",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Inside a stationery shop with shelves of colorful notebooks and pens. Exactly two people, both standing in the aisle. On the LEFT: a middle-aged man with short salt-and-pepper hair, rectangular glasses, grey business suit and dark blue tie (reference image 2), a customer, holding one blue notebook in his left hand and one small brown diary in his right hand, raising both a little toward her; on the diary cover is one round plain yellow sticker. On the RIGHT: a young woman with long straight dark-purple hair, round glasses, purple blazer and yellow tie (reference image 1), the shop clerk, wearing a dark apron over her purple blazer, standing with empty hands together in front of her, smiling and answering. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "f4f7a95dba6efbb3db6e350164a7960236495d37db669d338b1266854a75910e",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Inside a stationery shop. The shelves hold neat flat stacks of notebooks shown as solid colour blocks, and cups of pens. Exactly two people, both standing in the aisle. On the LEFT: a middle-aged man with short salt-and-pepper hair, rectangular glasses, grey business suit and dark blue tie (reference image 2), a customer, holding one plain solid blue notebook in his left hand and one small plain brown diary in his right hand, raising both a little toward her; on the diary cover is one round plain yellow sticker. On the RIGHT: a young woman with long straight dark-purple hair, round glasses, purple blazer and yellow tie (reference image 1), the shop clerk, wearing a long dark-green apron tied over her purple blazer, the apron covering her from chest to knees, standing with empty hands together in front of her, smiling and answering. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "rin",
-      "extra-senior"
+      "tools/art/ref/rin.png",
+      "tools/art/ref/extra-senior.png"
     ],
-    "seed": 156184765,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d6-towel-supplier-call": {
     "file": "src/assets/img/scene/d6-towel-supplier-call.webp",
@@ -3387,19 +3351,15 @@
   },
   "scene-d8-budget-trio-table": {
     "file": "src/assets/img/scene/d8-budget-trio-table.webp",
-    "sha256": "c85da8b9719d02090210b721912b89a029393f0b149ee12fefa8509aeb5dcf20",
-    "key": "d8-budget-trio-table",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Small meeting room with plain light walls and a rectangular table. Exactly three people, all seated. On the near side of the table, LEFT: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 1), holding a pen up and speaking with a decisive face, mouth open. Beside him on the near side, CENTER: a young woman with black hair in a low ponytail, beige business suit and white blouse (reference image 3), looking down at her sheet. Alone on the far side of the table, RIGHT, facing them: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 2), with both hands resting on her sheet, listening. Each person has one sheet with a plain grid of thin grey lines. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "4eccc130a1b640e02d54c769d7ff2cb0e6239c21fdf6379e9bb7dbbee3b7a01b",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Small meeting room with plain light walls and a rectangular table. Exactly three people, all seated. On the near side of the table, LEFT: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 1), holding a pen up and speaking with a decisive face, mouth open. Beside him on the near side, CENTER: a young woman with black hair in a low ponytail, beige business suit and white blouse (reference image 3), looking down at her sheet. Alone on the far side of the table, RIGHT, facing them: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 2), with both hands resting on her sheet, listening. Each person has one sheet with a plain grid of thin grey lines. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "kaito",
-      "sora",
-      "extra-woman"
+      "tools/art/ref/kaito.png",
+      "tools/art/ref/sora.png",
+      "tools/art/ref/extra-woman.png"
     ],
-    "seed": 104497260,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d8-cabinet-files-box": {
     "file": "src/assets/img/scene/d8-cabinet-files-box.webp",
@@ -3433,48 +3393,36 @@
   },
   "scene-d8-career-window-counter": {
     "file": "src/assets/img/scene/d8-career-window-counter.webp",
-    "sha256": "a08b44a821c3c150370884edfaefa15e09580944ffeb1b0dec357593c1375ab1",
-    "key": "d8-career-window-counter",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Rin: young woman, long straight dark-purple hair, round glasses, purple blazer, yellow tie; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Break corner of an office beside a large window: Rin and the man of image 2, a middle-aged section chief, SIT side by side on two high stools at a long counter table along the window, each with one paper cup in front of them. Rin turns toward him and speaks with a serious face; the man listens, tilting his head slightly as he thinks. No documents, no laptop. Exactly 2 people. Plain walls: no clocks, calendars, posters or signs unless named above. All paper, cards, books, folders, catalogues, boards, labels, boxes and screens are blank or show only colored shapes: no letters, no numbers, no logos. Clocks have no numerals. Each phone has one handset. Sleeves and cuffs are plain.",
+    "sha256": "e703ce62c163623375167f5ae4372b8d55bd387920b5b97b7bb44e222d36b86b",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Break corner of an office beside a large window with a city view. Exactly two people, seated side by side on two high stools at a long counter table along the window, each with one plain white paper cup in front of them. On the LEFT: a young woman with long straight dark-purple hair, round glasses, purple blazer and yellow tie (reference image 1), turned toward him, mouth open mid-sentence, one hand raised palm-up in a small explaining gesture, speaking with a serious face. On the RIGHT: a middle-aged man with short salt-and-pepper hair, rectangular glasses, grey business suit and dark blue tie (reference image 2), listening, head tilted slightly as he thinks, hands resting around his cup. The counter holds only the two cups. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "rin",
-      "extra-senior"
+      "tools/art/ref/rin.png",
+      "tools/art/ref/extra-senior.png"
     ],
-    "seed": 227660485,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d8-catalog-room-leaflet": {
     "file": "src/assets/img/scene/d8-catalog-room-leaflet.webp",
-    "sha256": "ad32b8e11be17755dcd074c9d47281f31b9360412aed87211b2deab8e5e0ab6d",
-    "key": "d8-catalog-room-leaflet",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of a young office man, neat short brown hair, navy business suit, grey tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Work room with one long table; on the table lie many stacks of catalogs and white envelopes (no text). Hina STANDS beside the table holding up with both hands one take-out menu leaflet that shows pictures of rice balls and sandwiches (no text, no prices), showing it to her colleague. The man of image 2, a young office worker, STANDS next to her holding one envelope in one hand and looks at the leaflet. Nobody is eating, no lunch boxes on the table. Exactly 2 people. Plain walls: no clocks, calendars, posters or signs unless named above. All paper, cards, books, folders, catalogues, boards, labels, boxes and screens are blank or show only colored shapes: no letters, no numbers, no logos. Clocks have no numerals. Each phone has one handset. Sleeves and cuffs are plain.",
+    "sha256": "904c33c80a00179a2e722b33b5a954863912f47dea5440d2af9440d9fd5f3dfe",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Work room with one long table holding stacks of plain light-blue booklets and plain white envelopes. Exactly two people, both standing. On the LEFT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), standing beside the table holding up one leaflet by its top corners with both hands, showing it to her colleague; the whole leaflet is one big photo of two rice balls and a sandwich on a plain white background, the food filling the sheet from edge to edge. On the RIGHT, one step apart from her: a young man with neat short brown hair, navy business suit and grey tie (reference image 2), his right hand holding one plain white envelope low at his waist, his left hand hanging at his side, looking at the leaflet. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "hina",
-      "extra-man"
+      "tools/art/ref/hina.png",
+      "tools/art/ref/extra-man.png"
     ],
-    "seed": 2109938771,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d8-colleague-other-line": {
     "file": "src/assets/img/scene/d8-colleague-other-line.webp",
-    "sha256": "712e4dc9f53f4ffbd104b730571613a3afd0c766d8d252e1b4ac30ab99b1ffa2",
-    "key": "d8-colleague-other-line",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office with two desks side by side, plain light walls. Exactly two people, both seated. On the LEFT: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 1), sitting at her desk holding one smartphone to her right ear with her right hand, listening. On the RIGHT: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 2), sitting at the next desk, holding one smartphone to his left ear with his left hand, his right hand resting on the desk, talking and nodding. Each person holds exactly one phone. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "2bb6126f4658b2640a31409353ecb72e01295da905076bed54333998675028b1",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office with two desks side by side, plain light walls. Exactly two people, both seated. On the LEFT: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 1), her ears uncovered under her hair, sitting at her desk holding one smartphone to her right ear with her right hand, listening. On the RIGHT: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 2), sitting at the next desk, holding one smartphone to his left ear with his left hand, his right hand resting on the desk, talking and nodding. Each person holds exactly one phone. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "sora",
-      "kaito"
+      "tools/art/ref/sora.png",
+      "tools/art/ref/kaito.png"
     ],
-    "seed": 1860248887,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d8-complaint-letter-read": {
     "file": "src/assets/img/scene/d8-complaint-letter-read.webp",
@@ -3772,18 +3720,14 @@
   },
   "scene-d8-two-sample-chairs": {
     "file": "src/assets/img/scene/d8-two-sample-chairs.webp",
-    "sha256": "2525df2dd5b1bc1b3af90f72e7cc8838bb765ac724954ae31473a94e828f00fe",
-    "key": "d8-two-sample-chairs",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Meeting room: two sample office chairs stand side by side, one BLACK and one GREY. Hina SITS on the GREY chair testing it, both hands on its armrests. The man of image 2, a middle-aged section chief, STANDS beside the chairs holding an open catalog showing pictures of office chairs (no text, no numbers). No price tags, nobody holds a phone. Exactly 2 people. Plain walls: no clocks, calendars, posters or signs unless named above. All paper, cards, books, folders, catalogues, boards, labels, boxes and screens are blank or show only colored shapes: no letters, no numbers, no logos. Clocks have no numerals. Each phone has one handset. Sleeves and cuffs are plain.",
+    "sha256": "ce028987749d79a011875508f75a96d58cd834cfb49f050d2071a8426e98a908",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Meeting room with plain light walls. Exactly two people. In the CENTER: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), sitting on a pale silver-grey office chair with a pale grey seat and pale grey back, testing it, both hands on its grey armrests. Beside her on the LEFT stands a second office chair, all black, empty. On the far RIGHT: a middle-aged man with short salt-and-pepper hair, rectangular glasses, grey business suit and dark blue tie (reference image 2), standing beside the chairs holding an open catalog; its white pages show two simple photos of office chairs, one black and one grey. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "hina",
-      "extra-senior"
+      "tools/art/ref/hina.png",
+      "tools/art/ref/extra-senior.png"
     ],
-    "seed": 437757998,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d9-accounting-counter-ic": {
     "file": "src/assets/img/scene/d9-accounting-counter-ic.webp",
@@ -3847,18 +3791,14 @@
   },
   "scene-d9-booth-report-top": {
     "file": "src/assets/img/scene/d9-booth-report-top.webp",
-    "sha256": "07c90e82a8e0270b6750af9eafa81a423e58c1d6982d3817c59f2963052d30e2",
-    "key": "d9-booth-report-top",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Small glass-walled meeting room. Exactly two people, sitting across a small square table from each other. On the LEFT: a young woman with long straight dark-purple hair, round glasses, purple blazer and yellow tie (reference image 1), holding up the first page of a stapled report toward him and tapping the very TOP of the page with the tip of a pen; the top third of the page is one solid bold blue band, and the lower part shows thin grey stripes and a small bar chart. On the RIGHT: a young man with neat short brown hair, navy business suit and grey tie (reference image 2), leaning forward to look, holding a small notebook. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "8cae85bb8f285e317c33af80c83556a8c97bc81a6203e811058f78ae8a2eb34f",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Small glass-walled meeting room. Exactly two people, sitting across a small square table from each other. On the LEFT: a young woman with long straight dark-purple hair, round glasses, purple blazer and yellow tie (reference image 1), her left hand holding the first page of a stapled report upright toward him, her right hand holding one pen whose tip taps the very TOP of the page. She has exactly two hands. The top third of the page is one solid bold blue band, and the lower part shows thin grey stripes and a small bar chart. On the RIGHT: a young man with neat short brown hair, navy business suit and grey tie (reference image 2), leaning forward to look, holding a small notebook. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "rin",
-      "extra-man"
+      "tools/art/ref/rin.png",
+      "tools/art/ref/extra-man.png"
     ],
-    "seed": 2000094116,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d9-bottle-cap-test": {
     "file": "src/assets/img/scene/d9-bottle-cap-test.webp",
@@ -3996,18 +3936,14 @@
   },
   "scene-d9-guide-door-hold": {
     "file": "src/assets/img/scene/d9-guide-door-hold.webp",
-    "sha256": "051f9f79b30ebc36a3b77d98c68af912c17d8f3165d292dbe7451b6daf2d7f03",
-    "key": "d9-guide-door-hold",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office corridor at the doorway of a meeting room; through the open door a table and chairs are visible inside. Exactly two people. On the LEFT, in the corridor beside the door: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 1), standing, holding the open door with her left hand and stretching her right open palm toward the inside of the room, smiling. On the RIGHT, in the doorway: a middle-aged man with short salt-and-pepper hair, rectangular glasses, grey business suit and dark blue tie (reference image 2), the visitor, carrying a black business bag, mid-step through the doorway into the room. The corridor beyond them is clear. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "67f0d375c66e8b12a4faa840b050a7e3cecc3eb587041ed1587776b516f0d0e9",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office corridor at the open doorway of a meeting room; the viewer stands in the corridor looking through the door, and a table and chairs are visible inside. Exactly two people. On the LEFT, in the corridor beside the door: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 1), standing, holding the open door with her left hand and stretching her right open palm toward the inside of the room, smiling. On the RIGHT, in the doorway: a middle-aged man with short salt-and-pepper hair, rectangular glasses, grey business suit and dark blue tie (reference image 2), the visitor, seen from behind with his back to the viewer, carrying a plain black business bag, mid-step, walking away from the viewer into the room toward the table. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "sora",
-      "extra-senior"
+      "tools/art/ref/sora.png",
+      "tools/art/ref/extra-senior.png"
     ],
-    "seed": 223268216,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d9-handouts-short": {
     "file": "src/assets/img/scene/d9-handouts-short.webp",
@@ -4086,32 +4022,24 @@
   },
   "scene-d9-locked-id-card": {
     "file": "src/assets/img/scene/d9-locked-id-card.webp",
-    "sha256": "7eae8d9bea98f221640a2c3dd5b3c2dfea6585e365a2ba3d3320d9f4fcebb89a",
-    "key": "d9-locked-id-card",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Scene: Office desk: Hina has just stood up from her desk chair (the chair is pushed back behind her). She holds a smartphone to her ear with one hand, and with her other hand she picks up her employee ID card on a lanyard from the desk. On the desk, an open laptop shows only one large simple padlock symbol on a blue background (no text). She looks a little hurried. Nobody else is in the picture. Exactly 1 person. Plain walls: no clocks, calendars, posters or signs unless named above. All paper, cards, books, folders, catalogues, boards, labels, boxes and screens are blank or show only colored shapes: no letters, no numbers, no logos. Clocks have no numerals. Each phone has one handset. Sleeves and cuffs are plain.",
+    "sha256": "08274f8271f0f028f2907606cca6e364c71d917a5f4bccce981743f3c95720f4",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office desk. Exactly one person. CENTER: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), just rising from her chair, the office chair pushed back behind her, holding one smartphone to her right ear with her right hand, and with her left hand low beside her hip lifting a plain white staff ID card with a small portrait photo on a blue lanyard from the desk; hurried expression. On the desk stands exactly one laptop, open and facing the viewer, its screen showing one large white padlock icon on a plain blue background. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "hina"
+      "tools/art/ref/hina.png"
     ],
-    "seed": 1652603850,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d9-newsletter-ask": {
     "file": "src/assets/img/scene/d9-newsletter-ask.webp",
-    "sha256": "0582b71d736cf999c92ced950cb209cb5214577a9d70f86c92871ab74ee33cd2",
-    "key": "d9-newsletter-ask",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of Kaito: young man, spiky black hair, charcoal business suit, white shirt, red tie; NO cape, nothing over his shoulders; keep the same face, hair and outfit. Scene: Open-plan office: Hina STANDS holding open one printed company newsletter with both hands (pages with a few photos, no text) and shows it toward Kaito, smiling as if asking a favour. Kaito STANDS facing her with a business bag in one hand, looking at the newsletter. Nobody sits and nobody holds a phone. Exactly 2 people. Plain walls: no clocks, calendars, posters or signs unless named above. All paper, cards, books, folders, catalogues, boards, labels, boxes and screens are blank or show only colored shapes: no letters, no numbers, no logos. Clocks have no numerals. Each phone has one handset. Sleeves and cuffs are plain.",
+    "sha256": "891b23ea467112ba316c33bd5530c863e08c1f9eae0413179ddee455f21b631b",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Open-plan office. Exactly two people, both standing, facing each other one step apart. On the LEFT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), smiling and holding open a large company newsletter sheet with both hands toward him; the whole sheet is covered by three big colourful photos of runners in a race, filling it from top edge to bottom edge. On the RIGHT: a young man with spiky black hair, charcoal business suit, white shirt and red tie (reference image 2), standing, his left hand holding a plain black business briefcase by its handle, his right hand hanging relaxed at his side, looking at the newsletter with a slightly troubled smile. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "hina",
-      "kaito"
+      "tools/art/ref/hina.png",
+      "tools/art/ref/kaito.png"
     ],
-    "seed": 961850484,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d9-offer-call-campus": {
     "file": "src/assets/img/scene/d9-offer-call-campus.webp",
@@ -4203,17 +4131,13 @@
   },
   "scene-d9-truck-queue-call": {
     "file": "src/assets/img/scene/d9-truck-queue-call.webp",
-    "sha256": "a53aac98211824ed9e5b92c4a4cbe535e842193174717642f18481bf07d523a8",
-    "key": "d9-truck-queue-call",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Ouka: young woman, very long white hair, two small golden horns, bronze-brown formal suit with gold trim; keep the same face, hair and outfit. Scene: Outdoor truck yard of a distribution center: three trucks wait in a single line, one behind another, in front of closed loading-dock shutters (no numbers, no text); no drivers are visible. Ouka STANDS in the foreground holding a smartphone to her ear with one hand and a clipboard (plain lines, no text) against her chest with the other, looking toward the line of trucks with an apologetic face. Nobody else. Exactly 1 person. Plain walls: no clocks, calendars, posters or signs unless named above. All paper, cards, books, folders, catalogues, boards, labels, boxes and screens are blank or show only colored shapes: no letters, no numbers, no logos. Clocks have no numerals. Each phone has one handset. Sleeves and cuffs are plain.",
+    "sha256": "8140f63c1b9ad027df21eb571ebec3de7d2147f6e95cdc27ef1cb7c4f801cbf9",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Outdoor yard of a distribution centre in daylight. Exactly one person. In the background: three white box trucks in rear view, lined up one after another, waiting in front of a row of closed plain grey roll-up loading doors. We see only the tall plain white back doors of each truck box; every truck is painted plain white all over, and each cab front is one smooth white surface. The cabs are empty. In the FOREGROUND, CENTER: a young woman with very long white hair, two small golden horns and a bronze-brown formal suit with gold trim (reference image 1), standing, holding one smartphone to her right ear with her right hand and a clipboard with a plain white sheet against her chest with her left arm, looking toward the trucks with an apologetic face. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "ouka"
+      "tools/art/ref/ouka.png"
     ],
-    "seed": 1420559929,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d9-video-delay-chart": {
     "file": "src/assets/img/scene/d9-video-delay-chart.webp",
@@ -4292,17 +4216,13 @@
   },
   "scene-d10-calendar-sticker": {
     "file": "src/assets/img/scene/d10-calendar-sticker.webp",
-    "sha256": "91657e1874cf70f9949146eca45b9ee5b7088da893d6af523639f7cad414224d",
-    "key": "d10-calendar-sticker",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Scene: Office wall: Hina STANDS in front of a large wall calendar made of an empty grid (no numbers, no letters). In her left hand she holds one printed invoice sheet (plain lines only) and looks at it; with her right hand she presses one round red sticker onto one square of the calendar. There is no telephone, no copier and no envelope in the picture. Nobody else. Exactly 1 person. Plain walls: no clocks, calendars, posters or signs unless named above. All paper, cards, books, folders, catalogues, boards, labels, boxes and screens are blank or show only colored shapes: no letters, no numbers, no logos. Clocks have no numerals. Each phone has one handset. Sleeves and cuffs are plain.",
+    "sha256": "486dcd38ce2ab64943e104448b23ea529a308ada4c8afa212cc1652abe426322",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office wall. Exactly one person. On the RIGHT half of the wall hangs a large monthly wall calendar drawn as a plain grid of empty white squares, seven columns and five rows. On the LEFT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), standing in front of the wall, her LEFT hand holding an invoice sheet with thin grey stripes at chest height away from the wall, her eyes on that sheet. Her RIGHT arm stretches out to the calendar, and her right fingertip presses one round red sticker onto one empty white square of the calendar grid. The red sticker sits on the calendar. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "hina"
+      "tools/art/ref/hina.png"
     ],
-    "seed": 173397060,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d10-card-and-purse": {
     "file": "src/assets/img/scene/d10-card-and-purse.webp",
@@ -4395,18 +4315,14 @@
   },
   "scene-d10-cracked-bottle-box": {
     "file": "src/assets/img/scene/d10-cracked-bottle-box.webp",
-    "sha256": "efcbbfdaa38b1d92b2cc8116a584ab000a6d16f9df5f91c776091cd14b67e936",
-    "key": "d10-cracked-bottle-box",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration for a Business Japanese listening test, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, bright tidy Japanese office setting, wide 16:10 composition, everything clearly readable, no text, no letters, no logo, no watermark, no speech bubbles. Do not imitate any existing anime, manga or game character. Image 1 is the character design of Hina: young woman, short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie, dark trousers; keep the same face, hair and outfit. Image 2 is the character design of a middle-aged office man, short salt-and-pepper hair, rectangular glasses, grey business suit, dark blue tie; keep the same face, hair and outfit. Every side character is drawn in exactly the same chibi anime style, cel shading and line art as the main characters. Scene: Office corner: the man of image 2, a middle-aged supervisor, SITS at his desk and looks up. Hina STANDS in front of the desk hugging an open cardboard box in both arms; inside it a row of small glass bottles is visible, and exactly two of the bottles have clearly visible cracks. Hina looks worried. Nobody else. Exactly 2 people. Plain walls: no clocks, calendars, posters or signs unless named above. All paper, cards, books, folders, catalogues, boards, labels, boxes and screens are blank or show only colored shapes: no letters, no numbers, no logos. Clocks have no numerals. Each phone has one handset. Sleeves and cuffs are plain.",
+    "sha256": "21d0a933ecca486e36d3efa08e6cb97f1f0d78ab1ab05f3e69605ee48b37655a",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office corner. Exactly two people. On the LEFT: a middle-aged man with short salt-and-pepper hair, rectangular glasses, grey business suit and dark blue tie (reference image 2), the team leader, sitting at a tidy bare desk and looking up. On the RIGHT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), standing in front of the desk, holding an open plain brown cardboard box with both hands and tilting it toward him. Inside the box stand exactly four small clear glass bottles in one row: the two bottles on the LEFT each have one big jagged dark crack, and the two bottles on the RIGHT are smooth, shiny and whole. She looks worried. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "hina",
-      "extra-senior"
+      "tools/art/ref/hina.png",
+      "tools/art/ref/extra-senior.png"
     ],
-    "seed": 892749048,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d10-empty-cup-visitor": {
     "file": "src/assets/img/scene/d10-empty-cup-visitor.webp",
@@ -4468,17 +4384,13 @@
   },
   "scene-d10-home-seminar-call": {
     "file": "src/assets/img/scene/d10-home-seminar-call.webp",
-    "sha256": "5d703e6519dc8a187c1575aa35e4a43306781540d053e0a6cb84650735d3289b",
-    "key": "d10-home-seminar-call",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Small home workspace. Exactly one person. CENTER: a young woman with long straight dark-purple hair, round glasses, purple blazer and yellow tie (reference image 1), sitting at a desk, holding one smartphone to her right ear with her right hand, her left hand resting on the keyboard of an open laptop; the laptop lid faces the viewer from behind. Beside the laptop: a small white desktop printer. She looks at the laptop, listening attentively. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "dccd994bf42e89d32b670d207c21ce904fed16d939daf994e009e93249d9572a",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Small home workspace. Exactly one person. CENTER: a young woman with long straight dark-purple hair, round glasses, purple blazer and yellow tie (reference image 1), sitting at a desk, holding one smartphone to her right ear with her right hand, her left hand resting on the keyboard of an open laptop; the laptop lid faces the viewer from behind and is plain matte grey. Beside the laptop: a small white desktop printer, every side of it one smooth plain white surface. She looks at the laptop, listening attentively. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "rin"
+      "tools/art/ref/rin.png"
     ],
-    "seed": 487377550,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d10-label-printer-box": {
     "file": "src/assets/img/scene/d10-label-printer-box.webp",
@@ -4587,18 +4499,14 @@
   },
   "scene-d10-printer-it-man": {
     "file": "src/assets/img/scene/d10-printer-it-man.webp",
-    "sha256": "c9899135eda1d8930259a6e02bea30a0025970446b698f0f606ec61bdcfb26e2",
-    "key": "d10-printer-it-man",
-    "model": "flux-2-klein-4b (diffusers, vast)",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office corner beside a closed grey office printer on a small stand. Exactly two people, both standing, facing each other. On the LEFT: a young man with neat short brown hair, navy business suit and grey tie (reference image 2), the IT staff member, plain short brown hair, arms folded across his chest, apologetic face. On the RIGHT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), holding an open laptop with both hands, looking at the printer with a troubled face. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "sha256": "3c6521ad034bdb6e3c3c9f9b2d42b303750b4031d9078d462ee4bbfbad1b685c",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office corner beside a small white desktop printer on a low stand; the printer lid is closed and its whole front is one smooth plain white panel. Exactly two people, both standing, facing each other. On the LEFT: a young man with neat short brown hair, navy business suit and grey tie (reference image 2), the IT staff member, arms folded across his chest, eyebrows raised with a small sorry smile, apologetic face. On the RIGHT: a young woman with a short chestnut-brown bob, small green sprout hair clip, green blazer, yellow tie and dark trousers (reference image 1), holding an open laptop with both hands, looking at the printer with a troubled face. The laptop lid back is plain matte silver. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
-      "hina",
-      "extra-man"
+      "tools/art/ref/hina.png",
+      "tools/art/ref/extra-man.png"
     ],
-    "seed": 1806402893,
-    "steps": 4,
-    "guidance": 1,
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "scene-d10-return-mail-pile": {
     "file": "src/assets/img/scene/d10-return-mail-pile.webp",

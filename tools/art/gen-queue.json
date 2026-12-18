@@ -803,19 +803,14 @@
       "key": "d3-cable-desk",
       "set": "de-3",
       "question": "d3-q02",
-      "state": "picked",
-      "attempts": 3,
-      "kleinAttempts": 3,
+      "state": "rejected",
+      "attempts": 4,
+      "kleinAttempts": 4,
       "file": "src/assets/img/scene/d3-cable-desk.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d3-cable-desk-3.png",
-        "tools/art/out/scene/d3-cable-desk-3c2.png",
-        "tools/art/out/scene/d3-cable-desk-3c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — b: Chữ/logo giả: mặt trên thân máy tính để bàn (góc trên giữa của case, bên trái ảnh) có wordmark kiểu 'C≡≡≡' đọc được như chữ khi phóng to. Ngoài ra người nam quỳ CẠNH bàn (phía trái bàn), không ở dưới ",
+      "lastError": null
     },
     {
       "key": "d3-booth-demo",
@@ -1003,18 +998,13 @@
       "set": "de-3",
       "question": "d3-q15",
       "state": "picked",
-      "attempts": 3,
-      "kleinAttempts": 3,
+      "attempts": 4,
+      "kleinAttempts": 4,
       "file": "src/assets/img/scene/d3-dinner-secret.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
       "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d3-dinner-secret-3.png",
-        "tools/art/out/scene/d3-dinner-secret-3c2.png",
-        "tools/art/out/scene/d3-dinner-secret-3c3.png"
-      ]
+      "lastError": null
     },
     {
       "key": "d3-lost-umbrella",
@@ -1216,19 +1206,14 @@
       "key": "d3-expense-check",
       "set": "de-3",
       "question": "d3-q28",
-      "state": "picked",
-      "attempts": 3,
-      "kleinAttempts": 3,
+      "state": "rejected",
+      "attempts": 4,
+      "kleinAttempts": 4,
       "file": "src/assets/img/scene/d3-expense-check.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d3-expense-check-3.png",
-        "tools/art/out/scene/d3-expense-check-3c2.png",
-        "tools/art/out/scene/d3-expense-check-3c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — b: Lỗi giải phẫu: người nữ có 3 bàn tay cầm tờ giấy (một tay bám mép trên bên trái, một tay ở mép trái giữa, một tay bên phải). Ngoài ra không có hoá đơn nhỏ, không chỉ vào dòng ngày tháng như mô tả; cô ",
+      "lastError": null
     },
     {
       "key": "d3-poster-request",
@@ -1261,18 +1246,13 @@
       "set": "de-4",
       "question": "d4-q01",
       "state": "rejected",
-      "attempts": 3,
-      "kleinAttempts": 3,
-      "file": "tools/art/out/scene/d4-hotel-window-3.png",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "attempts": 4,
+      "kleinAttempts": 4,
+      "file": "src/assets/img/scene/d4-hotel-window.webp",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": "v5 vòng 3: cả 3 ứng viên p2 hỏng — chữ giả ở cổ tay áo (3, 3c3), người nam ba tay (3c2)",
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d4-hotel-window-3.png",
-        "tools/art/out/scene/d4-hotel-window-3c2.png",
-        "tools/art/out/scene/d4-hotel-window-3c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Bố cục đúng (nam đứng cạnh cửa sổ gọi điện, nữ ngồi gõ laptop). Nhưng trên màn hình laptop (góc phải giữa ảnh), mái toà khách sạn có dòng ký tự giả giống biển tên khách sạn, phóng to thấy rõ là chữ gi | b: Chữ giả: trên ảnh khách sạn ở màn hình laptop, dải chữ ngang đỉnh toà nhà đọc được như 'CRAND...' (phần giữa trên của màn hình, bên phải ảnh). Đáp án C đúng với ảnh (nam đứng cạnh cửa sổ gọi điện, nữ ",
+      "lastError": null
     },
     {
       "key": "d4-interview-answer",
@@ -1333,18 +1313,13 @@
       "set": "de-4",
       "question": "d4-q05",
       "state": "picked",
-      "attempts": 3,
-      "kleinAttempts": 3,
+      "attempts": 4,
+      "kleinAttempts": 4,
       "file": "src/assets/img/scene/d4-order-catalog.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
       "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d4-order-catalog-3.png",
-        "tools/art/out/scene/d4-order-catalog-3c2.png",
-        "tools/art/out/scene/d4-order-catalog-3c3.png"
-      ]
+      "lastError": null
     },
     {
       "key": "d4-complaint-call",
@@ -1628,18 +1603,13 @@
       "set": "de-4",
       "question": "d4-q25",
       "state": "picked",
-      "attempts": 3,
-      "kleinAttempts": 3,
+      "attempts": 4,
+      "kleinAttempts": 4,
       "file": "src/assets/img/scene/d4-cold-call.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
       "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d4-cold-call-3.png",
-        "tools/art/out/scene/d4-cold-call-3c2.png",
-        "tools/art/out/scene/d4-cold-call-3c3.png"
-      ]
+      "lastError": null
     },
     {
       "key": "d4-supplier-call",
@@ -2132,18 +2102,13 @@
       "set": "de-5",
       "question": "d5-q28",
       "state": "picked",
-      "attempts": 3,
-      "kleinAttempts": 3,
+      "attempts": 4,
+      "kleinAttempts": 4,
       "file": "src/assets/img/scene/d5-stopped-line-call.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
       "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d5-stopped-line-call-3.png",
-        "tools/art/out/scene/d5-stopped-line-call-3c2.png",
-        "tools/art/out/scene/d5-stopped-line-call-3c3.png"
-      ]
+      "lastError": null
     },
     {
       "key": "d5-lobby-notes",
@@ -2325,19 +2290,14 @@
       "key": "d6-kickoff-bow",
       "set": "de-6",
       "question": "d6-q11",
-      "state": "picked",
-      "attempts": 3,
-      "kleinAttempts": 3,
+      "state": "rejected",
+      "attempts": 4,
+      "kleinAttempts": 4,
       "file": "src/assets/img/scene/d6-kickoff-bow.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d6-kickoff-bow-3.png",
-        "tools/art/out/scene/d6-kickoff-bow-3c2.png",
-        "tools/art/out/scene/d6-kickoff-bow-3c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Người nữ áo xanh (bạn) đang ĐỨNG TRÊN mặt bàn họp (chân và bóng phản chiếu nằm trên mặt bàn, giữa ảnh) chứ không đứng ở đầu bàn: lỗi không gian rõ. Ngoài ra tay chắp trước ngực, không thấy cúi chào; s | b: Lỗi vị trí rõ: người nữ tóc xanh (người phát biểu) đứng TRÊN mặt bàn họp (giày đặt trên mặt bàn, có bóng phản chiếu trên mặt gỗ ở giữa ảnh), không phải đứng ở đầu bàn. Tư thế chắp tay trước ngực như c",
+      "lastError": null
     },
     {
       "key": "d6-helmet-offer",
@@ -2413,19 +2373,14 @@
       "key": "d6-store-sale-ask",
       "set": "de-6",
       "question": "d6-q17",
-      "state": "picked",
-      "attempts": 3,
-      "kleinAttempts": 3,
+      "state": "rejected",
+      "attempts": 4,
+      "kleinAttempts": 4,
       "file": "src/assets/img/scene/d6-store-sale-ask.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d6-store-sale-ask-3.png",
-        "tools/art/out/scene/d6-store-sale-ask-3c2.png",
-        "tools/art/out/scene/d6-store-sale-ask-3c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Nhãn tròn màu vàng trên bìa sổ tay (tay ông khách, giữa-trái ảnh) có ký tự giả giống chữ Hán đọc được khi phóng to. Ngoài ra ông khách chỉ cầm một cuốn sổ, không cầm thêm cuốn vở như mô tả. | b: Chữ giả: nhãn tròn màu vàng trên bìa sổ tay khách nam đang giơ (giữa ảnh) có các ký tự giống kanji đọc được. Ngoài ra khách chỉ giơ một cuốn (sổ tay), không thấy cuốn vở thứ hai như mô tả. Nhân viên t",
+      "lastError": null
     },
     {
       "key": "d6-headset-cold-call",
@@ -3171,19 +3126,14 @@
       "key": "d8-colleague-other-line",
       "set": "de-8",
       "question": "d8-q08",
-      "state": "picked",
-      "attempts": 2,
-      "kleinAttempts": 2,
+      "state": "rejected",
+      "attempts": 3,
+      "kleinAttempts": 3,
       "file": "src/assets/img/scene/d8-colleague-other-line.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d8-colleague-other-line-2.png",
-        "tools/art/out/scene/d8-colleague-other-line-2c2.png",
-        "tools/art/out/scene/d8-colleague-other-line-2c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Nhân viên nam (bên phải) áp HAI điện thoại di động vào hai tai cùng lúc và khoác áo choàng đỏ: đạo cụ vô lý. Mô tả cần điện thoại bàn có ống nghe; cả hai người đều cầm điện thoại di động. | b: Đồ vật vô lý: nhân viên nam cầm HAI điện thoại di động áp vào cả hai tai cùng lúc (bên phải ảnh), và khoác áo choàng đỏ. Mô tả là ống nghe điện thoại bàn. Người nữ cũng cầm di động thay vì ống nghe đi",
+      "lastError": null
     },
     {
       "key": "d8-tablet-subject-check",
@@ -3221,18 +3171,13 @@
       "set": "de-8",
       "question": "d8-q11",
       "state": "picked",
-      "attempts": 2,
-      "kleinAttempts": 2,
+      "attempts": 3,
+      "kleinAttempts": 3,
       "file": "src/assets/img/scene/d8-budget-trio-table.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
       "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d8-budget-trio-table-2.png",
-        "tools/art/out/scene/d8-budget-trio-table-2c2.png",
-        "tools/art/out/scene/d8-budget-trio-table-2c3.png"
-      ]
+      "lastError": null
     },
     {
       "key": "d8-suspicious-attachment",
@@ -3379,18 +3324,13 @@
       "set": "de-8",
       "question": "d8-q22",
       "state": "rejected",
-      "attempts": 2,
-      "kleinAttempts": 2,
-      "file": "tools/art/out/scene/d8-two-sample-chairs-2.png",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "attempts": 3,
+      "kleinAttempts": 3,
+      "file": "src/assets/img/scene/d8-two-sample-chairs.webp",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": "v5 vòng 3: cả 3 ứng viên p2 hỏng — Cả ba ảnh vẫn để Hina ngồi ghế đen (lặp lỗi cũ). Ca-ta-lô ở ảnh 2c2 và 2c3 có tiêu đề chữ giả; ảnh 2 có dòng chữ giả nhỏ ở chân trang ca-ta-lô và ký hiệu ở cổ tay áo.",
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d8-two-sample-chairs-2.png",
-        "tools/art/out/scene/d8-two-sample-chairs-2c2.png",
-        "tools/art/out/scene/d8-two-sample-chairs-2c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Catalogue ghế trên tay trưởng ban (bên phải ảnh) có dòng tiêu đề ký tự giả màu xanh ở đầu trang và khối chữ giả ở góc dưới trái; cổ tay áo vest trưởng ban có ký tự giả. Phụ: tay nữ ôm cuốn sổ xanh, kh | b: Chữ giả: catalogue ghế trên tay trưởng ban (bên phải ảnh) có dòng tiêu đề màu xanh ký tự giả ở trên cùng trang trái và khối chữ nhỏ ở góc dưới trái; cổ tay áo trưởng ban có chữ giả kiểu 'CRO'. Ngoài r",
+      "lastError": null
     },
     {
       "key": "d8-noshi-gift-box",
@@ -3427,19 +3367,14 @@
       "key": "d8-career-window-counter",
       "set": "de-8",
       "question": "d8-q25",
-      "state": "rejected",
-      "attempts": 2,
-      "kleinAttempts": 2,
-      "file": "tools/art/out/scene/d8-career-window-counter-2.png",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "state": "picked",
+      "attempts": 3,
+      "kleinAttempts": 3,
+      "file": "src/assets/img/scene/d8-career-window-counter.webp",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": "v5 vòng 3: cả 3 ứng viên p2 hỏng — Cả ba ảnh đều lặp lỗi cổ tay áo vest của trưởng ban có ký hiệu giống chữ (khi phóng to đọc như 'cogs', 'codo', 'GKO'). Ngoài ra Rin không thấy rõ đang nói.",
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d8-career-window-counter-2.png",
-        "tools/art/out/scene/d8-career-window-counter-2c2.png",
-        "tools/art/out/scene/d8-career-window-counter-2c3.png"
-      ]
+      "reason": null,
+      "lastError": null
     },
     {
       "key": "d8-backpack-samples",
@@ -3472,18 +3407,13 @@
       "set": "de-8",
       "question": "d8-q28",
       "state": "rejected",
-      "attempts": 2,
-      "kleinAttempts": 2,
-      "file": "tools/art/out/scene/d8-catalog-room-leaflet-2.png",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "attempts": 3,
+      "kleinAttempts": 3,
+      "file": "src/assets/img/scene/d8-catalog-room-leaflet.webp",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": "v5 vòng 3: cả 3 ứng viên p2 hỏng — Tờ thực đơn trong cả ba ảnh đều có tiêu đề hoặc dòng chữ giả (lặp lỗi cũ). Nam cũng nắm tờ thực đơn, trông như đang trao nhận.",
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d8-catalog-room-leaflet-2.png",
-        "tools/art/out/scene/d8-catalog-room-leaflet-2c2.png",
-        "tools/art/out/scene/d8-catalog-room-leaflet-2c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Tờ thực đơn nữ giơ ra (giữa-trái ảnh) có tiêu đề chữ Hán giả và các dòng chữ giả, trái với yêu cầu 'không có chữ'. Hình món ăn trông như một chiếc bánh kẹp với cơm, không rõ cơm nắm và bánh mì kẹp. | b: Chữ giả: tờ thực đơn người nữ giơ (giữa trái ảnh) có tiêu đề ký tự giống kanji đậm và hai dòng chữ nhỏ ở góc trên phải. Ngoài ra thực đơn chỉ có một món giống bánh kẹp/cơm, không rõ cơm nắm và bánh mì",
+      "lastError": null
     },
     {
       "key": "d8-card-case-found",
@@ -3551,19 +3481,14 @@
       "key": "d9-guide-door-hold",
       "set": "de-9",
       "question": "d9-q03",
-      "state": "picked",
-      "attempts": 2,
-      "kleinAttempts": 2,
+      "state": "rejected",
+      "attempts": 3,
+      "kleinAttempts": 3,
       "file": "src/assets/img/scene/d9-guide-door-hold.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d9-guide-door-hold-2.png",
-        "tools/art/out/scene/d9-guide-door-hold-2c2.png",
-        "tools/art/out/scene/d9-guide-door-hold-2c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Người nữ KHÔNG giữ cánh cửa (một tay nắm tóc, tay kia xoè), không thấy cánh cửa nào được giữ; vị khách đi dọc hành lang ở bên phải khung cửa, quay lưng, không bước qua cửa vào phòng. Đáp án 1 (ドアを開けたま | b: Ảnh không khớp đáp án A: vị khách nam đang đi dọc hành lang, quay lưng và đi ra xa khỏi cửa (bên phải ảnh), không bước qua cửa vào phòng; người nữ không giữ cánh cửa (không thấy cánh cửa, tay trái nắm",
+      "lastError": null
     },
     {
       "key": "d9-desk-scanner-sheet",
@@ -3632,18 +3557,13 @@
       "set": "de-9",
       "question": "d9-q08",
       "state": "rejected",
-      "attempts": 2,
-      "kleinAttempts": 2,
-      "file": "tools/art/out/scene/d9-newsletter-ask-2.png",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "attempts": 3,
+      "kleinAttempts": 3,
+      "file": "src/assets/img/scene/d9-newsletter-ask.webp",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": "v5 vòng 3: cả 3 ứng viên p2 hỏng — Bản tin trong cả ba ảnh vẫn có dòng tiêu đề chữ giả rõ nét (lặp lỗi cũ). Ở ảnh 2 và 2c3, Kaito cũng nắm tờ bản tin, trông như đang trao nhận.",
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d9-newsletter-ask-2.png",
-        "tools/art/out/scene/d9-newsletter-ask-2c2.png",
-        "tools/art/out/scene/d9-newsletter-ask-2c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Tờ bản tin nữ cầm (giữa-trái ảnh) có dòng tiêu đề ký tự giả (masthead) và các dòng chữ giả dưới ảnh. Phụ: người nam xách hai cặp, mô tả chỉ một. | b: Chữ giả: tiêu đề bản tin người nữ cầm có dòng chữ giả đậm và dải xanh có chữ, góc dưới có khối chữ nhỏ (giữa trái ảnh). Ngoài ra người nam xách HAI cặp công tác (mỗi tay một cái), mô tả chỉ một cái; n",
+      "lastError": null
     },
     {
       "key": "d9-bottle-cap-test",
@@ -3737,19 +3657,14 @@
       "key": "d9-truck-queue-call",
       "set": "de-9",
       "question": "d9-q15",
-      "state": "rejected",
-      "attempts": 2,
-      "kleinAttempts": 2,
-      "file": "tools/art/out/scene/d9-truck-queue-call-2.png",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "state": "picked",
+      "attempts": 3,
+      "kleinAttempts": 3,
+      "file": "src/assets/img/scene/d9-truck-queue-call.webp",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": "v5 vòng 3: cả 3 ứng viên p2 hỏng — Cả ba ảnh vẫn có huy hiệu oval giống logo hãng xe trên lưới tản nhiệt (lặp lỗi cũ). Ảnh 2c3 còn có nhãn và biển số có ký tự giả trên thùng xe.",
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d9-truck-queue-call-2.png",
-        "tools/art/out/scene/d9-truck-queue-call-2c2.png",
-        "tools/art/out/scene/d9-truck-queue-call-2c3.png"
-      ]
+      "reason": null,
+      "lastError": null
     },
     {
       "key": "d9-bento-survey-table",
@@ -3954,37 +3869,27 @@
       "key": "d9-booth-report-top",
       "set": "de-9",
       "question": "d9-q29",
-      "state": "picked",
-      "attempts": 2,
-      "kleinAttempts": 2,
+      "state": "rejected",
+      "attempts": 3,
+      "kleinAttempts": 3,
       "file": "src/assets/img/scene/d9-booth-report-top.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d9-booth-report-top-2.png",
-        "tools/art/out/scene/d9-booth-report-top-2c2.png",
-        "tools/art/out/scene/d9-booth-report-top-2c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — b: Ảnh thiếu chi tiết mà câu hỏi và explanation dựa vào: người nữ không cầm bút và không gõ vào phần TRÊN CÙNG trang; tay trái cô đặt ở giữa trang ngay cạnh biểu đồ cột, nên ảnh gợi phương án A (làm lại ",
+      "lastError": null
     },
     {
       "key": "d9-locked-id-card",
       "set": "de-9",
       "question": "d9-q30",
-      "state": "rejected",
-      "attempts": 2,
-      "kleinAttempts": 2,
-      "file": "tools/art/out/scene/d9-locked-id-card-2.png",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "state": "picked",
+      "attempts": 3,
+      "kleinAttempts": 3,
+      "file": "src/assets/img/scene/d9-locked-id-card.webp",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": "v5 vòng 3: cả 3 ứng viên p2 hỏng — Ảnh 2 vẫn có hai laptop (lặp lỗi cũ). Ở ảnh 2c2, thẻ treo phụ ở đầu dây có ký tự giả; ở ảnh 2c3, thẻ có các ký hiệu nhỏ giống chữ, và cô cầm thẻ sát tai bên điện thoại.",
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d9-locked-id-card-2.png",
-        "tools/art/out/scene/d9-locked-id-card-2c2.png",
-        "tools/art/out/scene/d9-locked-id-card-2c3.png"
-      ]
+      "reason": null,
+      "lastError": null
     },
     {
       "key": "d10-lunch-duty-onigiri",
@@ -4029,19 +3934,14 @@
       "key": "d10-calendar-sticker",
       "set": "de-10",
       "question": "d10-q04",
-      "state": "rejected",
-      "attempts": 2,
-      "kleinAttempts": 2,
-      "file": "tools/art/out/scene/d10-calendar-sticker-2.png",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "state": "picked",
+      "attempts": 3,
+      "kleinAttempts": 3,
+      "file": "src/assets/img/scene/d10-calendar-sticker.webp",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": "v5 vòng 3: cả 3 ứng viên p2 hỏng — Ảnh 2c2 và 2c3 có lịch đầy chữ số và tiêu đề chữ giả. Ảnh 2 lịch trơn nhưng nhãn đỏ dán lên chính tờ hoá đơn chứ không dán vào ô lịch (lặp lỗi cũ).",
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d10-calendar-sticker-2.png",
-        "tools/art/out/scene/d10-calendar-sticker-2c2.png",
-        "tools/art/out/scene/d10-calendar-sticker-2c3.png"
-      ]
+      "reason": null,
+      "lastError": null
     },
     {
       "key": "d10-order-sheet-seal",
@@ -4083,19 +3983,14 @@
       "key": "d10-cracked-bottle-box",
       "set": "de-10",
       "question": "d10-q07",
-      "state": "rejected",
-      "attempts": 2,
-      "kleinAttempts": 2,
-      "file": "tools/art/out/scene/d10-cracked-bottle-box-2.png",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "state": "picked",
+      "attempts": 3,
+      "kleinAttempts": 3,
+      "file": "src/assets/img/scene/d10-cracked-bottle-box.webp",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": "v5 vòng 3: cả 3 ứng viên p2 hỏng — Đáp án cần đúng 2 chai nứt, nhưng phóng to thì ảnh 2 có cả 5 chai nứt, ảnh 2c2 có 3–4 chai nứt, ảnh 2c3 có 3 chai nứt (lặp lỗi cũ).",
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d10-cracked-bottle-box-2.png",
-        "tools/art/out/scene/d10-cracked-bottle-box-2c2.png",
-        "tools/art/out/scene/d10-cracked-bottle-box-2c3.png"
-      ]
+      "reason": null,
+      "lastError": null
     },
     {
       "key": "d10-booth-flyer-more",
@@ -4202,19 +4097,14 @@
       "key": "d10-printer-it-man",
       "set": "de-10",
       "question": "d10-q15",
-      "state": "picked",
-      "attempts": 2,
-      "kleinAttempts": 2,
+      "state": "rejected",
+      "attempts": 3,
+      "kleinAttempts": 3,
       "file": "src/assets/img/scene/d10-printer-it-man.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d10-printer-it-man-2.png",
-        "tools/art/out/scene/d10-printer-it-man-2c2.png",
-        "tools/art/out/scene/d10-printer-it-man-2c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Mặt trước máy in (giữa ảnh) có logo hãng bằng ký tự giả màu xám, phóng to thấy dạng chữ; cổ tay áo nhân viên IT có ký tự giả. Phụ: máy in đặt dưới sàn, không trên giá nhỏ. Bố cục nhân vật đúng. | b: Logo/chữ giả: mặt trước máy in (giữa ảnh, dưới bảng điều khiển) có wordmark xám kiểu 'BCHNNER' đọc được như chữ khi phóng to; cổ tay áo trái của nhân viên IT có ký tự giả kiểu 'VKG'. Phần nội dung khớ",
+      "lastError": null
     },
     {
       "key": "d10-attendance-card-reader",
@@ -4391,19 +4281,14 @@
       "key": "d10-home-seminar-call",
       "set": "de-10",
       "question": "d10-q28",
-      "state": "picked",
-      "attempts": 2,
-      "kleinAttempts": 2,
+      "state": "rejected",
+      "attempts": 3,
+      "kleinAttempts": 3,
       "file": "src/assets/img/scene/d10-home-seminar-call.webp",
-      "model": "flux-2-klein-4b (diffusers, vast)",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
       "date": "2026-12-18",
-      "reason": null,
-      "lastError": null,
-      "candidates": [
-        "tools/art/out/scene/d10-home-seminar-call-2.png",
-        "tools/art/out/scene/d10-home-seminar-call-2c2.png",
-        "tools/art/out/scene/d10-home-seminar-call-2c3.png"
-      ]
+      "reason": "vòng 4 (Workers AI, p2 v7) reviewer fail — a: Góc trên phải máy in để bàn (bên phải ảnh) có dòng logo hãng bằng ký tự giả. Ngoài ra bố cục đúng: nữ tóc tím kính tròn nghe điện thoại, laptop quay lưng về người xem, không người khác. | b: Logo/chữ giả: góc trên phải mặt trước máy in để bàn (bên phải ảnh) có wordmark xám kiểu 'Lxxxxx' đọc được như chữ khi phóng to. Phần nội dung khớp: một người, nữ tóc tím kính tròn áo tím, áp điện thoạ",
+      "lastError": null
     },
     {
       "key": "d10-breakroom-chat",

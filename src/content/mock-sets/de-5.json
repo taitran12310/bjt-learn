@@ -1,6 +1,5 @@
 {
   "id": "de-5",
-  "draft": true,
   "name": "Đề 5",
   "title": "Đề thi thử BJT số 5: 80 câu có giải thích",
   "metaDescription": "Đề thi thử BJT số 5 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
@@ -1475,7 +1474,16 @@
           "Sai: 五百台 là số khách đã đặt; anh Kimura không xin giảm số lượng, chỉ báo giao chậm."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "6844fc3ead24bfcafb06c648e812f5a08d0657ec2862dd79d21c42ee7777d47a"
+      }
     },
     {
       "id": "d5-q29",

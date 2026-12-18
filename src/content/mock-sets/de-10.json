@@ -38,7 +38,16 @@
           "Sai: trong phòng chỉ có một mình anh và không có hộp cơm (お弁当) nào được mở ra."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "e060d82a1e1a59e444b2941d9185817b00b657f3e666bcf194a6071c5809085c"
+      }
     },
     {
       "id": "d10-q02",
@@ -72,7 +81,16 @@
           "Sai: cô không nghe điện thoại và không cầm bảng lịch trình nào."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "d0712de54db0e1755e2ab0c922b8847476210af49f91563685d4dab5c504908c"
+      }
     },
     {
       "id": "d10-q03",
@@ -106,7 +124,16 @@
           "Sai: không ai cầm hay đưa giấy tờ, cũng không giải thích."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "8207452ff547a49bb1e990a7ca939589b93aad56679965ec10bf356d701ed00e"
+      }
     },
     {
       "id": "d10-q04",
@@ -140,7 +167,16 @@
           "Sai: cô không nói chuyện điện thoại, trong hình không có điện thoại."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "575ad1ae8898ac6f04b4c812de619956ef9bd640821ff28323f50afab36ad55e"
+      }
     },
     {
       "id": "d10-q05",
@@ -174,7 +210,16 @@
           "Sai: tờ đơn đang nằm trên bàn, không có phong bì và không ai đưa nhận gì."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "e9b272e148e9eee3751705b1aea6e0af959dde71e46b35cada7be5309abd5e7e"
+      }
     },
     {
       "id": "d10-q06",
@@ -212,7 +257,16 @@
           "Sai: ご説明いただき là cảm ơn khách đã giải thích (nhầm vai), và khách đang nói là chưa hiểu."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "a3aff880742a781483b471a0b0a1a0bab4adfc9abd72a9953eba62e347462cb8"
+      }
     },
     {
       "id": "d10-q07",
@@ -250,7 +304,16 @@
           "Đúng: 見つかりました nêu sự việc, ほかの箱も確認してよろしいでしょうか xin phép kiểm tra thêm."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "96e458ea045e02011c564da37afcb3a6eac14c3e8d9efd85be1fd84e8a5bfd65"
+      }
     },
     {
       "id": "d10-q08",
@@ -288,7 +351,16 @@
           "Sai: 勝手に là cách nói thiếu lịch sự với khách."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "90209fe57a99746cd9d1a8d4375f02e07da9bb4c49d527ea95aeff7262332bc9"
+      }
     },
     {
       "id": "d10-q09",
@@ -326,7 +398,16 @@
           "Sai: nhờ phát nguyên bản có lỗi, trái với việc muốn thay bằng bản đã sửa."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "46c002862b69f7a423edd91803fb49d4f6df3d0306e1caae1518d5d15a9dc952"
+      }
     },
     {
       "id": "d10-q10",
@@ -364,7 +445,16 @@
           "Sai: お持ちください là bảo khách tự mang trà."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "68f4616cef608ae8e619609e60abcd946c8e5ff68da98bf1a3c575278b31cc6b"
+      }
     },
     {
       "id": "d10-q11",
@@ -402,7 +492,16 @@
           "Sai: 山田さん, 行かれました và つないであげます không phù hợp khi nói với khách."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "764835b1ab0e25d41831cc1ae4281537283165d51f8ad345f2fa298f1f14d319"
+      }
     },
     {
       "id": "d10-q12",
@@ -440,7 +539,16 @@
           "Sai: tự cho là không phải vấn đề lớn và bảo cấp trên yên tâm, tức là giảm nhẹ lỗi của mình."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "f655d7a1f56aff959a618eda7ee136749e915dceb4a4a2aaa02e08f5f2bf9c3e"
+      }
     },
     {
       "id": "d10-q13",
@@ -478,7 +586,16 @@
           "Sai: nói chưa đạt (không đúng sự thật) và hứa hẹn chuyện tháng sau mà không có căn cứ."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "699f3612cd870040245a059fdcd9254de9d0e0c715025cc64955ccd33e932e12"
+      }
     },
     {
       "id": "d10-q14",
@@ -516,7 +633,16 @@
           "Đúng: nêu lý do 需要が来期だけかどうか見極められません rồi đề xuất まず二交代で対応し、様子を見て新しいラインを検討."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "937264ba1dbe8177e9de20974a12a5bf3ec132515c8e1a9ceda6a4a4aadef9ea"
+      }
     },
     {
       "id": "d10-q15",
@@ -612,7 +738,16 @@
           "Đúng: 25 giờ trừ 22 giờ còn 3 giờ, và anh nói 「残りは明日にします」."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "a47698ccb39ad76c79121dd2adc7075c480a5a592bcbc9a7b6673e671ae290ba"
+      }
     },
     {
       "id": "d10-q17",
@@ -670,7 +805,16 @@
           "Sai: chỉ khi nghỉ 30 phút mà vẫn không đỡ thì mới có thể trao đổi với 保健師."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "6bb1ef6d32eed21c4ec7ee958b8c1fb9445d2014fde00b7d93cedf867ffb812e"
+      }
     },
     {
       "id": "d10-q18",
@@ -724,7 +868,16 @@
           "Sai: không có khoản nào cho ra 2.000 yên; giao nhanh là 1.000 + 600 = 1.600 yên."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "7e4c501352140b371806cbd89751d0bf67693b70b13b35d163443f810af0cebe"
+      }
     },
     {
       "id": "d10-q19",
@@ -778,7 +931,16 @@
           "Đúng: người nữ đề xuất 2 tháng và người nam đồng ý."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "109edf03f1d8c054b6dcb233058c95eceb510770affdb9fb1007af9808f97fe5"
+      }
     },
     {
       "id": "d10-q20",
@@ -836,7 +998,16 @@
           "Sai: không ai bàn đến việc tăng điểm lên gấp 3."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "089834e5a16a766b279cb61b0a05385f88a33edc7c8801d5eac294812408223f"
+      }
     },
     {
       "id": "d10-q21",
@@ -890,7 +1061,16 @@
           "Sai: anh đã nhờ anh/chị Hayashi bằng email rồi; người anh cần liên lạc lại là trưởng ban."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "a3f50971cf3c88b51f27cd0182d92d2d1a64b6a1afc63ea3d3c57a508dd16886"
+      }
     },
     {
       "id": "d10-q22",
@@ -940,7 +1120,16 @@
           "Sai: vẫn phải góp tiền và viết thiệp chứ không phải không tặng gì."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "8e3f9c70767f29ac1af6153bc499eb8fda5ede64727d73502edddcb79068d16e"
+      }
     },
     {
       "id": "d10-q23",
@@ -994,7 +1183,16 @@
           "Sai: cột người phụ trách là để ghi tên của chính anh, không phải số điện thoại."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "92a1df4e0c75d76f8055cf02b8ec4c6db5aa0c6ebd45dbb94813ab5f00823c52"
+      }
     },
     {
       "id": "d10-q24",
@@ -1056,7 +1254,16 @@
           "Sai: C chưa chắc sản xuất hàng loạt được nên không thể đề xuất giá của C."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "91f045f3f961a554fe9da32c3583a0968a3ca9ae394cb3def179f8425ff02940"
+      }
     },
     {
       "id": "d10-q25",
@@ -1118,7 +1325,16 @@
           "Sai: người nữ yêu cầu bắt buộc phải có thông báo kèm lời kêu gọi ngừng sử dụng, nên không thể bỏ thông báo."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "8086ab4f0c11c0119415df067b29651f241727b011cf47d70ac6218736d23a43"
+      }
     },
     {
       "id": "d10-q26",
@@ -1172,7 +1388,16 @@
           "Sai: vấn đề là giao chậm chứ không phải số lượng; không ai nói giảm số lượng đặt."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "1b1300f67092a0e9746c18a0bb449cdec1aa69489e1a933efdb9e06c01cfd8bc"
+      }
     },
     {
       "id": "d10-q27",
@@ -1222,7 +1447,16 @@
           "Sai: anh phải chuẩn bị cho cuộc họp ngày mai, không phải nghỉ họp để đi uống rượu."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "36656ca47e42d1dd041c3727f823f3f91185c6c9b6e02cd1281ecfee5d9c1b5a"
+      }
     },
     {
       "id": "d10-q28",
@@ -1338,7 +1572,16 @@
           "Sai: không ai nhắc đến việc viết thư chúc mừng."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "4fcf956c32ba31041a089630689415fb39eef20cc376a6515a74999eb5183a87"
+      }
     },
     {
       "id": "d10-q30",
@@ -1392,7 +1635,16 @@
           "Sai: anh được nhờ làm giám khảo, không phải chỉ bình chọn; không ai nhắc đến bình chọn."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "dae84d10d236abbc48456271d4c3891876dac7952718e944ac7c877b28d303c9"
+      }
     },
     {
       "id": "d10-q31",

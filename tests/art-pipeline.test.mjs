@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { SCENES as PROMPT_SCENES, MOCK_SCENES, scenePrompt, sceneRefs } from '../scripts/art-prompts.mjs';
+import { SCENES as PROMPT_SCENES, MOCK_SCENES, scenePrompt, sceneRefs, p2Errors } from '../scripts/art-prompts.mjs';
 import {
   sceneJob, buildQueueItems, mergeQueue, nextBatch, runQueue, markGenerated, markRejected, markPicked, queueStatus, formatStatus,
   exhaustedKeys, queueSecretErrors, scrubSecrets, MAX_KLEIN,
@@ -161,8 +161,8 @@ test('AC-8-2: reject → tạo lại ở lượt sau; đếm lần klein (dev kh
   }
   assert.equal(queue.items[0].kleinAttempts, MAX_KLEIN);
   assert.equal(queue.items[0].reason, 'sai số người');
-  queue = markGenerated(queue, 'a', { file: 'tools/art/out/scene/a-4.png', model: '@cf/black-forest-labs/flux-2-dev', date: '2026-12-17' });
-  assert.equal(queue.items[0].attempts, 4);
+  queue = markGenerated(queue, 'a', { file: `tools/art/out/scene/a-${MAX_KLEIN + 1}.png`, model: '@cf/black-forest-labs/flux-2-dev', date: '2026-12-17' });
+  assert.equal(queue.items[0].attempts, MAX_KLEIN + 1);
   assert.equal(queue.items[0].kleinAttempts, MAX_KLEIN);
   queue = markPicked(queue, 'a', { file: 'src/assets/img/scene/a.webp', date: '2026-12-17' });
   assert.equal(queue.items[0].state, 'picked');
@@ -371,5 +371,26 @@ test('AC-8-10: khoá có p2 dùng prompt kiểu B (không BLANK_PROPS, không "I
     if (!s.p2) continue;
     assert.deepEqual(P.p2Errors(s), [], k);
     if (state.get(k) === 'picked') assert.equal(manifest[`scene-${k}`]?.prompt, scenePrompt(s), `${k}: ảnh picked không phải ảnh prompt p2`);
+  }
+});
+
+test('AC-8-12: MAX_KLEIN = 4 — khoá có 3 lần klein vẫn tạo lại, 4 lần thì hết; khoá rejected có p2 đã viết lại cho lượt 4', () => {
+  assert.equal(MAX_KLEIN, 4);
+  const queue = { items: [q('a', 'de-3', 'rejected', { kleinAttempts: 3 }), q('b', 'de-3', 'rejected', { kleinAttempts: 4 }), q('c', 'de-4', 'rejected', { kleinAttempts: 2 })] };
+  assert.deepEqual(nextBatch(queue).map((it) => it.key), ['a', 'c']);
+  assert.deepEqual(exhaustedKeys(queue), ['b']);
+  const real = JSON.parse(readFileSync(join(root, 'tools/art/gen-queue.json'), 'utf8'));
+  const rej = real.items.filter((it) => it.state === 'rejected' && MOCK_SCENES[it.key]?.p2);
+  assert.ok(rej.length > 0, 'có khoá rejected có p2 (vòng 3 còn trượt)');
+  for (const it of rej) {
+    const p2 = MOCK_SCENES[it.key].p2;
+    if (/\b(suit|blazer|jacket)s?\b/i.test(p2)) assert.match(p2, /plain round buttons/i, `${it.key}: cảnh có vest cần câu nút tay áo`);
+    for (const obj of ['printer', 'copier', 'photocopier', 'laptop', 'truck', 'van', 'car', 'bus', 'box']) {
+      if (!new RegExp(`\\b${obj}(e?s)?\\b`, 'i').test(p2)) continue;
+      const sentences = p2.split(/(?<=\.)\s+/).filter((x) => new RegExp(`\\b${obj}(e?s)?\\b`, 'i').test(x));
+      assert.ok(sentences.some((x) => /\bplain\b/i.test(x)), `${it.key}: cần câu ${obj} mặt trước trơn`);
+    }
+    assert.deepEqual(p2Errors(MOCK_SCENES[it.key]), [], it.key);
+    assert.ok(scenePrompt(MOCK_SCENES[it.key]).length <= 2048, it.key);
   }
 });

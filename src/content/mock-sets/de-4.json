@@ -201,7 +201,16 @@
           "Sai: người nữ đang đứng phía sau, không ngồi cạnh người nam."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "0aaf46e2843bfe44d01f285e14f8e9ccba4cbb80030256ca308eaf8d4cb8725c"
+      }
     },
     {
       "id": "d4-q06",
@@ -1272,7 +1281,16 @@
           "Sai: không có chuyện đến thăm; khách sẽ xem xét vào đầu năm, không đổi hợp đồng trong năm nay."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "c3338ddefcd377889468c12273dad1c428144f671b5bc2603be9c490706ab110"
+      }
     },
     {
       "id": "d4-q26",

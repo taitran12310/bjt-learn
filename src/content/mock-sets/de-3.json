@@ -671,7 +671,16 @@
           "Đúng: từ chối dứt khoát nhưng lịch sự và nêu lý do khiến đối tác yên tâm."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-18",
+        "hash": "57481663a4fde2d252b6ebe52e388ee2e12c202cdc2f5749bed53cdcfd18b103"
+      }
     },
     {
       "id": "d3-q16",

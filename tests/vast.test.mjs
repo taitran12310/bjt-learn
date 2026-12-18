@@ -332,3 +332,12 @@ test('AC-8-11: vast --seeds N: N việc mỗi khoá, ứng viên 1 như --seeds 
   const weird = { ...mine[1], file: `${k3b}-2c9.png` };
   assert.match(importVastResults(q, [weird], new Map([[weird.file, ok(weird)]]), {}).skipped[0].reason, /không phải lần tạo kế tiếp/);
 });
+
+test('AC-8-12: vast pack nhận khoá rejected có 3 lần klein, bỏ khoá đủ 4 lần (MAX_KLEIN = 4)', () => {
+  assert.equal(MAX_KLEIN, 4);
+  const [x, y] = keys(5);
+  const q = { version: 1, items: [item(x, 'de-5', 'rejected', { attempts: 3, kleinAttempts: 3 }), item(y, 'de-5', 'rejected', { attempts: 4, kleinAttempts: 4 })] };
+  const jobs = buildVastJobs(q, { seeds: 3 });
+  assert.deepEqual([...new Set(jobs.map((j) => j.key))], [x]);
+  assert.deepEqual(jobs.map((j) => j.file), [`${x}-4.png`, `${x}-4c2.png`, `${x}-4c3.png`]);
+});

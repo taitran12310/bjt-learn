@@ -6,7 +6,7 @@ import { SCENES, MOCK_SCENES, scenePrompt, sceneRefs } from '../art-prompts.mjs'
 
 export const QUEUE_STATES = Object.freeze(['todo', 'generated', 'picked', 'rejected']);
 /** Số lần tạo tối đa với klein cho một khoá bị loại; sau đó dùng flux-2-dev (≤ 2 ảnh/bộ) hoặc sửa prompt (SPEC-8 mục 6). */
-export const MAX_KLEIN = 3;
+export const MAX_KLEIN = 4; // SPEC-8 v7: thêm một lượt klein (người dùng 2026-12-18)
 /** Lỗi bộ lọc 3030: thử lại tối đa 3 lần cho mỗi ảnh như lệnh scene. */
 export const FILTER_TRIES = 3;
 export const SCENE_SIZE = Object.freeze({ width: 1024, height: 640 });
