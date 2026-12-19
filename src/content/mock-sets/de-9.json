@@ -1,6 +1,5 @@
 {
   "id": "de-9",
-  "draft": true,
   "name": "Đề 9",
   "title": "Đề thi thử BJT số 9: 80 câu có giải thích",
   "metaDescription": "Đề thi thử BJT số 9 của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.",
@@ -124,7 +123,16 @@
           "Sai: không ai ngồi; hai người đang ở cửa phòng, chưa ngồi vào bàn."
         ]
       },
-      "author": "bjt-learn-author"
+      "author": "bjt-learn-author",
+      "review": {
+        "status": "verified",
+        "by": [
+          "reviewer-a",
+          "reviewer-b"
+        ],
+        "date": "2026-12-19",
+        "hash": "a4460278b7a93b715d778230f020e2b0e55d3c5a901f86300e5f6bf2482b65e7"
+      }
     },
     {
       "id": "d9-q04",

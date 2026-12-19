@@ -3487,13 +3487,13 @@
       "key": "d9-guide-door-hold",
       "set": "de-9",
       "question": "d9-q03",
-      "state": "rejected",
+      "state": "picked",
       "attempts": 4,
       "kleinAttempts": 4,
       "file": "src/assets/img/scene/d9-guide-door-hold.webp",
       "model": "@cf/black-forest-labs/flux-2-dev",
-      "date": "2026-12-18",
-      "reason": "vòng 7 reviewer-b fail — cửa trông như đang đóng, tay mời hướng sai, chỗ khách bước tới giống cửa thang máy, không thấy bàn ghế trong phòng",
+      "date": "2026-12-19",
+      "reason": null,
       "lastError": null
     },
     {

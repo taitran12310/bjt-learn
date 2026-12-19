@@ -3936,14 +3936,14 @@
   },
   "scene-d9-guide-door-hold": {
     "file": "src/assets/img/scene/d9-guide-door-hold.webp",
-    "sha256": "28c4225e24693218a8ef77a987735caf4eb90d8ab730ca105bee200cc8be67d5",
+    "sha256": "fdb26956d5e12682adb1cb8083798d85ec8b5dc3322f597b6088d0f08043e217",
     "model": "@cf/black-forest-labs/flux-2-dev",
-    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Office corridor beside the doorway of a meeting room; a solid light-wood door panel on hinges is swung wide open into the corridor, and a table and chairs are visible inside the room. Exactly two people. On the LEFT, in the corridor right next to the open door: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 1), standing, her left hand gripping the edge of the open wooden door to hold it open, her right open palm stretched toward the inside of the room, smiling. On the RIGHT, stepping through the doorway: a middle-aged man with short salt-and-pepper hair, rectangular glasses, grey business suit and dark blue tie (reference image 2), the visitor, seen from behind with his back to the viewer, carrying a plain black business bag, mid-step, walking into the room toward the table. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
+    "prompt": "Clean modern Japanese anime illustration, chibi-ish proportions, cel shading, clean dark line art, soft warm colors, wide 16:10 composition, original characters. Side view of a bright meeting room seen from inside the room. On the RIGHT half: the room interior with one wooden meeting table and four chairs. On the LEFT edge: the doorway to the corridor, with a light-wood door panel swung wide open toward the viewer, its hinge side on the far left. Exactly two people. At the doorway, standing beside the open door: a young woman with long dark-navy twin tails, a light-blue headband on her hair, blue blazer, yellow tie and dark skirt (reference image 1), her left hand pressed flat on the open door to keep it open, her right arm stretched out with the open palm pointing to the RIGHT toward the table inside the room, smiling. In the middle of the image, walking from the doorway to the RIGHT toward the table: a middle-aged man with short salt-and-pepper hair, rectangular glasses, grey business suit and dark blue tie (reference image 2), the visitor, seen in side profile, carrying a plain black business bag, mid-step, entering the room. Every jacket cuff shows only two small plain round buttons in the same colour as the jacket. The background walls are completely bare, smooth and evenly painted. Every sheet of paper, card, book and screen is plain white or pale grey, decorated only with thin grey stripes. Sleeves are plain fabric.",
     "reference": [
       "tools/art/ref/sora.png",
       "tools/art/ref/extra-senior.png"
     ],
-    "date": "2026-12-18"
+    "date": "2026-12-19"
   },
   "scene-d9-handouts-short": {
     "file": "src/assets/img/scene/d9-handouts-short.webp",
