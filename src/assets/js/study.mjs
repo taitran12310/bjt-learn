@@ -70,6 +70,8 @@ if (mock) {
   let state = null;
   let startedAt = 0;
   let timedOut = false;
+  // SPEC-18 AC-18-9: id câu đầu phần mới sau khi hết giờ phần trước
+  let skipId;
   let timer = null;
   let timerPart = -1;
   let deadline = 0;
@@ -96,6 +98,8 @@ if (mock) {
         stopTimer();
         // Hết giờ một phần: thi giờ thật sang phần sau; phần cuối (hoặc thi nhanh) thì tự nộp.
         state = mode === 'real' ? mockSkipPart(state) : mockFinish(state);
+        // SPEC-18 AC-18-9: báo hết giờ ở câu đầu phần sau (dòng noback + vùng status)
+        if (!state.finished) skipId = mockCurrentId(state);
         if (synth) synth.cancel();
         show();
       }
@@ -112,18 +116,23 @@ if (mock) {
     // chỉ dừng, cuộn, tự phát khi đổi câu hỏi; chọn đáp án thì không (SPEC-14 AC-14-2, AC-14-4)
     const changed = id !== shownId;
     if (changed) stopSpeech();
+    const skip = id === skipId ? `Hết giờ phần ${plan[state.p - 1].part}, đã sang phần ${cur.part}. ` : '';
+    if (changed && !skip) skipId = 0;
     shownId = id;
     visibleOnly([id]);
     const card = cards[id];
     for (const opt of $$('.opt', card)) opt.setAttribute('aria-pressed', String(state.answers[id] === Number(opt.dataset.i)));
-    prevBtn.hidden = cur.part !== 3;
+    const back = cur.part === 3;
+    prevBtn.hidden = !back;
     prevBtn.disabled = !canGoBack(state);
     const last = state.p === plan.length - 1 && state.q === cur.ids.length - 1;
     nextBtn.innerHTML = last ? `${icon('send')} Nộp bài` : state.answers[id] === undefined ? `Bỏ qua câu ${icon('skip')}` : 'Câu tiếp <span class="chev chev-right" aria-hidden="true"></span>';
-    progressEl.innerHTML = `<small><span class="m-lbl">${mock.dataset.name || (mode === 'real' ? 'Thi giờ thật' : 'Thi nhanh')} · </span>Phần ${cur.part}</small> <b>Câu ${state.q + 1} / ${cur.ids.length}</b>`;
-    ticksEl.innerHTML = partTicks(cur.ids.length, state.q).map((t) => `<i class="${t}"></i>`).join('');
-    ticksEl.style.setProperty('--done', `${Math.round(((state.q + 1) / cur.ids.length) * 100)}%`);
-    noBackEl.textContent = cur.part === 3 ? '' : `Phần ${cur.part} không quay lại câu trước.`;
+    // AC-18-7: vùng status chỉ ghi khi đổi câu; AC-18-8: phần 3 tô vạch theo câu đã trả lời
+    if (changed) progressEl.innerHTML = `<span class="skip">${skip}</span><small><span class="m-lbl">${mock.dataset.name || (mode === 'real' ? 'Thi giờ thật' : 'Thi nhanh')} · </span>Phần ${cur.part}</small> <b>Câu ${state.q + 1} / ${cur.ids.length}</b>`;
+    const done = cur.ids.filter((x) => x in state.answers).length;
+    ticksEl.innerHTML = partTicks(cur.ids.length, state.q).map((t, i) => `<i class="${back && t !== 'cur' ? (cur.ids[i] in state.answers ? 'done' : 'todo') : t}"></i>`).join('');
+    ticksEl.style.setProperty('--done', `${Math.round(((back ? done : state.q + 1) / cur.ids.length) * 100)}%`);
+    noBackEl.textContent = skip || (back ? '' : `Phần ${cur.part} không quay lại câu trước.`);
     startTimer();
     if (!changed) return;
     const head = card.querySelector('.q-head');
@@ -171,11 +180,11 @@ if (mock) {
     state = mockInit(plan.map((p) => ({ part: p.part, ids: p.ids })));
     startedAt = Date.now();
     timedOut = false;
+    skipId = null;
     startEl.hidden = true;
     resultEl.hidden = true;
     barEl.hidden = false;
     navEl.hidden = false;
-    // Kết quả nằm sau các câu khi xem lại; đưa lên trước để thấy ngay.
     show();
   }
 
@@ -191,11 +200,12 @@ if (mock) {
       resultEl.hidden = true;
       startEl.hidden = false;
       startEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+      startEl.querySelector('[data-start]')?.focus({ preventScroll: true });
       return undefined;
     }
     if (!state || state.finished) return undefined;
     if (e.target.closest('[data-submit]')) {
-      if (window.confirm('Nộp bài ngay? Câu chưa làm sẽ tính là chưa trả lời.')) finish();
+      if (sure()) finish();
       return undefined;
     }
     const opt = e.target.closest('.mock-part .opt');
@@ -206,7 +216,7 @@ if (mock) {
     if (e.target.closest('[data-next]')) {
       const cur = plan[state.p];
       const last = state.p === plan.length - 1 && state.q === cur.ids.length - 1;
-      if (last && !window.confirm('Nộp bài?')) return undefined;
+      if (last && !sure()) return undefined;
       state = mockNext(state);
       if (synth) synth.cancel();
       return show();
@@ -214,6 +224,13 @@ if (mock) {
     if (e.target.closest('[data-prev]')) { state = mockPrev(state); return show(); }
     return undefined;
   });
+  // AC-18-10: hỏi trước khi nộp, kèm số câu chưa trả lời
+  function sure() {
+    const k = plan.flatMap((p) => p.ids).filter((id) => !(id in state.answers)).length;
+    return window.confirm(`${k ? `Còn ${k} câu chưa trả lời. ` : ''}Nộp bài?`);
+  }
+  // AC-18-11: rời trang giữa bài thì trình duyệt hỏi lại
+  window.addEventListener('beforeunload', (e) => { if (state && !state.finished) { e.preventDefault(); e.returnValue = ''; } });
   // phím tắt khi đang thi (SPEC-14 AC-14-7): mũi tên phải câu tiếp, mũi tên trái câu trước, 1–4 chọn
   document.addEventListener('keydown', (e) => {
     if (!state || state.finished || barEl.hidden || e.ctrlKey || e.altKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;

@@ -201,6 +201,9 @@ export function play(btn, lines, voice, onError) {
     p.box.querySelector('.pspeed').addEventListener('change', (ev) => setState(p, playerSetRate(p.s, Number(ev.target.value))));
   }
   p.voice = voice;
+  // SPEC-18 AC-18-15: nút Nghe luôn đọc lại từ lời đầu (nút tạm dừng trong trình phát mới là tạm dừng/đọc tiếp).
+  // Gán trạng thái dừng trước để setState thấy đổi trạng thái và đọc lại, kể cả khi đang đọc lời đầu.
+  p.s = playerStop(p.s);
   setState(p, playerPlay(p.s));
 }
 /** Dừng mọi trình phát (chuyển câu thi thử, nộp bài, rời trang). */

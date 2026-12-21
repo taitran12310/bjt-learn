@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import { resolveTheme,
   stars, starLabel, localDay, nextStreak, createStore, recordBest, mockInit, mockCurrentId, canGoBack,
   mockAnswer, partTicks, mockNext, mockPrev, mockFinish, mockScore, formatClock, pickJapaneseVoice,
-  mockSkipPart, buildRealExam, partSeconds, secondsPerQuestion, historyRecord, historyAdd, historyRemove, historyList,
+  mockSkipPart, historyRecord, historyAdd, historyRemove, historyList,
   HISTORY_MAX, formatDuration, TYPE_ORDER,
 } from '../src/assets/js/core.mjs';
+import { buildRealExam, partSeconds, secondsPerQuestion } from '../src/lib/exam.mjs';
 
 test('stars: 0–3 sao theo tỉ lệ đúng', () => {
   assert.equal(stars(0, 10), 0);

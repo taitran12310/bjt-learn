@@ -180,6 +180,8 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
     if (html.includes('assets/mock.css"')) files.push('assets/mock.css');
     // SPEC-13: trang level tải level.css (lớp chỉ trang level dùng)
     if (html.includes('assets/level.css"')) files.push('assets/level.css');
+    // BL-25: trang lịch sử, /chien-luoc/, 404 tải extra.css (luật chỉ các trang đó dùng)
+    if (html.includes('assets/extra.css"')) files.push('assets/extra.css');
     if (html.includes('data-speak=')) { files.push('assets/js/player.mjs', 'assets/player.css'); seenSpeak = true; }
     if (/class="(?:[^"]* )?quiz[ "]| data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/study.mjs');
     // SPEC-17: luyện tập trang level tách ra quiz.mjs (study.mjs tải lười khi có .quiz)
@@ -508,7 +510,7 @@ test('màn thi thử: thanh trạng thái, vạch tiến độ, đồng hồ, gh
   assert.match(css, /\.opt \{[^}]*min-height: 56px/);
   const app = readFileSync(join(root, 'src/assets/js/study.mjs'), 'utf8'); // v18: màn thi thử ở study.mjs (tải lười)
   assert.match(app, /partTicks\(cur\.ids\.length, state\.q\)/);
-  assert.match(app, /prevBtn\.hidden = cur\.part !== 3;/);
+  assert.match(app, /const back = cur\.part === 3;\n {4}prevBtn\.hidden = !back;/);
   assert.match(app, /không quay lại câu trước/);
 });
 

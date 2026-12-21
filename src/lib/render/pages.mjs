@@ -4,7 +4,8 @@ import { sourceNote } from './layout.mjs';
 import { chev, levelTrack, structureCard, strategyCard, levelCards, PART_COLORS, levelIcon, LEVEL_STAGE, scoreTable, scoreScale, structureDonuts, faqSection, questionCard, vocabList, typeNames, assetImg } from './components.mjs';
 import { icon, starRow } from '../../assets/js/icons.mjs';
 import { HERO_PATH } from '../art.mjs';
-import { buildRealExam, secondsPerQuestion, partSeconds, HISTORY_KEY, HISTORY_MAX } from '../../assets/js/core.mjs';
+import { HISTORY_KEY, HISTORY_MAX } from '../../assets/js/core.mjs';
+import { buildRealExam, secondsPerQuestion, partSeconds } from '../exam.mjs';
 
 const levelFactOf = (facts, level) => facts.levels.items.find((l) => l.id === level.factLevel);
 const minutes = (sec) => Math.round(sec / 60);
@@ -171,7 +172,7 @@ export function levelMain(ctx, level) {
 <section aria-labelledby="qz-h" class="quiz" data-level="${esc(level.id)}" data-total="${level.questions.length}">
   <h2 id="qz-h">Luyện tập (${level.questions.length} câu, đủ 9 dạng)</h2>
   <p>Chọn đáp án để xem đúng/sai ngay. Câu có nút ${icon('listen')} <b>Nghe</b> đọc bằng giọng máy của trình duyệt; nếu máy không có giọng tiếng Nhật, hãy mở "Xem lời thoại".</p>
-  <div class="score-bar" role="status" aria-live="polite"><span data-score>0</span>/${level.questions.length} đúng · <span data-stars>${starRow(0)}</span></div>
+  <div class="score-bar" role="status" aria-live="polite"><span>Đã làm <span data-answered>0</span>/${level.questions.length} · Đúng <span data-score>0</span></span> <span data-stars>${starRow(0)}</span></div>
   ${level.questions.map((q, n) => questionCard(ctx, q, { index: n + 1, names })).join('\n')}
   <div class="quiz-done" data-done hidden>
     <div class="praise" aria-hidden="true">${icon('trophy', { cls: 'praise-icon' })}</div>
@@ -249,6 +250,13 @@ ${start}
     <span class="mock-timer" data-timer role="timer" aria-live="off"></span>
     <button type="button" class="btn small" data-submit>${icon('send')} Nộp bài</button>
   </div>
+  <section class="mock-result" data-result hidden aria-labelledby="res-h">
+    <h2 id="res-h" tabindex="-1">${icon('trophy')} Kết quả thi thử</h2>
+    <div data-result-body></div>
+    <p class="note">${resultNote} Xem lại đáp án từng câu ở bên dưới.</p>
+    <p class="link-row"><button type="button" class="btn" data-restart>Làm lại</button> <a class="btn" href="${urls.path('lich-su/')}">${icon('history')} Xem lịch sử</a></p>
+    <div class="mock-review" data-review></div>
+  </section>
   <div class="mock-parts">
 ${sections}
   </div>
@@ -257,13 +265,6 @@ ${sections}
     <button type="button" class="btn" data-prev>${chev('left')} Câu trước</button>
     <button type="button" class="btn primary" data-next>Câu tiếp ${chev()}</button>
   </div>
-  <section class="mock-result" data-result hidden aria-labelledby="res-h">
-    <h2 id="res-h" tabindex="-1">${icon('trophy')} Kết quả thi thử</h2>
-    <div data-result-body></div>
-    <p class="note">${resultNote}</p>
-    <p class="link-row"><button type="button" class="btn" data-restart>Làm lại</button> <a class="btn" href="${urls.path('lich-su/')}">${icon('history')} Xem lịch sử</a></p>
-    <div class="mock-review" data-review></div>
-  </section>
 </div>`;
 }
 

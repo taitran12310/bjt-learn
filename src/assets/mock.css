@@ -12,6 +12,10 @@
 .mock-timer:empty { display: none; }
 .mock-bar .btn.small { flex: none; background: transparent; color: #f3efff; border-color: rgba(255, 255, 255, .45); }
 .mock-noback { flex: 1; align-self: center; font-size: .92rem; color: var(--muted); }
+/* SPEC-18 AC-18-14: ô rỗng không chiếm chỗ, nút không gãy dòng; AC-18-13: chừa chỗ cho thanh dính trên/dưới khi Tab */
+.mock-noback:empty { display: none; }
+.mock-nav .btn { white-space: nowrap; }
+html:has(.mock-nav:not([hidden])) { scroll-padding: calc(var(--hdr, 64px) + 96px) 0 96px; }
 .q-card[data-mode="mock"] .opt { align-items: flex-start; gap: 14px; min-height: 56px; padding: 12px 16px; border-radius: 16px; }
 .q-card[data-mode="mock"] .options { counter-reset: o; }
 .q-card[data-mode="mock"] .opt { counter-increment: o; }

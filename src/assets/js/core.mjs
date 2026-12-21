@@ -140,28 +140,6 @@ export function mockScore(s, answerKey) {
 
 /** Thứ tự 9 dạng câu chính thức (phần 1 -> 3). */
 export const TYPE_ORDER = Object.freeze(['場面把握', '発言聴解', '総合聴解', '状況把握', '資料聴読解', '総合聴読解', '語彙・文法', '表現読解', '総合読解']);
-export const LEVEL_ORDER = Object.freeze(['j4', 'j3', 'j2', 'j1', 'j1-plus']);
-
-/** Thời lượng đề thật (giây) và số câu mỗi phần -> tỉ lệ giây/câu (1,8 / 1,2 / 1 phút). */
-export const REAL_PARTS = Object.freeze({ 1: { sec: 45 * 60, n: 25 }, 2: { sec: 30 * 60, n: 25 }, 3: { sec: 30 * 60, n: 30 } });
-export const secondsPerQuestion = (part) => REAL_PARTS[part].sec / REAL_PARTS[part].n;
-export const partSeconds = (part, count) => Math.round(count * secondsPerQuestion(part));
-
-/**
- * Đề "Thi giờ thật": mọi câu của ngân hàng, xếp theo dạng câu chính thức rồi theo level.
- * questions: [{id, part, type, level}] -> [{part, ids, seconds}] (bỏ phần rỗng).
- */
-export function buildRealExam(questions) {
-  const rank = (q) => TYPE_ORDER.indexOf(q.type) * 10 + LEVEL_ORDER.indexOf(q.level);
-  const sorted = [...questions].sort((a, b) => rank(a) - rank(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  return [1, 2, 3]
-    .map((part) => {
-      const ids = sorted.filter((q) => q.part === part).map((q) => q.id);
-      return { part, ids, seconds: partSeconds(part, ids.length) };
-    })
-    .filter((p) => p.ids.length);
-}
-
 export const HISTORY_KEY = 'mock-history';
 
 /** Giao diện đang dùng (AC-1-31): lựa chọn đã lưu nếu hợp lệ, không thì theo hệ điều hành. */

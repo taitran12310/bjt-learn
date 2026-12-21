@@ -37,6 +37,8 @@ export const HOME_CSS_RE = /class="(?:[^"]* )?(?:hero-banner|level-grid|score-sc
 export const MOCK_CSS_RE = / data-mock[ >]/;
 /** Trang level (SPEC-13) có CSS riêng: đầu trang level, từ vựng, thanh điểm, thẻ hoàn thành. */
 export const LEVEL_CSS_RE = /class="level-hero[" ]/;
+/** Trang ít dùng (BL-25) tải extra.css: lịch sử thi thử, thẻ mẹo (/chien-luoc/), trang 404. */
+export const EXTRA_CSS_RE = / data-history[ >]|class="(?:[^"]* )?(?:tip|not-found)[" ]/;
 /** Trang hội thoại (SPEC-3) có CSS riêng. */
 export const CHAT_CSS_RE = / data-chat[ >]/;
 
@@ -76,6 +78,7 @@ ${metaTags({ title, description, canonical, image: urls.abs('assets/og.png'), si
 ${HOME_CSS_RE.test(hero + body) ? `<link rel="stylesheet" href="${urls.path('assets/home.css')}">
 ` : ''}${MOCK_CSS_RE.test(body) ? `<link rel="stylesheet" href="${urls.path('assets/mock.css')}">
 ` : ''}${LEVEL_CSS_RE.test(body) ? `<link rel="stylesheet" href="${urls.path('assets/level.css')}">
+` : ''}${EXTRA_CSS_RE.test(body) ? `<link rel="stylesheet" href="${urls.path('assets/extra.css')}">
 ` : ''}${CHAT_CSS_RE.test(body) ? `<link rel="stylesheet" href="${urls.path('assets/chat.css')}">
 ` : ''}<link rel="alternate" type="text/plain" title="llms.txt" href="${urls.path('llms.txt')}">
 ${jsonLd.map(jsonLdScript).join('\n')}

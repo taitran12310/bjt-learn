@@ -8,6 +8,7 @@ export function mountQuiz(quiz, { store, $$, markCard, resetCard, touchStreak })
   const level = quiz.dataset.level;
   const total = Number(quiz.dataset.total);
   const scoreEl = quiz.querySelector('[data-score]');
+  const doneCountEl = quiz.querySelector('[data-answered]');
   const starsEl = quiz.querySelector('[data-stars]');
   const doneEl = quiz.querySelector('[data-done]');
   const doneBody = quiz.querySelector('[data-done-body]');
@@ -15,6 +16,7 @@ export function mountQuiz(quiz, { store, $$, markCard, resetCard, touchStreak })
   let answered = 0;
   const update = () => {
     scoreEl.textContent = String(correct);
+    if (doneCountEl) doneCountEl.textContent = String(answered);
     starsEl.innerHTML = starRow(stars(correct, total));
   };
   quiz.addEventListener('click', (e) => {
@@ -25,6 +27,9 @@ export function mountQuiz(quiz, { store, $$, markCard, resetCard, touchStreak })
     if (markCard(card, Number(opt.dataset.i))) correct += 1;
     answered += 1;
     update();
+    // SPEC-18 AC-18-1: nút vừa bấm bị khoá nên focus chuyển tới dòng phản hồi (chữ đã ghi trong markCard)
+    const fb = card.querySelector('.feedback');
+    if (answered < total && fb) { fb.tabIndex = -1; fb.focus({ preventScroll: true }); }
     if (answered === total) {
       store.set(`best:${level}`, recordBest(store.get(`best:${level}`), correct, total));
       const s = touchStreak();
@@ -33,14 +38,22 @@ export function mountQuiz(quiz, { store, $$, markCard, resetCard, touchStreak })
       doneBody.innerHTML = `<p class="done-title">${praise} ${correct}/${total} câu đúng ${starRow(n)}</p>`
         + `<p>Chuỗi học: ${s.count} ngày. Kết quả tốt nhất được lưu trên máy này.</p>`;
       doneEl.hidden = false;
+      // AC-18-2: hộp hoàn thành ra giữa màn hình và nhận focus
+      doneEl.tabIndex = -1;
+      doneEl.scrollIntoView({ behavior: 'instant', block: 'center' });
+      doneEl.focus({ preventScroll: true });
     }
   });
   quiz.querySelector('[data-reset]')?.addEventListener('click', () => {
+    // AC-18-4: đang làm dở thì hỏi trước khi xoá
+    if (answered > 0 && answered < total && !window.confirm('Xoá các câu đã làm và làm lại từ đầu?')) return;
     $$('.q-card', quiz).forEach(resetCard);
     correct = 0;
     answered = 0;
     doneEl.hidden = true;
     update();
     quiz.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const h = quiz.querySelector('#qz-h');
+    if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   });
 }

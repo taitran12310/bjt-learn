@@ -1,0 +1,30 @@
+/* Luật của các trang ít dùng (BL-25): lịch sử thi thử, thẻ mẹo ở /chien-luoc/, trang 404. Chỉ trang có các khối này tải file
+   (EXTRA_CSS_RE ở layout.mjs), để giữ ngân sách CSS+JS AC-1-18 cho /thi-thu/. */
+.btn.danger { border-color: var(--wrong); color: var(--wrong); }
+
+.btn.danger:hover { background: var(--wrong-bg); color: var(--wrong); }
+
+.history-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+
+.history-item { background: var(--card); border-radius: var(--r-lg); padding: 14px 20px 16px; box-shadow: var(--sh-1); border: 1px solid var(--line); }
+
+.history-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.history-score { font-size: 1.2rem; font-weight: 800; margin: .3em 0; }
+
+.history-parts { margin: 0 0 10px; padding-left: 1.2em; }
+
+.history-tools[hidden] { display: none; }
+
+/* Thẻ mẹo (/chien-luoc/) */
+.tip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.tip { background: var(--card); border-radius: var(--r-lg); padding: 18px 20px; box-shadow: var(--sh-1); border: 1px solid var(--line); }
+.tip h3 { margin-top: 0; }
+.tip.infer { margin-top: 16px; border: 2px dashed var(--note-line); }
+
+/* Trang 404; footer sát đáy khi trang ngắn (SPEC-19 AC-19-10) */
+.big-icon { width: 96px; height: 96px; }
+.not-found { text-align: center; padding: 32px 0; }
+.not-found .link-row { justify-content: center; }
+body:has(.not-found) { min-height: 100dvh; display: flex; flex-direction: column; }
+body:has(.not-found) > main { flex: 1 0 auto; }

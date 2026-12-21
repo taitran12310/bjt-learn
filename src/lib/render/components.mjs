@@ -107,7 +107,7 @@ export function questionCard(ctx, q, { index, names, mode = 'practice', intro })
   ${scene}${join([audio, q.document ? documentBlock(q.document) : '', passage])}
   <p class="stem" lang="ja">${ruby(q.stem)}</p>
   <ol class="options">${options}</ol>
-  <p class="feedback" role="status" aria-live="polite"></p>
+  <p class="feedback"${mode === 'mock' ? '' : ' role="status" aria-live="polite"'}></p>
   <details class="answer">
     <summary>Đáp án &amp; giải thích</summary>${review}
     <p><b>Đáp án đúng: ${NUM[q.answer]}</b> <span lang="ja">${ruby(q.options[q.answer])}</span></p>
