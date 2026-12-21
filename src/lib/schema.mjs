@@ -483,7 +483,8 @@ export function validateMockSets(sets, { practice = [], siteName, pendingScenes 
  */
 export function releasableSets(sets, { draft = false, reports = {}, shas = {}, samples = [] } = {}) {
   const usable = setsFor(sets, { draft });
-  if (draft) return { sets: usable, reasons: [] };
+  // bản nháp: sắp theo số bộ (de-2 trước de-10), bộ không đánh số (de-mau) xuống cuối (BL-25, H-4/M-4)
+  if (draft) return { sets: [...usable].sort((x, y) => (setNumber(x.id) || Infinity) - (setNumber(y.id) || Infinity)), reasons: [] };
   const numbered = numberedSets(usable).sort((x, y) => setNumber(x.id) - setNumber(y.id));
   const reasons = numberedSets(sets).filter((st) => st?.draft === true).sort((x, y) => setNumber(x.id) - setNumber(y.id))
     .map((st) => `${st.id}: còn là bản nháp`);

@@ -408,3 +408,10 @@ test('AC-8-7: không tệp được theo dõi hay log commit nào chứa token/a
   const fake = `CLOUDFLARE_API_TOKEN=${'x'.repeat(40)}\nfetch("https://api.cloudflare.com/client/v4/accounts/${'0'.repeat(32)}/ai")`;
   assert.equal(PATTERNS.filter(([re]) => re.test(fake)).length, 2);
 });
+
+test('BL-25 (H-4/M-4): bản nháp dựng bộ đề theo số (de-2 trước de-10), bộ không đánh số xuống cuối', () => {
+  const ids = releasableSets(content.sets, { draft: true }).sets.map((s) => s.id);
+  const nums = ids.map((id) => Number(id.match(/^de-(\d+)$/)?.[1]) || Infinity);
+  assert.deepEqual(nums, [...nums].sort((a, b) => a - b), ids.join(' '));
+  assert.ok(ids.indexOf('de-2') < ids.indexOf('de-10'), ids.join(' '));
+});
