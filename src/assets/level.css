@@ -3,6 +3,7 @@
 .eyebrow { margin: 0; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: .04em; font-size: 1rem; }
 .level-hero { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; border-radius: var(--r-lg); padding: 24px; margin-top: 24px; overflow: hidden;
   background: linear-gradient(120deg, color-mix(in srgb, var(--c) 10%, var(--card)) 0%, var(--card) 60%); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--card)); box-shadow: var(--sh-1); }
+.level-hero :is(.lead, .note) { max-width: 70ch; }
 .level-hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--c); }
 .level-hero-art { position: relative; display: grid; place-items: center; }
 .level-hero-art::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent) 0%, transparent 70%); }

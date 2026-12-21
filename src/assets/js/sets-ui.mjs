@@ -22,9 +22,9 @@ export function suggestSet(setIds, statuses) {
 }
 
 /** Bộ hiện theo bộ lọc (SPEC-7 AC-7-5): all = mọi bộ, todo = chưa làm, done = đã làm ít nhất một lần. */
-export const filterSets = (setIds, statuses, f) => setIds.filter((id) => f === 'all' || (f === 'done') === Boolean(statuses[id]?.count));
+export const filterSets = (setIds, statuses, f) => setIds.filter((id) => f === 'all' || (f === 'done') === !!statuses[id]?.count);
 
-const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
+const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').trim();
 
 /** Khớp câu tìm (SPEC-12 AC-12-5): chỉ số (có thể có "đề"/"bộ đề" trước) → đúng số bộ trong id "de-n"; chữ → tên bỏ dấu chứa câu tìm. */
 export function matchSet(id, name, q) {

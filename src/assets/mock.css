@@ -60,7 +60,8 @@ main:has(.mock-bar:not([hidden])) > :not(.mock), .mock:has(.mock-bar:not([hidden
   .mock-progress { min-width: 5.5em; }
   .mock-progress small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mock-timer { font-size: .95rem; padding: 4px 10px; }
-  .mock-timer .t-lbl, .mock-progress .m-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* nhãn chỉ cho trình đọc màn hình; .mock-bar sticky là khối chứa */
+  :is(.t-lbl, .m-lbl) { position: absolute; left: -999px; }
   .mock-bar .btn.small { padding-inline: 12px; }
   .mock-nav:not([hidden]) { margin: 0 -12px; flex-wrap: nowrap; }
   .mock-nav [data-next] { flex: 1; justify-content: center; }
@@ -75,5 +76,8 @@ main:has(.mock-bar:not([hidden])) > :not(.mock), .mock:has(.mock-bar:not([hidden
 /* SPEC-7 AC-7-5: lọc bộ đề trên /thi-thu/. */
 /* SPEC-12: ô tìm và thanh phân trang (JS mới hiện). */
 :is(.set-filter, .set-search, .set-pager):not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
-.set-search input { width: min(100%, 15em); cursor: text; }
+.set-search input { width: min(100%, 15em); min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; }
+.set-search input::placeholder { color: var(--muted); opacity: 1; }
+.set-pager .btn { min-width: 44px; justify-content: center; }
+.mock-result :is(td, thead th) { white-space: nowrap; }
 .set-filter [aria-pressed="true"], .set-pager [aria-current="page"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }

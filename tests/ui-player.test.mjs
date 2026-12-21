@@ -103,12 +103,18 @@ test('AC-13-6: ≤ 380 px chỉ ẩn chữ "Level" khi có chấm + tên level �
   for (const id of LEVEL_IDS) assert.match(summary(site[`${id}/index.html`]), /<span class="lv-word">Level<\/span> <span class="dot"/, id);
 });
 
-test('AC-13-7: ≤ 720 px menu chính mờ mép phải + đệm phải; ngoài media thì không có mask', () => {
+test('AC-13-7 (SPEC-19 AC-19-4 thay một phần): ≤ 720 px menu chính mờ mép phải + đệm phải; ngoài media chỉ .main-nav.is-scroll có mask', () => {
   const css = noComments(src('src/assets/style.css'));
   const blocks = [...css.matchAll(/@media \(max-width: 720px\)/g)].map((m) => mediaBlock(css.slice(m.index), '@media (max-width: 720px)'));
   assert.ok(blocks.some((b) => /\.main-nav \{[^}]*padding-right: 16px; mask-image: linear-gradient\(90deg, #000 calc\(100% - 24px\), transparent\)/.test(b)));
   const outside = blocks.reduce((c, b) => c.replace(b, ''), css);
-  assert.doesNotMatch(outside, /mask-image/);
+  // SPEC-19 AC-19-4: ngoài media ≤ 720 px, mặt nạ chỉ được phép ở đúng luật .main-nav.is-scroll (app.mjs đặt khi nav tràn)
+  const masks = [...outside.matchAll(/([^{}]+)\{[^}]*mask-image/g)].map((m) => m[1].trim());
+  assert.deepEqual(masks, ['.main-nav.is-scroll'], 'không có mask-image nào khác ngoài media');
+  assert.match(outside, /\.main-nav\.is-scroll \{ padding-right: 16px; mask-image: linear-gradient\(90deg, #000 calc\(100% - 24px\), transparent\); \}/);
+  const app = src('src/assets/js/app.mjs');
+  assert.match(app, /nav\.classList\.toggle\('is-scroll', nav\.scrollWidth > nav\.clientWidth \+ 1\)/);
+  assert.match(app, /window\.addEventListener\('resize', fit\)/);
 });
 
 test('AC-13-8: level.css chỉ gắn ở 5 trang level; luật trang level không còn trong style.css', () => {

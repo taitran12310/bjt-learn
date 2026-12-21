@@ -696,7 +696,8 @@ test('AC-3-7: vùng aria-live cố định ngoài khung vẽ lại (gate #312) �
   assert.match(page, /<div class="chat-box" data-chat-box hidden><\/div>\n<p data-live aria-live="polite" style="[^"]*position:absolute[^"]*clip:rect\(0 0 0 0\)[^"]*"><\/p>/);
   const ui = readFileSync(join(root, 'src/assets/js/chat-ui.mjs'), 'utf8');
   assert.match(ui, /const live = root\.querySelector\('\[data-live\]'\)/);
-  assert.match(ui, /live\.textContent = q\('\[data-fb\]'\)\.innerText;\n\}/, 'cuối render() chép nội dung khung kết quả vào vùng live');
+  // SPEC-19 AC-19-13: chép bản sao đã bỏ <rt> (và .vi khi nghĩa đang tắt), nối các đoạn bằng dấu cách
+  assert.match(ui, /const c = q\('\[data-fb\]'\)\.cloneNode\(true\);\n {2}c\.querySelectorAll\(showVi \? 'rt' : 'rt, \.vi'\)\.forEach\(\(r\) => r\.remove\(\)\);\n {2}live\.textContent = \[\.\.\.c\.children\]\.map\(\(e\) => e\.textContent\)\.join\(' '\);\n\}/, 'cuối render() chép nội dung khung kết quả vào vùng live');
   assert.ok(!/aria-live=/.test(ui), 'khung vẽ lại không tự mang aria-live (tránh đọc hai lần / vùng live tạo mới)');
   // sau trả lời sai (chọn câu) và sau Gợi ý: focus về khung kết quả
   assert.match(ui, /if \(eng\.turnDone\) focusNext\(\);\n {2}else focusIn\('\[data-fb\]'\);/);

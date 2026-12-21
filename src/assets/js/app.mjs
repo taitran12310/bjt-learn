@@ -28,6 +28,18 @@ window.addEventListener('resize', setHeaderVar);
 if (header && window.ResizeObserver) new ResizeObserver(setHeaderVar).observe(header);
 
 levelMenu(document);
+/* SPEC-19 AC-19-4: nav tràn thì có mặt nạ mờ (is-scroll); mục đang mở được cuộn vào tầm nhìn của nav */
+const nav = document.querySelector('.main-nav');
+if (nav) {
+  const fit = () => {
+    nav.classList.remove('is-scroll');
+    nav.classList.toggle('is-scroll', nav.scrollWidth > nav.clientWidth + 1);
+  };
+  fit();
+  window.addEventListener('resize', fit);
+  const cur = nav.querySelector('[aria-current]');
+  if (cur) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - cur.offsetWidth) / 2;
+}
 
 /* ---------- header trang chủ: trong suốt trên banner, nền đặc khi rời đầu trang (AC-1-30) ---------- */
 if (header?.classList.contains('on-hero')) {
@@ -71,7 +83,7 @@ function applyFurigana(on) {
   document.documentElement.classList.toggle('no-furigana', !on);
   for (const b of $$('[data-furigana-toggle]')) {
     b.setAttribute('aria-pressed', String(on));
-    b.textContent = `ふりがな: ${on ? 'Bật' : 'Tắt'}`;
+    b.innerHTML = `<span><span lang="ja">ふりがな</span>: ${on ? 'Bật' : 'Tắt'}</span>`;
   }
 }
 applyFurigana(store.get('furigana', true));

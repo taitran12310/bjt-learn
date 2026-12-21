@@ -110,7 +110,9 @@ test('AC-12-3: luật CSS dropdown — hộp nổi căn phải, không tràn 100
   assert.doesNotMatch(css, /\.level-nav|\.chip\b|\.level-bar \{ position: sticky/, 'bỏ CSS dải level cũ');
   // header trong suốt trên banner trang chủ: nút dropdown cùng kiểu nút ふりがな (chuyển sang home.css, chỉ trang chủ có on-hero)
   const home = src('src/assets/home.css');
-  assert.match(home, /\.on-hero:not\(\.is-solid\) :is\(\.furi-toggle, \.theme-toggle, summary\) \{ background: rgba\(255, 255, 255, \.14\); color: var\(--on-accent\)/);
+  // SPEC-19 AC-19-5 (thay nền trắng .14 của SPEC-12): nút trên banner nền tối mờ để chữ trắng đủ tương phản trên mặt trăng; focus sáng
+  assert.match(home, /\.on-hero:not\(\.is-solid\) :is\(\.furi-toggle, \.theme-toggle, summary\) \{ background: rgba\(30, 12, 64, \.6\); color: var\(--on-accent\)/);
+  assert.match(home, /\.hero-banner, \.on-hero:not\(\.is-solid\) \{ --focus: #fde68a; \}/);
   assert.match(home, /\.app-ready \.site-header\.on-hero \{ position: fixed; \}/);
   assert.doesNotMatch(css, /on-hero/, 'luật on-hero chỉ còn ở home.css');
   assert.ok(site30['index.html'].includes('assets/home.css"') && site30['index.html'].includes('<header class="site-header on-hero">'), 'trang chủ tải home.css');
@@ -141,7 +143,12 @@ test('AC-12-5: matchSet — số khớp đúng số bộ, chữ khớp tên bỏ
 
 test('AC-12-5, AC-12-7: /thi-thu/ có ô tìm có nhãn và thanh phân trang, hidden trong HTML; mọi thẻ bộ đề hiện khi không JS', () => {
   const html = site30['thi-thu/index.html'];
-  assert.ok(html.includes('<p class="set-search" data-set-search hidden><label for="set-q">Tìm bộ đề</label> <input id="set-q" class="btn" type="search"'));
+  assert.ok(html.includes('<p class="set-search" data-set-search hidden><label for="set-q">Tìm bộ đề</label> <input id="set-q" type="search"'));
+  // SPEC-19 AC-19-6: ô tìm là ô nhập thật (không mang lớp .btn), placeholder đủ tương phản, cao ≥ 44px
+  assert.ok(!/<input id="set-q"[^>]*class="btn/.test(html), 'ô tìm không mang lớp .btn');
+  const mockCss = src('src/assets/mock.css');
+  assert.match(mockCss, /\.set-search input \{[^}]*min-height: 44px; padding: 8px 14px; border: 1px solid var\(--line\); border-radius: 12px/);
+  assert.match(mockCss, /\.set-search input::placeholder \{ color: var\(--muted\); opacity: 1; \}/);
   assert.ok(html.includes('<nav class="set-pager" data-set-pager aria-label="Phân trang bộ đề" hidden></nav>'));
   assert.ok(html.indexOf('data-set-search') < html.indexOf('data-set-filter') && html.indexOf('data-set-filter') < html.indexOf('data-set-card'), 'ô tìm → bộ lọc → thẻ');
   assert.ok(html.lastIndexOf('data-set-card') < html.indexOf('data-set-pager'), 'thanh phân trang sau lưới thẻ');

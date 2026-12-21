@@ -83,8 +83,8 @@ function render(result) {
 </div>
 <div id="pane-pick" role="tabpanel" aria-labelledby="tab-pick" class="chat-opts"${tab === 'pick' ? '' : ' hidden'}>${opts}</div>
 <div id="pane-type" role="tabpanel" aria-labelledby="tab-type" class="chat-type"${tab === 'type' ? '' : ' hidden'}>
-  <label for="chat-input">Câu trả lời của bạn (tiếng Nhật)</label>
-  <textarea id="chat-input" lang="ja" rows="3"${dis}></textarea>
+  <label for="chat-input">Câu trả lời của bạn (tiếng Nhật) <small>Ctrl/⌘ + Enter để gửi</small></label>
+  <textarea id="chat-input" lang="ja" rows="3" aria-describedby="chat-fb"${dis}></textarea>
   <div class="chat-row">${btn(`data-act="send"${dis}`, `${icon('send')} Gửi`, ' primary')}</div>
 </div>
 <div class="chat-row">
@@ -101,9 +101,13 @@ ${QUIT}</div></div>
 <p>${esc(s.context)}</p>
 <ol class="chat-log" aria-label="Hội thoại">${bubbles}</ol>
 ${body}
-<div class="chat-fb${fbClass}" data-fb>${result?.kind === 'hint' ? `<p class="res">${icon('sparkle')} Gợi ý (lượt này tối đa 1 điểm)</p><p>${ja(result.item.ja)}</p><p class="vi">${esc(result.item.vi)}</p>` : feedback(result)}</div>`;
+<div class="chat-fb${fbClass}" id="chat-fb" data-fb>${result?.kind === 'hint' ? `<p class="res">${icon('sparkle')} Gợi ý (lượt này tối đa 1 điểm)</p><p>${ja(result.item.ja)}</p><p class="vi">${esc(result.item.vi)}</p>` : feedback(result)}</div>`;
   box.classList.toggle('show-vi', showVi);
-  live.textContent = q('[data-fb]').innerText;
+  // SPEC-19 AC-19-13: bỏ furigana (rt) để trình đọc không đọc lặp chữ Hán, bỏ nghĩa tiếng Việt khi đang ẩn,
+  // nối các đoạn bằng dấu cách để chữ không dính nhau
+  const c = q('[data-fb]').cloneNode(true);
+  c.querySelectorAll(showVi ? 'rt' : 'rt, .vi').forEach((r) => r.remove());
+  live.textContent = [...c.children].map((e) => e.textContent).join(' ');
 }
 
 function pushPartner() {

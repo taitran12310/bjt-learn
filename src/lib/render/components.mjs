@@ -132,7 +132,7 @@ export function faqSection(items, { heading = 'Câu hỏi thường gặp', ctx,
   const extra = (f) => (ctx && charts[f.chart] ? charts[f.chart](ctx) : '');
   // collapsible (trang chủ, v16): câu hỏi thu gọn, mở ra thấy câu trả lời + biểu đồ; chữ giữ nguyên để khớp JSON-LD FAQPage.
   const item = (f, i) => (collapsible
-    ? `<details class="faq-item"${i === 0 ? ' open' : ''}><summary><h3>${esc(f.q)}</h3></summary><p>${esc(f.a)}</p>${extra(f)}</details>`
+    ? `<details class="faq-item"${i === 0 ? ' open' : ''}><summary><span class="faq-q" role="heading" aria-level="3">${esc(f.q)}</span></summary><p>${esc(f.a)}</p>${extra(f)}</details>`
     : `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>${extra(f)}</div>`);
   return `<section id="faq" class="faq${cls ? ` ${cls}` : ''}" aria-labelledby="faq-h">${intro ? `<div class="faq-wrap faq-cols"><div class="faq-intro">${intro}<h2 id="faq-h">${esc(heading)}</h2>${more}</div><div class="faq-list">${items.map(item).join('')}</div></div>` : `<div class="faq-wrap"><h2 id="faq-h">${num ? `<span class="sec-no" aria-hidden="true">${num}</span> ` : ''}${esc(heading)}</h2>${items.map(item).join('')}${more}</div>`}</section>`;
 }

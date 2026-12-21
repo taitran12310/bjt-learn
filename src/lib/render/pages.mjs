@@ -273,7 +273,7 @@ const SET_FILTER = `<p class="set-filter" data-set-filter role="group" aria-labe
   .map(([f, t]) => `<button type="button" class="btn small" data-f="${f}" aria-pressed="${f === 'all'}">${t}</button>`).join(' ')} <span data-set-count role="status"></span></p>`;
 
 /** Ô tìm và thanh phân trang bộ đề (SPEC-12 AC-12-5..7): hidden trong HTML, sets-ui.mjs mới hiện; không JS thì thấy mọi thẻ. */
-const SET_SEARCH = '<p class="set-search" data-set-search hidden><label for="set-q">Tìm bộ đề</label> <input id="set-q" class="btn" type="search" placeholder="Số đề, ví dụ 12" autocomplete="off"></p>';
+const SET_SEARCH = '<p class="set-search" data-set-search hidden><label for="set-q">Tìm bộ đề</label> <input id="set-q" type="search" placeholder="Số đề, ví dụ 12" autocomplete="off"></p>';
 const SET_PAGER = '<nav class="set-pager" data-set-pager aria-label="Phân trang bộ đề" hidden></nav>';
 
 /** Thẻ một bộ đề trên /thi-thu/ (AC-5-8): trạng thái và nhãn gợi ý do sets.mjs điền từ lịch sử; không JS thì chỉ có liên kết. */
