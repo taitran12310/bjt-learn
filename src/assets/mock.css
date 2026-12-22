@@ -38,19 +38,20 @@ main:has(.mock-bar:not([hidden])) > :not(.mock), .mock:has(.mock-bar:not([hidden
   .mock-js .q-card[data-listen-only]:not(.is-correct, .is-wrong) > .player { order: 1; }
 }
 @media (min-width: 1000px) {
+  /* SPEC-20 AC-20-9: hàng 3 nhận phần dư của hình, hàng 6 (1fr) nhận phần dư của phương án, nên nút Nghe luôn sát dưới hình. */
   /* 2 cột chỉ khi câu có hình cảnh: trái hình + nghe + lời thoại, phải câu hỏi + phương án + nhận xét. Câu có tài liệu đọc giữ 1 cột. */
-  .q-card[data-mode="mock"]:not([hidden]):has(> .scene) { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 36px; align-items: start; }
+  .q-card[data-mode="mock"]:not([hidden]):has(> .scene) { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto minmax(min-content, 0) auto repeat(2, minmax(min-content, 0)) 1fr; column-gap: 36px; align-items: start; }
   .q-card[data-mode="mock"]:has(> .scene) > * { grid-column: 2; }
   .q-card[data-mode="mock"]:has(> .scene) > .q-head { grid-column: 1 / -1; grid-row: 1; }
   .q-card[data-mode="mock"]:has(> .scene) > .scene { grid-column: 1; grid-row: 2 / 4; }
   .q-card[data-mode="mock"]:has(> .scene) > .stem { grid-row: 2; }
-  .q-card[data-mode="mock"]:has(> .scene) > .options { grid-row: 3; }
+  .q-card[data-mode="mock"]:has(> .scene) > .options { grid-row: 3 / 7; }
   .q-card[data-mode="mock"]:has(> .scene) > .listen-row { grid-column: 1; grid-row: 4; }
-  .q-card[data-mode="mock"]:has(> .scene) > .feedback { grid-row: 4; }
+  .q-card[data-mode="mock"]:has(> .scene) > .feedback { grid-row: 7; }
   .q-card[data-mode="mock"]:has(> .scene) > .player { grid-column: 1; grid-row: 5; }
-  .q-card[data-mode="mock"]:has(> .scene) > .answer { grid-row: 5 / 7; }
+  .q-card[data-mode="mock"]:has(> .scene) > .answer { grid-row: 8; }
   .q-card[data-mode="mock"]:has(> .scene) > .listen-hint { grid-row: 2; }
-  .q-card[data-mode="mock"]:has(> .scene) > :is(.document, .passage) { grid-column: 1; grid-row: 6; }
+  .q-card[data-mode="mock"]:has(> .scene) > :is(.document, .passage) { grid-column: 1; grid-row: 9; }
 }
 @media (max-width: 719px) {
   .mock-bar { gap: 8px 10px; padding: 10px 12px; flex-wrap: wrap; }
@@ -81,3 +82,17 @@ main:has(.mock-bar:not([hidden])) > :not(.mock), .mock:has(.mock-bar:not([hidden
 .set-pager .btn { min-width: 44px; justify-content: center; }
 .mock-result :is(td, thead th) { white-space: nowrap; }
 .set-filter [aria-pressed="true"], .set-pager [aria-current="page"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+/* SPEC-20 AC-20-10: danh sách câu phần 3; đã trả lời = nền đặc viền liền, chưa = viền đứt */
+.q-list { margin: 0 0 14px; }
+:is(.q-list, .set-time) summary { padding: 8px 0; font-weight: 700; cursor: pointer; }
+.q-list div { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; }
+.q-list button { min-height: 44px; border: 2px dashed var(--muted); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.q-list .done { border: 2px solid var(--brand); background: var(--sel); font-weight: 700; }
+.q-list [aria-current] { box-shadow: 0 0 0 2px var(--card), 0 0 0 5px var(--brand); }
+/* SPEC-20 AC-20-8: đang thi trên màn thấp thì header trôi theo trang, hai thanh gọn */
+@media (max-height: 500px) {
+  html:has(.mock-nav:not([hidden])) { scroll-padding: 72px 0 64px; }
+  html:has(.mock-nav:not([hidden])) .site-header { position: relative; }
+  .mock-bar { top: 0; scroll-margin-top: -72px; margin-top: 8px; padding: 4px 12px; border-radius: 0 0 16px 16px; }
+  .mock-nav:not([hidden]) { padding: 4px 12px; }
+}

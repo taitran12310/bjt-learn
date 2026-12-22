@@ -1,6 +1,6 @@
 // Phần DOM chỉ cần ở trang level, thi thử và lịch sử (chấm câu, luyện tập, thi thử, lịch sử). app.mjs tải lười module này
 // bằng import() khi trang có .quiz / [data-mock] / [data-history], để trang chủ không tính nó vào ngân sách AC-1-18 (SPEC-1 v18, AC-1-35).
-import { mockInit, mockCurrentId, canGoBack, mockAnswer, mockNext, mockPrev, mockFinish, mockSkipPart, mockScore, partTicks, historyRecord, historyAdd, HISTORY_KEY, formatClock, formatDuration } from './core.mjs';
+import { mockInit, mockCurrentId, canGoBack, mockAnswer, mockNext, mockPrev, mockGoto, mockFinish, mockSkipPart, mockScore, partTicks, historyRecord, historyAdd, HISTORY_KEY, formatClock, formatDuration } from './core.mjs';
 import { icon } from './icons.mjs';
 
 /** Gắn mọi hành vi của trang; nhận các tiện ích dùng chung từ app.mjs. */
@@ -62,6 +62,7 @@ if (mock) {
   const noBackEl = mock.querySelector('[data-noback]');
   const timerEl = mock.querySelector('[data-timer]');
   const resultEl = mock.querySelector('[data-result]');
+  const listEl = mock.querySelector('[data-list]');
   const prevBtn = mock.querySelector('[data-prev]');
   const nextBtn = mock.querySelector('[data-next]');
   const sections = $$('.mock-part', mock);
@@ -132,13 +133,19 @@ if (mock) {
     const done = cur.ids.filter((x) => x in state.answers).length;
     ticksEl.innerHTML = partTicks(cur.ids.length, state.q).map((t, i) => `<i class="${back && t !== 'cur' ? (cur.ids[i] in state.answers ? 'done' : 'todo') : t}"></i>`).join('');
     ticksEl.style.setProperty('--done', `${Math.round(((back ? done : state.q + 1) / cur.ids.length) * 100)}%`);
+    // SPEC-20 AC-20-10: danh sách câu bấm được, chỉ phần 3
+    listEl.hidden = !back;
+    if (back) {
+      listEl.firstElementChild.textContent = `Danh sách câu · đã trả lời ${done}/${cur.ids.length}`;
+      listEl.lastElementChild.innerHTML = cur.ids.map((x, i) => `<button type="button" data-go="${i}"${x in state.answers ? ' class="done"' : ''}${i === state.q ? ' aria-current="true"' : ''} aria-label="Câu ${i + 1}, ${x in state.answers ? 'đã' : 'chưa'} trả lời">${i + 1}</button>`).join('');
+    }
     noBackEl.textContent = skip || (back ? '' : `Phần ${cur.part} không quay lại câu trước.`);
     startTimer();
     if (!changed) return;
     const head = card.querySelector('.q-head');
     head.setAttribute('tabindex', '-1');
     head.focus({ preventScroll: true });
-    barEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+    card.scrollIntoView({ behavior: 'instant', block: 'start' });
     card.querySelector('[data-speak]')?.click();
   }
 
@@ -149,6 +156,7 @@ if (mock) {
     if (synth) synth.cancel();
     barEl.hidden = true;
     navEl.hidden = true;
+    listEl.hidden = true;
     const scores = mockScore(state, answerKey);
     const of = (k) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, c.dataset[k]]));
     const byType = sx?.mockByType(state, answerKey, of('type'));
@@ -221,6 +229,8 @@ if (mock) {
       if (synth) synth.cancel();
       return show();
     }
+    const go = e.target.closest('[data-go]');
+    if (go && +go.dataset.go !== state.q) { state = mockGoto(state, +go.dataset.go); return show(); }
     if (e.target.closest('[data-prev]')) { state = mockPrev(state); return show(); }
     return undefined;
   });

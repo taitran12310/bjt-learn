@@ -38,7 +38,7 @@ test('AC-19-1: ô bảng bẻ dòng theo từ (break-word thay anywhere), không
   assert.doesNotMatch(style, /word-break: break-all/);
   // v6: bảng tài liệu nhiều cột số vừa khung ở 375 px (đo 17 trang: 0 bảng tràn; trước đó 14 bảng tràn)
   const narrow = [...style.matchAll(/\n@media \(max-width: 720px\) \{\n[\s\S]*?\n\}\n/g)].map((m) => m[0]).find((b) => b.includes('.main-nav'));
-  assert.match(narrow, /\n {2}\.document :is\(th, td\) \{ padding: \.3em; font-size: \.85rem; \}\n/);
+  assert.match(narrow, /\n {2}\.document :is\(th, td\) \{ padding: \.3em 3px; font-size: \.85rem; \}\n/);
   assert.match(home, /\.score-table td:nth-child\(2\) \{ white-space: nowrap; \}/, 'cột điểm 600–800 không ngắt ở dấu gạch nối');
   assert.match(files['bjt-la-gi/index.html'], /<th scope="col">Level<\/th><th scope="col">Điểm<\/th>/, 'cột thứ 2 của bảng thang điểm là Điểm');
 });
@@ -56,8 +56,8 @@ test('AC-19-3: summary của đáp án và lời thoại có dấu mở/đóng x
   assert.match(style, /:is\(\.transcript, \.answer\) > summary::-webkit-details-marker, \.lv-menu summary::-webkit-details-marker \{ display: none; \}/, 'Safari không hiện hai dấu');
 });
 
-test('AC-19-4: nav thu gọn ở 721–1120 px, mặt nạ chỉ khi is-scroll, mục đang mở cuộn vào tầm nhìn bằng scrollLeft', () => {
-  assert.match(style, /@media \(min-width: 721px\) and \(max-width: 1120px\) \{ \.main-nav a \{ padding: 0 8px; \} \.header-row \{ gap: 4px 10px; \} \}/);
+test('AC-19-4: nav thu gọn ở 721–1160 px (SPEC-20: đo j1-plus tràn 1 mục ở 1121 px), mặt nạ chỉ khi is-scroll, mục đang mở cuộn vào tầm nhìn bằng scrollLeft', () => {
+  assert.match(style, /@media \(min-width: 721px\) and \(max-width: 1160px\) \{ \.main-nav a \{ padding: 0 8px; \} \.header-row \{ gap: 4px 10px; \} \}/);
   const app = src('src/assets/js/app.mjs');
   // bỏ lớp trước khi đo: padding-right của is-scroll làm scrollWidth tăng
   assert.match(app, /nav\.classList\.remove\('is-scroll'\);\n\s+nav\.classList\.toggle\('is-scroll', nav\.scrollWidth > nav\.clientWidth \+ 1\);/);
@@ -113,8 +113,8 @@ test('AC-19-10: footer không khe rộng, 404 đẩy footer xuống đáy, ngày
   assert.match(style, /\.foot-meta li:not\(:has\(a\)\) \{ gap: \.3em; \}/);
   assert.match(style, /\.src time \{ white-space: nowrap; \}/);
   const extra = src('src/assets/extra.css');
-  assert.match(extra, /body:has\(\.not-found\) \{ min-height: 100dvh; display: flex; flex-direction: column; \}/);
-  assert.match(extra, /body:has\(\.not-found\) > main \{ flex: 1 0 auto; \}/);
+  assert.match(extra, /body:has\(\.not-found, \.history\) \{ min-height: 100dvh; display: flex; flex-direction: column; \}/);
+  assert.match(extra, /body:has\(\.not-found, \.history\) > main \{ flex: 1 0 auto; \}/);
   assert.match(files['404.html'], /assets\/extra\.css"/, '404 tải extra.css');
   const withSrc = html.find(([, h]) => h.includes('class="src'));
   assert.ok(withSrc && /<time datetime="\d{4}-\d{2}-\d{2}">/.test(withSrc[1]), 'ngày nguồn trong <time>');

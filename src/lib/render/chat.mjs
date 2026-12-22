@@ -26,7 +26,10 @@ export function chatMain(ctx, kg) {
   <h3><span lang="ja">${ruby(s.title)}</span> <span class="vi">${esc(s.titleVi)}</span></h3>
   <p class="chat-meta">Nói với: <b>${roles.map((r) => esc(r.label)).join(', ')}</b> · ${s.turns.length} lượt · Kính ngữ cần: <span lang="ja">${keigo.map((k) => esc(k.ja)).join('、')}</span></p>
   <p>${esc(s.context)}</p>
-  ${roles.map((r) => `<button type="button" class="btn primary" data-chat-start="${esc(s.id)}" data-role="${esc(r.id)}" hidden>${icon('play')} Bắt đầu${roles.length > 1 ? ` (${esc(r.label)})` : ''}</button>`).join(' ')}
+  ${roles.map((r) => {
+    const label = `Bắt đầu${roles.length > 1 ? ` (${esc(r.label)})` : ''}`;
+    return `<button type="button" class="btn primary" data-chat-start="${esc(s.id)}" data-role="${esc(r.id)}" aria-label="${label}: ${esc(s.titleVi)}" hidden>${icon('play')} ${label}</button>`;
+  }).join(' ')}
 </li>`).join('\n');
   return `<h1>Luyện hội thoại kính ngữ trong công việc</h1>
 <p class="lead answer">Bạn đóng vai nhân viên công ty Nhật và trả lời từng lượt của một tình huống thương mại: gọi cho khách hàng, từ chối khéo cấp trên. Mỗi lượt bạn chọn một câu trong các phương án hoặc tự gõ câu tiếng Nhật. Trang chấm theo vai vế người nghe và loại kính ngữ (尊敬語, 謙譲語, 丁寧語): đúng ngay được 2 điểm, đúng sau khi sai hoặc xem gợi ý được 1 điểm, bỏ qua được 0 điểm. Câu sai được giải thích bằng tiếng Việt kèm câu nên nói.</p>

@@ -92,7 +92,7 @@ ${jsonLd.map(jsonLdScript).join('\n')}
     <nav class="main-nav" aria-label="Điều hướng chính">${nav}</nav>
     ${levelMenu}
     <div class="header-tools">
-      <button type="button" class="furi-toggle" data-furigana-toggle aria-pressed="true" title="Bật/tắt chữ nhỏ hướng dẫn cách đọc chữ Hán"><span><span lang="ja">ふりがな</span>: Bật</span></button>
+      <button type="button" class="furi-toggle" data-furigana-toggle title="Bật/tắt chữ nhỏ hướng dẫn cách đọc chữ Hán"><span><span lang="ja">ふりがな</span>: Bật</span></button>
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Giao diện tối" data-tip="Chuyển sang giao diện tối"><span class="theme-ico" aria-hidden="true"></span></button>
     </div>
   </div>

@@ -2,7 +2,8 @@
 import { esc } from '../html.mjs';
 import { sourceNote } from './layout.mjs';
 import { chev, levelTrack, structureCard, strategyCard, levelCards, PART_COLORS, levelIcon, LEVEL_STAGE, scoreTable, scoreScale, structureDonuts, faqSection, questionCard, vocabList, typeNames, assetImg } from './components.mjs';
-import { icon, starRow } from '../../assets/js/icons.mjs';
+import { icon } from '../../assets/js/icons.mjs';
+import { starRow } from '../../assets/js/stars.mjs';
 import { HERO_PATH } from '../art.mjs';
 import { HISTORY_KEY, HISTORY_MAX } from '../../assets/js/core.mjs';
 import { buildRealExam, secondsPerQuestion, partSeconds } from '../exam.mjs';
@@ -91,7 +92,8 @@ export function homeMain(ctx, { sets = [] } = {}) {
   </div>
   <div class="info-strip"><p class="ok-line">Không cần đăng nhập · Lưu kết quả trên trình duyệt này (<a href="${urls.path('lich-su/')}">Xem lịch sử</a>)</p>
     <p class="audio-check" hidden>Kiểm tra âm thanh: <span data-audio-status aria-live="polite">chưa kiểm tra</span> <button type="button" class="btn small" data-audio-check>Nghe thử</button></p></div>
-  <ul class="set-grid">${setCards}<li class="set-tile set-quick"><b class="set-name">Thi nhanh</b><span class="set-meta">Ít thời gian? Làm một đề rút gọn trộn câu từ mọi phần, có đồng hồ và kết quả theo từng phần.</span><a class="btn" href="${urls.path('thi-thu/')}">Vào thi thử</a></li></ul>
+  <ul class="set-grid">${setCards}<li class="set-tile set-quick"><b class="set-name">Thi nhanh</b><span class="set-meta">Ít thời gian? Làm một đề rút gọn trộn câu từ mọi phần, có đồng hồ và kết quả theo từng phần.</span><a class="btn" href="${urls.path('thi-thu/')}#m-quick">Chọn thi nhanh</a></li></ul>${sets.length ? `
+  <p class="link-row"><a href="${urls.path('thi-thu/')}">Xem tất cả ${sets.length} bộ đề ${chev()}</a></p>` : ''}
   <div class="recent" data-recent hidden><p class="recent-h"><b>Lịch sử thi thử trên trình duyệt này</b><a href="${urls.path('lich-su/')}">Xem chi tiết</a></p><ol class="recent-list" data-recent-list></ol></div>
 </section>
 <section id="levels" class="home-sec levels-section band" aria-labelledby="levels-h">
@@ -163,6 +165,7 @@ export function levelMain(ctx, level) {
     <p class="eyebrow"><span class="stage-pill">${esc(LEVEL_STAGE[level.id])}</span> ${esc(level.name)} · ${f.min}–${f.max} điểm</p>
     <h1>${esc(level.title)}</h1>
     <p class="lead answer">${esc(level.intro)}</p>
+    <p class="link-row"><a class="btn" href="#vo-h">Từ vựng (${level.vocab.length} từ)</a> <a class="btn" href="#qz-h">Luyện tập (${level.questions.length} câu)</a></p>
     <p class="note">Theo bảng level chính thức: ${esc(f.ability)} Level ở đây là <b>mức mục tiêu</b>: BJT dùng chung một đề cho mọi thí sinh rồi xếp level theo điểm, nên các câu dưới đây là bài luyện tự soạn theo độ khó gợi ý cho level này, không phải đề riêng của level.</p>
     ${sourceNote(facts, facts.levels.src, facts.levels.checked)}
   </div>
@@ -176,7 +179,8 @@ export function levelMain(ctx, level) {
   ${level.questions.map((q, n) => questionCard(ctx, q, { index: n + 1, names })).join('\n')}
   <div class="quiz-done" data-done hidden>
     <div class="praise" aria-hidden="true">${icon('trophy', { cls: 'praise-icon' })}</div>
-    <div class="done-body" data-done-body></div>
+    <div class="done-body"><div data-done-body></div>
+    <p class="link-row"><button type="button" class="btn" data-wrong hidden>Xem câu sai</button> <button type="button" class="btn" data-reset>Làm lại từ đầu</button> <a class="btn primary" href="${urls.path(next ? `${next.id}/` : 'thi-thu/')}">${next ? `Luyện tiếp ${esc(next.name)}` : 'Làm bài thi thử'} ${chev()}</a></p></div>
   </div>
   <p><button type="button" class="btn" data-reset>Làm lại từ đầu</button></p>
 </section>
@@ -235,9 +239,11 @@ function mockShell(ctx, { attrs, start, sectionsPlan, byId, resultNote }) {
   const names = typeNames(facts);
   const intros = typeIntros(sectionsPlan.flatMap((p) => p.ids.map((id) => byId.get(id))));
   let index = 0;
+  // số của toàn bài (SPEC-20 AC-20-11); trang có cả hai chế độ thì tổng không cố định nên không ghi
+  const total = attrs.quick.length && attrs.real.length ? 0 : planCount(sectionsPlan);
   const sections = sectionsPlan.map((p) => `<section class="mock-part" data-part="${p.part}" aria-label="Phần ${p.part}">
   <h3>Phần ${p.part}</h3>
-  ${p.ids.map((id) => questionCard(ctx, byId.get(id), { index: ++index, names, mode: 'mock', intro: intros[byId.get(id).type] })).join('\n')}
+  ${p.ids.map((id) => questionCard(ctx, byId.get(id), { index: ++index, total, names, mode: 'mock', intro: intros[byId.get(id).type] })).join('\n')}
 </section>`).join('\n');
   const data = Object.entries(attrs).map(([k, v]) => ` data-${k}="${esc(typeof v === 'string' ? v : JSON.stringify(v))}"`).join('');
   return `<div class="mock" data-mock${data}>
@@ -260,6 +266,7 @@ ${start}
   <div class="mock-parts">
 ${sections}
   </div>
+  <details class="q-list" data-list hidden><summary></summary><div></div></details>
   <div class="mock-nav" data-nav hidden>
     <span class="mock-noback" data-noback></span>
     <button type="button" class="btn" data-prev>${chev('left')} Câu trước</button>
@@ -270,7 +277,7 @@ ${sections}
 
 /** Lọc bộ đề trên /thi-thu/ (SPEC-7 AC-7-5): sets.mjs hiện nhóm nút và ẩn thẻ theo lịch sử; không JS thì không có. */
 const SET_FILTER = `<p class="set-filter" data-set-filter role="group" aria-label="Lọc bộ đề" hidden>${[['all', 'Tất cả'], ['todo', 'Chưa làm'], ['done', 'Đã làm']]
-  .map(([f, t]) => `<button type="button" class="btn small" data-f="${f}" aria-pressed="${f === 'all'}">${t}</button>`).join(' ')} <span data-set-count role="status"></span></p>`;
+  .map(([f, t]) => `<button type="button" class="btn small" data-f="${f}" aria-pressed="${f === 'all'}">${t}</button>`).join(' ')} <span data-set-count role="status"></span></p><p class="note" data-set-empty hidden><span></span><button type="button" class="btn small">Xoá tìm kiếm</button></p>`;
 
 /** Ô tìm và thanh phân trang bộ đề (SPEC-12 AC-12-5..7): hidden trong HTML, sets-ui.mjs mới hiện; không JS thì thấy mọi thẻ. */
 const SET_SEARCH = '<p class="set-search" data-set-search hidden><label for="set-q">Tìm bộ đề</label> <input id="set-q" type="search" placeholder="Số đề, ví dụ 12" autocomplete="off"></p>';
@@ -342,15 +349,17 @@ export function setMain(ctx, set, { prev, next } = {}) {
     ? `<p class="note">Bộ này là <b>bản nháp</b> (${n} câu, chưa đủ 80): thời gian mỗi phần tính theo tỉ lệ đề thật.</p>` : '';
   const start = `    <section class="mode-card" aria-labelledby="m-set">
       <h2 id="m-set">${icon('clock')} Thi theo giờ thật: ${esc(set.name)}</h2>
-      <p><b>${n} câu</b>, tổng ${planMinutes(plan)} phút. Mỗi phần một đồng hồ:</p>
-      <ul class="facts-list">${rows}</ul>
-      <p class="note">Thời gian theo đề thật: 45 phút cho 25 câu phần 1, 30 phút cho 25 câu phần 2, 30 phút cho 30 câu phần 3. Phần 3 là thời lượng chính thức; trong đề thật phần 1–2 chạy theo âm thanh, nên <b>đồng hồ phần 1–2 là ước lượng</b> của trang. Hết giờ một phần thì tự sang phần sau, hết giờ phần 3 thì tự nộp.</p>
-      ${short}<p><button type="button" class="btn primary" data-start="real">Bắt đầu ${esc(set.name)}</button></p>
+      <p><b>${n} câu</b>, tổng ${planMinutes(plan)} phút. Mỗi phần một đồng hồ.</p>
+      <p><button type="button" class="btn primary" data-start="real">Bắt đầu ${esc(set.name)}</button></p>
+      <details class="set-time"><summary>Thời gian từng phần</summary><ul class="facts-list">${rows}</ul>
+      <p>Thời gian theo đề thật: 45 phút cho 25 câu phần 1, 30 phút cho 25 câu phần 2, 30 phút cho 30 câu phần 3.</p></details>
+      <p class="note">Phần 3 là thời lượng chính thức; trong đề thật phần 1–2 chạy theo âm thanh, nên <b>đồng hồ phần 1–2 là ước lượng</b> của trang. Hết giờ một phần thì tự sang phần sau, hết giờ phần 3 thì tự nộp.</p>
+      ${short}
     </section>
+    <p class="note">Câu hỏi do AI soạn, 2 AI duyệt, chưa có người bản xứ duyệt. Mỗi câu có nhãn độ khó J5–J1+ là <b>ước lượng của ${esc(site.name)}</b> (người soạn gán, chưa hiệu chỉnh), không phải dữ liệu của kỳ thi. Kết quả là số câu đúng theo phần và theo dạng câu, <b>không phải điểm BJT</b>.</p>
     ${mockRules(urls)}`;
   return `<h1>${esc(set.name)}: thi thử BJT ${n} câu theo giờ thật</h1>
 <p class="lead answer">${esc(set.intro)}</p>
-<p class="note">Câu hỏi do AI soạn, 2 AI duyệt, chưa có người bản xứ duyệt. Mỗi câu có nhãn độ khó J5–J1+ là <b>ước lượng của ${esc(site.name)}</b> (người soạn gán, chưa hiệu chỉnh), không phải dữ liệu của kỳ thi. Kết quả là số câu đúng theo phần và theo dạng câu, <b>không phải điểm BJT</b>.</p>
 ${mockShell(ctx, {
     attrs: { set: set.id, name: set.name, quick: [], real: plan, types: typeNames(ctx.facts) },
     start,

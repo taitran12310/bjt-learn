@@ -69,6 +69,7 @@ export function mountHistory(hist, { store, el, txt }) {
         + `<p class="history-score">${r.correct}/${r.total} câu đúng · ${txt(formatDuration(r.durationSec))}</p><ul class="history-parts">${parts}</ul>`;
       const del = el('button', 'btn small', `${icon('trash')} Xoá lần này`);
       del.type = 'button';
+      del.setAttribute('aria-label', `Xoá lần này: ${fmtDate(r.finishedAt)}`);
       del.addEventListener('click', () => {
         if (!window.confirm(`Xoá lần thi ${fmtDate(r.finishedAt)}?`)) return;
         store.set(HISTORY_KEY, historyRemove(store.get(HISTORY_KEY, []), r.id));

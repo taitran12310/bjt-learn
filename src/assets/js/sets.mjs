@@ -27,5 +27,5 @@ export function byTypeTable(byType, names = {}) {
 /** Bảng theo mức (SPEC-17 AC-17-3): meter có sẵn của trình duyệt, không thêm CSS. */
 export function levelTable(rows) {
   if (!rows?.length) return '';
-  return `<div class="table-scroll"><table><caption>Theo mức độ khó của câu</caption><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.level)}</th><td><meter value="${r.correct}" max="${r.total}" aria-label="${esc(r.level)}: ${r.correct}/${r.total} câu đúng"></meter></td><td>${r.correct}/${r.total}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-scroll"><table><caption>Theo mức độ khó của câu</caption><thead><tr><th scope="col">Mức</th><th scope="col">Tỉ lệ</th><th scope="col">Đúng</th></tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.level)}</th><td><meter value="${r.correct}" max="${r.total}" aria-label="${esc(r.level)}: ${r.correct}/${r.total} câu đúng"></meter></td><td>${r.correct}/${r.total}</td></tr>`).join('')}</tbody></table></div>`;
 }

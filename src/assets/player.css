@@ -1,5 +1,5 @@
 /* Trình phát lời thoại (SPEC-1 v15, AC-1-32): tải cùng player.mjs. */
-.player { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); }
+.player { --accent: var(--brand); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); }
 .pbtn { position: relative; display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 .pbtn:hover { background: var(--soft); }
 .pbtn.main { background: var(--grad); border-color: transparent; color: var(--on-accent); }

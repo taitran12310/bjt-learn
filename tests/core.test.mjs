@@ -2,11 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveTheme,
-  stars, starLabel, localDay, nextStreak, createStore, recordBest, mockInit, mockCurrentId, canGoBack,
+  localDay, nextStreak, createStore, mockInit, mockCurrentId, canGoBack,
   mockAnswer, partTicks, mockNext, mockPrev, mockFinish, mockScore, formatClock, pickJapaneseVoice,
   mockSkipPart, historyRecord, historyAdd, historyRemove, historyList,
   HISTORY_MAX, formatDuration, TYPE_ORDER,
 } from '../src/assets/js/core.mjs';
+import { stars, starLabel, recordBest } from '../src/assets/js/stars.mjs';
 import { buildRealExam, partSeconds, secondsPerQuestion } from '../src/lib/exam.mjs';
 
 test('stars: 0–3 sao theo tỉ lệ đúng', () => {

@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { canonicalJson, itemHash } from '../src/lib/canonical.mjs';
 import { imageSize } from '../src/lib/images.mjs';
-import { icon, starRow, setIconBase, ICON_NAMES } from '../src/assets/js/icons.mjs';
+import { icon, setIconBase, ICON_NAMES } from '../src/assets/js/icons.mjs';
+import { starRow } from '../src/assets/js/stars.mjs';
 import { esc, ruby, plain, reading, hasBrokenRuby, join } from '../src/lib/html.mjs';
 import { createUrls } from '../src/lib/url.mjs';
 import {

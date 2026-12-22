@@ -67,7 +67,8 @@ test('AC-17-3: levelTable có caption, meter value/max + aria-label, chữ đún
   assert.match(html, /<caption>Theo mức độ khó của câu<\/caption>/);
   assert.match(html, /<th scope="row">J3<\/th><td><meter value="5" max="8" aria-label="J3: 5\/8 câu đúng"><\/meter><\/td><td>5\/8<\/td>/);
   assert.match(html, /<meter value="0" max="2" aria-label="J1\+: 0\/2 câu đúng">/);
-  assert.equal((html.match(/<tr>/g) || []).length, 2);
+  assert.equal((html.match(/<tr><th scope="row">/g) || []).length, 2);
+  assert.ok(html.includes('<thead><tr><th scope="col">Mức</th><th scope="col">Tỉ lệ</th><th scope="col">Đúng</th></tr></thead>'), 'SPEC-20 AC-20-12');
   assert.doesNotMatch(html, /0\/0/);
   assert.equal(levelTable([]), '');
   assert.equal(levelTable(undefined), '');

@@ -25,10 +25,3 @@ export function icon(name, { label = '', cls = '' } = {}) {
   const a11y = label ? `alt="${escAttr(label)}"` : 'alt="" aria-hidden="true"';
   return `<img class="icon${cls ? ` ${cls}` : ''}" src="${base}${name}.png" width="24" height="24" ${a11y} decoding="async">`;
 }
-
-/** Hàng 3 ngôi sao, kèm nhãn chữ cho trình đọc màn hình. */
-export function starRow(n) {
-  const k = Math.max(0, Math.min(3, n | 0));
-  const s = [0, 1, 2].map((i) => icon(i < k ? 'star' : 'starEmpty', { cls: i < k ? 'star on' : 'star' })).join('');
-  return `<span class="stars" role="img" aria-label="${k}/3 sao">${s}</span>`;
-}

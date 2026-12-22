@@ -1,18 +1,5 @@
 // Logic thuần phía trình duyệt (không DOM) — kiểm thử bằng node:test.
 
-/** Số sao 0–3 theo tỉ lệ đúng: <50% -> 0, ≥50% -> 1, ≥80% -> 2, 100% -> 3. */
-export function stars(correct, total) {
-  if (!total) return 0;
-  const r = correct / total;
-  if (r >= 1) return 3;
-  if (r >= 0.8) return 2;
-  if (r >= 0.5) return 1;
-  return 0;
-}
-
-/** Nhãn chữ cho số sao (icon sao vẽ bằng SVG ở app.mjs). */
-export const starLabel = (n) => `${n}/3 sao`;
-
 /** Ngày địa phương dạng YYYY-MM-DD. */
 export function localDay(date) {
   const p = (n) => String(n).padStart(2, '0');
@@ -74,13 +61,6 @@ export function createStore(storage, prefix = 'bjt-learn:') {
   };
 }
 
-/** Lưu kết quả tốt nhất của một level. */
-export function recordBest(prev, correct, total) {
-  const s = stars(correct, total);
-  if (prev && prev.correct >= correct && prev.total === total) return prev;
-  return { correct, total, stars: s };
-}
-
 /**
  * Trạng thái bài thi thử (thuần, bất biến).
  * parts: [{part, ids:[...]}]. Phần 1–2 chỉ đi tới; phần 3 được quay lại.
@@ -117,6 +97,9 @@ export function partTicks(total, current) {
 export function mockPrev(s) {
   return canGoBack(s) ? { ...s, q: s.q - 1 } : s;
 }
+
+/** Tới thẳng câu thứ q của phần 3 (SPEC-20 AC-20-10); phần 1–2 hoặc số sai thì giữ nguyên. */
+export const mockGoto = (s, q) => (!s.finished && s.parts[s.p].part === 3 && s.parts[s.p].ids[q] ? { ...s, q } : s);
 
 /** Kết thúc ngay (hết giờ phần 3). */
 export const mockFinish = (s) => ({ ...s, finished: true });

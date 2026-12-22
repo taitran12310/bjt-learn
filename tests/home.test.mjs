@@ -12,6 +12,7 @@ const tilesOf = (html) => [...html.matchAll(/<li class="set-tile([^"]*)">(.*?)<\
 
 test('chưa phát hành bộ nào: 3 thẻ "Sắp phát hành", không liên kết, vẫn có tên, thanh 3 phần, 80 câu, phút (AC-1-35)', () => {
   const tiles = tilesOf(homeOf([]));
+  assert.doesNotMatch(homeOf([]), /Xem tất cả \d+ bộ đề/, 'SPEC-20 AC-20-15: chưa có bộ nào thì không hiện liên kết');
   assert.equal(tiles.length, 4);
   for (const [i, t] of tiles.slice(0, 3).entries()) {
     assert.equal(t.cls, ' is-soon');
@@ -21,7 +22,7 @@ test('chưa phát hành bộ nào: 3 thẻ "Sắp phát hành", không liên k�
     assert.ok(t.body.includes('<span class="set-soon">Sắp phát hành</span>'));
     assert.doesNotMatch(t.body, /href=/);
   }
-  assert.match(tiles[3].body, /href="\/bjt-learn\/thi-thu\/">Vào thi thử<\/a>/);
+  assert.match(tiles[3].body, /href="\/bjt-learn\/thi-thu\/#m-quick">Chọn thi nhanh<\/a>/);
 });
 
 test('bộ đã phát hành có nút vào bộ, bộ khác vẫn "Sắp phát hành"; chỉ 3 bộ đầu hiện ở trang chủ (AC-1-35)', () => {

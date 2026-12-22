@@ -46,11 +46,14 @@ export function barChart(doc) {
     + `<text x="${pad.l}" y="16" class="bar-unit">（${esc(doc.unit)}）</text>${bars}</svg>`;
 }
 
+/** Ô chỉ chứa mã như A-1021: không xuống dòng ở dấu gạch (SPEC-20 AC-20-19). */
+const CODE_RE = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+$/;
+
 export function documentBlock(doc) {
   let inner;
   if (doc.kind === 'table') {
     inner = `<div class="table-scroll"><table><thead><tr>${doc.headers.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>`
-      + `<tbody>${doc.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      + `<tbody>${doc.rows.map((r) => `<tr>${r.map((c) => `<td${CODE_RE.test(c) ? ' class="nw"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   } else if (doc.kind === 'bar') {
     inner = barChart(doc);
   } else {
@@ -62,7 +65,7 @@ export function documentBlock(doc) {
 /** Alt ảnh cảnh ở chế độ thi: không tả cảnh để không lộ đáp án (SPEC-9 mục 2). */
 export const MOCK_SCENE_ALT = 'Hình minh hoạ của câu hỏi; mô tả bằng chữ có trong phần đáp án sau khi nộp bài.';
 
-export function questionCard(ctx, q, { index, names, mode = 'practice', intro }) {
+export function questionCard(ctx, q, { index, total, names, mode = 'practice', intro }) {
   // Giọng máy đọc theo furigana đã duyệt (kana) để tránh đọc sai chữ Hán.
   // Câu dẫn chung của dạng (SPEC-14 AC-14-5): bỏ khỏi từng câu, máy thi đọc một lần ở lần nghe đầu của dạng.
   const hasIntro = mode === 'mock' && Boolean(intro) && q.audio?.[0]?.text === intro;
@@ -103,7 +106,7 @@ export function questionCard(ctx, q, { index, names, mode = 'practice', intro })
   const explain = q.explanation.options.map((e, i) => `<li class="${i === q.answer ? 'is-right' : ''}"><b>${NUM[i]}</b> ${esc(e)}</li>`).join('');
 
   return `<article class="q-card" id="${esc(q.id)}" data-id="${esc(q.id)}" data-answer="${q.answer}" data-part="${q.part}" data-type="${esc(q.type)}"${lv ? ` data-level="${esc(lv)}"` : ''} data-mode="${mode}"${listenOnly ? ' data-listen-only' : ''}>
-  <header class="q-head"><span class="q-no">Câu ${index}</span> <span class="badge">${esc(PART_LABEL[q.part])}</span> <span class="badge soft">${esc(q.type)} · ${esc(names[q.type] || '')}</span></header>
+  <header class="q-head"><span class="q-no">Câu ${index}${total ? ` / ${total} toàn bài` : ''}</span> <span class="badge">${esc(PART_LABEL[q.part])}</span> <span class="badge soft">${esc(q.type)} · ${esc(names[q.type] || '')}</span></header>
   ${scene}${join([audio, q.document ? documentBlock(q.document) : '', passage])}
   <p class="stem" lang="ja">${ruby(q.stem)}</p>
   <ol class="options">${options}</ol>
@@ -119,7 +122,7 @@ export function questionCard(ctx, q, { index, names, mode = 'practice', intro })
 
 export function vocabList(vocab) {
   return `<div class="vocab-grid">${vocab.map((v) => `<div class="vocab" id="${esc(v.id)}">
-    <p class="vocab-word" lang="ja"><ruby>${esc(v.word)}<rt>${esc(v.reading)}</rt></ruby></p>
+    <p class="vocab-word" lang="ja">${esc(v.word)}</p>
     <p class="vocab-reading" lang="ja">${esc(v.reading)}</p>
     <p class="vocab-meaning">${esc(v.meaning)}</p>
     <p class="vocab-ex"><span lang="ja">${ruby(v.example.ja)}</span><br><span class="vi">${esc(v.example.vi)}</span></p>

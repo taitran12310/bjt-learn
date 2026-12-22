@@ -1,6 +1,5 @@
 // Phần DOM chung mọi trang: header, giao diện, furigana, chuỗi ngày học, đọc lời thoại (TTS). Luyện tập, thi thử, lịch sử ở study.mjs (tải lười). Logic thuần ở core.mjs.
 import { localDay, nextStreak, createStore, pickJapaneseVoice, resolveTheme, levelMenu } from './core.mjs';
-import { starRow } from './icons.mjs';
 
 let storage = null;
 try { storage = window.localStorage; } catch { storage = null; }
@@ -41,22 +40,6 @@ if (nav) {
   if (cur) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - cur.offsetWidth) / 2;
 }
 
-/* ---------- header trang chủ: trong suốt trên banner, nền đặc khi rời đầu trang (AC-1-30) ---------- */
-if (header?.classList.contains('on-hero')) {
-  const solid = () => header.classList.toggle('is-solid', window.scrollY > 24);
-  solid();
-  window.addEventListener('scroll', solid, { passive: true });
-}
-
-/* ---------- trang chủ: chấm của mục đang xem (v16, AC-1-33) ---------- */
-const dots = document.querySelectorAll('.sec-dots a');
-if (dots.length && window.IntersectionObserver) {
-  const io = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) for (const d of dots) d.setAttribute('aria-current', String(d.hash === `#${e.target.id}`));
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  for (const d of dots) { const t = document.getElementById(d.hash.slice(1)); if (t) io.observe(t); }
-}
-
 /* ---------- giao diện sáng/tối (AC-1-31); script trong <head> đã áp dụng lúc tải ---------- */
 const darkQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
 function applyTheme(theme) {
@@ -82,14 +65,13 @@ darkQuery?.addEventListener?.('change', (e) => { if (store.get('theme') == null)
 function applyFurigana(on) {
   document.documentElement.classList.toggle('no-furigana', !on);
   for (const b of $$('[data-furigana-toggle]')) {
-    b.setAttribute('aria-pressed', String(on));
     b.innerHTML = `<span><span lang="ja">ふりがな</span>: ${on ? 'Bật' : 'Tắt'}</span>`;
   }
 }
 applyFurigana(store.get('furigana', true));
 for (const b of $$('[data-furigana-toggle]')) {
   b.addEventListener('click', () => {
-    const on = b.getAttribute('aria-pressed') !== 'true';
+    const on = document.documentElement.classList.contains('no-furigana');
     store.set('furigana', on);
     applyFurigana(on);
   });
@@ -101,33 +83,6 @@ function touchStreak() {
   store.set('streak', s);
   return s;
 }
-const streakEl = document.querySelector('[data-streak]');
-if (streakEl) {
-  const s = store.get('streak');
-  if (s && s.count) {
-    streakEl.querySelector('[data-streak-text]').textContent = `Chuỗi học: ${s.count} ngày`;
-    streakEl.hidden = false;
-  }
-}
-
-/* ---------- tiến độ trên thẻ level ---------- */
-for (const e of $$('[data-progress-level]')) {
-  const best = store.get(`best:${e.dataset.progressLevel}`);
-  if (best) e.innerHTML = `${starRow(best.stars)} <span>tốt nhất ${best.correct}/${best.total}</span>`;
-  const bar = document.querySelector(`[data-bar-level="${e.dataset.progressLevel}"]`);
-  if (bar && best && best.total) bar.style.width = `${Math.round((best.correct / best.total) * 100)}%`;
-}
-
-/* ---------- in trang chủ (AC-1-33): mở nguồn/FAQ đang đóng trước khi in, đóng lại sau khi in ---------- */
-if (document.querySelector('.sec-dots')) {
-  let opened = [];
-  addEventListener('beforeprint', () => {
-    opened = $$('details.src-more:not([open]), details.faq-item:not([open])');
-    for (const d of opened) d.open = true;
-  });
-  addEventListener('afterprint', () => { for (const d of opened) d.open = false; opened = []; });
-}
-
 /* ---------- đọc lời thoại (AC-1-8); trình phát (AC-1-32) ở player.mjs, tải lười ---------- */
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
 function fallback(btn, text) {
@@ -178,7 +133,7 @@ window.addEventListener('pagehide', stopSpeech);
 
 /* ---------- trang level, thi thử, lịch sử: tải lười study.mjs (AC-1-18; trang chủ không tải) ---------- */
 if (document.querySelector('[data-chat]')) import('./chat-ui.mjs').catch(() => {});
-if (document.querySelector('[data-home]')) import('./home.mjs').then((m) => m.init({ store, txt, synth, voicesReady })).catch(() => {});
+if (document.querySelector('[data-home]')) import('./home.mjs').then((m) => m.init({ $$, header, store, txt, synth, voicesReady })).catch(() => header?.classList.add('is-solid'));
 if (document.querySelector('.quiz, [data-mock], [data-history]')) {
   import('./study.mjs').then((m) => m.init({ store, $$, el, txt, stopSpeech, touchStreak, synth })).catch(() => {});
 }

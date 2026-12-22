@@ -26,5 +26,5 @@
 .big-icon { width: 96px; height: 96px; }
 .not-found { text-align: center; padding: 32px 0; }
 .not-found .link-row { justify-content: center; }
-body:has(.not-found) { min-height: 100dvh; display: flex; flex-direction: column; }
-body:has(.not-found) > main { flex: 1 0 auto; }
+body:has(.not-found, .history) { min-height: 100dvh; display: flex; flex-direction: column; }
+body:has(.not-found, .history) > main { flex: 1 0 auto; }

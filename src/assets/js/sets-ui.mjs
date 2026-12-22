@@ -59,6 +59,7 @@ export function mountChooser(root, history) {
   if (bar) {
     const sb = root.querySelector('[data-set-search]');
     const pager = root.querySelector('[data-set-pager]');
+    const none = root.querySelector('[data-set-empty]');
     let f = 'all';
     let page = 1;
     // focus: sau khi bấm trang, focus về nút trang hiện tại của thanh vừa vẽ lại và đưa ô tìm vào khung nhìn (AC-12-6)
@@ -70,6 +71,12 @@ export function mountChooser(root, history) {
       for (const c of cards) c.hidden = !pg.ids.includes(c.dataset.setCard);
       for (const b of bar.querySelectorAll('[data-f]')) b.setAttribute('aria-pressed', String(b.dataset.f === f));
       bar.querySelector('[data-set-count]').textContent = hits.length ? `${hits.length}/${ids.length} bộ` : 'Không có bộ đề khớp';
+      // SPEC-20 AC-20-14: nói rõ vì sao không có bộ nào (textContent: chữ người dùng gõ không thành HTML)
+      if (none) {
+        none.hidden = hits.length > 0;
+        none.firstChild.textContent = q.trim() ? `Không có bộ đề nào khớp “${q.trim()}”. ` : f === 'done' ? 'Bạn chưa làm bộ đề nào.' : 'Bạn đã làm hết các bộ đề.';
+        none.lastChild.hidden = !q.trim();
+      }
       if (!pager) return;
       pager.hidden = pg.pages < 2;
       const btn = (p, t, off) => `<button class="btn small" data-p=${p}${off ? ' disabled' : t || p !== page ? '' : ' aria-current="page"'}>${t || p}</button>`;
@@ -77,6 +84,7 @@ export function mountChooser(root, history) {
       if (focus) { pager.querySelector('[aria-current]').focus(); sb?.scrollIntoView({ block: 'nearest' }); }
     };
     bar.addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { f = b.dataset.f; page = 1; apply(); } });
+    none?.lastChild.addEventListener('click', () => { const i = sb.querySelector('input'); i.value = ''; page = 1; apply(); i.focus(); });
     sb?.addEventListener('input', () => { page = 1; apply(); });
     pager?.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { page = +b.dataset.p; apply(1); } });
     bar.hidden = false;

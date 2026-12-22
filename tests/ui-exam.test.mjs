@@ -55,8 +55,10 @@ test('AC-14-2, AC-14-4: show() chỉ focus, cuộn và tự bấm Nghe khi đổ
   assert.match(show, /const changed = id !== shownId;\n\s*if \(changed\) stopSpeech\(\);/);
   const tail = show.slice(show.indexOf('if (!changed) return;'));
   assert.ok(show.indexOf('if (!changed) return;') > 0 && show.indexOf('if (!changed) return;') < show.indexOf('.focus('), 'focus sau chốt changed');
-  for (const s of ['head.focus({ preventScroll: true })', "barEl.scrollIntoView({ behavior: 'instant', block: 'start' })", "card.querySelector('[data-speak]')?.click()"]) assert.ok(tail.includes(s), s);
+  for (const s of ['head.focus({ preventScroll: true })', "card.scrollIntoView({ behavior: 'instant', block: 'start' })", "card.querySelector('[data-speak]')?.click()"]) assert.ok(tail.includes(s), s);
   assert.equal((show.match(/scrollIntoView|\.focus\(|\.click\(\)/g) || []).length, 3, 'không có focus/cuộn/phát nào trước chốt');
+  // SPEC-20 AC-20-10: cuộn theo thẻ câu; thanh trạng thái đang dính nên cuộn theo nó thì trang đứng yên
+  assert.doesNotMatch(show, /barEl\.scrollIntoView/);
   // chọn đáp án gọi show() với cùng câu
   assert.match(js, /state = mockAnswer\(state, opt\.closest\('\.q-card'\)\.dataset\.id, Number\(opt\.dataset\.i\)\);\n\s*return show\(\);/);
   const start = js.slice(js.indexOf('function start(m)'), js.indexOf("mock.addEventListener('click'"));
