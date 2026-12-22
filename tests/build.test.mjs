@@ -29,6 +29,8 @@ function build(siteUrl) {
 const read = (d, p) => readFileSync(join(d, p), 'utf8');
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+/** Bỏ thẻ <span lang="ja"> mà tagJa gắn quanh chữ Nhật (SPEC-21), giữ nguyên chữ, để so chuỗi như trước. */
+const noJa = (html) => html.replace(/<span lang="ja">([^<]*)<\/span>/g, '$1');
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<rt>[\s\S]*?<\/rt>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&');
 
 before(() => {
@@ -101,7 +103,7 @@ test('JSON-LD đúng loại cho từng trang, FAQ trùng nội dung hiển thị
   for (const p of ['bjt-la-gi/index.html', 'index.html']) {
     const html = read(dir, p);
     const faq = jsonLd(html).find((d) => d['@type'] === 'FAQPage');
-    const visible = text(html);
+    const visible = text(noJa(html));
     assert.ok(faq.mainEntity.length > 0, p);
     for (const e of faq.mainEntity) {
       assert.ok(visible.includes(e.name), `${p}: ${e.name}`);
@@ -186,10 +188,10 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
     if (/class="(?:[^"]* )?quiz[ "]| data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/study.mjs');
     // SPEC-17: luyện tập trang level tách ra quiz.mjs (study.mjs tải lười khi có .quiz)
     if (/class="(?:[^"]* )?quiz[ "]/.test(html)) files.push('assets/js/quiz.mjs');
-    if (/ data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/sets.mjs');
-    // SPEC-7: trang chọn bộ đề (có thẻ bộ đề) tải thêm sets-ui.mjs, trang lịch sử tải history.mjs
     // SPEC-20: sao và kết quả tốt nhất ở stars.mjs (trang level và trang chủ)
     if (/class="(?:[^"]* )?quiz[ "]| data-home[ >]/.test(html)) files.push('assets/js/stars.mjs');
+    if (/ data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/sets.mjs');
+    // SPEC-7: trang chọn bộ đề (có thẻ bộ đề) tải thêm sets-ui.mjs, trang lịch sử tải history.mjs
     if (/ data-set-card=/.test(html)) files.push('assets/js/sets-ui.mjs');
     if (/ data-history[ >]/.test(html)) files.push('assets/js/history.mjs');
     // SPEC-3 AC-3-8: trang hội thoại tính cả phần tải lười (giao diện, engine, CSS riêng, trình phát của nút Nghe)
@@ -437,7 +439,7 @@ test('trang chủ theo ảnh mẫu (SPEC-16; thay bố cục AC-1-33, giữ ki�
   for (const id of ['j4', 'j3', 'j2', 'j1', 'j1-plus']) {
     const lv = JSON.parse(readFileSync(join(root, `src/content/levels/${id}.json`), 'utf8'));
     const card = levelsSec.slice(levelsSec.indexOf(`data-level="${id}"`), levelsSec.indexOf('</a>', levelsSec.indexOf(`data-level="${id}"`)));
-    assert.ok(card.includes(`<span class="level-line">${lv.cardLine.replace(/&/g, '&amp;')}</span>`), `${id} cardLine`);
+    assert.ok(noJa(card).includes(`<span class="level-line">${lv.cardLine.replace(/&/g, '&amp;')}</span>`), `${id} cardLine`);
     assert.ok(card.includes(`<span>${lv.questions.length} câu hỏi</span> <span>${lv.vocab.length} từ vựng</span>`), `${id} số câu/từ`);
   }
   // FAQ 4 câu, câu đầu mở sẵn; liên kết xem tất cả
@@ -807,7 +809,7 @@ test('AC-3-5: chat-ui.mjs chỉ tải ở trang có [data-chat]; chat.mjs chỉ 
 
 test('AC-3-6: markup giao diện, khoá bjt-learn:chat ở Quyền riêng tư, miễn trừ AI nhắc hội thoại', () => {
   const ui = readFileSync(join(root, 'src/assets/js/chat-ui.mjs'), 'utf8');
-  for (const s of ['Chọn câu', 'Tự gõ', 'Gợi ý mẫu câu', 'Bỏ qua', 'Lượt tiếp', 'Làm lại', 'Nghĩa: ', 'live.textContent = ', '<label for="chat-input">',
+  for (const s of ['Chọn câu', 'Tự gõ', 'Gợi ý mẫu câu', 'Bỏ qua', 'Lượt tiếp', 'Làm lại', 'Nghĩa: ', 'live.innerHTML = ', '<label for="chat-input">',
     "icon('check')", "icon('cross')", 'data-speak=', "const STORE_KEY = 'chat'", 'role="tablist"']) assert.ok(ui.includes(s), s);
   // vùng aria-live cố định nằm trong HTML tĩnh của trang (gate #312), không bị khung vẽ lại thay thế
   assert.match(read(dir, 'hoi-thoai/index.html'), /data-chat-box hidden><\/div>\s*<p data-live aria-live="polite"/);
@@ -953,7 +955,7 @@ test('chế độ thi: không có chú thích hình tiếng Việt và lời tho
       if (c.includes('<figure class="scene">')) {
         withScene += 1;
         const ans = c.slice(c.indexOf('<details class="answer">'));
-        assert.match(ans, /<summary>Đáp án &amp; giải thích<\/summary>\s*<p class="scene-note"><b>Hình minh hoạ \(mô phỏng\):<\/b> [^<]+<\/p>/);
+        assert.match(noJa(ans), /<summary>Đáp án &amp; giải thích<\/summary>\s*<p class="scene-note"><b>Hình minh hoạ \(mô phỏng\):<\/b> [^<]+<\/p>/);
         assert.ok(ans.indexOf('scene-note') < ans.indexOf('Đáp án đúng'), 'chú thích trước dòng Đáp án đúng');
         const img = c.match(/<img class="scene-img"[^>]*>/);
         if (img) assert.ok(img[0].includes(`alt="${MOCK_SCENE_ALT}"`), 'alt cố định');

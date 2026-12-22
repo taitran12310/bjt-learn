@@ -666,7 +666,7 @@ test('AC-3-4 (v16): giao diện — unknown hiện "Chưa nhận ra" (không b�
   assert.match(ui, /r\.forbidden \? 'Chưa đúng' : 'Chưa nhận ra'/);
   assert.match(ui, /Trang chưa nhận ra câu này là cách nói phù hợp/);
   assert.match(ui, /\$\{say\('Câu mẫu', r\.item\)\}/, 'mọi unknown (kể cả forbidden) kèm câu mẫu');
-  assert.match(ui, /const say = \(l, e\) => \(e \? `<p>\$\{l\}: \$\{ja\(e\.ja\)\}<\/p><p class="vi">\$\{esc\(e\.vi\)\}<\/p>`/, 'câu mẫu có furigana (ja) và nghĩa vi theo nút Nghĩa');
+  assert.match(ui, /const say = \(l, e\) => \(e \? `<p>\$\{l\}: \$\{ja\(e\.ja\)\}<\/p><p class="vi">\$\{vi\(e\.vi\)\}<\/p>`/, 'câu mẫu có furigana (ja) và nghĩa vi theo nút Nghĩa');
   // engine: unknown của answer mang item = Expression gần nhất
   const eng = new BJTChatEngine(KG);
   eng.start('s-delay', 'role-client');
@@ -697,7 +697,7 @@ test('AC-3-7: vùng aria-live cố định ngoài khung vẽ lại (gate #312) �
   const ui = readFileSync(join(root, 'src/assets/js/chat-ui.mjs'), 'utf8');
   assert.match(ui, /const live = root\.querySelector\('\[data-live\]'\)/);
   // SPEC-19 AC-19-13: chép bản sao đã bỏ <rt> (và .vi khi nghĩa đang tắt), nối các đoạn bằng dấu cách
-  assert.match(ui, /const c = q\('\[data-fb\]'\)\.cloneNode\(true\);\n {2}c\.querySelectorAll\(showVi \? 'rt' : 'rt, \.vi'\)\.forEach\(\(r\) => r\.remove\(\)\);\n {2}live\.textContent = \[\.\.\.c\.children\]\.map\(\(e\) => e\.textContent\)\.join\(' '\);\n\}/, 'cuối render() chép nội dung khung kết quả vào vùng live');
+  assert.match(ui, /const c = q\('\[data-fb\]'\)\.cloneNode\(true\);\n {2}c\.querySelectorAll\(showVi \? 'rt' : 'rt, \.vi'\)\.forEach\(\(r\) => r\.remove\(\)\);\n {2}\/\/ [^\n]*\n {2}live\.innerHTML = \[\.\.\.c\.children\]\.map\(\(e\) => e\.innerHTML\)\.join\(' '\);\n\}/, 'cuối render() chép nội dung khung kết quả vào vùng live');
   assert.ok(!/aria-live=/.test(ui), 'khung vẽ lại không tự mang aria-live (tránh đọc hai lần / vùng live tạo mới)');
   // sau trả lời sai (chọn câu) và sau Gợi ý: focus về khung kết quả
   assert.match(ui, /if \(eng\.turnDone\) focusNext\(\);\n {2}else focusIn\('\[data-fb\]'\);/);

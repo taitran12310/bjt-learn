@@ -2,6 +2,7 @@
 import { esc, join } from '../html.mjs';
 import { metaTags, jsonLdScript } from '../seo.mjs';
 import { icon } from '../../assets/js/icons.mjs';
+import { JA_CHARS, tagJa } from './ja.mjs';
 
 /** Chạy trước stylesheet: áp dụng giao diện đã lưu hoặc theo hệ điều hành (AC-1-31), để không nháy màu.
  *  Header cố định và nút giao diện chỉ bật khi app.mjs chạy được (lớp app-ready), để module lỗi không để lại nút chết. */
@@ -64,7 +65,8 @@ export function layout(ctx, { page, title, description, body, hero = '', jsonLd 
   const levelMenu = levelMenuHtml(levels, page, urls);
   const style = accent ? ` style="--accent:${esc(accent)}"` : '';
 
-  return `<!DOCTYPE html>
+  // SPEC-21: mọi chữ Nhật trong câu tiếng Việt được gắn lang="ja" ở đây, nội dung thêm sau tự có
+  return tagJa(`<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -105,7 +107,7 @@ ${body}
   <div class="wrap foot-grid">
     <div class="foot-about">
       <p class="foot-brand"><span class="brand-name"><img src="${urls.path('assets/favicon.svg')}" alt="" width="30" height="30"> ${esc(site.name)}</span><a class="foot-gh" href="${esc(repoUrl(site))}" rel="noopener" aria-label="Mã nguồn ${esc(site.name)} trên GitHub" title="Mã nguồn trên GitHub">${GITHUB_SVG}</a></p>
-      <p class="disclaimer"><strong>Lưu ý:</strong> ${jaSpans(esc(site.disclaimer))}</p>
+      <p class="disclaimer"><strong>Lưu ý:</strong> ${esc(site.disclaimer)}</p>
     </div>
     <div class="foot-col"><p class="foot-h">Góp ý &amp; thông tin</p>
       <ul class="foot-links"><li><a href="${esc(issueUrl(site))}" rel="noopener">${icon('bug')} Báo lỗi nội dung trên GitHub</a></li><li><a href="${urls.path('quyen-rieng-tu/')}">${icon('lock')} Quyền riêng tư &amp; miễn trừ</a></li><li><a href="${urls.path('llms.txt')}">${icon('doc')} llms.txt</a></li></ul>
@@ -118,12 +120,10 @@ ${body}
 </footer>
 </body>
 </html>
-`;
+`);
 }
 
-/** Chữ Nhật (kana, Hán) trong chuỗi tiếng Việt: gắn lang="ja" (SPEC-19 AC-19-7). */
-const JA_RE = /[\u3040-\u30ff\u3400-\u9fff]/;
-const jaSpans = (html) => html.replace(/[\u3040-\u30ff\u3400-\u9fff\uff01-\uff5e]+/g, (m) => `<span lang="ja">${m}</span>`);
+const JA_RE = new RegExp(`[${JA_CHARS}]`);
 
 /** Dòng nguồn nhỏ dưới mỗi khối thông tin. */
 export function sourceNote(facts, keys, checked) {

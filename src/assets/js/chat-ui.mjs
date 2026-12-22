@@ -21,8 +21,11 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const RUBY = /\{([^{}|]+)\|([^{}|]+)\}/g;
 const ruby = (t) => esc(t).replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>');
 const reading = (t) => String(t ?? '').replace(RUBY, '$2');
+// Lời tiếng Việt có xen chữ Nhật: gắn lang="ja" cho từng cụm (SPEC-21 AC-21-5)
+const JA = /〜?[\u3005\u3040-\u30ff\u3400-\u9fff]+(?:[〜、。…]*[\u3005\u3040-\u30ff\u3400-\u9fff]+)*/g;
+const vi = (t) => esc(t).replace(JA, '<span lang="ja">$&</span>');
 const ja = (t) => `<span lang="ja">${ruby(t)}</span>`;
-const say = (l, e) => (e ? `<p>${l}: ${ja(e.ja)}</p><p class="vi">${esc(e.vi)}</p>` : '');
+const say = (l, e) => (e ? `<p>${l}: ${ja(e.ja)}</p><p class="vi">${vi(e.vi)}</p>` : '');
 /** Nút `.btn` (cls thêm lớp, a là thuộc tính) — cùng HTML như viết tay, gọn mã cho ngân sách AC-3-8. */
 const btn = (a, t, cls = '') => `<button type="button" class="btn${cls}" ${a}>${t}</button>`;
 const QUIT = btn('data-act="quit"', 'Chọn tình huống khác');
@@ -47,7 +50,7 @@ function feedback(r) {
     return `<p class="res">${icon('skip')} Đã bỏ qua lượt này (0 điểm)</p>${say('Câu nên nói', r.item)}`;
   }
   if (r.ok) {
-    return `<p class="res">${icon('check')} Đúng</p><p>${esc(r.explain)}</p>`;
+    return `<p class="res">${icon('check')} Đúng</p><p>${vi(r.explain)}</p>`;
   }
   if (r.kind === 'unknown') {
     // v6: câu có từ khoá cấm của lượt → báo chung, không nêu từ khoá và không kèm danh sách thiếu
@@ -56,7 +59,7 @@ function feedback(r) {
     const why = r.forbidden ? 'Câu có cách nói chưa phù hợp với vai này.' : `Trang chưa nhận ra câu này là cách nói phù hợp.${miss}`;
     return `<p class="res">${icon('cross')} ${r.forbidden ? 'Chưa đúng' : 'Chưa nhận ra'}</p><p>${why}</p>${say('Câu mẫu', r.item)}<p>Thử lại, hoặc bấm "Gợi ý mẫu câu".</p>`;
   }
-  return `<p class="res">${icon('cross')} Chưa đúng: ${esc(r.label)}</p><p>${esc(r.explain)}</p>${say('Câu nên nói', r.better)}`;
+  return `<p class="res">${icon('cross')} Chưa đúng: ${vi(r.label)}</p><p>${vi(r.explain)}</p>${say('Câu nên nói', r.better)}`;
 }
 
 function render(result) {
@@ -67,8 +70,8 @@ function render(result) {
   const done = eng.turnDone || st.done;
   const dis = done ? ' disabled' : '';
   const bubbles = log.map((b) => (b.me
-    ? `<li class="bubble me"><span class="who">Bạn</span>${ja(b.ja)}${b.vi ? `<p class="vi">${esc(b.vi)}</p>` : ''}</li>`
-    : `<li class="bubble"><span class="who">${esc(role.label)}</span>${ja(b.ja)}<p class="vi">${esc(b.vi)}</p>${speakBtn(b.ja)}</li>`)).join('');
+    ? `<li class="bubble me"><span class="who">Bạn</span>${ja(b.ja)}${b.vi ? `<p class="vi">${vi(b.vi)}</p>` : ''}</li>`
+    : `<li class="bubble"><span class="who">${esc(role.label)}</span>${ja(b.ja)}<p class="vi">${vi(b.vi)}</p>${speakBtn(b.ja)}</li>`)).join('');
   let body;
   if (st.done) {
     body = `<p class="chat-end" role="status">Hoàn thành: ${st.score}/${eng.maxScore} điểm</p>
@@ -76,7 +79,7 @@ function render(result) {
 <div class="chat-row">${btn('data-act="again"', 'Làm lại', ' primary')}${QUIT}</div>`;
   } else {
     const opts = eng.options().map((o) => `<button type="button" class="opt" data-pick="${esc(o.id)}"${dis}>${ja(o.ja)}</button>`).join('');
-    body = `<p class="chat-goal">Lượt ${t.index + 1}/${t.total}. Mục tiêu: ${esc(t.goal)}</p>
+    body = `<p class="chat-goal">Lượt ${t.index + 1}/${t.total}. Mục tiêu: ${vi(t.goal)}</p>
 <p>Kính ngữ cần dùng: ${t.keigo.map((k) => `<span class="tag" title="${esc(k.label)}">${ja(k.ja)}</span>`).join('')}</p>
 <div class="chat-tabs" role="tablist" aria-label="Cách trả lời">
   ${[['pick', 'Chọn câu'], ['type', 'Tự gõ']].map(([k, v]) => btn(`role="tab" id="tab-${k}" aria-controls="pane-${k}" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}" data-tab="${k}"`, v)).join('\n')}
@@ -94,20 +97,21 @@ function render(result) {
 </div>`;
   }
   const fbClass = result && !result.ignored ? (result.ok ? ' ok' : ['empty', 'hint', 'skip'].includes(result.kind) ? '' : ' no') : '';
-  box.innerHTML = `<div class="chat-head"><h3>${ja(s.title)} <span class="vi-t">${esc(s.titleVi)}</span></h3>
+  box.innerHTML = `<div class="chat-head"><h3>${ja(s.title)} <span class="vi-t">${vi(s.titleVi)}</span></h3>
 <div class="tools"><span>Điểm: <b>${st.score}</b>/${eng.maxScore}</span>
 ${btn(`data-act="vi" aria-pressed="${showVi}"`, `Nghĩa: ${showVi ? 'Bật' : 'Tắt'}`)}
 ${QUIT}</div></div>
-<p>${esc(s.context)}</p>
+<p>${vi(s.context)}</p>
 <ol class="chat-log" aria-label="Hội thoại">${bubbles}</ol>
 ${body}
-<div class="chat-fb${fbClass}" id="chat-fb" data-fb>${result?.kind === 'hint' ? `<p class="res">${icon('sparkle')} Gợi ý (lượt này tối đa 1 điểm)</p><p>${ja(result.item.ja)}</p><p class="vi">${esc(result.item.vi)}</p>` : feedback(result)}</div>`;
+<div class="chat-fb${fbClass}" id="chat-fb" data-fb>${result?.kind === 'hint' ? `<p class="res">${icon('sparkle')} Gợi ý (lượt này tối đa 1 điểm)</p><p>${ja(result.item.ja)}</p><p class="vi">${vi(result.item.vi)}</p>` : feedback(result)}</div>`;
   box.classList.toggle('show-vi', showVi);
   // SPEC-19 AC-19-13: bỏ furigana (rt) để trình đọc không đọc lặp chữ Hán, bỏ nghĩa tiếng Việt khi đang ẩn,
   // nối các đoạn bằng dấu cách để chữ không dính nhau
   const c = q('[data-fb]').cloneNode(true);
   c.querySelectorAll(showVi ? 'rt' : 'rt, .vi').forEach((r) => r.remove());
-  live.textContent = [...c.children].map((e) => e.textContent).join(' ');
+  // chép HTML (nội dung đã qua esc) để giữ lang="ja" cho trình đọc màn hình (SPEC-21 AC-21-5)
+  live.innerHTML = [...c.children].map((e) => e.innerHTML).join(' ');
 }
 
 function pushPartner() {
