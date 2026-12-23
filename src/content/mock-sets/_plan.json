@@ -3,7 +3,8 @@
   "note": "SPEC-11 AC-11-12 (2026-12-18): đặt lại 30 khi làm tiếp 20 bộ (Đề 11–30). Trước đó SPEC-7 v12 tạm dừng ở 10. Bội của 5.",
   "avoidSituations": [
     "business-card-customer-list",
-    "lunch-phone-duty-swap"
+    "lunch-phone-duty-swap",
+    "phone-absent-colleague"
   ],
-  "avoidNote": "BL-18 (2026-12-18): business-card-customer-list đã dùng 4 lần, khung mòn (d13-q21 bỏ mã này) — plan-set xếp sau cùng cho Đề 14/15. BL-18 (2026-12-23): thêm lunch-phone-duty-swap — khung trực điện thoại thay ca đã cạn, người soạn Đề 16 (q16) và Đề 17 (q10) đều phải đổi mã."
+  "avoidNote": "BL-18 (2026-12-18): business-card-customer-list đã dùng 4 lần, khung mòn (d13-q21 bỏ mã này) — plan-set xếp sau cùng cho Đề 14/15. BL-18 (2026-12-23): thêm lunch-phone-duty-swap — khung trực điện thoại thay ca đã cạn, người soạn Đề 16 (q16) và Đề 17 (q10) đều phải đổi mã. BL-18 (2026-12-23): thêm phone-absent-colleague — d18-q44 viết lại 5 lần đều trùng khung \"gọi tìm người vắng\" (d4-q40, d14-q42, d15-q78)."
 }

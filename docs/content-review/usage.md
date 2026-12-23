@@ -322,3 +322,39 @@ Tổng ~2,45M (soạn 788k + kiểm 499k + duyệt 653k + sửa 507k). Vòng 1 f
 - **Cân mã sau khi sửa:** người sửa đổi 17 mã, đẩy 3 mã lên 8 lần (min 4 là `business-card-customer-list` đang tránh) → độ lệch 4 > 3, test
   plan-set fail. Điều phối cân lại: q30 → `production-capacity` (mã phiếu gốc), q57 → `trip-on-the-road`, q46 → `career-consultation`,
   q50 → `performance-review`. Prompt sửa nên nhắc "chỉ chọn mã dùng ≤ 6 lần" (hoặc `check` báo độ lệch ngay).
+
+## Đề 18 (SPEC-11 v7, lần 3)
+
+Ngày 2026-12-23. Gói người soạn p1/p2/p3 = 85 345 / 90 127 / 87 799 ký tự. `frames-old.md` 1 424 câu cũ, 282 882 ký tự.
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 / 2 / 3 | 3 | 271 961 / 275 280 / 252 402 | check sạch cả 3; không đổi mã |
+| **Kiểm trùng khung** (80 câu mới, 1 424 câu cũ) | 1 | **177 129** | nghi 21 câu / 21 cặp |
+| Sửa 21 câu nghi | 1 | 191 001 | viết lại cả 21 nhưng giữ nguyên cảnh hình |
+| **Kiểm lại khung** 21 câu (`frames-pre`) | 1 | 174 312 | nghi 10; 3 câu (q19, q45, q77) vẫn trùng đúng câu cũ cũ vì giữ cảnh |
+| Sửa 10 câu | 1 | 165 245 | cho phép đổi cảnh; viết lại 9, giữ q15; mã q24 → `overseas-expansion`, q27 → `business-card-customer-list` (mã đang tránh; nội dung khác khung cũ) |
+| Duyệt vòng 1 (80 mục, gói 282k ký tự) | 2 | 544 259 | a 276 472 (fail q27), b 267 787 (fail q44): đều lặp dữ kiện trong bộ |
+| Sửa 2 câu (tối thiểu) | 1 | 68 475 | đổi nguồn địa chỉ, tên, giờ |
+| Kiểm lại khung `r1` | 1 | 170 332 | vẫn lặp trong bộ cả 2 |
+| Sửa 2 câu lần 2 | 1 | 93 291 | đổi điểm kiểm |
+| Duyệt vòng 2 (2 câu) | 2 | 142 449 | q27 pass; q44 fail cả 2 (≈ d4-q40) |
+| Sửa q44 | 1 | 73 132 | lần 4 |
+| Kiểm lại khung `r2` | 1 | 169 260 | q44 ≈ d4-q40, d15-q78 |
+| Viết lại q44, đổi tình huống | 1 | 74 455 | `phone-absent-colleague` → `workload-consult-boss` |
+| Duyệt vòng 3 (q44) | 2 | 126 021 | a pass, b fail (không rõ người nữ là 松田) |
+| Sửa q44 (1 câu ナレーター) | 1 | 63 397 | |
+| Kiểm lại khung `r3` | 1 | 169 041 | 0 cặp |
+| Duyệt vòng 4 (q44) | 2 | 119 837 | a 59 564, b 60 273: pass |
+
+Tổng ~3,32M (soạn 800k + kiểm 860k + duyệt 933k + sửa 729k): đắt nhất từ trước tới nay. Vòng 1 fail 2/80, **0 câu trùng khung bộ cũ**.
+
+### Đánh giá Đề 18
+
+- **Trùng khung vòng 1 đạt lần thứ hai liên tiếp (0/80)**, fail vòng 1 chỉ 2. Phần chặn khung trước vòng 1 hiệu quả.
+- **Chi phí đuôi rất lớn vì một câu (q44):** 4 vòng duyệt, 4 lượt kiểm lại (mỗi lượt ~170k dù chỉ 1–2 câu) → kiểm khung chiếm 860k, nhiều
+  hơn cả soạn. Nguyên nhân: mã `phone-absent-colleague` đã cạn khung (mọi biến thể "gọi tìm người vắng" đều có câu cũ), người sửa cố giữ mã.
+  Nên đưa mã này vào `avoidSituations` (đã làm cùng commit này) và dặn người sửa đổi tình huống sau lần viết lại thứ 2.
+- **Kiểm khung cả bộ 177k (không đạt)**; xu hướng 161k → 171k → 177k theo kho.
+- **Lượt kiểm lại có ích nhưng quá đắt cho 1 câu.** Đề xuất (cho người dùng quyết, chưa làm): cắt `frames-old` theo dạng câu + chủ đề của câu
+  cần kiểm lại (1 câu 総合聴読解 chỉ cần ~100 thẻ cùng dạng, không cần 1 424) → mỗi lượt kiểm lại từ ~170k xuống dưới ~40k.

@@ -14696,5 +14696,429 @@
     "result": "pass",
     "notes": "Đã thay nhiễu 次第ですが bằng どころか; giờ chỉ 「心苦しい限りですが」 điền được, tự nhiên trong thư thương mại. どころか/ばかりか/までもなく đều sai rõ với vế sau là lời nhờ. Góp ý nhỏ: chỉ đáp án mang 「ですが」 nên hơi lộ hình thức nối câu, không ảnh hưởng tính đúng. Khác d9-q56 (danh từ 候補) và d1-q67 (もしよろしければ): điểm kiểm khác.",
     "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q31",
+    "hash": "4e6a0a315e0a2d5c72d383f310f7a8bcfd97376d072a66c8b938f0a9c6ce8296",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Ngày lễ theo giờ Chủ nhật 18:00 − 1 giờ = 17:00; nhiễu đều có nguồn trong bảng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q32",
+    "hash": "b5b1ddcd3c486e221ca79d970a496cb3f4118b606e7bf77a57a25bd3de4a5a04",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Mọi mốc lùi 1 tuần, độ dài không đổi → 22〜26/6.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q33",
+    "hash": "23e88c215a12ba759c9a049e1ab78f4f0357473eede7e190a7de930a8bb2480b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Catalogue cũ bỏ → túi trắng; khác d7-q35, d10-q31.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q34",
+    "hash": "0949dc5efd0a8423677a434adf9dd5f67f26a8b3b142cc2ca1107eec14acd736",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 10.000 + 25.000 = 35.000 yên đúng; khác d3-q34 (chọn ngày).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q35",
+    "hash": "cc23567ac292afe2e5e626e8554f3078b0ece347070c49c9bb15d342a49e70cf",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Đã tìm xong, hơn 19 giờ → 警備室; khác d15-q37 (đổi tên sổ mượn) dù tài liệu cùng chủ đề chìa khoá.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q36",
+    "hash": "dbefc55b3ef9c83638662977f0458ab41c3b2006a6a61f09fc234b6c5941fdb5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Chỉ quyết được số lượng nửa năm → gói nửa năm; nhiễu 1 năm + để sau trái bảng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q37",
+    "hash": "9a09126017c2190ef91d5c2f5263a809e0bdbff927d2abf0233b376b0ec21974",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Quá mốc 3 ngày → gọi tổng vụ (điều 3); khác d9-q46 (toa hạng nhất).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q38",
+    "hash": "8baac3dfb4f124005cfca4b8ac5af50b8bd5dca4cb753554aeceae43f08bb658",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Chỉ cách trả thù lao cần sửa; các mục khác được khen, nhiễu rõ. Khác d15-q40.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q39",
+    "hash": "d3f64a8ad9262bf684e79b6cc2e139fc14d61878b07a92287db7c86c9ac696e4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Gửi PDF trong hôm nay để tính trước ngày 20; huỷ bản giấy là việc phía chị.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q40",
+    "hash": "9327cdc082bc7b76c78557b569623a1c350a3f2fffc5ccef90d2ba65ea05ed0d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 20/10 + 30 ngày đã hết hạn vào 25/11; xác nhận bằng email, phân biệt rõ với gọi điện.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q41",
+    "hash": "e0e2e7b954180ad4e5359d746ff4eb830756092ace996e89272423fc3cf649f8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Ngày 21 cửa hàng nghỉ → 22/5. Ghi chú: cơ chế 'ngày đó nghỉ, dời sang hôm sau' giống d15-q31 nhưng khác ngữ cảnh/tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q42",
+    "hash": "c22b0b54887e6f6d5270feab2a5b772d9a51f197a943d99fcba5658d31edc770",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Không in bản tiếng Trung → xin danh thiếp gửi dữ liệu sau; khác d5-q45.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q43",
+    "hash": "e18273f3fd8476c63c1988c3bbbb2b565701b1c5301f2b7a6f1f2ca0d4df95f7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Muốn ghi hình → xin đồng ý trong hôm nay (điều 4); URL đã gửi, thử camera ngày mai.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q44",
+    "hash": "a80e1da0da1fd8c0b68c1becb5808e7652f62eef239e5101247042980e2dfabb",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail. Trùng dữ kiện: cùng bộ q17 cũng là khách ngoài gọi tìm 営業部の田中 đang 外出; ngoài ra d4-q40 (frameSuspect) cũng là khách gọi tìm 田中 đang ra ngoài và cần trả lời trước 3 giờ — q44 lặp đúng cả 田中/外出/3時. Điểm kiểm (không cho số di động, phía mình liên lạc người phụ trách) là mới nên giữ khung, nhưng sửa: đổi tên người vắng (không dùng 田中) và đổi mốc gấp/giờ về (khác 3時) trong audio, explanation.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q45",
+    "hash": "2046ce09d70d2a872b8f59acac8ed53052ca4deb0d1899c41d01a53e2a563b10",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Nhận mail gửi nhầm: không mở, không chuyển tiếp, gọi báo bên gửi; khác d7-q50 (mình gửi nhầm).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q46",
+    "hash": "7cd8fe9c4839e53f2e3bcf46cabcecf5d01915cadd83ad10c1c721181ef69f99",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Chỉ 会議費 dưới ngân sách cả 2 năm; số liệu bảng khớp giải thích.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q47",
+    "hash": "0c3fa33cc4ba3589b10870bb8a2cdff6f429140052a48788e36428ba180c7757",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 9:15 trong khoảng sự cố, tự nhập 修正申請 trong hôm nay; khác d16-q34.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q48",
+    "hash": "cd5a738ff792d738dfaace6de4b0137c3a17869337c821df62c11547856c8838",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Hạ sốt 10 giờ → 10 giờ mai đủ 24h; sáng làm ở nhà, chiều đến công ty. Logic đúng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q49",
+    "hash": "0cdf547c58f87c51a400a0f86c19854f6ed403454a409a4783e3720cfaca160e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 160/150/45/60 → phát kèm báo; tỉ lệ dùng app 900/3000 = 30% khớp lời nói.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q50",
+    "hash": "42cd1bf62a1538a10d40d8b1d842c44fce0ca4fd9a8aedd91968bb82c6f3ccbc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Cách nói gián tiếp của trưởng ban + hạn 31/3 không chuyển; chọn nửa cuối tháng 2.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q51",
+    "hash": "47f85acb1d20d4b96b7d0f80dd77c5a12d7563c72def1622de2554e12865bb90",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 今日中は難しいです tự nhiên, đúng J4.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q52",
+    "hash": "dc617f66074a22f280a83ee6326ff73273015baab021a45ac74ca5f0a3933f7b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 課長になる; nhiễu する giải thích đúng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q53",
+    "hash": "71fba3b8966ba7fe5e1dab786a8342760875222b2a06033d0cd1cd908ff5528f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. ご不満な点 đi với すぐに改善いたします.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q54",
+    "hash": "01c9fb5b238dfef1846839a97f7f15705b8957b3caf1dc2d185ac658d86ac90d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 〜おそれがある đúng ngữ cảnh thu hồi.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q55",
+    "hash": "3f8583f31990e40f3c2b18de1849c51b35638dc894b02839375b4a7b61483146",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 様子を見る; nhiễu rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q56",
+    "hash": "138a51a3fcb6a27c925d5aca1220729f190bed4f7476ab8cbd1506c2ba16337a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 入力が必須 khớp すべてご記入のうえ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q57",
+    "hash": "3541147c2afb2f251b0a5e6cb1ea95fcbefbcaa3c7f8da45a0bffaab1a7a9557",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 割高 khớp 不満; 割安 là bẫy tốt.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q58",
+    "hash": "6cb42c85203a5433cdb7720d51aebc973b324a35cc19bd8972a3705c3abab51f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. あらかじめ〜ておく tự nhiên.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q59",
+    "hash": "03d2e3b7fc3b12af6dd8b6daffc110f724dfce699b0971dc98da6b14a4ef18ea",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 参加人数いかんで đúng J1.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q60",
+    "hash": "94a7dd6f63e62f4d8b370d9c9aa079eb5c1ee5a9cec2ae3053b530917238a2d7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 求められないとも限りません tự nhiên, nhiễu J1+ hợp lý.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q61",
+    "hash": "449489946085068133a862fa92653eacfd9b03c0208a97ff33daf365e8a2129f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 9時間遅い khớp dữ kiện giờ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q62",
+    "hash": "b32c0095a000222d363b54b2d2136b08b67f6a8ac4d2f595db2a3c75e1951f84",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 参る dùng được (丁重語); góp ý: 伺う tự nhiên hơn khi đến chỗ đối tác nhưng không có trong lựa chọn, không ảnh hưởng đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q63",
+    "hash": "d2dfa1c2af517afca56461e78bdfb876964a8033b793a210d78b87782517d3be",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 安いうえに nối hai ưu điểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q64",
+    "hash": "a3dcdf198d4d7e9ec6805d9f57dedc0685934978b7c85b86c4cb5cea8d9594c7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 末日で締めて (締める) đúng thuật ngữ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q65",
+    "hash": "0405e2ea1d2c06cf39c115ae879da16475c4d1e163f069c6031b0ad3c30a7a60",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 改めてお届けする hợp ngữ cảnh giao phần còn lại.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q66",
+    "hash": "673768ed30b4870e15c95cd00868bdf40fcdc04bf6141f349f4816b13e11ccb3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 代替品 đúng; nhiễu rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q67",
+    "hash": "f60b440a42f819af2eebe35e658aa96c6db92918a5796119f082b3ac69955d8a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 本状をご提示ください đúng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q68",
+    "hash": "f2342497b72908195fc8835abe52fd59a3a62d583dd86a6b2bd44b8e1e9bc5bb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 予約がかち合う đúng J1.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q69",
+    "hash": "b71b27d5f446e697cde6808a98f7fda661176542cea1e91d4a0e240695899f7a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. お口に合うかどうか tự nhiên.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q70",
+    "hash": "7468df29bdc4cd85a4187d9356eb6511bd30565730ea98cc2278c923b4bbf30f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 開かずとも đúng J1+.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q71",
+    "hash": "e9041121fbcb5041dcef9b11093316dc5b4d4d042ac0e8747ccc767c0f7b2a26",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Điều hỏi lại là đính ảnh; nhiễu bám dữ kiện trong thư.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q72",
+    "hash": "e02472c683186ed06182df655e213e120922b7de92d519269d39924cba66faf9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Mang phế liệu về tự xử lý; nhiễu rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q73",
+    "hash": "d195913b4f7cac0db97750138a8cdc60f220f8d514966df063c94c0c17f77ec5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Việc đã quyết vs chưa quyết (thù lao) rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q74",
+    "hash": "5e1068fae0b2bbbb24520f980bee94380167b625c7d89777c94e2d9a90b167e8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Việc còn lại là liên lạc 山本様; các việc khác đã xong.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q75",
+    "hash": "f79ff8391cd68a17736e226be80d50db61fc39f9aa7802d4ea03d3e0b6adc411",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tên người viết có thể ẩn; ba nhiễu trái văn bản.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q76",
+    "hash": "cd2b1a1b13c02a0cb25ecb4fdabc3857a99d6566d15b22416152b5a5256400c6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Nguyên nhân từng mảng đọc đúng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q77",
+    "hash": "db78db17469f67fbbfc12b495227de6cfb6187b8202cb7ac75780b80e73f9222",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. (210−180)×1万 = 30万 đúng; điều xin là đồng ý nhờ điều tra A社.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q78",
+    "hash": "e0795163424811736dc11d539605999ab7c672945f2621b01eb3df38e1396934",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Suy luận link nằm trong trang hội viên; nhiễu bám số liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q79",
+    "hash": "8b9543356e6c8f5757646d0843d8e626947a81b770b5e3494423dba5259b87e5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiêu chuẩn đúng hạn, cao cấp tháng 6; bẫy mốc mẫu thử thuộc mẫu cao cấp rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q80",
+    "hash": "5368a04315107c7ac0834f49c875725227ae0bbc3dde088fe598e6ba6cdd76ed",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Gửi kho kèm danh sách; ba nhiễu trái văn bản rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q44",
+    "hash": "e95bf57d06a000e26db255178d73249bec6d59fff69cd562bb50c4bb0d8f112a",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Quá giống d4-q40: cùng khung (nhà cung cấp gọi về 納品日の変更, cần trả lời trong hôm nay, người phụ trách vắng) VÀ cùng điểm kiểm (việc gấp -> người khác trong ban nghe 用件 thay: d4 'お急ぎでしたら、課長の小川がご用件を伺いますが、いかがでしょうか' vs q44 '同じ課の私が代わりにご用件を伺いますが、いかがでしょうか'), nhiễu 'chờ người phụ trách về rồi gọi' cũng lặp. Đổi tài liệu (quy định thay bảng lịch) và tên không đủ khác. Sửa: đổi việc gọi đến (không phải đổi ngày giao) và đổi điểm kiểm sang mục khác của quy định, vd. việc không gấp -> báo ngày về (mục 1) và nhận lời nhắn rồi gửi mail cho người phụ trách và 課長 (mục 3), nhiễu: liên lạc ngay người đang công tác / để người cùng ban xử lý. Tiếng Nhật, kính ngữ, explanation hiện tại đúng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q44",
+    "hash": "5663ed7288b224c0ff4237dae3d5379b6aed924b1ee65257854bd78b075578c6",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Khung mới đạt: khác d5-q23 (lùi hạn), d1-q30/d15-q27, d7-q60, d6-q43; không trùng dữ kiện với q17. Tiếng Nhật, kính ngữ, furigana ổn. Lỗi: đáp án 3 dựa trên việc 松田 chính là người nữ, nhưng audio không hề cho biết tên cô (ナレーター chỉ nói 女の人) và explanation cũng không nói 松田 = người nữ ('mục 4 vẫn do 松田 viết. Vậy người nữ viết mục 1 và mục 4' là bước nhảy). Người nghe hiểu 松田 là người thứ ba sẽ chọn 2 (売上だけ) — có thể bảo vệ được, nên không có đúng một đáp án chắc chắn với người học J3. Sửa: ghi rõ trong lời ナレーター mở đầu, vd. '女の人は、毎月の報告書の担当の松田さんです。' (hoặc để课長 gọi cô là 松田さん ở câu đầu: 'そうか、松田さん。じゃあ、少し減らそう。'), và thêm vào explanation.correct + options[2]/[3]: '松田 chính là người nữ (trưởng ban nói thẳng với cô, cô đáp 承知しました)'.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d18-q44",
+    "hash": "4a7f27a1ea479dc5bfd3a930f03d8534101f1b28f423df31114813a3ec0b0cfe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã sửa lỗi vòng 3: ナレーター mở đầu nói rõ người nữ là 松田 (担当), nên 「今までどおり松田さんが書いてください」 = người nữ viết mục 4; đáp án 3 (売上 + 目標と計画) duy nhất đúng, nhiễu 0/1/2 sai rõ (mục 3 bỏ tháng này, mục 2 giao 村井, thiếu mục 4). Explanation khớp lời thoại và tài liệu. Tiếng Nhật thương mại tự nhiên, kính ngữ đúng (ご相談してもよろしいでしょうか, 承知しました), furigana đúng (二件 にけん, 一人 ひとり, 見積 みつ). Khung khác d5-q23 (lùi hạn), d1-q30/d15-q27 (đề xuất người giúp/dời đào tạo), d10-q44 (gọi điện, giờ về); không trùng dữ kiện với d18-q17. Góp ý nhỏ: cụm '(trưởng ban nói thẳng với cô, cô đáp 承知しました)' lặp ở 3 chỗ trong explanation, có thể rút gọn vì ナレーター đã nói rõ.",
+    "date": "2026-12-23"
   }
 ]
