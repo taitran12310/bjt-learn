@@ -22,7 +22,7 @@ const slots = Object.keys(QUESTION_TYPES).flatMap((type) => SET_BANDS.flatMap((b
   .map((s, i) => ({ ...s, id: `${prefix}${String(i + 1).padStart(2, '0')}` }));
 const own = slots.map((s) => s.id);
 const planCfg = JSON.parse(readFileSync(join(root, 'src/content/mock-sets/_plan.json'), 'utf8'));
-const plan = planSet(slots, topics, { exclude: own, avoid: planCfg.avoidSituations || [] });
+const plan = planSet(slots, topics, { exclude: own, avoid: (planCfg.avoidSituations || []).filter((c) => (planCfg.avoidSince?.[c] ?? 0) <= Number(id.slice(3))), maxUses: planCfg.maxSituationUses ?? Infinity });
 const missing = plan.filter((p) => !p.situation);
 if (missing.length) { console.error(`Không đủ tình huống cho ${missing.length} ô: thêm tình huống vào _topics.json`); process.exit(1); }
 // Danh mục phải đủ cho tới bộ mục tiêu sau khi thêm bộ này (AC-7-1): nếu không, không in/ghi phiếu.

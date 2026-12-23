@@ -346,8 +346,11 @@ test('AC-7-1: danh mục tình huống đủ cho targetSets bộ (mô phỏng pl
   const ids = readdirSync(dirM).filter((f) => /^de-\d+\.json$/.test(f)).map((f) => ({ id: f.slice(0, -5) }));
   const last = Math.max(...numberedSets(ids).map((st) => setNumber(st.id)));
   assert.deepEqual(planAhead(topics, { from: last + 1, to: targetSets }), []);
-  const sizes = Object.values(topics.situations.reduce((m, x) => ({ ...m, [x.topic]: (m[x.topic] || 0) + 1 }), {}));
-  assert.ok(Math.max(...sizes) <= 8, `chủ đề lớn nhất ${Math.max(...sizes)} tình huống`);
+  // SPEC-11 v8 AC-11-23: lệch lần dùng tính theo lớp `since`, nên giới hạn ≤ 8 tình huống/chủ đề áp cho từng lớp (lớp 1 như cũ).
+  for (const c of [...new Set(topics.situations.map((x) => x.since ?? 1))]) {
+    const sizes = Object.values(topics.situations.filter((x) => (x.since ?? 1) === c).reduce((m, x) => ({ ...m, [x.topic]: (m[x.topic] || 0) + 1 }), {}));
+    assert.ok(Math.max(...sizes) <= 8, `lớp ${c}: chủ đề lớn nhất ${Math.max(...sizes)} tình huống`);
+  }
 });
 
 test('AC-7-11: README kiểm định có bảng lỗi theo bộ, mỗi bộ phát hành (và mỗi bộ đánh số đang có) một dòng', () => {

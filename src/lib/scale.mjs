@@ -74,13 +74,16 @@ export function validateTopics(topics, sets, { knownIds } = {}) {
   }
   // Build thường bỏ bộ nháp: dòng assign của câu thuộc bộ nháp (knownIds) không phải dòng thừa (BL-13).
   for (const id of Object.keys(assign)) if (!allIds.has(id) && !knownIds?.has(id)) errors.push(`${w}.assign: dòng thừa "${id}" (không có câu này trong bộ đề)`);
-  if (uses.size) {
-    const counts = [...uses.values()];
+  // SPEC-11 v8 AC-11-23: lệch lần dùng tính trong từng lớp (mã cùng `since`; không ghi = lớp 1) — mã mới thêm sau không bị so với mã đã mòn.
+  const cohorts = new Map();
+  for (const [k, n] of uses) { const c = Number(sit.get(k)?.since ?? 1); cohorts.set(c, [...(cohorts.get(c) || []), [k, n]]); }
+  for (const [c, list] of cohorts) {
+    const counts = list.map(([, n]) => n);
     const spread = Math.max(...counts) - Math.min(...counts);
     if (spread > SITUATION_SPREAD) {
       const max = Math.max(...counts);
-      const top = [...uses].filter(([, n]) => n === max).map(([k]) => k);
-      errors.push(`${w}: lần dùng tình huống lệch ${spread} (> ${SITUATION_SPREAD}); dùng nhiều nhất: ${top.join(', ')} (${max} lần)`);
+      const top = list.filter(([, n]) => n === max).map(([k]) => k);
+      errors.push(`${w}: lần dùng tình huống${c === 1 ? '' : ` (lớp since ${c})`} lệch ${spread} (> ${SITUATION_SPREAD}); dùng nhiều nhất: ${top.join(', ')} (${max} lần)`);
     }
   }
   return errors;
@@ -393,7 +396,7 @@ export function imageGate(statuses, samples, plan) {
  * Gán tình huống cho các ô (dạng × level) của một bộ mới: mỗi tình huống ≤ 1 lần, mỗi chủ đề ≤ 3 câu, ưu tiên tình huống ít dùng nhất
  * trên toàn ngân hàng; hoà thì theo thứ tự trong danh mục (xác định, chạy lại ra cùng kết quả).
  */
-export function planSet(slots, topics, { exclude = [], avoid = [] } = {}) {
+export function planSet(slots, topics, { exclude = [], avoid = [], maxUses = Infinity } = {}) {
   const sits = isArr(topics?.situations) ? topics.situations : [];
   const uses = new Map(sits.map((s) => [s.id, 0]));
   const skip = new Set(exclude);
@@ -406,7 +409,8 @@ export function planSet(slots, topics, { exclude = [], avoid = [] } = {}) {
   return slots.map((slot) => {
     const pick = order
       .filter(({ s }) => !usedSit.has(s.id) && (perTopic.get(s.topic) || 0) < TOPIC_CAP)
-      .sort((a, b) => shun.has(a.s.id) - shun.has(b.s.id) || uses.get(a.s.id) - uses.get(b.s.id) || (perTopic.get(a.s.topic) || 0) - (perTopic.get(b.s.topic) || 0) || a.i - b.i)[0];
+      // v8 AC-11-24: mã đã đủ maxUses lần cũng xếp sau cùng như mã tránh.
+      .sort((a, b) => (shun.has(a.s.id) || uses.get(a.s.id) >= maxUses) - (shun.has(b.s.id) || uses.get(b.s.id) >= maxUses) || uses.get(a.s.id) - uses.get(b.s.id) || (perTopic.get(a.s.topic) || 0) - (perTopic.get(b.s.topic) || 0) || a.i - b.i)[0];
     if (!pick) return { ...slot, situation: null };
     usedSit.add(pick.s.id);
     perTopic.set(pick.s.topic, (perTopic.get(pick.s.topic) || 0) + 1);

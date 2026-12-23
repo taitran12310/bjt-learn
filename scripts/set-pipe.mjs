@@ -7,12 +7,12 @@
 //   node scripts/set-pipe.mjs status <n>           dòng set-status của bộ
 //   node scripts/set-pipe.mjs next <n>             bước kế tiếp của bộ (AC-11-15; xem docs/pipeline/runbook.md)
 // Không đọc .env, không gọi Workers AI (tạo hình vẫn là gen-art.mjs).
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadContent } from './lib/load.mjs';
-import { makeAnswers, compactQ, frameLine, frameCard, framesErrors, similarLines, nearestErrors, parsePlan, compareFor, mergeFragments, insertScenes, passedBoth, recordErrors } from './lib/pipe.mjs';
+import { makeAnswers, compactQ, frameLine, frameCard, framesErrors, similarLines, nearestErrors, parsePlan, compareFor, mergeFragments, insertScenes, passedBoth, recordErrors, frameRel, relTypes, shardLines, situationErrors } from './lib/pipe.mjs';
 import { lintQuestion, sceneTextRiskErrors } from './lib/lint.mjs';
 import { itemHash, pendingScene } from '../src/lib/canonical.mjs';
 import { sceneShas, CHARACTERS, EXTRAS } from '../src/lib/art.mjs';
@@ -83,7 +83,7 @@ function readFrames({ strict = false, file = 'frames.json' } = {}) {
 // frameSuspect lấy từ mọi lượt kiểm khung (frames.json, frames-pre.json, frames-r<k>.json).
 function allFrames() {
   if (!existsSync(W)) return [];
-  return readdirSync(W).filter((f) => /^frames(-pre|-r\d+)?\.json$/.test(f)).flatMap((f) => readFrames({ file: f }));
+  return readdirSync(W).filter((f) => /^frames(-pre|-r\d+)?(-s\d+)?\.json$/.test(f)).flatMap((f) => readFrames({ file: f }));
 }
 // Câu ghi "viết lại" trong file sửa khung (mỗi dòng "- <id>: viết lại" hoặc "- <id>: giữ: <lý do>").
 function rewrittenAfter(file) {
@@ -92,21 +92,50 @@ function rewrittenAfter(file) {
   return [...new Set([...readFileSync(f, 'utf8').matchAll(/(d\d+-q\d+)\s*:\s*viết lại/gi)].map((m) => m[1]))];
 }
 // AC-11-17/19: một lượt kiểm khung (tag '' = cả bộ trước vòng 1; 'pre' / 'r<k>' = kiểm lại câu vừa viết lại, một lần).
+// v8 AC-11-25: file câu cũ > FRAMES_MAX ký tự chia k mảnh → k agent song song, mỗi agent ghi frames[-tag]-s<i>.json; đủ k file mới xong lượt.
 function frameStage(tag, items, cmdline, w, ids = null) {
   const sfx = tag ? `-${tag}` : '';
-  const out = `frames${sfx}.json`;
   const fixed = `frames${sfx}-fixed.md`;
   const newf = tag ? `frames-new-${tag}.md` : 'frames-new.md';
   const fr = tag ? `frames ${n} ${tag} ${ids.join(',')}` : `frames ${n}`;
-  if (!existsSync(join(W, out))) return [`${tag ? `Kiểm lại khung ${ids.length} câu vừa viết lại (${ids.join(', ')})` : 'Kiểm khung cả bộ'}: chạy ${cmdline(`check ${n}`)} rồi ${cmdline(fr)}; giao 1 agent kiểm khung (Opus, agent riêng):`, `  prompt: "Bạn là người kiểm trùng khung Đề ${n}. Repo: ${root}. Làm đúng docs/pipeline/frame-check-brief.md với ${w(newf)} và ${w('frames-old.md')}; ghi ${w(out)}."`];
   const c = loadContent(root);
-  const fl = readFrames({ strict: true, file: out });
-  const fe = framesErrors(fl, new Set(c.sets.find((s) => s.id === `de-${n}`).questions.map((q) => q.id)), new Set([...c.sets.filter((s) => s.id !== `de-${n}`).flatMap((s) => s.questions), ...c.levels.flatMap((l) => l.questions)].map((q) => q.id)));
-  if (fe.length) return [`${out} sai định dạng — giao lại agent kiểm khung:`, ...fe.slice(0, 4).map((e) => `  ${e}`)];
+  const k = frameFiles(c, tag, ids).olds.length;
+  const outs = k === 1 ? [`frames${sfx}.json`] : Array.from({ length: k }, (_, i) => `frames${sfx}-s${i + 1}.json`);
+  const olds = k === 1 ? [tag ? `frames-old-${tag}.md` : 'frames-old.md'] : Array.from({ length: k }, (_, i) => `frames-old${sfx}-s${i + 1}.md`);
+  const miss = outs.map((o, i) => [o, olds[i]]).filter(([o]) => !existsSync(join(W, o)));
+  const prompt = ([o, od]) => `  prompt: "Bạn là người kiểm trùng khung Đề ${n}. Repo: ${root}. Làm đúng docs/pipeline/frame-check-brief.md với ${w(newf)} và ${w(od)}; ghi ${w(o)}."`;
+  if (miss.length === outs.length) return [`${tag ? `Kiểm lại khung ${ids.length} câu vừa viết lại (${ids.join(', ')})` : 'Kiểm khung cả bộ'}: chạy ${cmdline(`check ${n}`)} rồi ${cmdline(fr)}; giao ${k} agent kiểm khung (Opus, agent riêng${k > 1 ? ', song song, mỗi agent một mảnh' : ''}):`, ...miss.map(prompt)];
+  if (miss.length) return [`Còn ${miss.length}/${k} mảnh kiểm khung chưa có kết quả: giao agent kiểm khung (Opus, agent riêng):`, ...miss.map(prompt)];
+  const newIds = new Set(c.sets.find((s) => s.id === `de-${n}`).questions.map((q) => q.id));
+  const oldIds = new Set([...c.sets.filter((s) => s.id !== `de-${n}`).flatMap((s) => s.questions), ...c.levels.flatMap((l) => l.questions)].map((q) => q.id));
+  const fl = [];
+  for (const out of outs) {
+    const one = readFrames({ strict: true, file: out });
+    const fe = framesErrors(one, newIds, oldIds);
+    if (fe.length) return [`${out} sai định dạng — giao lại agent kiểm khung:`, ...fe.slice(0, 4).map((e) => `  ${e}`)];
+    fl.push(...one);
+  }
   const sus = [...new Set(fl.map((x) => x.id))];
-  if (fl.length && !existsSync(join(W, fixed))) return [`Agent kiểm khung nghi ${sus.length} câu, ${fl.length} cặp (${sus.join(', ')}): giao 1 người soạn (Opus, agent riêng),`, `  prompt: "Bạn là người soạn. Repo: ${root}. Đọc docs/pipeline/author-brief.md và ${w(out)}; với mỗi câu bị nghi: so với câu bị nghi trùng (grep id trong src/content), viết lại nếu cùng việc + cùng điểm kiểm (hoặc cùng dữ kiện với câu khác cùng bộ), giữ thì nêu lý do. Sửa trong src/content/mock-sets/de-${n}.json (giữ id/type/level/answer), chạy ${cmdline(`check ${n}`)} tới ✓, ghi ${w(fixed)} (mỗi câu một dòng: '- <id>: viết lại' hoặc '- <id>: giữ: <lý do>'). Câu nào viết lại thì cập nhật dòng của nó trong ${w('nearest.json')} ('<id cũ>: <khác ở đâu>') và kiểm mã tình huống trong src/content/mock-sets/_topics.json (lệch nội dung thì đổi sang mã khớp, ≤ 3 câu/chủ đề, nêu trong câu trả lời). Trả lời ≤ 8 dòng."`];
+  const shown = outs.length === 1 ? w(outs[0]) : outs.map(w).join(', ');
+  if (fl.length && !existsSync(join(W, fixed))) return [`Agent kiểm khung nghi ${sus.length} câu, ${fl.length} cặp (${sus.join(', ')}): giao 1 người soạn (Opus, agent riêng),`, `  prompt: "Bạn là người soạn. Repo: ${root}. Đọc docs/pipeline/author-brief.md và ${shown}; với mỗi câu bị nghi: so với câu bị nghi trùng (grep id trong src/content), viết lại nếu cùng việc + cùng điểm kiểm (hoặc cùng dữ kiện với câu khác cùng bộ), giữ thì nêu lý do. Sửa trong src/content/mock-sets/de-${n}.json (giữ id/type/level/answer), chạy ${cmdline(`check ${n}`)} tới ✓, ghi ${w(fixed)} (mỗi câu một dòng: '- <id>: viết lại' hoặc '- <id>: giữ: <lý do>'). Câu nào viết lại thì cập nhật dòng của nó trong ${w('nearest.json')} ('<id cũ>: <khác ở đâu>') và kiểm mã tình huống trong src/content/mock-sets/_topics.json (lệch nội dung thì đổi sang mã khớp, ≤ 3 câu/chủ đề, không dùng mã trong avoidSituations hay mã đã dùng đủ maxSituationUses lần của _plan.json, nêu trong câu trả lời). Trả lời ≤ 8 dòng."`];
   return null;
 }
+// v8 AC-11-25: thẻ câu cũ cho một lượt — lượt kiểm lại chỉ gồm dạng liên quan (FRAME_REL), rồi chia mảnh theo FRAMES_MAX.
+function frameFiles(c, tag, ids) {
+  const set = c.sets.find((s) => s.id === `de-${n}`);
+  const old = [...c.sets.filter((s) => s.id !== set.id).flatMap((s) => s.questions), ...c.levels.flatMap((l) => l.questions)];
+  let keep = null;
+  if (tag) {
+    const all = [...c.sets.flatMap((s) => s.questions), ...c.levels.flatMap((l) => l.questions)];
+    const typeOf = new Map(all.map((q) => [q.id, q.type]));
+    const rel = frameRel(rd(join(root, 'scripts/lib/frame-pairs.json')), (id) => typeOf.get(id));
+    keep = relTypes(rel, [...new Set(set.questions.filter((q) => ids.includes(q.id)).map((q) => q.type))]);
+  }
+  const types = [...new Set(old.map((q) => q.type))].filter((t) => !keep || keep.has(t));
+  const groups = types.map((t) => ({ type: t, lines: old.filter((q) => q.type === t).map((q) => `- ${frameCard(q)}`) }));
+  return { set, old: old.filter((q) => types.includes(q.type)), olds: shardLines(groups, FRAMES_MAX) };
+}
+const FRAMES_MAX = Number(process.env.SET_PIPE_FRAMES_MAX ?? 80000);
 // Chỉ test hạ ngưỡng qua biến môi trường để chạy nhánh rút 60 ký tự / báo lỗi.
 const PACK_MAX = Number(process.env.SET_PIPE_PACK_MAX ?? 100000);
 const COMPARE_CHARS = 400;
@@ -212,6 +241,9 @@ if (cmd === 'start') {
       if (nid && ids.has(nid) && !compareFor(q, { bank: pool, assign: c.scale.topics?.assign ?? {}, limit: 10 }).some((x) => x.id === nid)) warns.push(`${q.id}: nearest ${nid} không thuộc 10 câu gần nhất máy tìm — chắc chắn đó là khung gần nhất?`);
     }
   }
+  // v8 AC-11-24: mã tránh / mã vượt số lần cho phép (đọc assign hiện tại — người sửa có thể đổi mã).
+  const plan = c.scale.plan ?? {};
+  errs.push(...situationErrors(qs.map((q) => q.id), { assign: c.scale.topics?.assign ?? {}, situations: c.scale.topics?.situations ?? [], avoid: plan.avoidSituations ?? [], avoidSince: plan.avoidSince ?? {}, maxUses: plan.maxSituationUses ?? Infinity, exceptions: plan.situationExceptions ?? {} }));
   const longest = qs.filter((q) => X.isUniqueLongest(q)).length;
   const uniq = [...new Set(errs)];
   console.log(uniq.length ? uniq.map((e) => `✗ ${e}`).join('\n') : '✓ không lỗi');
@@ -268,23 +300,26 @@ if (cmd === 'start') {
   console.log(`de-${n} vòng ${k}: ghi ${pack.items.length}×2 dòng; fail ${fails.length} câu`);
 } else if (cmd === 'frames') {
   // AC-11-17: thẻ khung cho agent kiểm (câu mới của bộ / mọi câu cũ theo dạng).
-  // AC-11-19: `frames <n> <tag> <id,id,…>` chỉ ghi frames-new-<tag>.md cho các câu vừa viết lại (kiểm lại), dùng chung frames-old.md.
+  // AC-11-19: `frames <n> <tag> <id,id,…>` ghi frames-new-<tag>.md cho các câu vừa viết lại (kiểm lại).
+  // v8 AC-11-25: lượt kiểm lại đọc frames-old-<tag>.md (chỉ dạng liên quan); file câu cũ > FRAMES_MAX chia mảnh -s<i>.
   const c = loadContent(root);
   const set = c.sets.find((s) => s.id === `de-${n}`);
   if (!set) fail(`Không có de-${n}.json`);
-  const old = [...c.sets.filter((s) => s.id !== set.id).flatMap((s) => s.questions), ...c.levels.flatMap((l) => l.questions)];
-  const O = ['# Câu cũ (theo dạng)', ''];
-  for (const t of [...new Set(old.map((q) => q.type))]) O.push(`## ${t}`, ...old.filter((q) => q.type === t).map((q) => `- ${frameCard(q)}`), '');
-  writeFileSync(join(W, 'frames-old.md'), O.join('\n'));
   const tag = kArg;
   const only = tag ? new Set(String(process.argv[5] ?? '').split(',').filter(Boolean)) : null;
   if (tag && !/^(pre|r\d+)$/.test(tag)) fail('tag phải là pre hoặc r<k>');
   if (only && ![...only].every((id) => set.questions.some((q) => q.id === id))) fail('id không thuộc bộ');
+  const { old, olds } = frameFiles(c, tag, only ? [...only] : null);
+  const sfx = tag ? `-${tag}` : '';
+  const names = olds.length === 1 ? [tag ? `frames-old-${tag}.md` : 'frames-old.md'] : olds.map((_, i) => `frames-old${sfx}-s${i + 1}.md`);
+  // Mảnh cũ của cùng lượt từ lần chạy trước (k khác) không được nằm lại.
+  for (const f of readdirSync(W)) if (new RegExp(`^frames-old${tag ? `-${tag}` : ''}(-s\\d+)?\\.md$`).test(f) && !names.includes(f)) rmSync(join(W, f));
+  olds.forEach((txt, i) => writeFileSync(join(W, names[i]), [`# Câu cũ (theo dạng${tag ? ', chỉ dạng liên quan' : ''})${olds.length > 1 ? ` — mảnh ${i + 1}/${olds.length}` : ''}`, '', txt, ''].join('\n')));
   const mine = set.questions.filter((q) => !only || only.has(q.id));
   const head = only ? [`# Câu vừa viết lại Đề ${n} (kiểm lại, ${tag})`, '', `So với câu cũ VÀ mọi câu khác của bộ (danh sách đầy đủ ở cuối).`, ''] : [`# Câu mới Đề ${n}`, ''];
   const rest = only ? ['', '# Các câu khác của bộ', '', ...set.questions.filter((q) => !only.has(q.id)).map((q) => `- [${q.type}] ${frameCard(q)}`)] : [];
   writeFileSync(join(W, tag ? `frames-new-${tag}.md` : 'frames-new.md'), [...head, ...mine.map((q) => `- [${q.type}] ${frameCard(q)}`), ...rest].join('\n'));
-  console.log(`frames${tag ? ` ${tag}` : ''}: ${mine.length} câu mới, ${old.length} câu cũ → tools/work/de-${n}/${tag ? `frames-new-${tag}.md` : 'frames-new.md'} + frames-old.md`);
+  console.log(`frames${tag ? ` ${tag}` : ''}: ${mine.length} câu mới, ${old.length} câu cũ, ${olds.length} mảnh (${olds.map((x) => x.length).join('/')} ký tự) → tools/work/de-${n}/${tag ? `frames-new-${tag}.md` : 'frames-new.md'} + ${names.join(', ')}`);
 } else if (cmd === 'next') {
   console.log(nextStep().join('\n'));
 } else if (cmd === 'status') {
@@ -321,7 +356,7 @@ function nextStep() {
   const last = new Map(k ? rd(join(W, `review-r${k}.json`)).items.map((x) => [x.itemId, x.hash]) : []);
   // Người soạn giữ nguyên câu có lý do → ghi keep-r<k>.md, vòng sau reviewer xem lý do đó (không kẹt vòng sửa).
   const unfixed = existsSync(join(W, `keep-r${k}.md`)) ? [] : items.filter((x) => last.get(x.itemId) === x.hash);
-  if (unfixed.length) return [`Sửa ${unfixed.length} câu fail (${unfixed.map((x) => x.itemId).join(', ')}): giao 1 người soạn (Opus, agent riêng),`, `  prompt: "Bạn là người soạn. Repo: ${root}. Đọc docs/pipeline/author-brief.md và ${w(`fails-r${k}.md`)}; sửa đúng các câu đó trong src/content/mock-sets/de-${n}.json (giữ id/type/level/answer), chạy ${cmdline(`check ${n}`)} tới ✓. Câu nào giữ nguyên có lý do thì ghi id + lý do vào ${w(`keep-r${k}.md`)}. Câu nào viết lại thì cập nhật dòng của nó trong ${w('nearest.json')} (\"<id cũ>: <khác ở đâu>\") và kiểm mã tình huống của nó trong src/content/mock-sets/_topics.json (lệch nội dung thì đổi sang mã khớp, ≤ 3 câu/chủ đề, nêu trong câu trả lời). Trả lời ≤ 10 dòng."`];
+  if (unfixed.length) return [`Sửa ${unfixed.length} câu fail (${unfixed.map((x) => x.itemId).join(', ')}): giao 1 người soạn (Opus, agent riêng),`, `  prompt: "Bạn là người soạn. Repo: ${root}. Đọc docs/pipeline/author-brief.md và ${w(`fails-r${k}.md`)}; sửa đúng các câu đó trong src/content/mock-sets/de-${n}.json (giữ id/type/level/answer), chạy ${cmdline(`check ${n}`)} tới ✓. Câu nào giữ nguyên có lý do thì ghi id + lý do vào ${w(`keep-r${k}.md`)}. Câu nào viết lại thì cập nhật dòng của nó trong ${w('nearest.json')} (\"<id cũ>: <khác ở đâu>\") và kiểm mã tình huống của nó trong src/content/mock-sets/_topics.json (lệch nội dung thì đổi sang mã khớp, ≤ 3 câu/chủ đề, không dùng mã trong avoidSituations hay mã đã dùng đủ maxSituationUses lần của _plan.json, nêu trong câu trả lời). Trả lời ≤ 10 dòng."`];
   if (items.length && n >= 13 && k >= 1) {
     // AC-11-19: câu fail vòng k đã viết lại → kiểm lại khung một lần trước vòng k+1.
     // Chỉ câu đã fail ở vòng k (fails-r<k>.md) và đã đổi hash — không tính câu đổi hash vì có ảnh mới.

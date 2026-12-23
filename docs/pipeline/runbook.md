@@ -12,6 +12,7 @@ của phiên trước. Agent soạn và reviewer luôn là agent riêng (Opus, n
 
 - Chỉ chạy `set-pipe` / `gen-art` và giao agent theo đúng prompt `next` in ra (thay `<k>`, `<x>`, `<ngày>`). Không tự đọc gói, mảnh đề,
   hay file duyệt vào ngữ cảnh: `set-pipe` in tóm tắt đủ dùng.
+- (v8) Kiểm khung: `next` có thể in nhiều prompt (mỗi mảnh frames-old một agent) — giao song song, mỗi agent một prompt.
 - Agent soạn 3 phần chạy song song; 2 reviewer chạy song song, độc lập (không gửi kết quả người này cho người kia). Gói duyệt > 50 mục thì
   vẫn giao một reviewer cho cả gói (đọc gói theo từng đoạn).
 - `gen-art.mjs` đọc `.env`: luôn lọc output `| grep -v -i -E "token|authorization|account"`. Không mở `.env`.

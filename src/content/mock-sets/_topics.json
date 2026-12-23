@@ -1,5 +1,5 @@
 {
-  "note": "Ma trận tình huống SPEC-7: mỗi câu của các đề thi thử (d1–d3) được gán một tình huống công sở (chủ đề × lĩnh vực × việc × vai). Quy tắc: trong một đề mỗi tình huống dùng tối đa 1 lần, mỗi chủ đề tối đa 3 câu; toàn danh mục chênh lệch số lần dùng ≤ 3. Danh mục rộng hơn số câu hiện có để phục vụ các đề sau. Số chủ đề > 25 vì 80 câu/đề với tối đa 3 câu/chủ đề cần ít nhất 27 chủ đề.",
+  "note": "Ma trận tình huống SPEC-7: mỗi câu của các đề thi thử (d1–d3) được gán một tình huống công sở (chủ đề × lĩnh vực × việc × vai). Quy tắc: trong một đề mỗi tình huống dùng tối đa 1 lần, mỗi chủ đề tối đa 3 câu; toàn danh mục chênh lệch số lần dùng ≤ 3. Danh mục rộng hơn số câu hiện có để phục vụ các đề sau. Số chủ đề > 25 vì 80 câu/đề với tối đa 3 câu/chủ đề cần ít nhất 27 chủ đề. SPEC-11 v8 (2026-12-23): thêm 190 mã lớp since 21 (5 mã/chủ đề) cho Đề 21–30; lệch lần dùng tính theo lớp.",
   "topics": [
     {
       "id": "business-trip",
@@ -1866,6 +1866,1716 @@
       "task": "họp",
       "role": "đối tác",
       "name": "Họp có phiên dịch với đối tác nước ngoài"
+    },
+    {
+      "id": "trip-advance-payment",
+      "topic": "business-trip",
+      "field": "kế toán",
+      "task": "xin phép",
+      "role": "cấp trên",
+      "name": "Xin tạm ứng chi phí trước chuyến công tác",
+      "since": 21
+    },
+    {
+      "id": "trip-souvenir-office",
+      "topic": "business-trip",
+      "field": "văn phòng",
+      "task": "chào hỏi",
+      "role": "đồng nghiệp",
+      "name": "Mang quà công tác về chia cho phòng",
+      "since": 21
+    },
+    {
+      "id": "trip-client-visit-route",
+      "topic": "business-trip",
+      "field": "đối ngoại",
+      "task": "điện thoại",
+      "role": "đối tác",
+      "name": "Hỏi đường và giờ đến văn phòng khách ở địa phương",
+      "since": 21
+    },
+    {
+      "id": "trip-overseas-insurance",
+      "topic": "business-trip",
+      "field": "tổng vụ",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Thủ tục bảo hiểm, giấy tờ trước khi công tác nước ngoài",
+      "since": 21
+    },
+    {
+      "id": "trip-day-or-overnight",
+      "topic": "business-trip",
+      "field": "văn phòng",
+      "task": "bàn bạc",
+      "role": "cấp trên",
+      "name": "Chọn đi về trong ngày hay ngủ lại khi công tác",
+      "since": 21
+    },
+    {
+      "id": "campus-recruit-briefing",
+      "topic": "recruitment",
+      "field": "nhân sự",
+      "task": "thông báo",
+      "role": "khách",
+      "name": "Buổi giới thiệu công ty cho sinh viên",
+      "since": 21
+    },
+    {
+      "id": "internship-program-plan",
+      "topic": "recruitment",
+      "field": "nhân sự",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Lên chương trình thực tập cho sinh viên",
+      "since": 21
+    },
+    {
+      "id": "referral-hiring",
+      "topic": "recruitment",
+      "field": "nhân sự",
+      "task": "nhờ vả",
+      "role": "cấp trên",
+      "name": "Giới thiệu người quen ứng tuyển vào công ty",
+      "since": 21
+    },
+    {
+      "id": "interview-panel-feedback",
+      "topic": "recruitment",
+      "field": "nhân sự",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Người phỏng vấn trao đổi đánh giá ứng viên",
+      "since": 21
+    },
+    {
+      "id": "newhire-onboarding-docs",
+      "topic": "recruitment",
+      "field": "nhân sự",
+      "task": "email",
+      "role": "khách",
+      "name": "Giấy tờ nhập công ty gửi người mới trúng tuyển",
+      "since": 21
+    },
+    {
+      "id": "training-feedback-survey",
+      "topic": "training",
+      "field": "nhân sự",
+      "task": "văn bản",
+      "role": "đồng nghiệp",
+      "name": "Phiếu đánh giá sau khoá đào tạo",
+      "since": 21
+    },
+    {
+      "id": "elearning-deadline",
+      "topic": "training",
+      "field": "nhân sự",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Nhắc hạn hoàn thành khoá học trực tuyến bắt buộc",
+      "since": 21
+    },
+    {
+      "id": "external-seminar-request",
+      "topic": "training",
+      "field": "nhân sự",
+      "task": "xin phép",
+      "role": "cấp trên",
+      "name": "Xin đi học hội thảo bên ngoài bằng chi phí công ty",
+      "since": 21
+    },
+    {
+      "id": "work-manual-newhire",
+      "topic": "training",
+      "field": "văn phòng",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Soạn sổ tay hướng dẫn công việc cho người mới",
+      "since": 21
+    },
+    {
+      "id": "qualification-support",
+      "topic": "training",
+      "field": "nhân sự",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Chế độ hỗ trợ thi chứng chỉ nghề nghiệp",
+      "since": 21
+    },
+    {
+      "id": "taxi-fare-approval",
+      "topic": "expenses",
+      "field": "kế toán",
+      "task": "xin phép",
+      "role": "cấp trên",
+      "name": "Đi taxi vì về muộn và xin duyệt thanh toán",
+      "since": 21
+    },
+    {
+      "id": "entertainment-expense-limit",
+      "topic": "expenses",
+      "field": "kế toán",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Bữa tiếp khách dự kiến vượt hạn mức, xin duyệt trước",
+      "since": 21
+    },
+    {
+      "id": "monthly-closing-deadline",
+      "topic": "expenses",
+      "field": "kế toán",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Hạn nộp chứng từ để chốt sổ cuối tháng",
+      "since": 21
+    },
+    {
+      "id": "commuter-pass-change",
+      "topic": "expenses",
+      "field": "tổng vụ",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Khai đổi tuyến đi làm và phụ cấp đi lại",
+      "since": 21
+    },
+    {
+      "id": "budget-overrun-explain",
+      "topic": "expenses",
+      "field": "kế toán",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Giải thích việc chi vượt ngân sách bộ phận",
+      "since": 21
+    },
+    {
+      "id": "order-cancellation-request",
+      "topic": "orders-delivery",
+      "field": "bán hàng",
+      "task": "điện thoại",
+      "role": "khách",
+      "name": "Khách xin huỷ đơn đã đặt",
+      "since": 21
+    },
+    {
+      "id": "partial-shipment-proposal",
+      "topic": "orders-delivery",
+      "field": "logistics",
+      "task": "bàn bạc",
+      "role": "khách",
+      "name": "Đề xuất giao trước một phần đơn hàng",
+      "since": 21
+    },
+    {
+      "id": "wrong-address-delivery",
+      "topic": "orders-delivery",
+      "field": "logistics",
+      "task": "xin lỗi",
+      "role": "khách",
+      "name": "Hàng giao sai địa chỉ do nhập nhầm",
+      "since": 21
+    },
+    {
+      "id": "order-form-error-check",
+      "topic": "orders-delivery",
+      "field": "bán hàng",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Kiểm tra lỗi trên phiếu đặt hàng trước khi gửi",
+      "since": 21
+    },
+    {
+      "id": "delivery-time-specified",
+      "topic": "orders-delivery",
+      "field": "logistics",
+      "task": "email",
+      "role": "khách",
+      "name": "Khách yêu cầu giao trong khung giờ chỉ định (phí, giới hạn của hãng vận chuyển)",
+      "since": 21
+    },
+    {
+      "id": "return-out-of-period",
+      "topic": "returns-complaints",
+      "field": "CSKH",
+      "task": "từ chối",
+      "role": "khách",
+      "name": "Khách muốn trả hàng khi đã quá thời hạn",
+      "since": 21
+    },
+    {
+      "id": "billing-error-complaint",
+      "topic": "returns-complaints",
+      "field": "CSKH",
+      "task": "xin lỗi",
+      "role": "khách",
+      "name": "Khách khiếu nại bị tính tiền sai",
+      "since": 21
+    },
+    {
+      "id": "complaint-escalation-boss",
+      "topic": "returns-complaints",
+      "field": "CSKH",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Báo cấp trên khiếu nại cần cấp trên trực tiếp xử lý",
+      "since": 21
+    },
+    {
+      "id": "staff-attitude-complaint",
+      "topic": "returns-complaints",
+      "field": "CSKH",
+      "task": "email",
+      "role": "khách",
+      "name": "Khiếu nại về thái độ của nhân viên",
+      "since": 21
+    },
+    {
+      "id": "complaint-log-sharing",
+      "topic": "returns-complaints",
+      "field": "CSKH",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Chia sẻ sổ ghi khiếu nại trong nhóm",
+      "since": 21
+    },
+    {
+      "id": "inspection-standard-revision",
+      "topic": "quality-production",
+      "field": "sản xuất/chất lượng",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Sửa tiêu chuẩn kiểm tra hàng nhập",
+      "since": 21
+    },
+    {
+      "id": "customer-audit-prep",
+      "topic": "quality-production",
+      "field": "sản xuất/chất lượng",
+      "task": "bàn bạc",
+      "role": "cấp trên",
+      "name": "Chuẩn bị đón khách đến đánh giá nhà máy",
+      "since": 21
+    },
+    {
+      "id": "lot-tracking-request",
+      "topic": "quality-production",
+      "field": "sản xuất/chất lượng",
+      "task": "email",
+      "role": "khách",
+      "name": "Khách hỏi số lô để truy xuất sản phẩm",
+      "since": 21
+    },
+    {
+      "id": "sample-approval-delay",
+      "topic": "quality-production",
+      "field": "sản xuất/chất lượng",
+      "task": "điện thoại",
+      "role": "đối tác",
+      "name": "Khách chậm duyệt mẫu nên chưa sản xuất hàng loạt được",
+      "since": 21
+    },
+    {
+      "id": "iso-certification-renewal",
+      "topic": "quality-production",
+      "field": "sản xuất/chất lượng",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Chuẩn bị gia hạn chứng nhận ISO",
+      "since": 21
+    },
+    {
+      "id": "shift-handover-line",
+      "topic": "production-line",
+      "field": "sản xuất/chất lượng",
+      "task": "báo cáo",
+      "role": "đồng nghiệp",
+      "name": "Bàn giao ca trên dây chuyền",
+      "since": 21
+    },
+    {
+      "id": "material-shortage-line",
+      "topic": "production-line",
+      "field": "sản xuất/chất lượng",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Đổi thứ tự sản xuất trong ca vì một nguyên liệu về muộn",
+      "since": 21
+    },
+    {
+      "id": "machine-maintenance-schedule",
+      "topic": "production-line",
+      "field": "sản xuất/chất lượng",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Lịch bảo dưỡng định kỳ máy móc",
+      "since": 21
+    },
+    {
+      "id": "temp-worker-instruction",
+      "topic": "production-line",
+      "field": "sản xuất/chất lượng",
+      "task": "chỉ dẫn",
+      "role": "cấp dưới",
+      "name": "Hướng dẫn nhân viên thời vụ trên dây chuyền",
+      "since": 21
+    },
+    {
+      "id": "production-trial-run",
+      "topic": "production-line",
+      "field": "sản xuất/chất lượng",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Chạy thử sản xuất mặt hàng mới",
+      "since": 21
+    },
+    {
+      "id": "expo-staff-rota",
+      "topic": "events-exhibitions",
+      "field": "marketing",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Phân ca đứng gian hàng triển lãm",
+      "since": 21
+    },
+    {
+      "id": "expo-materials-shipping",
+      "topic": "events-exhibitions",
+      "field": "marketing",
+      "task": "email",
+      "role": "đối tác",
+      "name": "Gửi hàng mẫu, đồ trưng bày đến hội chợ",
+      "since": 21
+    },
+    {
+      "id": "event-venue-booking",
+      "topic": "events-exhibitions",
+      "field": "tổng vụ",
+      "task": "điện thoại",
+      "role": "đối tác",
+      "name": "Đặt hội trường cho hội nghị khách hàng",
+      "since": 21
+    },
+    {
+      "id": "event-rain-plan",
+      "topic": "events-exhibitions",
+      "field": "tổng vụ",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Phương án khi trời mưa cho sự kiện ngoài trời",
+      "since": 21
+    },
+    {
+      "id": "event-speaker-request",
+      "topic": "events-exhibitions",
+      "field": "marketing",
+      "task": "email",
+      "role": "đối tác",
+      "name": "Mời diễn giả cho hội thảo",
+      "since": 21
+    },
+    {
+      "id": "meeting-minutes-taking",
+      "topic": "meetings",
+      "field": "văn phòng",
+      "task": "nhờ vả",
+      "role": "cấp trên",
+      "name": "Ghi biên bản và gửi sau cuộc họp",
+      "since": 21
+    },
+    {
+      "id": "meeting-agenda-overrun",
+      "topic": "meetings",
+      "field": "văn phòng",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Họp kéo dài, chủ toạ dồn nội dung còn lại",
+      "since": 21
+    },
+    {
+      "id": "meeting-opinion-dissent",
+      "topic": "meetings",
+      "field": "văn phòng",
+      "task": "họp",
+      "role": "cấp trên",
+      "name": "Nêu ý kiến khác trong họp một cách khéo léo",
+      "since": 21
+    },
+    {
+      "id": "meeting-decision-followup",
+      "topic": "meetings",
+      "field": "văn phòng",
+      "task": "email",
+      "role": "đồng nghiệp",
+      "name": "Email xác nhận ai làm gì, hạn khi nào sau khi họp quyết định",
+      "since": 21
+    },
+    {
+      "id": "meeting-absent-catchup",
+      "topic": "meetings",
+      "field": "văn phòng",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Hỏi lại nội dung cuộc họp mình vắng mặt",
+      "since": 21
+    },
+    {
+      "id": "multi-party-schedule-poll",
+      "topic": "meeting-scheduling",
+      "field": "văn phòng",
+      "task": "email",
+      "role": "đồng nghiệp",
+      "name": "Hỏi lịch nhiều người để chọn ngày họp",
+      "since": 21
+    },
+    {
+      "id": "online-meeting-invite",
+      "topic": "meeting-scheduling",
+      "field": "văn phòng",
+      "task": "email",
+      "role": "đối tác",
+      "name": "Gửi lời mời họp trực tuyến kèm đường dẫn",
+      "since": 21
+    },
+    {
+      "id": "regular-meeting-cancel",
+      "topic": "meeting-scheduling",
+      "field": "văn phòng",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Thông báo huỷ một buổi họp định kỳ",
+      "since": 21
+    },
+    {
+      "id": "executive-schedule-secretary",
+      "topic": "meeting-scheduling",
+      "field": "văn phòng",
+      "task": "điện thoại",
+      "role": "đồng nghiệp",
+      "name": "Xin lịch giám đốc qua thư ký",
+      "since": 21
+    },
+    {
+      "id": "meeting-materials-advance",
+      "topic": "meeting-scheduling",
+      "field": "văn phòng",
+      "task": "email",
+      "role": "đối tác",
+      "name": "Hạn và định dạng gửi tài liệu cho người dự họp đọc trước",
+      "since": 21
+    },
+    {
+      "id": "visitor-early-arrival",
+      "topic": "reception-visitors",
+      "field": "tổng vụ",
+      "task": "tiếp khách",
+      "role": "khách",
+      "name": "Khách đến sớm hơn giờ hẹn nhiều",
+      "since": 21
+    },
+    {
+      "id": "visitor-without-appointment",
+      "topic": "reception-visitors",
+      "field": "tổng vụ",
+      "task": "tiếp khách",
+      "role": "khách",
+      "name": "Khách đến không hẹn trước",
+      "since": 21
+    },
+    {
+      "id": "visitor-umbrella-coat",
+      "topic": "reception-visitors",
+      "field": "tổng vụ",
+      "task": "tiếp khách",
+      "role": "khách",
+      "name": "Giữ ô, áo khoác cho khách ngày mưa",
+      "since": 21
+    },
+    {
+      "id": "visitor-seeing-off",
+      "topic": "reception-visitors",
+      "field": "tổng vụ",
+      "task": "chào hỏi",
+      "role": "khách",
+      "name": "Tiễn khách ra thang máy, ra cửa",
+      "since": 21
+    },
+    {
+      "id": "visitor-wifi-request",
+      "topic": "reception-visitors",
+      "field": "tổng vụ",
+      "task": "hỏi đáp",
+      "role": "khách",
+      "name": "Khách xin dùng wifi, ổ cắm trong phòng họp",
+      "since": 21
+    },
+    {
+      "id": "phone-wrong-department",
+      "topic": "phone-messages",
+      "field": "văn phòng",
+      "task": "điện thoại",
+      "role": "khách",
+      "name": "Cuộc gọi nhầm bộ phận: hỏi lại nội dung rồi nối đúng nơi",
+      "since": 21
+    },
+    {
+      "id": "phone-bad-connection",
+      "topic": "phone-messages",
+      "field": "văn phòng",
+      "task": "điện thoại",
+      "role": "đối tác",
+      "name": "Điện thoại nghe không rõ, xin gọi lại",
+      "since": 21
+    },
+    {
+      "id": "phone-callback-promise",
+      "topic": "phone-messages",
+      "field": "văn phòng",
+      "task": "điện thoại",
+      "role": "khách",
+      "name": "Tra cứu xong rồi gọi lại trả lời khách theo giờ đã hẹn",
+      "since": 21
+    },
+    {
+      "id": "phone-sales-call-decline",
+      "topic": "phone-messages",
+      "field": "văn phòng",
+      "task": "từ chối",
+      "role": "khách",
+      "name": "Từ chối cuộc gọi chào hàng gọi đến",
+      "since": 21
+    },
+    {
+      "id": "phone-voicemail-message",
+      "topic": "phone-messages",
+      "field": "văn phòng",
+      "task": "điện thoại",
+      "role": "đối tác",
+      "name": "Mình gọi đi gặp hộp thư thoại, để lại lời nhắn ngắn gọn",
+      "since": 21
+    },
+    {
+      "id": "email-cc-bcc-usage",
+      "topic": "email-documents",
+      "field": "văn phòng",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Cách dùng CC/BCC khi gửi email cho nhiều người",
+      "since": 21
+    },
+    {
+      "id": "document-version-mixup",
+      "topic": "email-documents",
+      "field": "văn phòng",
+      "task": "xin lỗi",
+      "role": "đối tác",
+      "name": "Gửi nhầm bản nháp cũ của tài liệu cho đối tác, gửi lại bản đúng",
+      "since": 21
+    },
+    {
+      "id": "document-approval-circulation",
+      "topic": "email-documents",
+      "field": "văn phòng",
+      "task": "văn bản",
+      "role": "cấp trên",
+      "name": "Trình văn bản xin duyệt qua nhiều cấp",
+      "since": 21
+    },
+    {
+      "id": "fax-to-email-switch",
+      "topic": "email-documents",
+      "field": "văn phòng",
+      "task": "thông báo",
+      "role": "đối tác",
+      "name": "Thông báo chuyển từ fax sang email",
+      "since": 21
+    },
+    {
+      "id": "email-reply-delay-apology",
+      "topic": "email-documents",
+      "field": "văn phòng",
+      "task": "email",
+      "role": "khách",
+      "name": "Xin lỗi vì trả lời email chậm",
+      "since": 21
+    },
+    {
+      "id": "daily-report-format",
+      "topic": "reports-sales",
+      "field": "văn phòng",
+      "task": "văn bản",
+      "role": "cấp trên",
+      "name": "Viết nhật báo công việc theo mẫu mới",
+      "since": 21
+    },
+    {
+      "id": "sales-forecast-revision",
+      "topic": "reports-sales",
+      "field": "bán hàng",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Điều chỉnh dự báo doanh số quý",
+      "since": 21
+    },
+    {
+      "id": "branch-sales-comparison",
+      "topic": "reports-sales",
+      "field": "bán hàng",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "So sánh doanh số giữa các chi nhánh",
+      "since": 21
+    },
+    {
+      "id": "report-data-error",
+      "topic": "reports-sales",
+      "field": "văn phòng",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Phát hiện số liệu sai trong báo cáo đã nộp",
+      "since": 21
+    },
+    {
+      "id": "customer-visit-log",
+      "topic": "reports-sales",
+      "field": "bán hàng",
+      "task": "văn bản",
+      "role": "đồng nghiệp",
+      "name": "Ghi chép và chia sẻ nội dung đi thăm khách",
+      "since": 21
+    },
+    {
+      "id": "project-member-selection",
+      "topic": "planning-projects",
+      "field": "quản lý",
+      "task": "bàn bạc",
+      "role": "cấp trên",
+      "name": "Chọn thành viên cho dự án mới",
+      "since": 21
+    },
+    {
+      "id": "project-scope-change",
+      "topic": "planning-projects",
+      "field": "quản lý",
+      "task": "đàm phán",
+      "role": "đối tác",
+      "name": "Khách yêu cầu thêm phạm vi dự án",
+      "since": 21
+    },
+    {
+      "id": "project-retrospective",
+      "topic": "planning-projects",
+      "field": "quản lý",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Họp rút kinh nghiệm sau khi xong dự án",
+      "since": 21
+    },
+    {
+      "id": "task-progress-board",
+      "topic": "planning-projects",
+      "field": "văn phòng",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Dùng bảng quản lý tiến độ công việc chung",
+      "since": 21
+    },
+    {
+      "id": "project-budget-approval",
+      "topic": "planning-projects",
+      "field": "quản lý",
+      "task": "xin phép",
+      "role": "cấp trên",
+      "name": "Xin duyệt ngân sách dự án",
+      "since": 21
+    },
+    {
+      "id": "phishing-email-report",
+      "topic": "it-systems",
+      "field": "IT",
+      "task": "báo cáo",
+      "role": "đồng nghiệp",
+      "name": "Báo email lừa đảo đáng ngờ",
+      "since": 21
+    },
+    {
+      "id": "device-loss-report",
+      "topic": "it-systems",
+      "field": "IT",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Làm mất máy tính hay USB có dữ liệu công ty",
+      "since": 21
+    },
+    {
+      "id": "software-install-request",
+      "topic": "it-systems",
+      "field": "IT",
+      "task": "xin phép",
+      "role": "đồng nghiệp",
+      "name": "Xin cài phần mềm và cấp giấy phép sử dụng",
+      "since": 21
+    },
+    {
+      "id": "data-backup-rule",
+      "topic": "it-systems",
+      "field": "IT",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Quy định sao lưu dữ liệu",
+      "since": 21
+    },
+    {
+      "id": "shared-folder-access",
+      "topic": "it-systems",
+      "field": "IT",
+      "task": "nhờ vả",
+      "role": "đồng nghiệp",
+      "name": "Xin quyền truy cập thư mục dùng chung",
+      "since": 21
+    },
+    {
+      "id": "flex-core-time",
+      "topic": "work-style",
+      "field": "nhân sự",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Hỏi giờ cốt lõi khi mới áp dụng giờ linh hoạt (họp sớm, về sớm)",
+      "since": 21
+    },
+    {
+      "id": "free-address-seating",
+      "topic": "work-style",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Chỗ ngồi tự do không cố định trong văn phòng",
+      "since": 21
+    },
+    {
+      "id": "no-overtime-day",
+      "topic": "work-style",
+      "field": "nhân sự",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Ngày không làm thêm giờ: sắp xếp việc gấp cuối ngày",
+      "since": 21
+    },
+    {
+      "id": "remote-communication-rules",
+      "topic": "work-style",
+      "field": "văn phòng",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Quy tắc liên lạc khi làm việc từ xa",
+      "since": 21
+    },
+    {
+      "id": "satellite-office-use",
+      "topic": "work-style",
+      "field": "tổng vụ",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Dùng văn phòng vệ tinh gần nhà",
+      "since": 21
+    },
+    {
+      "id": "stress-check-notice",
+      "topic": "health-safety",
+      "field": "nhân sự",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Thông báo kiểm tra mức căng thẳng định kỳ",
+      "since": 21
+    },
+    {
+      "id": "flu-prevention-rules",
+      "topic": "health-safety",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Quy định phòng lây cúm trong công ty",
+      "since": 21
+    },
+    {
+      "id": "near-miss-report",
+      "topic": "health-safety",
+      "field": "sản xuất/chất lượng",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Báo cáo sự cố suýt gây tai nạn",
+      "since": 21
+    },
+    {
+      "id": "heavy-lifting-safety",
+      "topic": "health-safety",
+      "field": "logistics",
+      "task": "chỉ dẫn",
+      "role": "đồng nghiệp",
+      "name": "An toàn khi bê vác vật nặng",
+      "since": 21
+    },
+    {
+      "id": "typhoon-commute-policy",
+      "topic": "health-safety",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Đi làm hay nghỉ khi có bão",
+      "since": 21
+    },
+    {
+      "id": "forklift-license-rule",
+      "topic": "warehouse-logistics",
+      "field": "logistics",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Quy định giấy phép lái xe nâng trong kho",
+      "since": 21
+    },
+    {
+      "id": "warehouse-layout-change",
+      "topic": "warehouse-logistics",
+      "field": "logistics",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Sắp xếp lại vị trí để hàng trong kho",
+      "since": 21
+    },
+    {
+      "id": "packaging-material-reduce",
+      "topic": "warehouse-logistics",
+      "field": "logistics",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Giảm vật liệu đóng gói khi gửi hàng",
+      "since": 21
+    },
+    {
+      "id": "carrier-rate-increase",
+      "topic": "warehouse-logistics",
+      "field": "logistics",
+      "task": "đàm phán",
+      "role": "đối tác",
+      "name": "Hãng vận chuyển báo tăng cước",
+      "since": 21
+    },
+    {
+      "id": "cold-chain-temperature",
+      "topic": "warehouse-logistics",
+      "field": "logistics",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Quản lý nhiệt độ hàng lạnh khi vận chuyển",
+      "since": 21
+    },
+    {
+      "id": "volume-discount-request",
+      "topic": "price-contract",
+      "field": "bán hàng",
+      "task": "đàm phán",
+      "role": "khách",
+      "name": "Khách đòi giảm giá theo số lượng: đề xuất bậc giá theo lô",
+      "since": 21
+    },
+    {
+      "id": "contract-renewal-terms",
+      "topic": "price-contract",
+      "field": "bán hàng",
+      "task": "bàn bạc",
+      "role": "đối tác",
+      "name": "Gia hạn hợp đồng kèm đổi điều kiện",
+      "since": 21
+    },
+    {
+      "id": "nda-signing",
+      "topic": "price-contract",
+      "field": "bán hàng",
+      "task": "email",
+      "role": "đối tác",
+      "name": "Ký thoả thuận bảo mật trước khi trao đổi thông tin",
+      "since": 21
+    },
+    {
+      "id": "estimate-validity-period",
+      "topic": "price-contract",
+      "field": "bán hàng",
+      "task": "hỏi đáp",
+      "role": "khách",
+      "name": "Khách hỏi hạn hiệu lực của báo giá",
+      "since": 21
+    },
+    {
+      "id": "contract-termination-notice",
+      "topic": "price-contract",
+      "field": "quản lý",
+      "task": "văn bản",
+      "role": "đối tác",
+      "name": "Thông báo chấm dứt hợp đồng",
+      "since": 21
+    },
+    {
+      "id": "customer-testimonial-request",
+      "topic": "marketing-pr",
+      "field": "marketing",
+      "task": "nhờ vả",
+      "role": "khách",
+      "name": "Xin khách cho đăng ý kiến dùng sản phẩm",
+      "since": 21
+    },
+    {
+      "id": "website-renewal",
+      "topic": "marketing-pr",
+      "field": "marketing",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Làm mới trang web công ty",
+      "since": 21
+    },
+    {
+      "id": "ad-agency-proposal",
+      "topic": "marketing-pr",
+      "field": "marketing",
+      "task": "họp",
+      "role": "đối tác",
+      "name": "Nghe đề xuất của công ty quảng cáo",
+      "since": 21
+    },
+    {
+      "id": "sample-giveaway-campaign",
+      "topic": "marketing-pr",
+      "field": "marketing",
+      "task": "bàn bạc",
+      "role": "cấp trên",
+      "name": "Chiến dịch phát hàng mẫu dùng thử",
+      "since": 21
+    },
+    {
+      "id": "press-inquiry-response",
+      "topic": "marketing-pr",
+      "field": "marketing",
+      "task": "điện thoại",
+      "role": "đối tác",
+      "name": "Trả lời phóng viên gọi điện hỏi",
+      "since": 21
+    },
+    {
+      "id": "childcare-leave-return",
+      "topic": "leave-hr",
+      "field": "nhân sự",
+      "task": "bàn bạc",
+      "role": "cấp trên",
+      "name": "Nghỉ chăm con và quay lại làm việc",
+      "since": 21
+    },
+    {
+      "id": "paid-leave-usage-push",
+      "topic": "leave-hr",
+      "field": "nhân sự",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Công ty khuyến khích dùng hết phép năm",
+      "since": 21
+    },
+    {
+      "id": "address-change-report",
+      "topic": "leave-hr",
+      "field": "nhân sự",
+      "task": "văn bản",
+      "role": "đồng nghiệp",
+      "name": "Khai báo đổi địa chỉ với bộ phận nhân sự",
+      "since": 21
+    },
+    {
+      "id": "year-end-tax-docs",
+      "topic": "leave-hr",
+      "field": "nhân sự",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Nộp giấy tờ quyết toán thuế cuối năm",
+      "since": 21
+    },
+    {
+      "id": "bereavement-leave",
+      "topic": "leave-hr",
+      "field": "nhân sự",
+      "task": "xin phép",
+      "role": "cấp trên",
+      "name": "Xin nghỉ phép vì việc hiếu trong gia đình",
+      "since": 21
+    },
+    {
+      "id": "cover-colleague-task",
+      "topic": "workplace-relations",
+      "field": "văn phòng",
+      "task": "nhờ vả",
+      "role": "đồng nghiệp",
+      "name": "Làm hộ việc của đồng nghiệp đang bận",
+      "since": 21
+    },
+    {
+      "id": "mistake-apology-colleague",
+      "topic": "workplace-relations",
+      "field": "văn phòng",
+      "task": "xin lỗi",
+      "role": "đồng nghiệp",
+      "name": "Xin lỗi đồng nghiệp vì mình làm sai",
+      "since": 21
+    },
+    {
+      "id": "junior-work-advice",
+      "topic": "workplace-relations",
+      "field": "văn phòng",
+      "task": "bàn bạc",
+      "role": "cấp dưới",
+      "name": "Góp ý cho đàn em về cách làm việc",
+      "since": 21
+    },
+    {
+      "id": "borrow-item-colleague",
+      "topic": "workplace-relations",
+      "field": "văn phòng",
+      "task": "nhờ vả",
+      "role": "đồng nghiệp",
+      "name": "Mượn đồ của đồng nghiệp",
+      "since": 21
+    },
+    {
+      "id": "thank-colleague-help",
+      "topic": "workplace-relations",
+      "field": "văn phòng",
+      "task": "chào hỏi",
+      "role": "đồng nghiệp",
+      "name": "Cảm ơn đồng nghiệp đã giúp đỡ",
+      "since": 21
+    },
+    {
+      "id": "year-end-greeting-client",
+      "topic": "greetings-etiquette",
+      "field": "đối ngoại",
+      "task": "chào hỏi",
+      "role": "khách",
+      "name": "Lời chào cuối năm, đầu năm với khách hàng",
+      "since": 21
+    },
+    {
+      "id": "uchi-soto-honorifics",
+      "topic": "greetings-etiquette",
+      "field": "đối ngoại",
+      "task": "điện thoại",
+      "role": "khách",
+      "name": "Cách gọi cấp trên mình trước mặt khách",
+      "since": 21
+    },
+    {
+      "id": "seating-order",
+      "topic": "greetings-etiquette",
+      "field": "đối ngoại",
+      "task": "chỉ dẫn",
+      "role": "cấp trên",
+      "name": "Thứ tự chỗ ngồi trong phòng và trên xe",
+      "since": 21
+    },
+    {
+      "id": "visit-client-etiquette",
+      "topic": "greetings-etiquette",
+      "field": "đối ngoại",
+      "task": "tiếp khách",
+      "role": "khách",
+      "name": "Phép lịch sự khi đến thăm công ty khách",
+      "since": 21
+    },
+    {
+      "id": "going-out-return-greeting",
+      "topic": "greetings-etiquette",
+      "field": "văn phòng",
+      "task": "chào hỏi",
+      "role": "đồng nghiệp",
+      "name": "Chào khi ra ngoài và khi trở về văn phòng",
+      "since": 21
+    },
+    {
+      "id": "monitor-cable-request",
+      "topic": "office-equipment",
+      "field": "IT",
+      "task": "nhờ vả",
+      "role": "đồng nghiệp",
+      "name": "Xin thêm màn hình, dây cáp cho bàn làm việc",
+      "since": 21
+    },
+    {
+      "id": "projector-setup",
+      "topic": "office-equipment",
+      "field": "văn phòng",
+      "task": "thao tác",
+      "role": "đồng nghiệp",
+      "name": "Chuẩn bị máy chiếu cho buổi trình bày",
+      "since": 21
+    },
+    {
+      "id": "shredder-confidential",
+      "topic": "office-equipment",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Huỷ tài liệu mật bằng máy huỷ giấy",
+      "since": 21
+    },
+    {
+      "id": "equipment-lending-log",
+      "topic": "office-equipment",
+      "field": "tổng vụ",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Sổ mượn thiết bị dùng chung (máy tính bảng, máy ảnh)",
+      "since": 21
+    },
+    {
+      "id": "desk-phone-forwarding",
+      "topic": "office-equipment",
+      "field": "văn phòng",
+      "task": "thao tác",
+      "role": "đồng nghiệp",
+      "name": "Cài chuyển tiếp cuộc gọi của điện thoại bàn",
+      "since": 21
+    },
+    {
+      "id": "competitor-comparison-ask",
+      "topic": "sales",
+      "field": "bán hàng",
+      "task": "giải thích",
+      "role": "khách",
+      "name": "Khách hỏi so sánh với sản phẩm của đối thủ",
+      "since": 21
+    },
+    {
+      "id": "demo-product-visit",
+      "topic": "sales",
+      "field": "bán hàng",
+      "task": "tiếp khách",
+      "role": "khách",
+      "name": "Mang máy mẫu đến trình diễn cho khách",
+      "since": 21
+    },
+    {
+      "id": "lost-deal-followup",
+      "topic": "sales",
+      "field": "bán hàng",
+      "task": "điện thoại",
+      "role": "khách",
+      "name": "Hỏi lý do sau khi mất một thương vụ",
+      "since": 21
+    },
+    {
+      "id": "client-referral",
+      "topic": "sales",
+      "field": "bán hàng",
+      "task": "email",
+      "role": "khách",
+      "name": "Khách cũ giới thiệu khách mới",
+      "since": 21
+    },
+    {
+      "id": "free-trial-offer",
+      "topic": "sales",
+      "field": "bán hàng",
+      "task": "bàn bạc",
+      "role": "khách",
+      "name": "Đề nghị khách dùng thử miễn phí",
+      "since": 21
+    },
+    {
+      "id": "territory-reassignment",
+      "topic": "sales-management",
+      "field": "bán hàng",
+      "task": "thông báo",
+      "role": "cấp trên",
+      "name": "Phân lại khu vực phụ trách kinh doanh",
+      "since": 21
+    },
+    {
+      "id": "store-staff-shift",
+      "topic": "sales-management",
+      "field": "bán hàng",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Xếp ca nhân viên cửa hàng",
+      "since": 21
+    },
+    {
+      "id": "store-stock-transfer",
+      "topic": "sales-management",
+      "field": "bán hàng",
+      "task": "điện thoại",
+      "role": "đồng nghiệp",
+      "name": "Điều hàng giữa các cửa hàng",
+      "since": 21
+    },
+    {
+      "id": "sales-incentive-program",
+      "topic": "sales-management",
+      "field": "quản lý",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Chế độ thưởng theo doanh số",
+      "since": 21
+    },
+    {
+      "id": "key-account-handover",
+      "topic": "sales-management",
+      "field": "bán hàng",
+      "task": "bàn bạc",
+      "role": "cấp trên",
+      "name": "Bàn giao khách hàng lớn cho người khác phụ trách",
+      "since": 21
+    },
+    {
+      "id": "mid-term-plan-briefing",
+      "topic": "strategy-management",
+      "field": "quản lý",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Trình bày kế hoạch kinh doanh trung hạn",
+      "since": 21
+    },
+    {
+      "id": "cost-reduction-target",
+      "topic": "strategy-management",
+      "field": "quản lý",
+      "task": "họp",
+      "role": "cấp trên",
+      "name": "Chỉ tiêu cắt giảm chi phí toàn công ty",
+      "since": 21
+    },
+    {
+      "id": "business-succession",
+      "topic": "strategy-management",
+      "field": "quản lý",
+      "task": "phỏng vấn",
+      "role": "đối tác",
+      "name": "Kế thừa doanh nghiệp gia đình",
+      "since": 21
+    },
+    {
+      "id": "digital-transformation",
+      "topic": "strategy-management",
+      "field": "quản lý",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Số hoá quy trình làm việc giấy tờ",
+      "since": 21
+    },
+    {
+      "id": "sustainability-report",
+      "topic": "strategy-management",
+      "field": "quản lý",
+      "task": "văn bản",
+      "role": "đối tác",
+      "name": "Báo cáo phát triển bền vững, giảm phát thải",
+      "since": 21
+    },
+    {
+      "id": "supplier-price-increase",
+      "topic": "purchasing-suppliers",
+      "field": "mua hàng",
+      "task": "đàm phán",
+      "role": "đối tác",
+      "name": "Nhà cung cấp đề nghị tăng giá",
+      "since": 21
+    },
+    {
+      "id": "supplier-delivery-delay",
+      "topic": "purchasing-suppliers",
+      "field": "mua hàng",
+      "task": "điện thoại",
+      "role": "đối tác",
+      "name": "Nhà cung cấp báo trễ vài ngày: chờ, đổi hàng thay thế hay chia đợt giao",
+      "since": 21
+    },
+    {
+      "id": "multi-sourcing",
+      "topic": "purchasing-suppliers",
+      "field": "mua hàng",
+      "task": "họp",
+      "role": "cấp trên",
+      "name": "Mua từ hai nhà cung cấp để giảm rủi ro",
+      "since": 21
+    },
+    {
+      "id": "supplier-factory-audit",
+      "topic": "purchasing-suppliers",
+      "field": "mua hàng",
+      "task": "bàn bạc",
+      "role": "đối tác",
+      "name": "Đến kiểm tra nhà máy của nhà cung cấp",
+      "since": 21
+    },
+    {
+      "id": "purchase-approval-limit",
+      "topic": "purchasing-suppliers",
+      "field": "mua hàng",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Hạn mức tiền cần duyệt khi mua hàng",
+      "since": 21
+    },
+    {
+      "id": "golf-invitation-decline",
+      "topic": "entertaining",
+      "field": "đối ngoại",
+      "task": "từ chối",
+      "role": "khách",
+      "name": "Khéo từ chối lời mời chơi golf của khách",
+      "since": 21
+    },
+    {
+      "id": "dinner-payment-handling",
+      "topic": "entertaining",
+      "field": "đối ngoại",
+      "task": "thao tác",
+      "role": "cấp trên",
+      "name": "Thanh toán bữa tiếp khách",
+      "since": 21
+    },
+    {
+      "id": "guest-diet-check",
+      "topic": "entertaining",
+      "field": "đối ngoại",
+      "task": "hỏi đáp",
+      "role": "khách",
+      "name": "Hỏi trước khách có kiêng món gì",
+      "since": 21
+    },
+    {
+      "id": "thanks-after-dinner",
+      "topic": "entertaining",
+      "field": "đối ngoại",
+      "task": "email",
+      "role": "khách",
+      "name": "Cảm ơn sau buổi được khách mời ăn",
+      "since": 21
+    },
+    {
+      "id": "gift-for-foreign-guest",
+      "topic": "entertaining",
+      "field": "đối ngoại",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Chọn quà cho khách nước ngoài",
+      "since": 21
+    },
+    {
+      "id": "faq-page-update",
+      "topic": "customer-support",
+      "field": "CSKH",
+      "task": "họp",
+      "role": "đồng nghiệp",
+      "name": "Cập nhật trang câu hỏi thường gặp",
+      "since": 21
+    },
+    {
+      "id": "chat-support-launch",
+      "topic": "customer-support",
+      "field": "CSKH",
+      "task": "thông báo",
+      "role": "khách",
+      "name": "Mở kênh hỗ trợ khách qua chat",
+      "since": 21
+    },
+    {
+      "id": "repair-request-handling",
+      "topic": "customer-support",
+      "field": "CSKH",
+      "task": "điện thoại",
+      "role": "khách",
+      "name": "Tiếp nhận yêu cầu sửa chữa sản phẩm",
+      "since": 21
+    },
+    {
+      "id": "membership-points-inquiry",
+      "topic": "customer-support",
+      "field": "CSKH",
+      "task": "hỏi đáp",
+      "role": "khách",
+      "name": "Khách hỏi về điểm thành viên",
+      "since": 21
+    },
+    {
+      "id": "elderly-customer-guide",
+      "topic": "customer-support",
+      "field": "CSKH",
+      "task": "giải thích",
+      "role": "khách",
+      "name": "Hướng dẫn khách lớn tuổi dùng sản phẩm",
+      "since": 21
+    },
+    {
+      "id": "self-evaluation-sheet",
+      "topic": "evaluation-career",
+      "field": "nhân sự",
+      "task": "văn bản",
+      "role": "cấp trên",
+      "name": "Viết phiếu tự đánh giá cuối kỳ",
+      "since": 21
+    },
+    {
+      "id": "internal-job-posting",
+      "topic": "evaluation-career",
+      "field": "nhân sự",
+      "task": "xin phép",
+      "role": "cấp trên",
+      "name": "Ứng tuyển vị trí tuyển nội bộ",
+      "since": 21
+    },
+    {
+      "id": "overseas-assignment-offer",
+      "topic": "evaluation-career",
+      "field": "nhân sự",
+      "task": "bàn bạc",
+      "role": "cấp trên",
+      "name": "Được đề nghị biệt phái ra nước ngoài",
+      "since": 21
+    },
+    {
+      "id": "goal-setting-interview",
+      "topic": "evaluation-career",
+      "field": "nhân sự",
+      "task": "phỏng vấn",
+      "role": "cấp trên",
+      "name": "Đặt mục tiêu đầu kỳ với cấp trên",
+      "since": 21
+    },
+    {
+      "id": "mentor-assignment",
+      "topic": "evaluation-career",
+      "field": "nhân sự",
+      "task": "thông báo",
+      "role": "cấp trên",
+      "name": "Được giao làm người kèm cặp nhân viên mới",
+      "since": 21
+    },
+    {
+      "id": "patent-check",
+      "topic": "product-development",
+      "field": "R&D",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Kiểm tra bằng sáng chế trước khi phát triển",
+      "since": 21
+    },
+    {
+      "id": "prototype-cost-overrun",
+      "topic": "product-development",
+      "field": "R&D",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Chi phí làm mẫu thử vượt dự kiến",
+      "since": 21
+    },
+    {
+      "id": "user-interview-plan",
+      "topic": "product-development",
+      "field": "R&D",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Phỏng vấn người dùng trước khi thiết kế",
+      "since": 21
+    },
+    {
+      "id": "joint-development-partner",
+      "topic": "product-development",
+      "field": "R&D",
+      "task": "đàm phán",
+      "role": "đối tác",
+      "name": "Phát triển chung sản phẩm với công ty khác",
+      "since": 21
+    },
+    {
+      "id": "product-launch-date",
+      "topic": "product-development",
+      "field": "marketing",
+      "task": "họp",
+      "role": "cấp trên",
+      "name": "Chọn ngày ra mắt theo mùa bán hàng và lịch của đối thủ",
+      "since": 21
+    },
+    {
+      "id": "aircon-temperature",
+      "topic": "office-facilities",
+      "field": "tổng vụ",
+      "task": "nhờ vả",
+      "role": "đồng nghiệp",
+      "name": "Điều chỉnh nhiệt độ điều hoà văn phòng",
+      "since": 21
+    },
+    {
+      "id": "elevator-maintenance",
+      "topic": "office-facilities",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Thang máy bảo trì nhiều ngày: đổi cách nhận hàng, đón khách",
+      "since": 21
+    },
+    {
+      "id": "security-card-entry",
+      "topic": "office-facilities",
+      "field": "tổng vụ",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Thẻ ra vào và giờ khoá cửa toà nhà",
+      "since": 21
+    },
+    {
+      "id": "office-cleaning-day",
+      "topic": "office-facilities",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Ngày tổng vệ sinh văn phòng",
+      "since": 21
+    },
+    {
+      "id": "bicycle-parking-rule",
+      "topic": "office-facilities",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Quy định chỗ để xe đạp của nhân viên",
+      "since": 21
+    },
+    {
+      "id": "break-room-rules",
+      "topic": "office-life",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Quy định dùng phòng nghỉ và bếp chung",
+      "since": 21
+    },
+    {
+      "id": "gift-money-collection",
+      "topic": "office-life",
+      "field": "văn phòng",
+      "task": "nhờ vả",
+      "role": "đồng nghiệp",
+      "name": "Góp tiền mua quà cho đồng nghiệp",
+      "since": 21
+    },
+    {
+      "id": "club-activity-invite",
+      "topic": "office-life",
+      "field": "văn phòng",
+      "task": "mời",
+      "role": "đồng nghiệp",
+      "name": "Rủ tham gia câu lạc bộ của công ty",
+      "since": 21
+    },
+    {
+      "id": "year-end-party-planning",
+      "topic": "office-life",
+      "field": "văn phòng",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Tổ chức tiệc tất niên của phòng",
+      "since": 21
+    },
+    {
+      "id": "volunteer-activity",
+      "topic": "office-life",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Hoạt động tình nguyện của công ty",
+      "since": 21
+    },
+    {
+      "id": "company-seal-request",
+      "topic": "admin-procedures",
+      "field": "tổng vụ",
+      "task": "xin phép",
+      "role": "cấp trên",
+      "name": "Xin đóng dấu công ty lên văn bản",
+      "since": 21
+    },
+    {
+      "id": "employment-certificate",
+      "topic": "admin-procedures",
+      "field": "nhân sự",
+      "task": "nhờ vả",
+      "role": "đồng nghiệp",
+      "name": "Xin giấy xác nhận đang làm việc",
+      "since": 21
+    },
+    {
+      "id": "document-retention-rule",
+      "topic": "admin-procedures",
+      "field": "tổng vụ",
+      "task": "thông báo",
+      "role": "đồng nghiệp",
+      "name": "Quy định lưu giữ và huỷ hồ sơ",
+      "since": 21
+    },
+    {
+      "id": "company-mail-postage",
+      "topic": "admin-procedures",
+      "field": "tổng vụ",
+      "task": "hỏi đáp",
+      "role": "đồng nghiệp",
+      "name": "Gửi bưu phẩm, thư của công ty",
+      "since": 21
+    },
+    {
+      "id": "company-insurance-claim",
+      "topic": "admin-procedures",
+      "field": "tổng vụ",
+      "task": "báo cáo",
+      "role": "cấp trên",
+      "name": "Khai báo bảo hiểm khi tài sản công ty bị hỏng",
+      "since": 21
+    },
+    {
+      "id": "export-customs-procedure",
+      "topic": "international-business",
+      "field": "logistics",
+      "task": "email",
+      "role": "đối tác",
+      "name": "Thủ tục hải quan khi xuất hàng",
+      "since": 21
+    },
+    {
+      "id": "foreign-staff-support",
+      "topic": "international-business",
+      "field": "nhân sự",
+      "task": "bàn bạc",
+      "role": "đồng nghiệp",
+      "name": "Hỗ trợ nhân viên người nước ngoài mới đến",
+      "since": 21
+    },
+    {
+      "id": "overseas-holiday-schedule",
+      "topic": "international-business",
+      "field": "đối ngoại",
+      "task": "email",
+      "role": "đối tác",
+      "name": "Lịch nghỉ lễ khác nhau của đối tác nước ngoài",
+      "since": 21
+    },
+    {
+      "id": "trade-terms-freight",
+      "topic": "international-business",
+      "field": "đối ngoại",
+      "task": "đàm phán",
+      "role": "đối tác",
+      "name": "Xác nhận điều kiện giao hàng quốc tế, bên nào chịu cước",
+      "since": 21
+    },
+    {
+      "id": "cultural-difference-consult",
+      "topic": "international-business",
+      "field": "đối ngoại",
+      "task": "bàn bạc",
+      "role": "cấp trên",
+      "name": "Khác biệt văn hoá khi làm việc với đối tác nước ngoài",
+      "since": 21
     }
   ],
   "assign": {

@@ -1,6 +1,6 @@
 # SPEC-11: Tối ưu quy trình soạn bộ đề (giảm token, tăng chất lượng)
 
-- Trạng thái: Draft (v7 — 5 cải tiến sau đo Đề 12–15, người dùng "Làm ở đây" 2026-12-18: AC-11-18 thu gọn thẻ khung + agent kiểm đọc mỗi file một lần, AC-11-19 kiểm lại khung câu vừa viết lại, AC-11-20 người sửa cập nhật nearest + mã tình huống và check cả bộ kiểm nearest, AC-11-21 kiểm trùng dữ kiện trong cùng bộ, AC-11-22 thêm 2 bậc rút gói người soạn; v6 — AC-11-14 thêm bậc rút trích câu cũ cùng tình huống 600 → 400 ký tự, vì kho chạm ngưỡng 100 000 ở Đề 15 (gói p3 110k), sớm hơn ước tính Đề 20–30; v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
+- Trạng thái: Draft (v8 — sau Đề 16–20, trước Đề 21 (sửa sau cổng test lần 1: ghi AC-7-1 ≤ 8/chủ đề theo lớp, thêm test thứ tự đếm và planSet maxUses): AC-11-23 thêm mã tình huống mới theo lớp `since`, AC-11-24 `check` chặn mã tránh / mã vượt số lần, AC-11-25 thẻ khung gọn + lọc frames-old theo họ dạng cho lượt kiểm lại + chia mảnh cho lượt cả bộ; v7 — 5 cải tiến sau đo Đề 12–15, người dùng "Làm ở đây" 2026-12-18: AC-11-18 thu gọn thẻ khung + agent kiểm đọc mỗi file một lần, AC-11-19 kiểm lại khung câu vừa viết lại, AC-11-20 người sửa cập nhật nearest + mã tình huống và check cả bộ kiểm nearest, AC-11-21 kiểm trùng dữ kiện trong cùng bộ, AC-11-22 thêm 2 bậc rút gói người soạn; v6 — AC-11-14 thêm bậc rút trích câu cũ cùng tình huống 600 → 400 ký tự, vì kho chạm ngưỡng 100 000 ở Đề 15 (gói p3 110k), sớm hơn ước tính Đề 20–30; v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
 - Task: BL-18 (tiếp BL-8, BL-12)
 - Dựa trên: SPEC-5 (khung 80 câu), SPEC-7 (phiếu giao việc, pre-pass, kiểm trùng), SPEC-8 (giai đoạn hình, prompt `p2` kiểu B, AC-8-12)
 
@@ -10,6 +10,16 @@
 > lượng mà phải tăng chất lượng lên)" — 2026-12-18
 >
 > "ok hãy thực hiện theo kế hoạch trên và tạo thử bộ đề 11 rồi đánh giá" — 2026-12-18
+>
+> (v8) "Bước 0: sửa quy trình trước Đề 21 (SPEC-11 v8)" — phiên điều phối Đề 21–30 giao, 2026-12-23: (1) hầu hết mã tình huống
+> đã dùng 6–8 lần, d18-q44 viết lại 5 lần, d20-q61 dùng mã nằm trong `avoidSituations` mà không có test kiểm → thêm mã mới đủ cho 10
+> bộ, `set-pipe check` báo lỗi khi dùng mã tránh hoặc mã vượt số lần cho phép (ngoại lệ ghi lý do trong file); (2) token agent kiểm khung
+> 161k → 195k theo kho, lượt kiểm lại 170–180k kể cả 1 câu → lọc frames-old theo dạng câu (và chủ đề nếu được), mục tiêu ≤ 160k cho lượt
+> cả bộ và nhỏ hơn nhiều cho lượt kiểm lại, không để lọt trùng (đo bằng cặp đã biết: d18-q44 ≈ d4-q40, d20-q61 ≈ d15-q53, d19-q71 ≈ d6-q72).
+>
+> (v8, quyết định) Cổng spec lần 2 escalate (cách hiểu "≤ 160k" và tổng token); người dùng chọn: "A: Không lọt (Recommended)" — thẻ gọn,
+> lượt kiểm lại lọc theo dạng liên quan, chia mảnh frames-old khi > 80k ký tự, mỗi agent ≤ 160k, chấp nhận tổng lượt cả bộ ~210k, không lọc
+> thêm theo chủ đề/từ vựng; cặp lọt khi đo tách dữ liệu phải ghi rõ và sửa nếu được — 2026-12-23.
 >
 > (v7) Hỏi "có muốn làm 5 cải tiến này ngay tại đây trước khi soạn Đề 16 không?" (5 đề xuất của phiên Đề 15 trong
 > `docs/content-review/usage.md`) — người dùng: "Làm ở đây" — 2026-12-18
@@ -189,17 +199,96 @@ huống; gói người soạn p2 Đề 15 = 93,6k, sát 100 000.
   [60, 400] → [60, 300] → [45, 300]; vẫn vượt 100 000 thì `start` báo lỗi (như cũ, cần chia phần — để sau). Test: bậc 4 trích câu cũ
   ≤ 300, bậc 5 dòng khung ≤ 45, mỗi bậc ngắn hơn bậc trước.
 
+### v8 — mã tình huống mới và lọc thẻ khung (trước Đề 21)
+
+Số đo (2026-12-23, kho Đề 1–20 + câu luyện, 1 584 câu cũ khi kiểm Đề 20):
+- 214 mã tình huống, lần dùng 6/7/8 = 4/104/106 mã. `validateTopics` buộc lệch lần dùng ≤ 3 trên cả danh mục (`SITUATION_SPREAD`), nên
+  thêm mã mới (0 lần) sẽ làm hỏng kiểm này — phải đổi cách tính (AC-11-23).
+- Mã tránh đã bị dùng sau khi vào danh sách: business-card-customer-list (tránh từ Đề 14) ở d18-q27, d19-q78, d20-q42;
+  lunch-phone-duty-swap (từ Đề 18) ở d20-q61; phone-absent-colleague (từ Đề 19) ở d19-q48. `planSet` chỉ xếp mã tránh sau cùng nên khi
+  mọi mã đều mòn như nhau vẫn chọn chúng.
+- 193 cặp trùng khung khác bộ do agent kiểm khung Đề 13–20 nêu (`frames*.json`) + d19-q71 ≈ d6-q72 (reviewer) = 194 cặp đã biết
+  (`scripts/lib/frame-pairs.json`, `FRAME_REL` dựng lúc chạy từ file này; tính cả câu luyện j*/dmau làm câu cũ). Trên 194 cặp: chỉ 105 cùng dạng, 125 cùng chủ đề (theo
+  `assign`), 70 cùng cả hai. d18-q44 ≈ d4-q40 khác dạng
+  (総合聴読解 / 資料聴読解) và khác chủ đề (workplace-relations / phone-messages); d20-q61 ≈ d15-q53 khác dạng (表現読解 / 語彙・文法) và khác
+  chủ đề. Thêm câu gần theo từ vựng (tf-idf, Jaccard 2-gram, top 100) cũng chỉ lên 93 %; d18-q44 ≈ d4-q40 xếp hạng ~500. **Lọc theo chủ đề
+  hoặc theo một dạng sẽ để lọt cặp đã biết, nên không dùng.**
+- Theo dạng, cặp nối thành 3 cụm: 場面把握 chỉ với chính nó; 語彙・文法 chỉ với 語彙・文法/表現読解; 6 dạng tình huống (発言聴解, 総合聴解,
+  状況把握, 資料聴読解, 総合聴読解, 総合読解) nối dày với nhau và vài cặp với 表現読解. Bảng `FRAME_REL` (đối xứng) dựng từ cặp tới Đề 17 bắt
+  92/93 cặp của Đề 18–20, dựng tới Đề 18 bắt 65/66 cặp của Đề 19–20 (sót d19-q80 ≈ d12-q36, 総合読解/資料聴読解); bảng một chiều kém hơn
+  (89/93, 64/66). Cặp lọt khi đo tách dữ liệu là **d19-q80 ≈ d12-q36** (総合読解 / 資料聴読解, cặp đầu tiên nối hai dạng này). Bảng dùng thật
+  dựng từ cả 194 cặp nên đã có cạnh 総合読解 ↔ 資料聴読解: trên cặp đã biết không lọt cặp nào (0/194); lỗ còn lại là cặp khác dạng **chưa gặp**,
+  không sửa trước được — ghi ở Rủi ro. Tỉ lệ độ dài phần câu cũ giữ lại theo dạng (frames-old Đề 20, bảng đầy đủ): 場面把握 5 %, 語彙・文法 24 %, 表現読解 57 %,
+  6 dạng tình huống 70–83 %.
+- Ước token agent kiểm khung ≈ 1,38 × số ký tự câu cũ + phần cố định (khớp Đề 16 → Đề 20: +24,6k ký tự → +34k token). Kho tăng 80
+  câu/bộ nên mọi cách không bỏ câu cũ đều tăng theo kho; chỉ chia mảnh giữ được mỗi agent dưới ngưỡng.
+- Thẻ v7: 97 câu 場面把握 lặp lại đề "写真の様子を…" 26 ký tự; nhiều dòng mở bằng lời chào / ngoặc vai ("（取引先へ）", "もしもし",
+  "お疲れさまです", "いつもお世話になっております"…) không mang khung.
+
+- **AC-11-23 (mã tình huống mới, lớp `since`)** `_topics.json` có ≥ 190 mã mới (≥ 5 mã mới cho mỗi chủ đề trong 38 chủ đề), mỗi mã có
+  `since: 21`, id và tên không trùng mã cũ (tên so sau khi bỏ dấu cách/hoa thường), `field`/`task`/`role` thuộc bộ giá trị đang dùng,
+  mỗi mã là việc công sở có thật trong môi trường thi BJT (tên nói rõ ai làm gì). `validateTopics` tính lệch lần dùng ≤ 3 **trong từng
+  lớp** (mã cùng `since`; không có `since` = lớp 1) thay vì cả danh mục; luật cũ giữ nguyên trong lớp 1. Giới hạn "mỗi chủ đề ≤ 8 tình
+  huống" của SPEC-7 AC-7-1 cũng áp **cho từng lớp** (lớp 1 vẫn ≤ 8 như cũ, lớp 21 ≤ 8): ≥ 5 mã mới mỗi chủ đề cộng mã cũ sẽ vượt 8 nếu
+  tính cả danh mục, mà mục đích của giới hạn (không dồn mã vào vài chủ đề) vẫn giữ trong mỗi lớp. Mô phỏng `planAhead` Đề 21–30
+  xanh; theo mô phỏng (và `plan-set` thật), Đề 21–30 chỉ dùng mã lớp 21, mỗi mã ≤ 5 lần tới Đề 30, không chạm mã cũ.
+  Test: danh mục thật có ≥ 190 mã `since: 21`, ≥ 5/chủ đề, tên/id không trùng; mô phỏng 21–30 chỉ dùng mã lớp 21, ≤ 5 lần, không mã tránh;
+  `validateTopics` lớp mới 0 lần không lỗi lệch, nhưng lệch > 3 trong một lớp vẫn lỗi; test AC-7-1 kiểm ≤ 8 tình huống/chủ đề trong
+  từng lớp.
+- **AC-11-24 (`check` chặn mã tránh và mã vượt số lần)** `_plan.json` thêm `maxSituationUses` (= 8, mức cao nhất hiện có), `avoidSince`
+  (mã → số bộ bắt đầu tránh: business-card-customer-list 14, lunch-phone-duty-swap 18, phone-absent-colleague 19) và
+  `situationExceptions` (id câu → lý do ≥ 10 ký tự). `situationErrors(ids, {assign, situations, avoid, avoidSince, maxUses, exceptions})`
+  báo lỗi cho câu (a) dùng mã trong `avoidSituations` khi số bộ ≥ `avoidSince` của mã (không ghi = luôn tránh), (b) là lần dùng thứ
+  > `maxSituationUses` của mã (đếm theo thứ tự số bộ rồi số câu, mọi dòng `assign`), (c) trỏ tới mã không có — trừ câu có trong
+  `situationExceptions`; lý do ngoại lệ < 10 ký tự cũng là lỗi. `set-pipe check <n> [mảnh]` chạy kiểm này cho câu của bộ (đọc `assign`
+  hiện tại, vì người sửa có thể đổi mã). `planSet` nhận `maxUses`: mã đã đủ số lần xếp sau cùng như mã tránh. 5 câu cũ vi phạm (d18-q27,
+  d19-q48, d19-q78, d20-q42, d20-q61) vào `situationExceptions` với lý do (đã qua 2 reviewer, mã được chọn vì danh mục cạn trước v8).
+  Test: các ca a/b/c + ngoại lệ + lý do ngắn; thứ tự đếm (b) đúng khi `assign` không theo thứ tự; `planSet` với `maxUses` chọn mã chưa đủ
+  lần trước mã đã đủ (và chỉ dùng mã đã đủ khi hết lựa chọn); kho thật không còn vi phạm ngoài ngoại lệ; `check` mảnh dùng mã tránh → exit 1 có dòng lỗi.
+- **AC-11-25 (thẻ khung gọn, lọc theo dạng liên quan, chia mảnh)** (a) `frameCard`: bỏ đề chung của 場面把握 (thẻ chỉ còn đáp án đúng) và bỏ phần mở
+  không mang khung ở đầu ý chính (ngoặc vai đầu dòng, lời chào, もしもし, tên + さん…); giới hạn 70 + 28 giữ như v7. (b) Lượt kiểm lại
+  (`frames <n> <tag> <ids>`) ghi `frames-old-<tag>.md` chỉ gồm câu cũ thuộc các dạng trong `FRAME_REL` của dạng các câu kiểm lại; "Các câu khác
+  của bộ" giữ đủ (để bắt trùng dữ kiện trong bộ, AC-11-21). `FRAME_REL` = với mỗi dạng, mọi dạng có cặp đã biết với nó (tính cả hai chiều),
+  dạng không có dữ liệu thì không lọc. (c) Lượt cả bộ (`frames <n>`) không lọc (bộ có đủ 9 dạng; hợp `FRAME_REL` của 9 dạng là cả kho). File câu cũ
+  của mỗi lượt (cả bộ hoặc kiểm lại) chia thành k = ⌈độ dài / 80 000⌉ mảnh liền nhau theo dạng (`SET_PIPE_FRAMES_MAX` chỉ để test): k = 1 giữ tên cũ (`frames-old.md` → `frames.json`; kiểm lại `frames-old-<tag>.md` →
+  `frames-<tag>.json`); k > 1 ghi `frames-old[-<tag>]-s<i>.md`, mỗi agent đọc file câu mới + một mảnh và ghi `frames[-<tag>]-s<i>.json`. `next` in lệnh + k prompt (giao song song);
+  lượt xong khi đủ k file hợp lệ; `frameSuspect` và bước sửa gộp mọi mảnh. Mỗi câu cũ nằm trong đúng một mảnh (không mất cặp nào).
+  Đạt (đo bằng máy, trước Đề 21): (i) đo tách dữ liệu — `FRAME_REL` dựng từ cặp tới Đề 18 bắt ≥ 98 % cặp Đề 19–20 (hiện 65/66), và bảng
+  dùng thật (dựng từ cả 194 cặp, thêm cặp mới khi phát hiện) có câu cũ của mọi cặp đã biết trong file kiểm lại câu mới tương ứng; (ii) độ dài
+  file câu cũ của lượt kiểm lại 1 câu so với frames-old v7 cùng kho: 場面把握/語彙・文法 ≤ 40 %, 表現読解 ≤ 60 %, 6 dạng tình huống ≤ 85 %;
+  (iii) thẻ gọn ≤ 96 % độ dài thẻ v7 (đo khi code: 95,8 %; giữ 70 ký tự sau khi bỏ phần mở — hạ còn 62 thì đạt 92 % nhưng 434/1 558 thẻ mất trung bình 6 ký tự cuối, không làm; phần mở chỉ bỏ ngoặc người nhận thuần (（課長に）, （取引先へのメール）, （社内通知）…) và lời chào / tên + さん khi có dấu câu ngay sau; cổng code lần 1–2 thấy bỏ rộng hơn làm mất tên chủ ngữ (d15-q35) và ngoặc tình huống (d10-q54, d15-q60)), và không thẻ nào mất nội dung so với v7 (cả đuôi lẫn đầu); mảnh tính cả dòng tiêu đề dạng; (iv) mỗi mảnh ≤ 80 000 ký tự — áp cho cả lượt cả bộ và lượt kiểm lại (file lọc vượt ngưỡng cũng chia).
+  **Token: "≤ 160k" là mỗi agent** (như AC-11-18 v7; người dùng chọn phương án A 2026-12-23): ước ≤ 1,38 × 80k + phần cố định ≈ 135k/agent lượt cả bộ, ≤ 100k/agent lượt
+  kiểm lại (file lọc ≤ 60k ký tự/mảnh ở Đề 21). Tổng lượt cả bộ ước Đề 21 ≈ 2 × 105k ≈ 210k (v7 ước ≈ 205k), Đề 30 (~2 384 câu cũ ≈ 168k ký tự thẻ gọn, k = 3) ≈ 3 × 104k; tổng
+  lượt kiểm lại 1 câu: 語彙・文法 ≈ 55k, dạng tình huống ≈ 140–150k (v7 170–180k). Giảm tổng nhiều hơn chỉ có cách bỏ câu cũ khỏi so sánh,
+  mà mọi cách lọc đã đo (chủ đề, từ vựng) để lọt cặp đã biết — yêu cầu "không lọt trùng" đứng trước, nên không dùng; báo người dùng số
+  thật sau Đề 21–30 (usage.md) để họ chọn nếu muốn đánh đổi.
+  Test: frameCard 場面把握 không có đề chung, phần mở bị bỏ; FRAME_REL phủ 194 cặp và đo tách dữ liệu ≥ 98 %; tỉ lệ (ii)/(iii) + không mất nội dung; `frames NEW r1 <id>` lọc đúng họ và vẫn có câu cũ của
+  3 cặp nêu tên (chạy thật trên kho); chia mảnh: hợp các mảnh = mọi câu cũ, không lặp, mỗi mảnh ≤ ngưỡng; `next` k = 2 in 2 prompt, đủ
+  1 file thì chỉ giao mảnh thiếu, đủ 2 file → bước sửa/review; frameSuspect lấy cả từ `frames-s2.json`.
+
+Rủi ro v8:
+- (v8) `FRAME_REL` học từ cặp agent nêu, có thể thiếu cặp khác dạng chưa gặp (đo tách dữ liệu: sót 1/66 — d19-q80 ≈ d12-q36, nay đã vào bảng) → lượt kiểm lại bỏ sót.
+  Giảm: chỉ lọc ở lượt kiểm lại (lượt cả bộ xem đủ); reviewer vẫn có compare/similar; sau mỗi bộ, cặp mới (frames*.json, fail trùng
+  khung) thêm vào fixture và bảng được dựng lại từ fixture. (trung bình)
+- (v8) Cách hiểu "≤ 160k" theo từng agent: tổng token lượt cả bộ không giảm. Đã nêu số ước ở AC-11-25 và sẽ báo người dùng số đo. (trung bình)
+- (v8) Chia mảnh: tổng token lượt cả bộ không giảm (mỗi mảnh đọc lại frames-new), chỉ giảm token mỗi agent. Báo số thật. (trung bình)
+- (v8) Mã mới viết tay có thể trùng ý mã cũ hoặc khó ra câu thật. Giảm: cổng code duyệt từng mã của danh mục mới (so với tên mã cũ cùng
+  chủ đề, hỏi "có ra được câu BJT thật về việc này không": nghe điện thoại, email, thông báo, họp…); người soạn được đổi mã (AC-11-20),
+  `check` chặn mã tránh/vượt lần. (thấp)
+- (v8) Đổi luật lệch lần dùng sang theo lớp: lớp cũ có thể bị bỏ quên. Chấp nhận: mã cũ đã 6–8 lần là mục tiêu cần nghỉ. (thấp)
+
 ## Luồng chạy
 
 ```mermaid
 flowchart TD
+  S0[v8: plan-set chọn mã lớp mới, tránh mã cấm/vượt lần] --> S
   S[set-pipe start n] --> P[3 gói ngữ cảnh + đáp án + phiếu]
   P --> A[3 người soạn Opus, mỗi người 1 gói, tự chạy set-pipe check tới ✓]
   A --> M[set-pipe merge n → de-n.json draft + cảnh p2]
-  M --> V[validate --set + set-pipe check n cả bộ]
-  V --> FR[Đề ≥ 13: set-pipe frames n → agent kiểm khung → frames.json]
+  M --> V[validate --set + set-pipe check n cả bộ, v8: + mã tránh/vượt lần]
+  V --> FR[Đề ≥ 13: set-pipe frames n → v8: k mảnh frames-old → k agent kiểm khung song song → frames.json hoặc frames-s i.json]
   FR -->|có câu nghi| FX[người soạn viết lại / ghi lý do giữ → frames-fixed.md, cập nhật nearest + mã tình huống]
-  FX -->|có câu viết lại| FP[v7: kiểm lại khung câu viết lại → frames-pre.json → sửa 1 lần] --> R
+  FX -->|có câu viết lại| FP[v7: kiểm lại khung câu viết lại, v8: frames-old-pre lọc theo FRAME_REL → frames-pre.json → sửa 1 lần] --> R
   FX -->|chỉ giữ| R
   FR -->|không nghi| R
   R[set-pipe review n k: 1 gói/reviewer gồm chữ + prepass + compare + lint]

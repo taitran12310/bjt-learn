@@ -137,9 +137,90 @@ export function nearestErrors(questions, nearest = {}, bankIds = new Set()) {
 /** AC-11-17/18: thẻ khung một dòng cho agent kiểm: ý chính ≤ 70 + đáp án đúng ≤ 28 (v7, trước 90 + 40). */
 export const CARD_GIST = 70;
 export const CARD_ANS = 28;
+// v8 AC-11-25 (a): phần mở đầu không mang khung — ngoặc chỉ người nhận thuần (（課長に）, （取引先へのメール）, （社内通知）…; ngoặc có nội dung như （お歳暮のお礼の手紙）, （自主回収を話し合う会議で） giữ), lời chào, もしもし, lời gọi tên + さん;
+// lời chào / tên chỉ bỏ khi có dấu câu ngay sau (là lời gọi, không phải chủ ngữ: 坂本さんが… giữ nguyên).
+const OPENER = /^(?:[（(][^）)、,をのでてが]{1,6}(?:へ|に)(?:の(?:メール|お知らせ|文書|報告))?[）)]|[（(](?:社内通知|伝言メモ)[）)]|(?:はい|ええ|あの[うー]?|すみません(?:が)?|失礼します|失礼いたします|お疲れ様です|お疲れさまです|おつかれさまです|いつも(?:大変)?お世話になっております|お世話になっております|平素より(?:格別の(?:お引き立て|ご高配|ご協力|ご愛顧)を賜り|大変お世話になっております)|もしもし|ちょっと(?:いい|よろしい)ですか|今よろしいですか|[\u4e00-\u9faf]{1,3}さん|皆さん|ねえ)(?=[、,。.！!？?\s\u3000])|[、。,.！!？?\s\u3000])+/u;
 export function frameCard(q) {
-  const ans = plain(String(q.options?.[q.answer] ?? '')).replace(/\s+/g, ' ').trim();
-  return `${frameLine(q, CARD_GIST)} ⟶ ${cut(ans, CARD_ANS)}`;
+  const p = (x) => plain(String(x ?? '')).replace(/\s+/g, ' ').trim();
+  const ans = p(q.options?.[q.answer]);
+  // 場面把握: đề chung "写真の様子を…" không mang khung → thẻ chỉ có đáp án đúng.
+  if (q.type === '場面把握') return `${q.id}: ⟶ ${cut(ans, CARD_ANS)}`;
+  const src = q.audio?.find((a) => a.speaker !== 'ナレーター')?.text ?? q.passage?.lines?.[1] ?? q.passage?.title ?? q.document?.title ?? q.stem ?? '';
+  const raw = p(src);
+  const gist = raw.replace(OPENER, '') || raw;
+  return `${cut(`${q.id}: ${gist}`, CARD_GIST - 1)} ⟶ ${cut(ans, CARD_ANS)}`;
+}
+
+/**
+ * v8 AC-11-25 (b): dạng liên quan — với mỗi dạng, mọi dạng có cặp trùng khung đã biết với nó (đối xứng), dựng từ frame-pairs.json.
+ * `typeOf(id)` trả dạng của câu; cặp có câu không còn trong kho thì bỏ.
+ */
+export function frameRel(pairs, typeOf) {
+  const R = new Map();
+  const add = (a, b) => { if (!R.has(a)) R.set(a, new Set([a])); R.get(a).add(b); };
+  for (const { id, old } of pairs ?? []) {
+    const a = typeOf(id); const b = typeOf(old);
+    if (!a || !b) continue;
+    add(a, b); add(b, a);
+  }
+  return R;
+}
+/** Dạng câu cũ cần đọc khi kiểm lại các câu dạng `types`; dạng chưa có dữ liệu trong bảng → không lọc (null). */
+export function relTypes(rel, types) {
+  const out = new Set();
+  for (const t of types) { if (!rel.has(t)) return null; for (const x of rel.get(t)) out.add(x); }
+  return out;
+}
+
+/** v8 AC-11-25 (c): chia dòng thẻ (đã xếp theo dạng) thành k = ⌈độ dài / max⌉ mảnh liền nhau, độ dài gần đều; giữ tiêu đề dạng trong mỗi mảnh. */
+export function shardLines(groups, max) {
+  const items = groups.flatMap((g) => g.lines.map((line) => ({ type: g.type, line })));
+  const headLen = (t) => `## ${t}`.length + 2;
+  const total = groups.reduce((n, g) => n + headLen(g.type) + g.lines.reduce((m, l) => m + l.length + 1, 0), 0);
+  const k = Math.max(1, Math.ceil(total / max));
+  // Gom tham lam tới `limit` (tính cả tiêu đề dạng); chia đều total/k trước, nếu ra nhiều hơn k mảnh thì gom sát `max`.
+  const pack = (limit) => {
+    const out = []; let cur = []; let len = 0; let t = null;
+    for (const it of items) {
+      const add = it.line.length + 1 + (it.type !== t ? headLen(it.type) : 0);
+      if (cur.length && len + add > limit) { out.push(cur); cur = []; len = 0; t = null; }
+      const add2 = it.line.length + 1 + (it.type !== t ? headLen(it.type) : 0);
+      cur.push(it); len += add2; t = it.type;
+    }
+    if (cur.length) out.push(cur);
+    return out;
+  };
+  let shards = pack(Math.ceil(total / k));
+  if (shards.length > k) shards = pack(max);
+  return shards.map((sh) => {
+    const out = [];
+    let t = null;
+    for (const { type, line } of sh) { if (type !== t) { if (t !== null) out.push(''); out.push(`## ${type}`); t = type; } out.push(line); }
+    return out.join('\n');
+  });
+}
+
+/**
+ * v8 AC-11-24: câu dùng mã tránh (từ bộ avoidSince), là lần dùng thứ > maxUses của mã (đếm theo số bộ rồi số câu, mọi dòng assign),
+ * hoặc trỏ tới mã không có — trừ câu trong exceptions (lý do ≥ 10 ký tự).
+ */
+export function situationErrors(ids, { assign = {}, situations = [], avoid = [], avoidSince = {}, maxUses = Infinity, exceptions = {} } = {}) {
+  const known = new Set(situations.map((s) => s.id));
+  const num = (id) => { const m = /^d(\d+)-q(\d+)/.exec(id); return m ? [Number(m[1]), Number(m[2])] : [0, 0]; };
+  const order = Object.keys(assign).sort((a, b) => { const [x1, y1] = num(a); const [x2, y2] = num(b); return x1 - x2 || y1 - y2 || a.localeCompare(b); });
+  const nth = new Map(); const seen = new Map();
+  for (const id of order) { const c = assign[id]; seen.set(c, (seen.get(c) || 0) + 1); nth.set(id, seen.get(c)); }
+  const errs = [];
+  for (const [id, why] of Object.entries(exceptions)) if (String(why ?? '').trim().length < 10) errs.push(`${id}: lý do ngoại lệ mã tình huống quá ngắn (_plan.json situationExceptions)`);
+  for (const id of ids) {
+    if (exceptions[id]) continue;
+    const c = assign[id];
+    if (c === undefined) { errs.push(`${id}: chưa có dòng assign trong _topics.json`); continue; }
+    if (!known.has(c)) { errs.push(`${id}: mã tình huống "${c}" không có trong _topics.json`); continue; }
+    if (avoid.includes(c) && num(id)[0] >= (avoidSince[c] ?? 0)) errs.push(`${id}: mã tình huống "${c}" nằm trong avoidSituations (_plan.json) — đổi sang mã khác cùng chủ đề`);
+    if (nth.get(id) > maxUses) errs.push(`${id}: mã tình huống "${c}" là lần dùng thứ ${nth.get(id)} (> ${maxUses}) — đổi sang mã ít dùng hơn`);
+  }
+  return errs;
 }
 
 /** AC-11-17: kết quả agent kiểm khung `[{id, old, why}]`; trả lỗi định dạng. */
