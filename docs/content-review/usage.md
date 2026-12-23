@@ -388,3 +388,33 @@ Tổng ~2,35M (soạn 794k + kiểm 430k + duyệt 655k + sửa 468k). Vòng 1 f
 - **Kho mã tình huống đã bão hoà:** hầu hết mã đã dùng 6–8 lần; khi cần đổi mã gần như không còn mã ≤ 6 trong cùng chủ đề. q48 buộc phải
   dùng `phone-absent-colleague` (mã vừa đưa vào `avoidSituations` sau Đề 18) và vẫn được cả 2 reviewer cho pass. Từ Đề 21 nên thêm mã
   tình huống mới vào `_topics.json` hoặc nới quy tắc độ lệch.
+
+## Đề 20 (SPEC-11 v7, lần 5)
+
+Ngày 2026-12-23. Gói người soạn p1/p2/p3 = 97 737 / 89 020 / 98 163 ký tự. `frames-old.md` 1 584 câu cũ, ~318 KB.
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 / 2 / 3 | 3 | 257 390 / 295 282 / 243 708 | check sạch; điều phối tự sửa q38 (lặp lời thoại q23), q75 không đổi |
+| **Kiểm trùng khung** (80 câu mới, 1 584 câu cũ) | 1 | **195 362** | nghi 44 câu / 44 cặp |
+| Sửa q01–q50 / q51–q80 (2 lượt tuần tự) | 2 | 226 018 / 124 392 | viết lại 19 + 6, giữ 4 + 15; 9 cảnh mới; q42 → `business-card-customer-list` |
+| **Kiểm lại khung** 25 câu (`frames-pre`) | 1 | 185 851 | nghi 6 (q13, q14, q15, q20, q23, q48) |
+| Sửa 6 câu | 1 | 149 689 | viết lại cả 6, 5 cảnh mới |
+| Duyệt vòng 1 (80 mục, gói 284k ký tự) | 2 | 489 614 | a 259 187 (fail 0), b 230 427 (fail q61: hai đáp án đúng) |
+| Sửa q61 | 1 | 60 626 | đổi stem 費用が（　）います + nhiễu |
+| **Kiểm lại khung** `r1` (q61) | 1 | 181 870 | q61 ≈ d15-q53 (giá đã gồm khoản nào) |
+| Sửa khung q61 | 1 | 78 224 | viết lại hẳn: email cảm ơn nhận trực trưa, kiểm その代わり; mã → `lunch-phone-duty-swap` |
+| Duyệt vòng 2 (q61) | 2 | 120 232 | a 60 235, b 59 997: pass |
+
+Tổng ~2,61M (soạn 796k + kiểm 563k + duyệt 610k + sửa 639k). Vòng 1 fail 1/80, **trùng khung bộ cũ 0/80** (đạt ≤ 2).
+
+### Đánh giá Đề 20
+
+- **Trùng khung vòng 1: 0/80, đạt.** Fail duy nhất là lỗi hai đáp án đúng, không phải trùng khung.
+- **Kiểm khung cả bộ 195k, không đạt**; xu hướng 161 → 171 → 177 → 181 → 195k, tăng đều theo kho. Số câu bị nghi tăng mạnh
+  (Đề 19: 16 → Đề 20: 44), nên một người sửa không đủ ngữ cảnh: phải chia 2 lượt tuần tự.
+- **Sửa 1 câu kéo theo cả lượt kiểm lại ~182k.** Sửa ngữ pháp q61 chỉ đổi stem và nhiễu, nhưng agent kiểm khung vẫn bắt được trùng với
+  d15-q53, vì việc (báo giá, giá đã gồm gì) vẫn giữ nguyên.
+- **Kho mã tình huống bão hoà rõ hơn:** khi viết lại q61, mã duy nhất ≤ 6 lần mà chủ đề trong đề còn chỗ là `lunch-phone-duty-swap`,
+  dù mã này đang trong `avoidSituations`. Cả 2 reviewer cho pass vì điểm kiểm khác (liên từ, không phải nhờ hoặc từ chối đổi ca). Trước
+  Đề 21 cần thêm mã tình huống mới.

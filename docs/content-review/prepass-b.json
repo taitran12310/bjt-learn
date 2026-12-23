@@ -5198,5 +5198,245 @@
     "result": "pass",
     "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
     "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q01",
+    "hash": "357f7cc724d09a33557e40adb235a52738231819126005eefa54fbba9a1e13c0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Mô tả đủ chọn đáp án 0; nhiễu (đối diện qua bàn, đứng dậy, gọi điện ghi sổ) đều bị scene loại. Khác d4-q02 (phỏng vấn trực tiếp).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q02",
+    "hash": "9390cb73364091c8f2fb0594f1927ee933fefe73dcc0467f40a872a8aebb5164",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn. Góp ý: cùng mô-típ \"một người chỉ, người kia cùng nhìn\" với d20-q04 và d17-q05, nhưng vật/điểm kiểm khác (giấy trên quầy vs màn hình).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q03",
+    "hash": "6b32ec64bb5f2d00ca5f0aa38cd7d2e1093e7fa99a146b4d0db0a049a80ea3ce",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; hành động từng người rõ, không có máy móc nên nhiễu 0 sai rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q04",
+    "hash": "d3db174a66d0e4cad4e5bd3350bef7a0806cb4d503ed63e078df5df02fed58d7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; nhiễu 0 đảo vai sai rõ. Góp ý: khi có ảnh cần kiểm tờ phiếu trơn, màn hình chỉ khối màu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q05",
+    "hash": "f996c12897374e30e9b28322d9ae4466c652ea3c50e2ed202a9a3c131ba2daeb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; khác d4-q29 (状況把握 hỏi nội dung báo cáo). Biểu đồ tròn không chữ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q06",
+    "hash": "0c6d6a468b05d7f957e3933e7b4878a994af3e73347321ebb5446d31d5e33fa5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Góp ý: đáp án lặp nguyên văn lời dẫn (\"電話ではなく、社内のサイトで\"), chỉ đáp án có chữ サイト; mức J4 chấp nhận được, có thể cho một nhiễu nhắc サイト sai cách.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q07",
+    "hash": "8bfb7f2459c733a66776e3091bc3c4f03bd96d731cf96e258efc322021ed13db",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; こちらから vs そちらから phân biệt rõ, khác d9-q12 (nhận nội định).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q08",
+    "hash": "8973fc9723d06b3c78c7013741940929872b3f9a6665eeab7b4b53c0c7c235ed",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; 伺えますか đúng, 申し上げる/ウチソト sai rõ. Gần điểm kiểm d1-q64 (伺う khi hỏi tên khách) nhưng khác dạng bài và có thêm mời chờ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q09",
+    "hash": "c5b4f85b5d1d348f1b7253cbdb11b5aca6feba3ce968f6cb5c8b798cf5b0d8f7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; nhiễu sai rõ theo quy định trong lời dẫn.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q10",
+    "hash": "cd590f0436df3d132db1fb8f5289922e1c543fa645d93a313f5a45f33c8d26e4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; お持ちします vs 持っていただけますか, お運びしてください sai kính ngữ rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q11",
+    "hash": "78235e4a060aa1c740eb0adad624ec0f8826a3f24066afc6d915247c4e824369",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; đáp án nêu quy định + chỗ trống kệ bên, nhiễu sai rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q12",
+    "hash": "01da5a85566cace6d3b35d05d1444e481678c39cd84efa3b6a5c1aa6862fdffd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; số vé đi 2/về 3 tính đúng, nhiễu 3/3, 0/0, 3/2 sai rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q13",
+    "hash": "88e927f7599a5fc47be9ba892101afc60a4924bd55678fb6515a82005f546c78",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Góp ý: đáp án gần như chép nguyên lời dẫn, nhưng nhiễu 2 cũng có ポータル/ダウンロード nên không lộ chữ. Khung \"không X mà qua trang nội bộ\" giống d20-q06 nhưng khác dữ kiện.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q14",
+    "hash": "862965538475b353110af6c84fbe04304acd302a8f8e1da52f705deb330294fb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; kính ngữ J1 tự nhiên, nhiễu sai rõ theo quy định 1 tháng giữ bản gốc.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q15",
+    "hash": "be843bc617fd66efa1dea2ff55b0ca54adcb28a7bf449158c24b7cfbe1a927c4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; đáp án từ chối + đề xuất PDF hôm nay, nhiễu 2 đảo vai rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q16",
+    "hash": "ace42f0b9f022b2be6dbd9ac8e0c4d3751acf1e8e94cbe95eb3435d39a5d369f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; khách khen chậm/dễ hiểu nên nhiễu 0,1 sai rõ; khác d10-q06/d15-q12.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q17",
+    "hash": "43d6cf7c796569ad82426119fc2e8fb2e2e40b436411b72ff8b8eb199377df8e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; hội thoại loại rõ dừng dây chuyền, ghi bảng; đáp án 3 đúng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q18",
+    "hash": "9ff1247e361053ee8097728397e0575e6269e3230e479e501084a2616e8513cd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; quyết định trà trước rồi rửa và làm nước táo rõ ràng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q19",
+    "hash": "a9a304773d6252df36797683809abb744bf6bc3770cfd2ca054769ab1a1e623a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; nhiễu 0 là cách xử lý nhóm khác, phân biệt tốt.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q20",
+    "hash": "fb22029b03b60fb218dd735445c1715a556fd45744b7274747ec91f723b13e29",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; việc đầu tiên của người nam là gọi nội bộ, tìm báo giá là việc của chị.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q21",
+    "hash": "7a5629406f8606a03015258fdac77ad5541ad6505a03715086e774eda63d395a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; khác d12-q20 (phân công người ghi biên bản).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q22",
+    "hash": "1f2342ed1ef910c6deb116abdee8af966cbf672b3efe7d134151db174dba112e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; ウチ dùng 吉田は đúng; khách chọn giữ máy rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q23",
+    "hash": "9a1cf13ea245f7f35d3e6e59e537cebb5f14e8865d0a59a0a5ad0383c9835c03",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; đáp án 2 đúng, nhiễu 1 (mời đến công ty mình) bị trưởng ban gạt rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q24",
+    "hash": "1324e50a7c93c8a9b573c11dab5319db5b84fd12abfe0e6284017260472fea31",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; số lần thăm đã có nên nhiễu 3 sai rõ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q25",
+    "hash": "16389076be5fae7f5029b3a5e53ca33ddf0791dca23474dccb3904c855cce9ee",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; J1+ hợp lý, đáp án 2 duy nhất.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q26",
+    "hash": "00785f868e7764013a8438f51f2b3a0fdd9b702f1f17d0f9225c7ec61edaea55",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; việc đầu tiên rõ, 30 phút là hạn link.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q27",
+    "hash": "644090793181206e6f6932e2d01635451277129517d0c0f09b3854cc25483ef9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Góp ý nhỏ: đáp án 3 dài nhất và lặp nguyên văn lời trưởng phòng; mức J4 chấp nhận được.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q28",
+    "hash": "0a56b3ac2475b0de3de92f93b00062519e034e6db22a40905cf0963427ee5020",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; điều kiện năm 2 rõ, khác d7-q23/d12-q28.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q29",
+    "hash": "3c28bf1746093f015e24f9d1f1ea0b9ad4bc501e3658c8c86a6bcb84492ec254",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; khác d12-q29 (embargo); nhiễu 2 sáng/chiều phân biệt.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q30",
+    "hash": "b51d6563bba31d9672e72ff5a9393fc2f821836916e6e9520407a5f6b82fcafc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn; người nữ trong hình là người đi xe đạp, scene và p2 khớp; đáp án 1 rõ.",
+    "date": "2026-12-23"
   }
 ]

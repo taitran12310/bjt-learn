@@ -15598,5 +15598,413 @@
     "result": "pass",
     "notes": "Đã viết lại, khác khung d6-q72: lần này nhà cung cấp CHẤP NHẬN đề xuất của khách (giảm 5% đổi lấy đăng 導入事例) và hỏi việc khách phải làm, không còn kiểu 'từ chối giảm → phương án thay'. d11-q76/d1-q48 khác việc. Không có câu 導入事例 nào khác cùng khung (grep de-1/2/4/5/15). Kính ngữ đúng (伺い, 聞かせていただきたい, 教えていただけますでしょうか); furigana đúng (1時間 いちじかん, 20日 はつか, 値下 ねさ). Chỉ một đáp án đúng (2); nhiễu 0 (đã nhận đề xuất), 1 (bên Akatsuki viết bài, Aoki chỉ xem lại), 3 (bên Akatsuki đến 御社) sai rõ, có trích dẫn trong bài. Giải thích tiếng Việt chính xác.",
     "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q31",
+    "hash": "0fecdbbe2d595bbce8a5ffc84913c96d2f214ebf8a2fdbc3a6af56f8c4aebb2c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q32",
+    "hash": "2b3d920eb28e6afe3892365cec80814fad7c6731130665145c7c95f05b54f1e3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q33",
+    "hash": "4d79d5b9e1f2528036c5af306dae0f55dc63cf24d190a60ab048ab35c32e4dcf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q34",
+    "hash": "23a537e79ab54ca01b76e5709c85398f8124c4aff76781703a1fed83403e5f71",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. Góp ý: explanation phương án 2 \"khách sẽ liên lạc với trưởng ban\" — audio là khi khách liên lạc thì chuyển (回してもらう) cho trưởng ban; nên viết \"liên lạc của khách sẽ được chuyển cho trưởng ban\".",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q35",
+    "hash": "15a29c812239085d4e09ac16880953093af35ce37e2e478e47fb2bc9d3bc4e8b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. frameSuspect d13-q38 khác (kênh liên lạc vs chọn người nhận To/CC theo vai đầu mối).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q36",
+    "hash": "509fe5bbc2d6406366a1e930ace26a96a4609cf930f84b6be110bfc487310a6b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q37",
+    "hash": "1b1ad11c490e01d8a4e936644660f8282dc8da682296892ec402ee6132c89bed",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q38",
+    "hash": "94cdd87deb61944a4f54213433facd57c5d56625cfdd56ac4aaf9eb471151559",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q39",
+    "hash": "cf0cee7a6f59ec264ce2a236b36cb732a1b40536a0c5fdc5163fc5aa568f4cbf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q40",
+    "hash": "6ec987c6e1a17188bd6a7e199be2b6a759547e2013847dcd90e8055fae494ffe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q41",
+    "hash": "84fefa75c9b9737160bf3c8858854c123f2a4e5100af8c9515c94ab48318bdde",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q42",
+    "hash": "1202c3499d4b512d4bac4e87f406564e27dab5b3d568988f88bb3b9258d2b615",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. frameSuspect d17-q48 không liên quan (đặt in danh thiếp).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q43",
+    "hash": "bd0e9e0ebc3592737dcb40d4bdafc5941ecc7968331f7a5759150a70f0c60ac8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q44",
+    "hash": "363a936dc32d704aaff18bd84ad86e4eee23b29eba72a514652f3976cf1152de",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q45",
+    "hash": "909e74aa188652f36136dbec537e1e2700fe7320eeed0d1c8bca8a58143bfba0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q46",
+    "hash": "439f3c11a0020a6cfb6bcdbe5571e70a7642d3200b88ef9ab2c7ad3b688542ef",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. frameSuspect d20-q14 không trùng: q14 kiểm giữ bản gốc hoá đơn 1 tháng, q46 kiểm quy đổi tiền theo cách trả (thẻ/tiền mặt).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q47",
+    "hash": "1d61bad46c7642d3384501f70f59b82c5e64a96ea54322bca361c2f31a952961",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q48",
+    "hash": "7da89447e9527afbb8b424ec19a98c4b14b0b8f07680f4fc0a11e348961e7b8b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. frameSuspect d5-q42 khác (gửi trả ấm vs chọn cách A/B/C theo tay vịn, 20 chiếc/ngày).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q49",
+    "hash": "b37995a0ac0c9f11463f4f7c0fbb4b33c36e71a1896ba5dbe04bda5250f8438a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q50",
+    "hash": "809893796a1dd806f2def88e1e0e9901006a6eec6c261ab12f1018edb1951c74",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q51",
+    "hash": "034fc693a9465c0c11ab19029165aa6a72e36157ab82ce37e2921c90e3be736f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q52",
+    "hash": "350e83e859d07227acd076f618ebc926363f08c0308b6e307d108628657f98b4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q53",
+    "hash": "23a862aa6b2a55492d4012da5df0b832c0ab2b45835ed1139c44e40b2c12e7a6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q54",
+    "hash": "7fad38671207d988b22b999dee9492d057920ac0f8c7735c55eecc801fed6fb8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q55",
+    "hash": "446dd61288a41ae620222c0155019f49f3ed5eceb3c1ccd8d47baec8a72f8a56",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q56",
+    "hash": "03d09a16b396cbd4dc18cfe057d6f94642a4208b6b5318a78d189131f755b727",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q57",
+    "hash": "f509048f06edff1cb00b441a6895542488b67fa73529f1ad0d04a05d3ded2bdf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q58",
+    "hash": "53451c5fa280b19ddbff01e40cf7db11bff09e959a61552bd238a37fa972b3f1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q59",
+    "hash": "512932b7bb0366115ee326a6b9133aaa57d519650b325f40eb36f04910413b10",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q60",
+    "hash": "605d26930013385eeadec1483602fd45b40dcc73f0566a60e573cfee5f8f63e5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q61",
+    "hash": "3114addb891157d1117206fd35321adc6875d7272b9cc095b30cbb0aa1cc18cd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. frameSuspect d15-q53 khác điểm kiểm (税抜き vs tự/tha động từ 入っている).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q62",
+    "hash": "4f2ea7efbb9abe3e4204a3ca035e8b2a38c38d45beab591c7237e174a87fd220",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q63",
+    "hash": "1777d15e9773bb75af7313afe8cc937da4f5471617c278aea8bc9555dc47aea9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q64",
+    "hash": "ac407ec61f7961eb3d88cc30bc2e0974670b364351291dc31b69147cf1e196da",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q65",
+    "hash": "02181c04326e317a830dfdaae34b4d724cd5658a9dc8deb5e3a7503b1197e42e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q66",
+    "hash": "714c1850109210c49a7c92158f40988bc7b1355e6f51fdf9f28a1ee23347c78b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q67",
+    "hash": "9954e63f02e3371bd1cc506021c0fa13233a4f1cbf56bac9494482ee842af423",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q68",
+    "hash": "064a4825f40d298a68c9f2fa6fa4bbbe995aff217b3b48b61335c826e088785d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q69",
+    "hash": "0a92c826265ef7fac75d6025148bdd7640ede4ce83739e48c5543497ee132f70",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q70",
+    "hash": "730a8cd69ab592d0d7fd173c905eb76e93691c54d03620af1571daadcf5802f3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. Góp ý văn phong: 「せっかくのお誘いで後ろ髪を引かれる思いですが」 hơi gượng; tự nhiên hơn là 「せっかくのお誘いなのに、後ろ髪を引かれる思いですが」. frameSuspect d12-q70 khác điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q71",
+    "hash": "d63aecf7456bfa8ab4dbbc78a7eda4b819726a7c455edcd79040249e6dbd1bf5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q72",
+    "hash": "80ea35a55b6c0451999d28869d616405c191ef7f5198ae3425ffbc321a5219e0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q73",
+    "hash": "73ed6cf2eeb8bd0c17ec74a54cdfcff495eecda1ca9a6425cdc55ddc27529810",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q74",
+    "hash": "9f5dd77b7d68b30fce9f89787cb8976b3478700c5e02596d1c4fd17b16fe44fd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. Góp ý: tiêu đề 「引っ越しで使った段ボール箱」 trong khi bài nói 「席の移動」; nên đổi tiêu đề thành 「席の移動で使った段ボール箱の回収について」 cho khớp (không ảnh hưởng đáp án).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q75",
+    "hash": "341aab4b033201b763a5bd50869dc2a43c621dfb8865c657b638f83d5a80f395",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q76",
+    "hash": "d768ca80f2bf5b26cca2cf23ef8cc4b8adf7163c34e5113d43fbebe48fb7be3f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q77",
+    "hash": "2f879864229dba7f68e0046cf1df1f3f6a52eb9f520fae713ce513bd1abe6403",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q78",
+    "hash": "9c65b84b7f8eeca77698978a0a13ad481e6a917ebf0acebce0006fc1c74f26a4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q79",
+    "hash": "b69779596561d3cce9e271d0b5f9af6f78f70b5bb0495b5d46c6487ff60d3215",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích đúng, không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q80",
+    "hash": "6407ffcfb940418183b4bbe014b46150fb4f1d6744340d9d121ae84c1d1ccdba",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "OK. Khác d12-q78 (hẹn thời điểm trả lời) và d9-q80 (nội dung nhật ký): điểm kiểm là báo tin xấu sớm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d20-q61",
+    "hash": "d31275739e376499a6f7a22e422c77c1b930c3cabb1a2cdafd75a130bdb8ae0f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Viết lại hẳn, bỏ khung báo giá d15-q53 (frameSuspect hết hiệu lực). その代わり là đáp án duy nhất; それなのに/ところが/それとも sai rõ, explanation đúng, furigana đúng. Khác d14-q09 (発言聴解 từ chối đổi ca) và d2-q43 (đọc bảng ca trực): cùng chủ đề trực điện thoại trưa nhưng khác điểm kiểm; chưa câu nào trong kho kiểm liên từ その代わり (d14-q38 chỉ có その代わり trong stem). Góp ý: người nhận là 原田さん chỉ suy ra được từ 「原田さんの分」; nên ghi rõ 「（同僚の原田さんへのメール）」 để khỏi hiểu 原田 là người thứ ba.",
+    "date": "2026-12-23"
   }
 ]
