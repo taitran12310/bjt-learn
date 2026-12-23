@@ -15120,5 +15120,413 @@
     "result": "pass",
     "notes": "Đã sửa lỗi vòng 3: ナレーター mở đầu nói rõ người nữ là 松田 (担当), nên 「今までどおり松田さんが書いてください」 = người nữ viết mục 4; đáp án 3 (売上 + 目標と計画) duy nhất đúng, nhiễu 0/1/2 sai rõ (mục 3 bỏ tháng này, mục 2 giao 村井, thiếu mục 4). Explanation khớp lời thoại và tài liệu. Tiếng Nhật thương mại tự nhiên, kính ngữ đúng (ご相談してもよろしいでしょうか, 承知しました), furigana đúng (二件 にけん, 一人 ひとり, 見積 みつ). Khung khác d5-q23 (lùi hạn), d1-q30/d15-q27 (đề xuất người giúp/dời đào tạo), d10-q44 (gọi điện, giờ về); không trùng dữ kiện với d18-q17. Góp ý nhỏ: cụm '(trưởng ban nói thẳng với cô, cô đáp 承知しました)' lặp ở 3 chỗ trong explanation, có thể rút gọn vì ナレーター đã nói rõ.",
     "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q31",
+    "hash": "83310dbac39eb1b0b2f28d2b392dda5ae60b1b02e77e792d7bdfef13e2f30e9a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q32",
+    "hash": "70fe59a091368bb93ede0b71cbfb8c0b033c0c1c59798546bc8d73d9cd54c09d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q33",
+    "hash": "0b96ce8b612c10d1fe7ca89fd9a41bc47401af8d596816427ae192eb15699494",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q34",
+    "hash": "d2aad857383063a8485f64161d43065ca24d0cfba25e19f26a883bcd467e3c9e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q35",
+    "hash": "fd8b29beec362fe9268dd4843e8b0cde636baebec9ed03b842fbc9f24e4d6404",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: quay 2/23–27, biên tập 3/2–13, kiểm 3/16–20, công khai 3/23.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q36",
+    "hash": "1e02b3dec084a51cd53eb985d1dc2fe535ac18daaf87b33f13e9f864f92bf9fe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q37",
+    "hash": "e1fd1c1847d313518a72d83c569abb3d2a9a7a9dc8d411d58db06f6f3fc11b3f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: 6+4+3=13; các nhiễu 40/15/10 tính đúng như giải thích.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q38",
+    "hash": "60e00b54cd9b3a49f3ed7696d03ba564452e1db68473878f638a30a56d436991",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q39",
+    "hash": "2e28da22ec5453d2d2d72c83cf5b11631e02110601addcccc23d9b82fd08bb22",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: 3 ngày làm việc trước thứ Sáu = thứ Ba (hôm nay).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q40",
+    "hash": "914189a9b7ad6f8973c79664f554cc39cce42adc56d888dd60e07e1c19bbed72",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q41",
+    "hash": "e5a2befba9d0651ac6f4e3d135f8708860ba5d9df14b13b6ba8a7f7a8c1a14db",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q42",
+    "hash": "fa12b9f997734d78d3f2816f90e39089484a5264fc63c3f2777f54830bb01d67",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q43",
+    "hash": "7ed977b0ff412e89aa022df7a5ee9a331b333c3dbc0006d075a35b1d95d130fa",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q44",
+    "hash": "e3b61dded0071a7ae0312ae165390c5420ce3148a5b3ad9c78f3e305c935dfd6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q45",
+    "hash": "4be3d648030fac16588e436adfff7b2b9992011059ffb6c518292406acb1858a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q46",
+    "hash": "645906e85718b4f1b900e1a28b424464dd3876ff26f90a8d3435fa9c867b8aef",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q47",
+    "hash": "ed4abf73c36a9351895796be42ea75935bac871d67705635ce74ba14b77390ad",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q48",
+    "hash": "38ac0d6949f5a83314fdf558c4f52399e9d12982de297170baacf1727b906cb1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. frameSuspect d9-q30 không liên quan; khác d3-q43 (một việc, bảng máy lẻ).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q49",
+    "hash": "e4b795220037c0c0d0a57176a1dc80904f0a7ee44d8ffc664591e17d3d1ee945",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q50",
+    "hash": "271bdd769f5ed29884df63398a97ab787fae5b9302f20089d015d7e4cb1e1c8f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: ngày ký kết = 5/3 (bên ký sau), điều 11 có hiệu lực từ ngày ký kết.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q51",
+    "hash": "d7562d5e978fcbb50b8f6b6ab0cb017bde3a19895a72f5eec530bd6684f27ac2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q52",
+    "hash": "a859199a66ac6a20c601bca79e95833eb5244e56bfd927999eec6da38554ae4a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q53",
+    "hash": "c80891109c17256f208ca1a148edcf9771c2e0e7a8167fbefc120857566529e3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q54",
+    "hash": "5e639301d2cea4122747c47c71965fdec3cbb27f6507546dc3113abd9f1e52b0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q55",
+    "hash": "866970f130fbb5e864e1701c36bee6ff8453eac02a9517e18fff0c23d2436cc2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q56",
+    "hash": "799914ff207e7555ed99770323f2ff9ade09ac442fe3c67717d6088a20dabd2a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q57",
+    "hash": "10e3dec647794ae291681a9a2b61b844c348749ce099bc215b16f84233198d0a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q58",
+    "hash": "ae22723b2748461c90712ffa29ffac5391f5603f0796d66def1b8cd84c50b4b5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q59",
+    "hash": "5b028cf44f9eec294912f9eb2ec75891bd4b63f908a6f3407f2c97d41b15150c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q60",
+    "hash": "c91414b98c45b855a5b88951acc7aa78de1930037a09be7e2966cf61df4fc645",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q61",
+    "hash": "c6b010aa5be19463ef4a8ca09e483d8d08d43f611dfa2d1d8f7a6e92d9e0c326",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q62",
+    "hash": "4448eb15f6b9c4b561e59c3e07023bdd58ddfa506a6ac070a282922fa4d7cb83",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q63",
+    "hash": "19fdbc9a54233958eceb716979f05e9d9fdca0cea13b664d8fe68bbbd338fecb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q64",
+    "hash": "1d80447b90d08ea49b76ce0a63ba2c958b1f1c72ee9eddcf6003ead74c72f3e0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q65",
+    "hash": "ebe58a46ba596f9b70eb21bd7776378d5d1b9dd227da033a8de0bacbf871e56e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Góp ý: tình huống đã nhận giờ họp rồi mới báo có lịch khám từ trước hơi gượng; có thể thêm 'うっかりしておりまして' cho tự nhiên.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q66",
+    "hash": "a8c639109c29a0f0ffcfcfc2337299c4702dd147a31545b0a1baf84a6765d282",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q67",
+    "hash": "d7544f99199acb88a3b629c99f60f3a9eea2e6237e514363126f7d01ae0cf4a2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q68",
+    "hash": "15d7c801c0651be3ab4106f81f6259aa07c4c1048532661362db1e3f12d61064",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q69",
+    "hash": "9a5eaea763eeb517a04364203b281ea9d1caf7570ad903e0f32f0dfea70a8340",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q70",
+    "hash": "c21b21a95509889af84fc8ee9c000b5d98b887cf85a159ea61956251430188fa",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q71",
+    "hash": "a4aa07aa429b3043f360453fc3691445f2ad777b33ca57c2549c68e04f181860",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Trùng khung + điểm kiểm với d6-q72 (J3 総合読解): email nhà cung cấp trả lời khách xin giảm 1割, nói khó giảm, đưa phương án thay thế; đáp án = tác dụng của phương án thay, nhiễu = 'được giảm 1割'. Đổi tên/số (cốc giấy, 8%, gộp đơn) không đủ. Sửa: đổi tình huống (vd. không phải khách xin giảm giá mà thông báo đổi quy cách/đổi lịch giao, hoặc nhà cung cấp báo tăng giá có lộ trình) hoặc đổi điểm kiểm (vd. hỏi việc khách phải làm trước thứ Tư) để không còn khung 'từ chối giảm 1割 → phương án thay'.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q72",
+    "hash": "7f59f8d2cde225f1ccdde04906fe720ccbbf255e3a58bb39ee4e9f1ceba87673",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Thể loại thông báo 業務提携 giống d14-q71 (nhiễu 'mọi cửa hàng từ ngày đầu'), nhưng nội dung (thu gom bút làm thước) và đáp án khác; pass, góp ý tránh lặp nhiễu 'すべての店' ở các bộ sau.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q73",
+    "hash": "055618056dedec0091a5a611cc9810ceb41a483bac1e589039c1c42e82e64fee",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q74",
+    "hash": "360164cfb0c4db44cf0738d281b3a6681e3cf150a092241915dd1f7c1bc9d1b5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q75",
+    "hash": "bd36293251f9f56de7e10073f5dc6d2622cda549d1893fb390ea2deaeea919ff",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q76",
+    "hash": "7e1a55216a4c7ad65f954a5409336df3f1a44491f4093af990efe74bed3f7d4e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q77",
+    "hash": "e890cde26f888c809a04b2053ac0a8c95364a17418317db87b23a3878a29c1f4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q78",
+    "hash": "04fc3bffb0e439b2bd2d74a49b717175381c85e72e456a4639617fa160be5b69",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q79",
+    "hash": "2486f629f092571b50a1ec206599aa03cd781871ed5def0fd0787d3b129838eb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng một đáp án, nhiễu sai rõ, kính ngữ/giải thích đúng; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q80",
+    "hash": "fbb97bfef6fd5ff6594e935ee29eb5384aa74704987c0ee315605056702b2415",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Đáp án 0 là suy luận (chỉ 2 hãng qua hồ sơ) — hợp lý.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d19-q71",
+    "hash": "2e393a9fb5dbeececdbaa306b67a6ec45d99669a40d68780355d45cc96d6d2a9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã viết lại đúng hướng sửa vòng 1: nhà cung cấp CHẤP NHẬN đề xuất của khách (giảm 5% đổi lấy đăng 導入事例), hỏi việc khách phải làm — khác khung và điểm kiểm d6-q72 (từ chối giảm 1割 → phương án trả trước, hỏi nội dung) và d11-q76/d14-q70/d9-q62. Một đáp án đúng (2) theo câu cuối email; nhiễu 0/1/3 sai rõ nhờ đảo vai (đã chấp nhận / phía Akatsuki viết bài / phía Akatsuki đến). Kính ngữ (伺い, いただけますでしょうか) và furigana (1時間 いちじかん, 20日 はつか, 値下げ ねさげ) đúng; giải thích chỉ trích dữ kiện có trong bài, tiếng Việt chính xác.",
+    "date": "2026-12-23"
   }
 ]

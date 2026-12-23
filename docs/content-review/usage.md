@@ -358,3 +358,33 @@ Tổng ~3,32M (soạn 800k + kiểm 860k + duyệt 933k + sửa 729k): đắt nh
 - **Kiểm khung cả bộ 177k (không đạt)**; xu hướng 161k → 171k → 177k theo kho.
 - **Lượt kiểm lại có ích nhưng quá đắt cho 1 câu.** Đề xuất (cho người dùng quyết, chưa làm): cắt `frames-old` theo dạng câu + chủ đề của câu
   cần kiểm lại (1 câu 総合聴読解 chỉ cần ~100 thẻ cùng dạng, không cần 1 424) → mỗi lượt kiểm lại từ ~170k xuống dưới ~40k.
+
+## Đề 19 (SPEC-11 v7, lần 4)
+
+Ngày 2026-12-23. Gói người soạn p1/p2/p3 = 89 985 / 93 458 / 94 184 ký tự. `frames-old.md` 1 504 câu cũ, ~293 KB.
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 / 2 / 3 | 3 | 263 937 / 274 511 / 256 007 | check sạch; q78 `deal-pipeline-priority` (khung cạn) → `business-card-customer-list` |
+| **Kiểm trùng khung** (80 câu mới, 1 504 câu cũ) | 1 | **180 685** | nghi 16 câu / 16 cặp |
+| Sửa 16 câu | 1 | 248 153 | viết lại cả 16, 9 cảnh mới |
+| **Kiểm lại khung** 16 câu (`frames-pre`) | 1 | 177 717 | nghi 5 — đều trùng đúng câu cũ của lượt trước (bản sửa chỉ đổi bề mặt) |
+| Sửa 5 câu | 1 | 140 243 | đổi hẳn việc; mã q09 → `workplace-accident-report`, q17 → `garbage-rules-facility`, q48 → `phone-absent-colleague` |
+| Duyệt vòng 1 (80 mục, gói 278k ký tự) | 2 | 534 938 | a 272 672 (fail 0), b 262 266 (fail q71 ≈ d6-q72) |
+| Sửa q71 | 1 | 79 631 | viết lại (giảm 5% đổi lấy bài 導入事例) |
+| **Kiểm lại khung** `r1` (q71) | 1 | **71 532** | 0 cặp; `frames-old` vượt giới hạn đọc một lần, agent tự lọc theo dạng 総合読解 bằng grep/sed (lệch brief) |
+| Duyệt vòng 2 (q71) | 2 | 120 328 | a 61 225, b 59 103: pass |
+
+Tổng ~2,35M (soạn 794k + kiểm 430k + duyệt 655k + sửa 468k). Vòng 1 fail 1/80, **trùng khung bộ cũ 1/80** (đạt ≤ 2).
+
+### Đánh giá Đề 19
+
+- **Trùng khung vòng 1: 1/80, đạt.** Tổng token về gần mức Đề 15–17.
+- **Kiểm khung cả bộ 181k, không đạt**; xu hướng 161 → 171 → 177 → 181k.
+- **`frames-old.md` đã vượt giới hạn đọc một lần (~293 KB).** Agent kiểm lại tự lọc theo dạng câu và chỉ tốn 72k (so với ~170k khi đọc cả
+  file) mà vẫn không bỏ sót (reviewer xác nhận q71 pass). Đây là bằng chứng thực tế cho đề xuất lọc `frames-old` theo dạng câu/chủ đề.
+- **Câu viết lại vẫn trùng đúng câu cũ cũ** (cả 5 câu ở lượt kiểm lại): người sửa đổi bề mặt (tên, số, cảnh) mà giữ việc. Prompt lượt 2 nêu
+  rõ "trùng đúng câu cũ đã nghi, đọc mọi câu cũ cùng mã trước" thì sửa được ngay.
+- **Kho mã tình huống đã bão hoà:** hầu hết mã đã dùng 6–8 lần; khi cần đổi mã gần như không còn mã ≤ 6 trong cùng chủ đề. q48 buộc phải
+  dùng `phone-absent-colleague` (mã vừa đưa vào `avoidSituations` sau Đề 18) và vẫn được cả 2 reviewer cho pass. Từ Đề 21 nên thêm mã
+  tình huống mới vào `_topics.json` hoặc nới quy tắc độ lệch.
