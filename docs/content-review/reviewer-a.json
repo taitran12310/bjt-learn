@@ -13902,5 +13902,453 @@
     "result": "pass",
     "notes": "Ảnh: Sora (khớp ref, tai nghe xanh nhạt) đứng ở cửa, một tay nắm giữ cánh cửa mở; khách nam tóc muối tiêu, kính, vest xám, xách cặp đen đang bước vào phòng; bàn ghế trống, không ai ngồi, không thang máy, đúng 2 người, không chữ/số giả. Đáp án 0 đúng; 1/2/3 sai rõ. Lệch nhỏ không ảnh hưởng đáp án: tay còn lại của Sora xoè sang trái (ra ngoài), không hướng vào trong phòng như scene.vi/p2; scene.vi ghi 'băng đô' nhưng ref/ảnh là tai nghe. Khác d12-q03 (kéo ghế mời ngồi) và d14-q04 (giữ áo khoác): khác việc và điểm kiểm. Tiếng Nhật tự nhiên, lời giải đúng.",
     "date": "2026-12-19"
+  },
+  {
+    "itemId": "d16-q31",
+    "hash": "76a9de65ac1800e68c033ddc9f7c0bf3aaf7ebc632fc44a5db49f5ff805bcb1f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q32",
+    "hash": "9f116c679b589b95296e96b5a9ff9aa171cd46b926287371afee8b773bb0380f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q33",
+    "hash": "4b9bc616182204854ce1f5a2599df920a52b8b0bc369e240461223cda7f86c33",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q34",
+    "hash": "c29f30eda172776cc497ef379fab913b94f09afb62110acc940c7ccf8db9f59f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q35",
+    "hash": "d9f2f45ee60c10fa770038f8afdbc9a613ebf40ccc3738e4aee73f718f43b2a0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q36",
+    "hash": "a96162ed5c71973364753afcbc0a32acd15ff5b935b5fd41be79e5126aad4805",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q37",
+    "hash": "f7063c64a1029c12031eae3e25f4afe489002c5cb8a155a0e3628a3fe1f5833e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q38",
+    "hash": "ea4b9e4fbdf5634c0b73b0cb3c26888cade318baee078d438c804a8ad5b41a6f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q39",
+    "hash": "ee0781b2ed7c95e06d0dc74d0d6808c0077d895f1d121996e375e7c61043fb24",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q40",
+    "hash": "ca54618435b1cf3a8a96912a839edfac64d6bb7602ceb3893196ce02b588e727",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng (B: xong 31/7, 260 vạn rẻ hơn D). Góp ý: audio có hai lượt 男 liền nhau ở đầu, nên gộp thành một lượt.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q41",
+    "hash": "5f2b2ddb382c17f804103b48509618379c0aeefbc0820b0ee7beb30c26377332",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q42",
+    "hash": "60bd524094b45de917452b7158061c20dbe7dbb4437e6079b27d3414e9e64b1e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q43",
+    "hash": "0a21f5ad1f06b193d3d0fdfb2e80d738dda0176f579a981472ce16d503b3f78e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q44",
+    "hash": "112caad771eb5ef38f9c8b87248a3a2c53f2f2bf037152cc4cef1f31c8b119f7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q45",
+    "hash": "6722e06b11999de576c343642f590bd468279a90fc0fea39fc602e8758a7ec5d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng. Cùng loại tài liệu quy trình xử lý cuộc gọi phàn nàn như d11-q37 nhưng điểm kiểm khác (ngoại lệ an toàn → nhờ ngừng dùng trước).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q46",
+    "hash": "e87e0eff9d0da16399cbce8783bc5f17e1a73380a6ea98eddca424fb630338dc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q47",
+    "hash": "1b0b2eb21582729d8ba8d88f631bbcffbc9214a48f3257d47991aaef5b46bc3e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q48",
+    "hash": "0b0d113c6defbabaf3b1897cbacaec5d6406d9186883202f1a13a90b99d2dfbe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q49",
+    "hash": "6af3abd44b1d5497033ff9eef77c157b277f8a2005319857a2f16529b60e3e8a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q50",
+    "hash": "13ad17a95d05c42d578ac7c7b7f592bb56301b0fc3b39dc1418ed74a785649b6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q51",
+    "hash": "db1554789373cd6f95ce1b2f68f0fcee218873861afe0a37136a72b8057186a1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q52",
+    "hash": "c8dba03f4df58a258cc031a0641cebbeede3d804ae361c704a49c3fd4374b121",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q53",
+    "hash": "5e266e4fd258a579679db135d74a1a4647189485ef19cbaf6a00186e8a467f48",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q54",
+    "hash": "3582b5587cd67ce450e34ee40a04799b351e58fa68d3772ea0b8aac058a9866a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q55",
+    "hash": "2070e8151d17dfdf16a93271d6e86a1663de33ee7b83c3ca6ad0e35aa1f1156c",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Giải thích phương án 2 sai ngữ pháp: ghi 「cần danh từ đứng trước (Aの以外)」, đúng phải là 「A以外」 (không có の). Sửa thành: 「以外 = ngoài ~ ra; phải có danh từ đứng trước (A以外の商品), và nghĩa 'sản phẩm khác ngoài…' không hợp」. Câu hỏi và đáp án 代わり đúng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q56",
+    "hash": "cd0261bfa475671bd4a8dc17a5db851cdaa6860d255069fdae159baf84cf1311",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q57",
+    "hash": "5083d3ed5ed57e21ecf7a9cff9a5669f17425cf327ad32e343435bd7662b8e11",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q58",
+    "hash": "34403de5b9593bac3c4b84271acb4403c0320c61925a4b7e5f8238485a717127",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q59",
+    "hash": "82f9d56feb39c0c69d1bc702b240969044f22eefeae2c354211ad2c09e185c66",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q60",
+    "hash": "1a9cae51db9501ae09691f8b5c0ee82d8e6aa9f94a5dd87b318dab4f5e0f61e5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q61",
+    "hash": "364c2519bfc6de02f2ac370fbf134c3b90451e63ca41e41b8bbcbb2e0d3ea103",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q62",
+    "hash": "9d65fc0fcd124b1d753c791108639a5e6008b83b3ea78bd341e7d3e120dbb0c9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q63",
+    "hash": "d0995d28b562bd50b7db14a61c64b5bf91c4030bf6f5cb150af48d1ecad38c12",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q64",
+    "hash": "e85ef0fbfc0d7ab73435bd157b1a8a2ca20db45c191eeb30505c688430e92adc",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q65",
+    "hash": "f9032dbcdd4144da8062728f1196d3be07004642e959dc50c4225e33eb15562d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q66",
+    "hash": "79d85b5e151592a8bf6a1da40eb2a8872e219406981f1a38bd893ab415e45df0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q67",
+    "hash": "d1676b4816a92cb929c0fd87649740ce5519702f6534502e5226e1a202479b03",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Giải thích phương án 2 (ところです) không chính xác: nói 「không đi với ～てほしい」 nhưng 「〜てほしいところです」 là cách nói có thật (nguyện vọng của người nói). Lý do sai thật là: ところだ/ものだ sau てほしい chỉ diễn tả mong muốn của chính người nói, không dùng để thuật lại yêu cầu của khách (chủ ngữ あおば食品様). Sửa giải thích phương án 1 và 2 theo hướng đó; đáp án とのことです đúng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q68",
+    "hash": "f0bec927d5b548007491dbe465a654ec66a134e2e484f425ccf9362c19bb9318",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q69",
+    "hash": "423318ac1c3b895256e2e78d2db8e57bf29ecd3c2c752008b042c1a2b50ab96d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q70",
+    "hash": "4996e9c8b18dc0d8ae630ff6cb254a1b8f284ddc9db235af13486efb90bf7403",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q71",
+    "hash": "9ed05c7ad82a04711b58e196c6bfaf1b12b627944d530688d55a8052dfddc978",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q72",
+    "hash": "92ff1955861c7976cc06b79ad7be877eb6398faf480ecf5adfbb32cd8dcd53e6",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Trùng khung với d11-q49: nhãn (ラベル) dùng cho gửi hàng/đóng gói, nhà cung cấp nghỉ Tết nên tồn kho không đủ qua kỳ nghỉ → phải đặt trước kỳ nghỉ; cùng điểm kiểm (nhận ra phải đặt sớm vì nhà cung cấp nghỉ). Lời khai nearest chỉ so d14-q74, bỏ sót d11-q49. Sửa: đổi lý do thay đổi quy tắc đặt hàng (không phải nghỉ Tết của nhà cung cấp) hoặc đổi mặt hàng/khung (vd. khuyến mãi làm lượng dùng tăng, đổi nhà cung cấp có thời gian giao dài hơn).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q73",
+    "hash": "5a89b514913edce8bc40eda9ddd7cfd57930a91639f371839d6e4ce990ffa8f3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q74",
+    "hash": "3774de4e7966443c7dd4e5d94264cddddb7ccb2e7d3535ca839f0cffa90e382f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q75",
+    "hash": "adce663f35468d865fb411378748167d3dca2477fb8d3b92adadd4836fcfeb55",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q76",
+    "hash": "556e542b6e4d1fd9d2d3c09196bb10edd7e4d7db35376949c62381a95aea502f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q77",
+    "hash": "8b4b898f18d368ffdc2c29694d961d2a67f2dbc1bb401cb073cc2cae8937e84b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q78",
+    "hash": "9ca6003a55face2f4ced7d09664afb1df12450c651e44db738f674c3401b3207",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q79",
+    "hash": "af70cd6a7c8dfa0a84797944d5862aeb980874c616e032813b9dbc4d86347253",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q80",
+    "hash": "09ff5a39b28f26593bff6fa4f7dc703c3b942b514d7c323aceba23c0be140c50",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng (đã kiểm tính toán/ngày), giải thích chỉ nêu dữ kiện có trong tài liệu.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q32",
+    "hash": "4b1aaeb343ca673ec387622c992b02b38dcfc968c555fd3e7fab4b8f3c9e6c4c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ngày khớp lịch 2026 (15/10 và 22/10 đều thứ Năm). Đáp án 4 đúng duy nhất; dòng 1 đã đổi sang ご高配, không còn trùng お引き立て với q69. Cùng dạng 'duyệt bản nháp, sửa chỗ nào' với d8-q36/d12-q34 nhưng điểm kiểm khác (đối chiếu ngày hạn trả lời sau ngày tổ chức) → pass.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q48",
+    "hash": "a2e76e3c43c17c55061de43156a6aed3e6350b0d2de382ffc7e0e0626080c39b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Dòng D đổi thành 良いお年をお迎えください, không còn お引き立て lộ đáp án q69. Hội thoại dẫn rõ tới B (chỉ báo đã nhận, sẽ liên lạc lại); A bị bác, C/D sai rõ. Khác d11-q26 (câu mở đầu email).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q55",
+    "hash": "987aee83fd5f7ae726e378c2d66a9cc66215b72354cd8d86e6d708b2fc7abe37",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "代わりの商品として tự nhiên, đúng; nhiễu 次第/以外/途中 không thành nghĩa. Giải thích chính xác. Khác d11-q33 (hỏi hạn gọi điện).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q67",
+    "hash": "d45fb9255f4265b29b10f4b6dcac9b8068ca314906ae1ccf1ec4259df87c9fc6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "〜てほしいとのことです đúng để thuật lại yêu cầu của khách trong báo cáo; nhiễu bị loại rõ, giải thích đúng. Khác d14-q52 (từ 議事録).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q69",
+    "hash": "423318ac1c3b895256e2e78d2db8e57bf29ecd3c2c752008b042c1a2b50ab96d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Lý do giữ (keep-r1) hợp lệ: đã grep de-16, お引き立て chỉ còn ở q69. 今後とも変わらぬお引き立てを賜りますよう là cụm cố định đúng; nhiễu sai rõ. Khác d11-q62/d14-q55 về điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q72",
+    "hash": "bfc211f22b0c89e1278a7d8e9da7e1a070ee26dea6a676fe06b1c68e21c0b6aa",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đã viết lại, không còn đặt hàng/tồn kho như d6-q48, d14-q74. 25/12/2026 đúng là thứ Sáu. Đáp án 0 đúng (bút bi, bìa hồ sơ = văn phòng phẩm, bỏ vào hộp trước phòng tổng vụ); 3 nhiễu đều bị tài liệu bác rõ, giải thích trích đúng. Khác d8-q34 (giờ kết thúc) và d6-q45 (cách vứt đồ). Không trùng dữ kiện với câu khác trong bộ.",
+    "date": "2026-12-23"
   }
 ]

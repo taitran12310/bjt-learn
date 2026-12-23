@@ -243,3 +243,47 @@ người nam nên đổi thành "friendly smile": sửa khi làm hình.
   4. **Check lặp dữ kiện trong bộ:** cảnh báo khi hai câu cùng bộ dùng cùng quy định/mốc ngày (q47 ≈ q39).
   5. **Gói người soạn:** p2 Đề 15 đã 93,6k; thêm Đề 15 vào kho thì Đề 16 có thể vượt 100k. Chuẩn bị bậc rút tiếp theo (chia phần 3 hoặc rút
      trích câu cũ 400 → 300) trước khi `start 16`.
+
+## Đề 16 (SPEC-11 v7: thẻ khung gọn, kiểm lại khung câu viết lại)
+
+Ngày 2026-12-23. Phiên điều phối là phiên con, làm liền Đề 16–20; chỉ chạy `next` và giao agent. Gói người soạn p1/p2/p3 =
+89 485 / 92 016 / 90 017 ký tự (dưới 100k, chưa cần bậc rút v7). `frames-old.md` 1 264 câu cũ, 249 130 ký tự (thẻ v7 ≤ 102).
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 (25 câu có hình) | 1 | 265 997 | check sạch; đề xuất đổi mã q16 `lunch-phone-duty-swap` (khung đã cạn) → `ask-senior-help`, điều phối đổi |
+| Soạn phần 2 (25 câu, 5 có hình) | 1 | 251 903 | check sạch |
+| Soạn phần 3 (30 câu chữ) | 1 | 250 204 | check sạch; sau merge, check báo q75 trùng câu kết với q48 (ご検討いただけますと幸いです): điều phối đổi câu kết q75 |
+| **Kiểm trùng khung** (80 câu mới, 1 264 câu cũ) | 1 | **161 215** | nghi 17 câu / 17 cặp; 4 lượt gọi công cụ (đọc mỗi file một lần) |
+| Sửa 17 câu nghi | 1 | 153 970 | viết lại 13, giữ 4 (q13, q20, q23, q27); đổi khoá cảnh q01, q03; mã q01 → `trip-before-after-office` |
+| **Kiểm lại khung** 13 câu viết lại (AC-11-19, `frames-pre`) | 1 | 158 493 | nghi 6 (q14, q38, q47, q56, q60, q65) |
+| Sửa 6 câu | 1 | 131 456 | viết lại cả 6; mã q14 → `quote-conditions-email` |
+| Duyệt vòng 1 (80 mục, gói 273k ký tự) | 2 | 528 524 | a 263 767 (fail 7), b 264 757 (fail 2); hợp: 8 câu |
+| Sửa 8 câu fail vòng 1 | 1 | 111 704 | viết lại q06, q11, q20, q23, q72; sửa lời giải q55, q67; giữ q69, sửa q48 + q32 cho hết lộ đáp án; mã q20 → `price-revision-letter`, q23 → `system-rollout` |
+| **Kiểm lại khung** 7 câu sửa (`frames-r1`) | 1 | 157 264 | nghi q72 ≈ d6-q48 |
+| Sửa q72 | 1 | 80 709 | viết lại hẳn (tổng vệ sinh cuối năm); mã → `garbage-rules-facility` |
+| Duyệt vòng 2 (10 mục) | 2 | 183 598 | a 93 029, b 90 569: pass |
+
+Vòng 1 fail 8/80: **trùng khung bộ cũ 3** (q20 ≈ d6-q19, q23 ≈ d4-q76: cả hai là câu người sửa *giữ* sau kiểm khung, reviewer a không
+chấp nhận lý do; q72 ≈ d11-q49: viết lại sau kiểm khung, lượt kiểm lại không bắt), đáp án chép lời dẫn 2 (q06, q11), lời giải sai 2 (q55, q67),
+lộ đáp án qua câu khác trong bộ 1 (q69: お引き立て in nguyên ở q48 và q32). 2 vòng duyệt.
+
+### Đánh giá giai đoạn chữ Đề 16 so với Đề 13–15 (AC-11-17, lần đầu chạy v7)
+
+| Tiêu chí | Đề 13 | Đề 14 | Đề 15 | Đề 16 | Ngưỡng | Đạt? |
+|---|---|---|---|---|---|---|
+| Token agent kiểm khung (cả bộ) | 194k | 181k | 207k | **161k** | ≤ 160k | **sát, chưa đạt** (+0,8 %) |
+| Câu fail vì trùng khung bộ cũ ở vòng 1 | 3/80 | 2/80 | 1/80 | **3/80** | ≤ 2/80 | **không** |
+| Tổng token agent giai đoạn chữ | 2,17M | 1,84M | 2,10M | **2,44M** (soạn 768k + kiểm 477k + duyệt 712k + sửa 478k) | — | cao nhất |
+| Fail vòng 1 / số vòng duyệt | 6 / 3 | 3 / 2 | 2 / 3 | **8 / 2** | — | fail nhiều hơn, ít vòng hơn Đề 15 |
+
+- **Thẻ gọn có tác dụng về token:** kiểm khung cả bộ 207k → 161k (−22 %) dù kho tăng 1 184 → 1 264 câu; agent đọc mỗi file một lần
+  (4 lượt công cụ). Còn vượt ngưỡng ~1k; bộ sau kho thêm 80 câu nên sẽ vượt rõ hơn nếu không lọc `frames-old` theo chủ đề/dạng.
+- **Kiểm lại khung đắt gần bằng kiểm cả bộ** (158k, 157k), vì phần lớn token là đọc `frames-old.md`, không phải số câu mới. Hai lượt kiểm lại
+  (316k) + sửa (212k) đắt hơn một vòng duyệt nhỏ (~184k). Lượt `pre` bắt được 6 câu viết lại vẫn trùng, lượt `r1` bắt q72; nhưng q72 bản `pre`
+  đã lọt (≈ d11-q49) tới reviewer.
+- **Lỗ hổng mới: câu "giữ" sau kiểm khung không được ai so lại.** q20, q23 người sửa giữ có lý do; reviewer a bác cả hai. Gợi ý: câu giữ đi kèm
+  lý do vào lượt kiểm lại, hoặc khi agent kiểm "chắc" thì bắt buộc viết lại.
+- **Lỗi không phải khung tăng** (đáp án chép lời dẫn, lời giải sai ngữ pháp, lộ đáp án chéo câu): 5/8 fail. Check lặp dữ kiện trong bộ
+  (AC-11-21) chưa bắt được cụm お引き立て lặp giữa câu tài liệu và câu chọn từ.
+- **Đề xuất cho Đề 17:** giữ v7 như cũ để có thêm số đo (người dùng chưa duyệt thay đổi quy trình); ghi lại token kiểm khung để xem xu hướng.

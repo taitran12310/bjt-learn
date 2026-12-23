@@ -13832,5 +13832,453 @@
     "result": "pass",
     "notes": "Ảnh khớp đáp án 0: Sora đứng cạnh cửa mở, tay nắm tay cầm giữ cửa, khách (khớp ref extra-senior) xách cặp đang bước vào phòng có bàn ghế trống; đúng 2 người, không thang máy, không ai ngồi, không chữ/số/đồng hồ, không lỗi giải phẫu rõ. Phương án 1/2/3 sai rõ. Lệch nhỏ: tay còn lại của Sora xoè ra phía hành lang (bên trái) chứ không hướng vào trong phòng như scene.vi/p2; mắt khách nhìn ra ngoài khung — không ảnh hưởng đáp án. Tiếng Nhật tự nhiên, 通す đúng, lời giải đúng. Khác khung d12-q03 (kéo ghế) và d14-q04 (nhận áo).",
     "date": "2026-12-19"
+  },
+  {
+    "itemId": "d16-q31",
+    "hash": "76a9de65ac1800e68c033ddc9f7c0bf3aaf7ebc632fc44a5db49f5ff805bcb1f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: 3 tiếng, có dấu → 1 tiếng vượt = 400 yên.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q32",
+    "hash": "9f116c679b589b95296e96b5a9ff9aa171cd46b926287371afee8b773bb0380f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng; 15/10 và 22/10/2026 đều là thứ Năm, khớp.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q33",
+    "hash": "4b9bc616182204854ce1f5a2599df920a52b8b0bc369e240461223cda7f86c33",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q34",
+    "hash": "c29f30eda172776cc497ef379fab913b94f09afb62110acc940c7ccf8db9f59f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q35",
+    "hash": "d9f2f45ee60c10fa770038f8afdbc9a613ebf40ccc3738e4aee73f718f43b2a0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q36",
+    "hash": "a96162ed5c71973364753afcbc0a32acd15ff5b935b5fd41be79e5126aad4805",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q37",
+    "hash": "f7063c64a1029c12031eae3e25f4afe489002c5cb8a155a0e3628a3fe1f5833e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q38",
+    "hash": "ea4b9e4fbdf5634c0b73b0cb3c26888cade318baee078d438c804a8ad5b41a6f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. frameSuspect d3-q50 (chọn mảng theo bảng lãi lỗ) khác: câu này áp tiêu chí hai điều kiện, đáp án là hành động.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q39",
+    "hash": "ee0781b2ed7c95e06d0dc74d0d6808c0077d895f1d121996e375e7c61043fb24",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q40",
+    "hash": "ca54618435b1cf3a8a96912a839edfac64d6bb7602ceb3893196ce02b588e727",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng; tính theo tuần làm việc: B 13/7→31/7, D 20/7→31/7, C xong 7/8, A 14/8; các ngày bắt đầu đều là thứ Hai 2026. Ghi chú: hai lượt 男 liền nhau ở đầu audio, có thể gộp thành một lượt.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q41",
+    "hash": "5f2b2ddb382c17f804103b48509618379c0aeefbc0820b0ee7beb30c26377332",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q42",
+    "hash": "60bd524094b45de917452b7158061c20dbe7dbb4437e6079b27d3414e9e64b1e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q43",
+    "hash": "0a21f5ad1f06b193d3d0fdfb2e80d738dda0176f579a981472ce16d503b3f78e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q44",
+    "hash": "112caad771eb5ef38f9c8b87248a3a2c53f2f2bf037152cc4cef1f31c8b119f7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q45",
+    "hash": "6722e06b11999de576c343642f590bd468279a90fc0fea39fc602e8758a7ec5d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Lưu ý: tài liệu gần giống d11-q37 (quy trình xử lý cuộc gọi phàn nàn 4 bước), nhưng điểm kiểm khác (ngoại lệ nguy cơ cháy → nhờ ngừng dùng trước, so với bước bị bỏ sót) nên pass.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q46",
+    "hash": "e87e0eff9d0da16399cbce8783bc5f17e1a73380a6ea98eddca424fb630338dc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q47",
+    "hash": "1b0b2eb21582729d8ba8d88f631bbcffbc9214a48f3257d47991aaef5b46bc3e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q48",
+    "hash": "0b0d113c6defbabaf3b1897cbacaec5d6406d9186883202f1a13a90b99d2dfbe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Xem d16-q69: dòng D của tài liệu này lộ đáp án q69 (お引き立て khi đổi người phụ trách).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q49",
+    "hash": "6af3abd44b1d5497033ff9eef77c157b277f8a2005319857a2f16529b60e3e8a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q50",
+    "hash": "13ad17a95d05c42d578ac7c7b7f592bb56301b0fc3b39dc1418ed74a785649b6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q51",
+    "hash": "db1554789373cd6f95ce1b2f68f0fcee218873861afe0a37136a72b8057186a1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q52",
+    "hash": "c8dba03f4df58a258cc031a0641cebbeede3d804ae361c704a49c3fd4374b121",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q53",
+    "hash": "5e266e4fd258a579679db135d74a1a4647189485ef19cbaf6a00186e8a467f48",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q54",
+    "hash": "3582b5587cd67ce450e34ee40a04799b351e58fa68d3772ea0b8aac058a9866a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q55",
+    "hash": "2070e8151d17dfdf16a93271d6e86a1663de33ee7b83c3ca6ad0e35aa1f1156c",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Lỗi giải thích e2: ghi 'cần danh từ đứng trước (Aの以外)' là sai ngữ pháp — đúng là 'A以外' (không có の). Sửa thành: '以外 = ngoài ~ ra; đi trực tiếp sau danh từ (A以外の商品), đứng một mình trước の商品 thì không thành nghĩa.' Phần còn lại ổn.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q56",
+    "hash": "cd0261bfa475671bd4a8dc17a5db851cdaa6860d255069fdae159baf84cf1311",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. frameSuspect d13-q57 (に限り) không cùng điểm ngữ pháp.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q57",
+    "hash": "5083d3ed5ed57e21ecf7a9cff9a5669f17425cf327ad32e343435bd7662b8e11",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q58",
+    "hash": "34403de5b9593bac3c4b84271acb4403c0320c61925a4b7e5f8238485a717127",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q59",
+    "hash": "82f9d56feb39c0c69d1bc702b240969044f22eefeae2c354211ad2c09e185c66",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q60",
+    "hash": "1a9cae51db9501ae09691f8b5c0ee82d8e6aa9f94a5dd87b318dab4f5e0f61e5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. frameSuspect d3-q60 (いかんによっては) không cùng điểm ngữ pháp; ならいざしらず là nhiễu hợp lý.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q61",
+    "hash": "364c2519bfc6de02f2ac370fbf134c3b90451e63ca41e41b8bbcbb2e0d3ea103",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q62",
+    "hash": "9d65fc0fcd124b1d753c791108639a5e6008b83b3ea78bd341e7d3e120dbb0c9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q63",
+    "hash": "d0995d28b562bd50b7db14a61c64b5bf91c4030bf6f5cb150af48d1ecad38c12",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q64",
+    "hash": "e85ef0fbfc0d7ab73435bd157b1a8a2ca20db45c191eeb30505c688430e92adc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q65",
+    "hash": "f9032dbcdd4144da8062728f1196d3be07004642e959dc50c4225e33eb15562d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. frameSuspect d15-q55 (引き継ぎ khi nghỉ chăm con) khác việc và điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q66",
+    "hash": "79d85b5e151592a8bf6a1da40eb2a8872e219406981f1a38bd893ab415e45df0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q67",
+    "hash": "d1676b4816a92cb929c0fd87649740ce5519702f6534502e5226e1a202479b03",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q68",
+    "hash": "f0bec927d5b548007491dbe465a654ec66a134e2e484f425ccf9362c19bb9318",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Góp ý: 見繕う với 'quán' hơi khẩu ngữ khi nói với đối tác, nhưng vẫn tự nhiên; nhiễu rõ sai.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q69",
+    "hash": "423318ac1c3b895256e2e78d2db8e57bf29ecd3c2c752008b042c1a2b50ab96d",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Trùng dữ kiện trong cùng bộ: d16-q48 (tài liệu dòng D và phương án 3) in nguyên 「今後とも変わらぬお引き立てのほど、お願い申し上げます。（…担当が替わるとき）」, tức lộ thẳng đáp án お引き立て cho câu chào chuyển công tác này. Sửa: đổi điểm kiểm của q69 (vd. 「変わらぬご厚誼／ご愛顧を賜りますよう」 hoặc cụm khác như 引き継ぎ万全を期して…) hoặc đổi dòng D của q48 sang một câu kết khác không chứa お引き立て.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q70",
+    "hash": "4996e9c8b18dc0d8ae630ff6cb254a1b8f284ddc9db235af13486efb90bf7403",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q71",
+    "hash": "9ed05c7ad82a04711b58e196c6bfaf1b12b627944d530688d55a8052dfddc978",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q72",
+    "hash": "92ff1955861c7976cc06b79ad7be877eb6398faf480ecf5adfbb32cd8dcd53e6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q73",
+    "hash": "5a89b514913edce8bc40eda9ddd7cfd57930a91639f371839d6e4ce990ffa8f3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q74",
+    "hash": "3774de4e7966443c7dd4e5d94264cddddb7ccb2e7d3535ca839f0cffa90e382f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q75",
+    "hash": "adce663f35468d865fb411378748167d3dca2477fb8d3b92adadd4836fcfeb55",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng; 20/10 thứ Ba, 23/10 thứ Sáu, 26/10 thứ Hai 2026 khớp.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q76",
+    "hash": "556e542b6e4d1fd9d2d3c09196bb10edd7e4d7db35376949c62381a95aea502f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q77",
+    "hash": "8b4b898f18d368ffdc2c29694d961d2a67f2dbc1bb401cb073cc2cae8937e84b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q78",
+    "hash": "9ca6003a55face2f4ced7d09664afb1df12450c651e44db738f674c3401b3207",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q79",
+    "hash": "af70cd6a7c8dfa0a84797944d5862aeb980874c616e032813b9dbc4d86347253",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q80",
+    "hash": "09ff5a39b28f26593bff6fa4f7dc703c3b942b514d7c323aceba23c0be140c50",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, nhiễu sai rõ, giải thích khớp; khác các câu compare về việc/điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q32",
+    "hash": "4b1aaeb343ca673ec387622c992b02b38dcfc968c555fd3e7fab4b8f3c9e6c4c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Dòng 1 đã đổi sang ご高配, không còn trùng お引き立て với q69. 15/10/2026 và 22/10/2026 đều là thứ Năm, đúng. Hạn trả lời sau ngày hội → sửa dòng 4, nhiễu bị bác (lời chào được khen, dòng 2 không có ngày). Khác d8-q36 (điểm sửa là phép lịch sự) và d11-q06.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q48",
+    "hash": "a2e76e3c43c17c55061de43156a6aed3e6350b0d2de382ffc7e0e0626080c39b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Dòng D đổi thành 良いお年をお迎えください, không còn lộ đáp án q69. Đáp án B khớp tình huống chỉ báo đã nhận, liên lạc lại sau; A là ý định ban đầu bị sửa. Khác d11-q26 (câu mở đầu).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q55",
+    "hash": "987aee83fd5f7ae726e378c2d66a9cc66215b72354cd8d86e6d708b2fc7abe37",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 代わりの商品として tự nhiên, nhiễu sai rõ về ngữ pháp. Khác d11-q33 (hỏi hạn gọi điện). Không trùng dữ kiện trong bộ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q67",
+    "hash": "d45fb9255f4265b29b10f4b6dcac9b8068ca314906ae1ccf1ec4259df87c9fc6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. 〜てほしいとのことです đúng chức năng thuật lại yêu cầu khách; ものです/ところです chỉ mong muốn người nói, ことになります không hợp. Khác d14-q52 (từ 議事録).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q69",
+    "hash": "423318ac1c3b895256e2e78d2db8e57bf29ecd3c2c752008b042c1a2b50ab96d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Đánh giá keep-r1: hợp lý, đã grep de-16.json, お引き立て chỉ còn ở q69. 変わらぬお引き立てを賜りますよう là cụm cố định; nhiễu sai rõ. Khác d11-q62/d14-q55 (điểm kiểm khác).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q72",
+    "hash": "bfc211f22b0c89e1278a7d8e9da7e1a070ee26dea6a676fe06b1c68e21c0b6aa",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Đã viết lại: thư tổng vụ về tổng vệ sinh, kiểm hộp tái sử dụng; không còn khung đặt hàng/tồn kho của d6-q48/d14-q74; khác d8-q34 (bảng giờ). 25/12/2026 là thứ Sáu, đúng. Mỗi nhiễu bị bác bằng một câu trong bài; ボールペン・ファイル = 文房具 hợp lý.",
+    "date": "2026-12-23"
   }
 ]

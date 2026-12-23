@@ -4198,5 +4198,277 @@
     "result": "pass",
     "notes": "Đã đổi điểm kiểm theo góp ý r2: nay là 'sửa xong thì làm gì trước' (anh đi công tác đến thứ Sáu, thứ Hai đưa in → nhờ trưởng ban Yamamoto xem, được mới gửi in). Khác d9-q29 (phần nào cần sửa), d2-q16 (giờ hẹn), d4-q16 (giao việc làm catalog). Một đáp án đúng (0); nhiễu 1/2/3 bị bác rõ bằng 見られない / 課長がいいと言ったら / 間に合わない. Tiếng Nhật J4 tự nhiên, furigana đúng (山本課長, 戻り, 原稿). Giải thích đúng. scene.vi và p2 khớp (2 người, sảnh thang máy, nam trước cửa, nữ phía sau ôm tài liệu); hình không ảnh hưởng đáp án. Ghi chú: frameSuspect trong gói (d2-q16) vẫn là của bản cũ.",
     "date": "2026-12-18"
+  },
+  {
+    "itemId": "d16-q01",
+    "hash": "7603bd1dfa938c7cc67e5a229f344f6e0f6d7a90e0516881d3b973d3bd203f24",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q02",
+    "hash": "5c33b0c0a0320c4470bbcc0b2ed64b24d49e5b0b03f279d51aa8a6adfe532d8a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q03",
+    "hash": "022c98420349105745eb6eec688e58feba7d1bd646974a3cbeb40ab0018a4390",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q04",
+    "hash": "aa54dbf7dcb716e8edd5eed0f2dd9b41399d5de613b2862d9c0509cc932c067c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q05",
+    "hash": "c455f02040143c60ad4d2e0e82bd8f4180773f3f54c30ec98ad99aca2a43706b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q06",
+    "hash": "8b19d32280a6d09994787465b39bc0eebb5665213e2a9c025fe6fcd70c123003",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Chữ lộ đáp án: phương án đúng 「よく見えるように、通路に近い前のほうに置きましょう」 chép gần nguyên văn lời dẫn 「前を通る人によく見えるように、通路に近い前のほうに置きたい」; chỉ cần khớp chữ là chọn được. Sửa: diễn đạt lại đáp án (vd. 「通路側の手前のテーブルに置きませんか。目に入りやすいですから。」) hoặc bớt chi tiết trong lời dẫn; nhiễu 2 nên bỏ よく見えるように để không còn mẹo khớp chữ.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q07",
+    "hash": "f3b524289883cfc2a4b65f6c6780eefdeae9fe8385c9bc4fed6b09161e633563",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng. Khoảng trống giữa hai cuộc họp tính từ lời dẫn; gần ý d5-q74/d9-q53 nhưng khác dạng câu, chấp nhận.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q08",
+    "hash": "95dff1167950b1f380f522e7c0806a316ba00e1248da6ddcc058471fb6ad93ca",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q09",
+    "hash": "e5e5b50c63c7fdc9b1aeeb9d2ae4feab5e837f2e29cf55b6704a81fec2269d84",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q10",
+    "hash": "8085bd1820bafc3ac268544a5f37b58feb865361bd959892b51e8ba97db16e20",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q11",
+    "hash": "00b3025d477ca9d29479aba1fce0effa63aa0ba6a7f3add9fb3b16744ee70009",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Chữ lộ đáp án: phương án đúng 「短い時間でも、画面にロックをかけてから行ったほうがいいですよ」 lặp gần nguyên văn quy định trong lời dẫn 「短い時間でも、パソコンの画面にロックをかける」; không phương án nào khác chứa 短い時間でも. Sửa: diễn đạt lại đáp án (vd. 「すぐ戻るときも、ロックはかけておいてくださいね。」) để phải hiểu quy định chứ không khớp chữ. Ngoài ra khung (quy định bảo mật → nhắc đồng nghiệp) gần d8-q12 nhưng tình huống khác, chấp nhận được.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q12",
+    "hash": "233b640bf8c174a46536d6656182ed3a462a3b8acc9398507d2a8ba8f3f95b8d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q13",
+    "hash": "33035ace1825e311a37249d81984e26f42ca453595c637941aa0c55fe16b490e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng. Lý do giữ so với d10-q18 hợp lý (giới hạn 10 kg/thùng, chia thùng; d10-q18 tính phí).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q14",
+    "hash": "a9bb38fdff8864f180a890017c2ad3dc6dfdbf5e758c24151ecf36ff66f3cd27",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q15",
+    "hash": "5811ea47b68ba7811852f3e108dbb192068006fff7fdfa48eccd100b551c6934",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng. Góp ý nhỏ: đáp án dùng lại 了承 của lời dẫn; có thể đổi thành ご承諾/お許し.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q16",
+    "hash": "c43dc2f28295e59099adb6df6027b4f2731e406ffbe634dcd0db32f100877037",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q17",
+    "hash": "d69c1308e56f60f07527e6b4cf63279ee3589036f169fad2b09c03993f31e43f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q18",
+    "hash": "85fb83c07df972b950a784a0d7e6206015397d997301f7650c0119dde8255628",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q19",
+    "hash": "ab02c66b7c641881689534b5690dd29dd7b34515c5285b41c39cb4ef9e9e6178",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q20",
+    "hash": "144b10d94c062ae8b31b0b5cde5fa89fa4e98bdc13b7cddbc7824440e2d79b3a",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Trùng khung với d6-q19 (và d4-q26): bên mua gọi lần đầu cho nhà sản xuất nhờ làm hàng theo yêu cầu (「〜を作っていただけないかと思いまして」), bên bán nêu điều kiện, hỏi 「電話のあと/このあと、まず何をしますか」. d6-q19 còn có cả chi tiết gửi mẫu (お見本は…). Cùng việc + cùng điểm kiểm (bước đầu tiên do điều kiện của nhà cung cấp quyết định) chỉ đổi điều kiện. Sửa: đổi tình huống (không phải cuộc gọi đầu nhờ làm bao bì/hàng in) hoặc đổi điểm kiểm (vd. hỏi lý do bên bán chưa báo giá, hay điều kiện kỹ thuật nào đã chốt).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q21",
+    "hash": "60a35a6eb32d3bf0d53a6a684db9953f5d4bc1d1e8c4bec8d377a3fcd043b122",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q22",
+    "hash": "3a9ee3e5ea73cc4ea9982a6e8713120b21369178950f8941fd8c444029674807",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q23",
+    "hash": "69f86b091a1dc47234dc8d77ad7da5ebc6df874ab4b02f13906babfe905466c9",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Trùng khung với d4-q76 (và d1-q33, d7-q70, d10-q64): thông báo kiểm tra điện toà nhà → mất điện toàn bộ, máy chủ/thư mục chung ngừng, hỏi nhân viên phải làm gì; d4-q76 còn có điều kiện 'ai buộc phải đến trong lúc mất điện thì báo trước' tương ứng với điểm kiểm câu này (ai muốn làm quá 7 giờ phải xin phép trước). Lý do giữ (khác việc, khác điểm kiểm) chưa thuyết phục: cùng sự kiện + cùng kiểu nghĩa vụ kèm điều kiện. Sửa: đổi sự kiện (không dùng mất điện do kiểm tra toà nhà).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q24",
+    "hash": "7ef009b03b8da440bcf1e37a380cc011025601fffcf13d9588a4f0b999fb9efe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q25",
+    "hash": "c77e95732e3737274800fd7b66fa15bf931940357a2e5a84c3768e0a79c08e59",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q26",
+    "hash": "6e6c5cf2e5b92d8374d1f7b500e06e60ec03ea3a5e9e0f436ef6703c4e4d62e1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q27",
+    "hash": "28c90591ba54b094e0834ce5f251f644c674b89a625e61b5ae859de72c6509b2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng. Mở đầu gần như d4-q49 (tuyết làm shinkansen dừng, lỡ hẹn) nhưng điểm kiểm khác (nơi họp vs chọn chuyến tàu); lý do giữ chấp nhận được.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q28",
+    "hash": "1a675649409f8a6c4d17eb1a7a2187825ff1fb32a750dec759d769eadf7330c0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q29",
+    "hash": "02ec1bcc8bed1676dc2541f92e663c7685e08b7ee9f06b83824c435212232936",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q30",
+    "hash": "09351671d813dda825f595afefe4dba58252f9c8068f37a623f32d0f3e27b390",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; scene.vi và prompt.p2 tả cùng một hình, đủ để chọn đáp án.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q06",
+    "hash": "76ca41215cc193ba582a370b2bc2b6beec0e3e580333debda60852789ea3982b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Prepass: chữ và prompt khớp (bàn trống sát lối đi, 2 người đứng). Đáp án 0 duy nhất hợp ý muốn khách đi ngang để ý; nhiễu sai rõ. Khác d3-q46 (chọn gian theo ngân sách). Đáp án dài hơn chút nhưng phương án 3 cũng dài, không thành mẹo.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q11",
+    "hash": "d9ef6705dbff6c25d3a32f498b3851e501c0e6630d857cc99216a913a067cc90",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Prepass: scene.vi và p2 khớp (Kaito cầm ví đi ra cửa, Ouka ngồi chỉ laptop, màn hình quay đi). Đáp án đúng theo quy định; khác d8-q12 (email lạ) về việc và điểm kiểm.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q20",
+    "hash": "6ffff324523ec9525c8d7bc301b4b5e297b50ba14be73d84ffc479ce9b022ba8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Prepass: hội thoại tự nhiên, kính ngữ đúng; furigana 一回り/版/仕入先 đúng. Đúng một đáp án (giá thép chưa biết); nhiễu bị bác rõ trong audio. Khác d4-q26 (tìm nơi làm hộp) và d13-q17 (chọn đổi loại túi). Hình 1 người khớp.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d16-q23",
+    "hash": "6bb4b1834e1c198c13ae052ab24ed39400b8a91e6b282ba59f38eece8d21cc0e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Prepass: mạch thời gian hợp lý (phiếu viết trước thứ Tư, nhận thứ Năm, thứ Sáu đóng quầy, thứ Hai bỏ điện thoại bàn). Đáp án 1 đúng, phương án 2 bị bác rõ (cần cả chữ ký + phiếu). Không còn khung mất điện như d4-q76. Góp ý nhỏ: slug art có chữ 'evening' trong khi cảnh là họp sáng (chỉ là tên, không ảnh hưởng).",
+    "date": "2026-12-23"
   }
 ]
