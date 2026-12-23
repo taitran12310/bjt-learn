@@ -4470,5 +4470,245 @@
     "result": "pass",
     "notes": "Pass. Không còn khung mất điện của d4-q76; điểm kiểm điều kiện nhận hộ (phiếu có mã NV + chữ ký) rõ, phương án 2 bị bác đúng. Scene.vi/p2 khớp, 3 người. Góp ý: explanation 'viết phiếu trước thứ Tư' nên đổi 'chậm nhất thứ Tư' (水曜日までに); tên art 'outage-evening-briefing' không khớp nội dung (họp sáng, đổi điện thoại), nên đổi tên cho dễ quản lý.",
     "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q01",
+    "hash": "545e80a82141e938c173ab176eac3208806196789e7fa23519b02f51a661e659",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q02",
+    "hash": "c35c86ae88db3ad2094134552d16abfb9fa0f703158a5212963d9ed9e021e0cf",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q03",
+    "hash": "631bae8d75b553b61b318998e312d553cc139164b6899306886718e5ea504b45",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q04",
+    "hash": "01208c28f6b4904d371cfd4b039a5be3b582b0bef646c15f7f799c0e335bf2d7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q05",
+    "hash": "22891cdfaa7da8bfcadac9e9a8ec01f70c5cd43f32b9d7884728a1ac5453dd7a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q06",
+    "hash": "4cfe3fa5ae0c90be53acb48ea3c17390fae365e3769fa57bb7dc52bcc674abab",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q07",
+    "hash": "20b082a9def81e069322483fa7619b6d4616f501fa74f5d756f69a17039135a2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q08",
+    "hash": "3f06a51badf3d1fd6ca313bc2c96a4e4c3a10a45c8e9eb1994535e78d7ed3180",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q09",
+    "hash": "8b1b6c19d05bb959605fd34cdac3d4228d3cc60c47abd80e296a1db7477d954d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q10",
+    "hash": "105094213f8b960ce3b840df11c9d6f2feed6c2df3e09efa19904b543d54d8c5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q11",
+    "hash": "fc5f88466b3d8673e8a3cebbd93b091696f3c68c72e95ffd6886a1d823f445d7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q12",
+    "hash": "56afe8f5c361ecfcb6032b4792669667badbec58d7fe42b98724ad5d09257bc5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q13",
+    "hash": "373e21578cec4f78fa8d61ca551a0f8f766a16e4edae77b57ff1fcea8de7b8ef",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Góp ý: nhiễu khá lộ cho J2 (đáp án gần như nhắc lại stem).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q14",
+    "hash": "1f88665db13aac59e08bd8a134aa1be02f0de1a38f7c44bdbb128397f4cade14",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q15",
+    "hash": "6439c6ed940a4b9e1819151be7d5da37911b08bce1ab921108a8a8449be13e91",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng; 上期 đọc かみき đúng. Góp ý: đáp án 0 dài nhất, nhưng nhiễu 3 cũng dài nên không lộ nhiều; độ khó hơi nhẹ cho J1+.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q16",
+    "hash": "5958964f65e93c498b7c408877643d1b0903665c6f33021c987e56634dd192d7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q17",
+    "hash": "e7461dba91196e4c9dd60fdd3c8363e61c80ce7e08f9efe0bf8fd4220306f713",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q18",
+    "hash": "d5713e0936fd7b649238dbd9bc19a80089df7bb9f17c5d0a6c8f7850d56431b2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q19",
+    "hash": "672899ec70781a81439351982ba4dbe591a2858a9bcefacc67d168d944f9eab5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q20",
+    "hash": "d00c63ac0456575238d50bf704b4f4bcbf0e8719eed60733485c6080d711d91f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q21",
+    "hash": "4974564efb23f18fae2c5de0b82b02d8109c635aabc52ab4ebb96794f2034d08",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q22",
+    "hash": "64a276b9c091a28dee79112fe2b508bfcd1125191f2597418bf5f8d0f1e60b83",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q23",
+    "hash": "e117854636c3cd1627db8e12f7d8a0d5205adba57240dab81b213c39ec44e19a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q24",
+    "hash": "bb4ce1b08181b0ec91b03a9d4bc88c145c7a6cbb7141062f4d59355fbbef2f7a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q25",
+    "hash": "eb693a97d277c68d17bb05f9189e9ce4cc829888f605b16f665ca5e312474fd1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lý do giữ (keep) hợp lý: khác d6-q38/d3-q63 ở điểm kiểm (cái gì được xử lý). Đáp án duy nhất.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q26",
+    "hash": "a67135505f58ea4d0e338c54a986336ee17af5a30ccf8ae8df262248c04dbb44",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q27",
+    "hash": "57a42b952d5454134105d85629f760c78fc8f19ab87c10c4edd0677f73f547cb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lý do giữ hợp lý: q51 đã viết lại, không còn trùng dữ kiện hoá đơn taxi; khác d2-q08/d1-q19/d3-q08.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q28",
+    "hash": "1bad84b31b84269e25b97c9e468c6e8d435f06d86c24c41786a4682339deb6bd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q29",
+    "hash": "ac7f95b3cc3b246618d2d7394af34b4bf3c6d3e5ca0ffef3db7548093eaba093",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q30",
+    "hash": "2acf269bf8cef496c7eed522db1e1a63732706f76b5e3217b60aa9a21e1a3aba",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: chữ + prompt khớp scene.vi, số người khớp, mô tả đủ để chọn đáp án; không trùng khung với compare.",
+    "date": "2026-12-23"
   }
 ]

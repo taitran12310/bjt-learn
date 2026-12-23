@@ -287,3 +287,38 @@ lộ đáp án qua câu khác trong bộ 1 (q69: お引き立て in nguyên ở 
 - **Lỗi không phải khung tăng** (đáp án chép lời dẫn, lời giải sai ngữ pháp, lộ đáp án chéo câu): 5/8 fail. Check lặp dữ kiện trong bộ
   (AC-11-21) chưa bắt được cụm お引き立て lặp giữa câu tài liệu và câu chọn từ.
 - **Đề xuất cho Đề 17:** giữ v7 như cũ để có thêm số đo (người dùng chưa duyệt thay đổi quy trình); ghi lại token kiểm khung để xem xu hướng.
+
+## Đề 17 (SPEC-11 v7, lần 2)
+
+Ngày 2026-12-23. Gói người soạn p1/p2/p3 = 98 368 / 87 802 / 98 887 ký tự (sát 100k, chưa cần bậc rút). `frames-old.md` 1 344 câu cũ,
+266 263 ký tự. Thêm `lunch-phone-duty-swap` vào `_plan.json` `avoidSituations` (Đề 16 q16 và Đề 17 q10 đều phải bỏ mã này).
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 (25 câu có hình) | 1 | 266 689 | check sạch; q10 `lunch-phone-duty-swap` → `ask-senior-help` |
+| Soạn phần 2 (25 câu, 5 có hình) | 1 | 270 224 | check sạch |
+| Soạn phần 3 (30 câu chữ) | 1 | 251 584 | check sạch |
+| **Kiểm trùng khung** (80 câu mới, 1 344 câu cũ) | 1 | **171 120** | nghi 26 câu / 26 cặp (1 cặp trong bộ q27 ~ q51) |
+| Sửa 26 câu nghi | 1 | 272 739 | prompt thêm "ưu tiên viết lại" (bài học Đề 16); viết lại 25 + q51, giữ 2 (q25, q27); đổi 14 mã, 7 cảnh mới |
+| **Kiểm lại khung** 25 câu (`frames-pre`) | 1 | 164 941 | nghi 4 (q11, q17, q33, q44) |
+| Sửa 4 câu | 1 | 171 778 | viết lại hẳn cả 4; đổi 3 mã |
+| Duyệt vòng 1 (80 mục, gói 288k ký tự) | 2 | 526 436 | a 254 153 (fail 2), b 272 283 (fail 2); hợp: 2 câu (cùng q38, q60) |
+| Sửa 2 câu | 1 | 62 458 | sửa tối thiểu (chèn 1 lượt thoại, đổi 1 nhiễu) |
+| **Kiểm lại khung** 2 câu (`frames-r1`) | 1 | 162 901 | 0 cặp |
+| Duyệt vòng 2 (2 câu) | 2 | 126 314 | a 64 178, b 62 136: pass |
+
+Tổng ~2,45M (soạn 788k + kiểm 499k + duyệt 653k + sửa 507k). Vòng 1 fail 2/80, **0 câu trùng khung bộ cũ**.
+
+### Đánh giá Đề 17
+
+- **Trùng khung vòng 1: 0/80, đạt ngưỡng** (Đề 16: 3). Viết lại mạnh tay (25/26 câu nghi, chỉ giữ 2 có lý do rõ) + lượt kiểm lại bắt thêm 4
+  câu đã chặn hết. Hai câu giữ được cả 2 reviewer chấp nhận.
+- **Token kiểm khung cả bộ 171k: không đạt** (Đề 16: 161k). Tăng theo kho (+80 câu cũ, +17k ký tự). Đúng như dự báo: không lọc
+  `frames-old` thì mỗi bộ sau đắt hơn ~5–10k.
+- **Lượt kiểm lại `r1` cho 2 câu sửa tối thiểu tốn 163k mà không thể bắt gì:** chỉ đổi 1 lượt thoại và 1 phương án nhiễu, khung câu không
+  đổi. Đề xuất: chỉ chạy kiểm lại khi người sửa đổi việc/cảnh/điểm kiểm (khai trong câu trả lời hoặc so `nearest`), bỏ qua khi chỉ sửa lời
+  giải/nhiễu. Hoặc lọc `frames-old` theo dạng câu của câu cần kiểm (2 câu ≠ 1 344 thẻ).
+- **Sửa khung tốn nhiều hơn** (273k + 172k) vì viết lại nhiều câu và đổi cảnh; đổi lại vòng duyệt chỉ có 2 câu fail và vòng 2 rẻ (126k).
+- **Cân mã sau khi sửa:** người sửa đổi 17 mã, đẩy 3 mã lên 8 lần (min 4 là `business-card-customer-list` đang tránh) → độ lệch 4 > 3, test
+  plan-set fail. Điều phối cân lại: q30 → `production-capacity` (mã phiếu gốc), q57 → `trip-on-the-road`, q46 → `career-consultation`,
+  q50 → `performance-review`. Prompt sửa nên nhắc "chỉ chọn mã dùng ≤ 6 lần" (hoặc `check` báo độ lệch ngay).

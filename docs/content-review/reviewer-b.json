@@ -14280,5 +14280,421 @@
     "result": "pass",
     "notes": "Pass. Đã viết lại: thư tổng vụ về tổng vệ sinh, kiểm hộp tái sử dụng; không còn khung đặt hàng/tồn kho của d6-q48/d14-q74; khác d8-q34 (bảng giờ). 25/12/2026 là thứ Sáu, đúng. Mỗi nhiễu bị bác bằng một câu trong bài; ボールペン・ファイル = 文房具 hợp lý.",
     "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q31",
+    "hash": "0a84ec2adc490a0e6f168a4927d72481790419ca8a428fa7dc6b4335d58d159a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q32",
+    "hash": "b6ebba35a1ae7ce7eb8d4fafd259be86cf87687d7d848b49fd1fbef17c0f9bf6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q33",
+    "hash": "09f5941814f36c3c9cea0fd5db23b64640d7ea7273a6edc71909c2418f90585a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q34",
+    "hash": "e867b381c21bff5b4b73d4c2b5fc616f688812f865c60f2f7125e0794fe3d390",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q35",
+    "hash": "9ef116bc3b54f5901ffe6598d895edad10f75855a321566a8cb369f420150b72",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q36",
+    "hash": "afed4670799bbfbccd3dca26e246dd4f6d74d1e612330f138003486ea032095b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q37",
+    "hash": "cf8e450ae942ad9b276f72d1cd9cd8b2ff2dfa3cc32102fb47b6dec2f12ea337",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng (6%+2%=8%, vượt 8% mới cần duyệt). Góp ý: 「お約束できるいっぱいのところまで」 nên là 「精一杯のところまで」 cho tự nhiên; hai dòng 女 liền nhau đọc được nhưng có thể gộp.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q38",
+    "hash": "9a2b04af5f2122b7dd68b9768190897d9fd4fda2d88e2023b3b7918ee71ac5e8",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Audio thiếu một lượt nói: hai dòng liền nhau đều là 男, dòng sau mở đầu bằng 「ええ。」 (đáp lời) ngay sau câu của chính anh → nghe như người dẫn bị mất câu hỏi. Sửa: chèn một dòng 女 giữa hai dòng (vd 「そうなんですか。ほかに何か工夫はされましたか。」) hoặc bỏ 「ええ。」 và gộp hai dòng. Logic biểu đồ (tuần 3 +1.900) đúng.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q39",
+    "hash": "75c1e18a8b62493574cb2f66eb261d2f8d2fef7b0136af00574513e731aa8af4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q40",
+    "hash": "86cf519c295289aedd0cc219e0a92f3107bc1042d5b920006486ab82b93b9e7e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Góp ý: cùng bộ có q45 cũng là tiệc chào mừng người mới (lời nâng ly) nhưng khác điểm kiểm và dữ kiện, chấp nhận được.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q41",
+    "hash": "1157ec93ce11e1014412733a2a21aa0a7250f2f9afa84f96ddd29d2ca687b172",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q42",
+    "hash": "5ef3d5425ab4e4ef113ccd23497ba21ca1f30184f4a37b435ce2b58b07ce52e5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q43",
+    "hash": "a8368d4877e66f31ffa4d39986b56853661958b037d8c85824f8f8060401fce8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q44",
+    "hash": "92eaa832330fbb46dac55ec62bdbde09d94208552767be38381a4ff8afc4d08d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q45",
+    "hash": "b410b984db9113209aa6022c8e75a942cd77cdf3baf1289b44079cdfe49d18de",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q46",
+    "hash": "a5e0308e4865131f9ddc3907260e139d99ce7114ca57c4065857294b1312b685",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q47",
+    "hash": "8a4400b546177d7965520e1dd1e6a973a7cb245398dd579ee0d802fd35041fff",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q48",
+    "hash": "398024aaac686da1b67410c37138272b06455a58d939f54c2a846427bde6a49b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q49",
+    "hash": "1d964b520350c67964ebfdc11bf51a01fa0defb575e32d065b40d46fc8962427",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng (10/11 thứ Ba, hạn 27/10). Góp ý: 「そちらの日で」 hơi mơ hồ vì trưởng phòng chưa nói rõ ngày chốt; nên 「では、10日の火曜日で申し込んでおきます」.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q50",
+    "hash": "b3ed044577120da2701101152d2c09828dd13905f97e5479c177f145f4921e04",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Góp ý: hơi dễ cho J1+ (tiêu chí nói gần như trực tiếp).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q51",
+    "hash": "8e34b297f14900d3ac125f8dbaf308ecaa21e13ac749e0a545f363d36b27b48f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q52",
+    "hash": "d51d247af3a5cdee3f2a39b17dfa47fc253b440f107592a8eb0128f7d68117f0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng (しか+phủ định). Góp ý: ファイル thường đếm bằng 冊; 30個 đọc được nhưng 30冊 tự nhiên hơn.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q53",
+    "hash": "dbcdb96ce0a169d82d183bfb99e4a976220823396c24937dede5ad001fc0c3fb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q54",
+    "hash": "7665dead0a81a7e7018bb4a8f593114602f30f884aff5af1dc705366d041085a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q55",
+    "hash": "8f6acb31824868359d03af7b3bde8b71747dec54e0e37b21cde1604b88ab6718",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q56",
+    "hash": "62390373f496647196ec5762acf79b8224b614d52a442a202b2edeb549c22423",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q57",
+    "hash": "f08f46d80cabd5641b87e7597e389079e889bc5ec2b65a11e0daedb82c019600",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q58",
+    "hash": "faf5c68032dca965f8e822e3695b29ac3a13b91b76b53460d1d31f351dfffe55",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q59",
+    "hash": "edadac217616e7ee3e5a21a62c960f40a87f5b03349dd47622684c7813e8731d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q60",
+    "hash": "580e89b6c8c91ad8f406e01d39b4609d0d190c9f5293f0483993daefe175b86f",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Hai đáp án: 「心苦しい次第ですが／次第ではございますが」 là cách nói thương mại có thật và phổ biến (次第 đi sau tính từ: お恥ずかしい次第です, 心苦しい次第です), nên phương án 0 cũng điền được; giải thích 'không đi sau tính từ cảm xúc' là sai. Sửa: thay 次第ですが bằng nhiễu sai rõ (vd 「あまり」「どころか」「からには」) và sửa explanation.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q61",
+    "hash": "0c28cf29b5917c372c3c2eec717e9b6fc64c5b06f6e0bf8799d75c4a3e518de8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q62",
+    "hash": "e18af3585e933862f78c73a23e5f2b43ae027407d9e239af568d570e6010ff21",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q63",
+    "hash": "291947af1de3ae9098cda12dcb3b6699236f825fdb347810e94df1f262f69ce0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q64",
+    "hash": "d13e3f2907b70b6242d5fc710b9b3e96e81e6642b96a1f5374eb1545d683e42b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q65",
+    "hash": "c324e76e6a8154fd2b257d9288f50416130f9d5c61f6e619fc02ea550f2795ed",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q66",
+    "hash": "6a36b69a0583bc13940f8e17c8efbeb97166bbd7f6db839d374f79da80197233",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q67",
+    "hash": "16e87ca21e0c16721e04c3a5947bd676e75b828465cd6cc17a0232e3741fe398",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng. Góp ý: 再開 là từ khá dễ cho J2.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q68",
+    "hash": "809df0b54428d883886870379521eada59e2927ac2e7f727c9ff2620e0d5b67e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q69",
+    "hash": "883e8a1f15b1051303faf1c93cd8a3bb98f4805ee48467a28c61512e6dd18a7d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q70",
+    "hash": "800d55cf1b7b18d81237352dbc0eab7aef48e492bb6a230e1303790137349c78",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q71",
+    "hash": "a3ae2f86fe958b6b772c07dfba0f4c1a80c4960e2737ea4f0e1bcc90815c7c6e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q72",
+    "hash": "f1f46fc97b4a6c0983a71c54bef50ac4279b3c07bd4f0036a0e380aca2cb7b91",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q73",
+    "hash": "514737bc3960079e1ec881dbfd985412145292aa4bca4e609f3a03e853ca06ea",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q74",
+    "hash": "a9c45e076635efbed53d52f8864404f9cb218799962bae17b9ce5f23772f0b1e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q75",
+    "hash": "ad4d8b776a3a57ac2bdb3010764b0a0b6397743c78f106fa3c69b29a5d8f9a79",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q76",
+    "hash": "3d38392751a4cae976753cbb30b625535002f5619663aaa87b40ff6930850168",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q77",
+    "hash": "628cc15119110ff879c67e763b5c32e471fb10f68f41138d99967ffbd395eaa5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q78",
+    "hash": "ab3a9fc53323509db2996032f88d4957fdd1b94c0d3e0c7b8be3567b805865d3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q79",
+    "hash": "abdf5776531d8f26c1c97f8d78f7456a03214074ef7e50b79a3fb7117a989fb9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q80",
+    "hash": "ebf479e589c12e92a6c321c1158f34b8900fc861281d88a5aab427ecbc2e1d08",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng: tiếng Nhật tự nhiên, một đáp án đúng, giải thích khớp; không trùng khung với compare.",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q38",
+    "hash": "6d57f2d4dff025cb17cfe0b79c76ddf75f891c3542106b67bc086014055b3e09",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã sửa lỗi vòng 1: chèn lượt 女 「そうなんですか。では、ほかにどんな工夫をされたんでしょう。」, hội thoại liền mạch. Mức tăng: T2 +300, T3 +1.900, T4 +700, T5 +200, T6 +900 → T3 duy nhất đúng; nhiễu T4 (TV), T6 (tổng cao nhất/dồn trước hạn), T2 (tăng quà) đều sai rõ và cần kết hợp biểu đồ. Explanation đúng số liệu. Khác d2-q24 (lý do chính) và d14-q47 (điều kiện dự thi).",
+    "date": "2026-12-23"
+  },
+  {
+    "itemId": "d17-q60",
+    "hash": "988def8f7255763755b5912c6577dec3cf85e6b153ca92c3d6b3fac565d7d1b6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã thay nhiễu 次第ですが bằng どころか; giờ chỉ 「心苦しい限りですが」 điền được, tự nhiên trong thư thương mại. どころか/ばかりか/までもなく đều sai rõ với vế sau là lời nhờ. Góp ý nhỏ: chỉ đáp án mang 「ですが」 nên hơi lộ hình thức nối câu, không ảnh hưởng tính đúng. Khác d9-q56 (danh từ 候補) và d1-q67 (もしよろしければ): điểm kiểm khác.",
+    "date": "2026-12-23"
   }
 ]
