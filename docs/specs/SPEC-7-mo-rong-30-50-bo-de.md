@@ -1,6 +1,6 @@
 # SPEC-7: Mở rộng lên 30–50 bộ đề thi thử
 
-- Trạng thái: Draft (v14 — ngân sách HTML trang bộ đề đổi thành ≤ 120 KB sau gzip theo SPEC-9 v4: gzip mức 9, KB = 1024; v13 — người dùng đổi cách phát hành: bộ nào xong thì phát hành bộ đó, không chờ đủ đợt 5 bộ và không cần dãy liên tiếp; lấy mẫu reviewer 3 theo đợt vẫn giữ; có ≥ 1 bộ phát hành thì bỏ Thi giờ thật dùng ngân hàng; v12 — người dùng tạm dừng ở 10 bộ (đợt 1–2), 20 bộ còn lại bổ sung sau: `targetSets` = 10, giai đoạn hình và phát hành theo 10 bộ; ma trận tình huống vẫn đủ cho 30 bộ; người soạn dùng Opus sau lần thử Sonnet ở Đề 10; v11 — theo code gate #314: danh mục 34 chủ đề không đủ cho 30 bộ (4 chủ đề có 9–11 tình huống, mô phỏng gãy ở de-15) → tách thành 38 chủ đề, mỗi chủ đề ≤ 8 tình huống; `plan-set` mô phỏng tới bộ mục tiêu trước khi in/ghi phiếu; v10 — áp dụng review #388: đợt chưa đạt lấy mẫu chặn các đợt sau (phát hành dãy liên tiếp từ Đề 1); nêu tên các chỗ phải sửa
+- Trạng thái: Draft (v19 — sửa hết chỗ còn ghi luật hình cũ như hiện hành theo cổng spec #476: Quyết định 2, Dây chuyền bước 5–6, mục 6, Kế hoạch giai đoạn 3, sơ đồ mermaid (nút L, E, H), Rủi ro "Phát hành muộn" nay ghi hình làm theo từng bộ và lấy mẫu trước khi bỏ `draft` (SPEC-11 AC-11-12); mục 3 nhắc lấy mẫu lại có thể gỡ bộ đã phát hành; `imageGate` trả "lý do chưa đủ". v18 — AC-7-12 theo SPEC-11 AC-11-12: hình làm theo từng bộ, `imageGate` chỉ là thông tin, không chặn script hình; quyết định 3 ghi "Thiết kế mục 3"; Kế hoạch giai đoạn 2 ghi đã thay; Thiết kế mục 4 ghi "thô". v17 — theo review #404 người dùng duyệt: quyết định 3, dòng tiến độ và bảng Kế hoạch ghi mục tiêu hiện là 30 bộ (`targetSets` = 30), các câu "10 bộ" của v12 ghi là bản cũ, bỏ cụm "phát hành áp dụng cho 10 bộ này"; AC-7-5 ghi rõ trang chọn đo thô; v16 — theo spec gate #468: AC-7-3 trỏ SPEC-5 v9, AC-7-4 nhắc đầu vào đã lọc của `isFullRelease`; AC-7-12 ghi `targetSets` hiện là 30; SPEC-5 v9 bỏ "Đề 1 không phát hành riêng"; v15 — theo spec gate #466: mục 3 liệt kê các chỗ SPEC-5 sửa theo quy tắc từng bộ (SPEC-5 v8), nói rõ đầu vào của `isFullRelease` là danh sách bộ đã qua `releasableSets`, bảng Kế hoạch đổi "phát hành theo đợt" thành "phát hành từng bộ"; v14 — ngân sách HTML trang bộ đề đổi thành ≤ 120 KB sau gzip theo SPEC-9 v4: gzip mức 9, KB = 1024; v13 — người dùng đổi cách phát hành: bộ nào xong thì phát hành bộ đó, không chờ đủ đợt 5 bộ và không cần dãy liên tiếp; lấy mẫu reviewer 3 theo đợt vẫn giữ; có ≥ 1 bộ phát hành thì bỏ Thi giờ thật dùng ngân hàng; v12 — người dùng tạm dừng ở 10 bộ (đợt 1–2), 20 bộ còn lại bổ sung sau: `targetSets` = 10, giai đoạn hình và phát hành theo 10 bộ; ma trận tình huống vẫn đủ cho 30 bộ; người soạn dùng Opus sau lần thử Sonnet ở Đề 10; v11 — theo code gate #314: danh mục 34 chủ đề không đủ cho 30 bộ (4 chủ đề có 9–11 tình huống, mô phỏng gãy ở de-15) → tách thành 38 chủ đề, mỗi chủ đề ≤ 8 tình huống; `plan-set` mô phỏng tới bộ mục tiêu trước khi in/ghi phiếu; v10 — áp dụng review #388: đợt chưa đạt lấy mẫu chặn các đợt sau (phát hành dãy liên tiếp từ Đề 1); nêu tên các chỗ phải sửa
   cùng ở SPEC-5/code/test; số liệu 2 400 câu, ~900 prompt; số chủ đề ≥ 27 (hiện 34) và tình huống ≤ 1 lần mỗi bộ cho thống nhất; v9 — người dùng đổi mục tiêu thành 30 bộ, chia 6 đợt × 5 bộ (đợt 1 = Đề 1–5); phương án ngắn < 12 ký tự không tính
   trùng chéo trường; v8 — đo trùng gần trên Đề 1–3: cặp hồi quy d1-q72/d1-q17 chỉ giống 0,08 nên test hồi quy trùng gần dùng cặp diễn đạt lại;
   `_phrases.json` so khớp nguyên câu và có reviewer; định dạng `samples.json` thuộc 1a; v7 — danh sách cụm cố định được phép lặp `_phrases.json` (đo trên Đề 1–3); tách giai đoạn 1 thành 1a công cụ soạn
@@ -28,17 +28,18 @@
 ## Quyết định của người dùng (2026-12-13)
 
 1. **Phát hành (v13, thay v9–v10):** **bộ nào xong thì phát hành bộ đó**: không chờ đủ 5 bộ của đợt, không cần các bộ trước đã xong.
-   Đợt 5 bộ chỉ còn dùng để soạn, lấy mẫu reviewer 3 (mục 6) và giai đoạn hình.
+   Đợt 5 bộ chỉ còn dùng để soạn và lấy mẫu reviewer 3 (mục 6); giai đoạn hình chạy theo từng bộ (v19).
    (v9, thay bằng v13) 6 đợt × 5 bộ: đợt 1 = Đề 1–5, đợt 2 = Đề 6–10, …, đợt 6 = Đề 26–30 (thay "đợt 1 = Đề 1–3, sau đó mỗi đợt 5" của v1–v8).
-   (v12) Hiện chỉ làm đợt 1–2 (Đề 1–10); đợt 3–6 khi bổ sung 20 bộ còn lại.
-2. **Hình (v4, thay quyết định "chỉ hạn mức miễn phí" của v3):** soạn và duyệt xong **phần chữ và mô tả/prompt cảnh của cả `targetSets` bộ trước** (v12: 10 bộ);
+   (v12, đã thay ở v17) Từng chỉ làm đợt 1–2 (Đề 1–10). Hiện làm đủ đợt 1–6 (Đề 1–30, `targetSets` = 30 theo SPEC-11 AC-11-12).
+2. **Hình — hiện (v19, theo SPEC-11 AC-11-12 / BL-15):** giai đoạn hình chạy theo từng bộ: bộ nào xong chữ (và đợt của nó đã lấy mẫu phần chữ + prompt) thì làm hình bộ đó, không chờ đủ `targetSets` bộ; `imageGate` chỉ là thông tin.
+   (v4–v18, đã thay ở v19) **Hình (v4, thay quyết định "chỉ hạn mức miễn phí" của v3):** soạn và duyệt xong **phần chữ và mô tả/prompt cảnh của cả `targetSets` bộ trước** (hiện 30; v12 từng là 10);
    chỉ khi toàn bộ nội dung đã duyệt mới tạo hình, một lần cho cả `targetSets` bộ, kèm 25 câu luyện (việc thay ảnh câu luyện vốn có từ SPEC-6/BL-7,
    chỉ gộp vào cùng lần chạy để cài máy một lần). Cách tạo hình (thuê GPU trên Vast theo quy trình
    người dùng tả: thuê → tạo → lấy ảnh về → destroy → kiểm tra → thuê lại tạo các ảnh sai; hay hạn mức miễn phí) và model (so sánh thử
    klein 4B / Qwen-Image-Edit-2511 / FLUX.2 dev GGUF trên một máy 5090) được chốt ở giai đoạn hình, bằng một spec riêng (SPEC-6 v5 hoặc spec mới)
    có spec gate trước khi chạy; SPEC-7 không quy định cách tạo hình nữa.
-3. **Mục tiêu (v12):** **10 bộ** trước (Đề 1–10 = đợt 1–2); `targetSets` = 10, giai đoạn hình và phát hành áp dụng cho 10 bộ này.
-   20 bộ còn lại (Đề 11–30) bổ sung sau: khi đó đặt lại `targetSets` = 30; ma trận tình huống (38 chủ đề) vẫn giữ cỡ cho 30 bộ.
+3. **Mục tiêu (v17): 30 bộ**, `targetSets` = 30 (SPEC-11 AC-11-12); phát hành theo từng bộ ở Thiết kế mục 3, không giới hạn theo `targetSets`.
+   (v12, đã thay) Từng làm 10 bộ trước (Đề 1–10 = đợt 1–2), `targetSets` = 10, rồi bổ sung Đề 11–30 sau; ma trận tình huống (38 chủ đề) giữ cỡ cho 30 bộ.
    (v9, thay bằng v12) **30 bộ** trước (người dùng chốt, thay 33 của v1–v8), đánh giá tỉ lệ lỗi và độ đa dạng rồi mới quyết lên 50.
    (v9–v12, bỏ ở v13) Số bộ phát hành là bội của 5.
 4. **Bộ/đợt chưa đạt (v13, thay v10):** bộ chưa xong (nháp, thiếu câu, có câu chưa verified đúng hash) chỉ làm **chính bộ đó** không phát hành;
@@ -68,7 +69,7 @@
 | Dung lượng hình (~85 KB/ảnh JPEG; ~40 KB nếu WebP) | 2,5 MB | 77 MB (36 MB) | 128 MB (60 MB) |
 
 Nút cổ chai là **chất lượng tiếng Nhật và độ đa dạng tình huống**, không phải máy thi: 4 000 câu thương mại khác nhau mà không lặp
-tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết định 2), chi phí/thời gian hình ước lượng ở spec giai đoạn hình.
+tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng trong mỗi bộ (quyết định 2, theo từng bộ từ v19), chi phí/thời gian hình ước lượng ở spec giai đoạn hình.
 
 ## Thiết kế
 
@@ -115,10 +116,11 @@ tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết 
 3. 2 reviewer độc lập: 50 câu chữ duyệt chính thức (hash); 30 câu có hình duyệt trước phần chữ + prompt cảnh.
 4. Sửa các câu fail → duyệt lại câu đã sửa.
 5. Bộ "xong chữ": 50 câu chữ verified + 30 câu có hình pre-pass (chữ + prompt cảnh, AC-7-12). Bộ vẫn `draft`; chuyển sang bộ kế tiếp.
-   Khi cả 5 bộ của một đợt xong chữ: lấy mẫu reviewer 3 phần chữ + prompt của đợt (mục 6) **trước giai đoạn hình**.
+   Lấy mẫu reviewer 3 phần chữ + prompt của đợt (mục 6) trước khi bỏ `draft` bộ đầu tiên của đợt; mẫu phải ≥ 10 % số câu của cả đợt
+   (v19, SPEC-11 AC-11-12; v5–v18 từng chờ cả 5 bộ của đợt xong chữ, trước giai đoạn hình).
    Prompt cảnh viết theo dạng không phụ thuộc model (`cast`, `extras`, `text` có "Exactly N people", không chữ trong hình, không phụ kiện cấm);
    script tạo hình của giai đoạn hình tự chuyển sang cú pháp của model được chọn.
-6. Giai đoạn hình (sau khi cả `targetSets` bộ xong chữ): tạo hình → pick → duyệt chính thức 30 câu có hình mỗi bộ (hash gồm ảnh) → bộ đủ 80 câu
+6. Giai đoạn hình, theo từng bộ (v19; v4–v18 từng chờ cả `targetSets` bộ xong chữ): tạo hình → pick → duyệt chính thức 30 câu có hình mỗi bộ (hash gồm ảnh) → bộ đủ 80 câu
    verified → bỏ `draft` → phát hành theo mục 3.
 7. Ghi số lỗi bắt được theo bộ (vòng, câu, loại lỗi) vào `docs/content-review/README.md`; đo số vòng và thời gian thật của mỗi bộ để
    ước lượng lại kế hoạch sau đợt 1 và đợt 2.
@@ -126,14 +128,17 @@ tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết 
 ### 3. Phát hành từng bộ (v13, người dùng đã chốt)
 - Build thường phát hành mọi bộ đánh số `de-n` thoả cả ba điều kiện: (1) không `draft`; (2) đủ 80 câu, mọi câu verified đúng hash (gồm ảnh);
   (3) đợt của bộ (`waveOf(n)`, 5 bộ mỗi đợt) có mẫu reviewer 3 mới nhất đủ 10 % số câu của đợt và lỗi ≤ 5 %.
+  Chỉ mẫu mới nhất của đợt được tính: lấy mẫu lại (khi bộ sau của đợt phát hành) mà không đạt thì cả các bộ đã phát hành của đợt bị gỡ ở build kế tiếp (v19, SPEC-11 AC-11-12).
   Thứ tự phát hành theo số bộ tăng dần; không yêu cầu dãy liên tiếp (Đề 6 chưa xong, Đề 7 xong → Đề 7 vẫn phát hành).
 - Bộ không đạt **không làm hỏng build**, chỉ không được phát hành; `reasons` ghi lý do cho từng bộ/đợt không phát hành
   (vd "de-3: 30 câu chưa kiểm định đúng hash", "đợt 2 (de-6…de-10) chưa lấy mẫu reviewer 3"); lỗi cấu trúc vẫn làm build hỏng (như SPEC-5).
 - Có ≥ 1 bộ phát hành thì `/thi-thu/` bỏ Thi giờ thật dùng ngân hàng (SPEC-5 AC-5-11 "khi có bộ phát hành"; v9–v12 cần ≥ 5 bộ).
   Trang chủ: thẻ Đề 1–3 có liên kết khi bộ đó phát hành, còn lại "Sắp phát hành" (như cũ, theo từng bộ).
-- Code: `releasableSets` (`src/lib/schema.mjs`) đổi sang quy tắc từng bộ; `isFullRelease` = có ≥ 1 bộ đánh số không nháp;
+- Code: `releasableSets` (`src/lib/schema.mjs`) đổi sang quy tắc từng bộ; `isFullRelease` nhận danh sách bộ **đã lọc qua `releasableSets`** và đúng khi danh sách đó có ≥ 1 bộ đánh số không nháp (v15; gọi trên bộ chưa lọc là sai, vì một bộ chưa verified sẽ làm mất Thi giờ thật ngân hàng trái AC-5-11);
   test `tests/schema.test.mjs` (`releasableSets`), `tests/content.test.mjs` (bộ phát hành thật) và `tests/build.test.mjs`
   (trạng thái chưa có bộ phát hành dựng trong bộ nhớ thay vì đọc dist thật) viết lại theo AC-7-4 v13.
+- SPEC-5 sửa theo (v15 → SPEC-5 v8): Thiết kế/Kiểm định (bỏ "dãy liên tiếp, bội của 5, dưới 5 bộ không dựng"), mục Thi giờ thật
+  dùng ngân hàng (bỏ "v5: từ đợt đầu, Đề 1–5"), nút B/D/SW của sơ đồ mermaid và Kế hoạch bước 3 đọc theo mục 3 này.
 
 ### 3a. Phát hành theo đợt (v9–v10, thay bằng mục 3 ở v13)
 - (v9) Mỗi đợt 5 bộ: Đề 1–5, 6–10, …, 26–30; đợt chỉ phát hành khi cả 5 bộ đã verified đủ hình. Đề 1–3 không còn phát hành riêng
@@ -156,7 +161,7 @@ tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết 
   (quy tắc SPEC-5 AC-5-8 giữ nguyên). Không tải dữ liệu câu hỏi trên trang chọn.
 - Trang bộ đề giữ như SPEC-5; thêm liên kết "Bộ trước / Bộ sau" (chỉ tới bộ đã phát hành).
 - Lịch sử: lọc theo bộ; thống kê theo 9 dạng gộp qua mọi lần thi (điểm yếu theo dạng).
-- Ngân sách: CSS+JS (AC-1-18) giữ nguyên; HTML mỗi trang bộ đề ≤ 120 KB sau gzip (đổi từ 400 KB thô ở SPEC-9 v4: gzip mức 9, KB = 1024); trang chọn không lớn dần theo số bộ quá 100 KB HTML.
+- Ngân sách: CSS+JS (AC-1-18) giữ nguyên; HTML mỗi trang bộ đề ≤ 120 KB sau gzip (đổi từ 400 KB thô ở SPEC-9 v4: gzip mức 9, KB = 1024); trang chọn không lớn dần theo số bộ quá 100 KB HTML thô (không nén).
 
 ### 5. Hình (giai đoạn sau cùng; chi tiết cách tạo do spec giai đoạn hình quy định — v4)
 - Các điều dưới đây là ràng buộc với ảnh kết quả, đúng với mọi cách tạo; phần "hạn mức", "ảnh dev" và hàng đợi theo ngày chỉ áp dụng
@@ -173,10 +178,11 @@ tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết 
 
 ### 6. Chất lượng
 - Mỗi câu 2 reviewer AI khác người soạn (giữ nguyên). Thêm **reviewer thứ 3 lấy mẫu**, áp dụng cho mọi đợt **kể cả đợt 1 (Đề 1–5)**:
-  (v5) khi mọi bộ của đợt đã "xong chữ" (trước giai đoạn hình, để lỗi nội dung không bắt tạo lại ảnh), chọn ngẫu nhiên 10 % số câu (làm tròn lên, có hạt giống ghi trong `docs/content-review/samples.json`
+  (v19) trước khi bỏ `draft` bộ đầu tiên của đợt (nên trước giai đoạn hình của bộ đó, để lỗi nội dung không bắt tạo lại ảnh); khi bộ sau của đợt
+  phát hành thì lấy mẫu lại có cả câu của nó (SPEC-11 AC-11-12; v5–v18 từng chờ mọi bộ của đợt xong chữ). Chọn ngẫu nhiên 10 % số câu (làm tròn lên, có hạt giống ghi trong `docs/content-review/samples.json`
   cùng danh sách câu và kết quả) để một reviewer mới duyệt lại từ đầu.
   - **Lỗi mẫu** = câu reviewer thứ 3 đánh fail và người sửa xác nhận phải sửa (fail bị bác có lý do thì không tính).
-  - Tỉ lệ lỗi mẫu > 5 %: đợt không được sang giai đoạn hình; 2 reviewer mới duyệt lại toàn đợt, sửa, rồi lấy mẫu lại với hạt giống mới.
+  - Tỉ lệ lỗi mẫu > 5 %: bộ của đợt không được phát hành (`releasableSets`, mục 3; v5–v18 từng ghi "không được sang giai đoạn hình"); 2 reviewer mới duyệt lại toàn đợt, sửa, rồi lấy mẫu lại với hạt giống mới.
   - Câu có hình trong mẫu được duyệt phần chữ + prompt; sau giai đoạn hình, việc duyệt chính thức của 2 reviewer (hash gồm ảnh) là kiểm tra ảnh,
     không lấy mẫu lại phần chữ.
 - Các quy tắc mới của SPEC-7 (trùng chéo trường, trần chủ đề, mẹo độ dài, vị trí đáp án) áp dụng **cả cho Đề 1–3** vì chưa phát hành.
@@ -191,15 +197,15 @@ tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết 
   tới bộ mục tiêu không lỗi, mỗi chủ đề ≤ 8 tình huống; `plan-set` dừng khi mô phỏng gãy. Test: schema/content.
 - **AC-7-2** Trùng gần: Jaccard 4-gram ≥ 0,45 bị báo trừ cặp trong `_similar-ok.json`; test hồi quy bắt cặp câu thật + bản diễn đạt lại (v8),
   không báo hai câu khác chủ đề mẫu, không báo cặp nào trong Đề 1–3 + câu luyện hiện tại. Test: schema + content.
-- **AC-7-3** Mọi bộ phát hành đạt SPEC-5 AC-5-1 → AC-5-6 (đọc theo SPEC-5 v5 cho N bộ). SPEC-5 được sửa v5 trỏ về SPEC-7. Test: content.
+- **AC-7-3** Mọi bộ phát hành đạt SPEC-5 AC-5-1 → AC-5-6 (đọc theo SPEC-5 v9 cho N bộ). SPEC-5 trỏ về SPEC-7 từ v5; v8–v9 sửa Thiết kế, sơ đồ, Kế hoạch theo mục 3. Test: content.
 - **AC-7-4** (v13) Phát hành từng bộ đúng mục 3; test `releasableSets` với: 0, 2, 3, 5, 10 bộ verified và đợt đạt mẫu (phát hành 0, 2, 3, 5, 10);
   bộ có lỗ (Đề 6 chưa verified, Đề 1–5 và 7–11 verified, đợt 1–3 đạt mẫu → phát hành Đề 1–5, 7–11, `reasons` nêu de-6); thiếu file Đề 6
   (→ Đề 1–5, 7–11); bộ draft hoặc thiếu câu (chỉ bộ đó không phát hành); bộ không draft chưa verified (không ném lỗi, không phát hành);
   đợt 2 lỗi mẫu > 5 % hoặc chưa lấy mẫu trong khi đợt 1 và 3 đạt → phát hành Đề 1–5 và 11–15, không có Đề 6–10, `reasons` nêu đợt 2;
-  mẫu đúng 5 % vẫn đạt; chưa lấy mẫu đợt 1 → Đề 1–5 không phát hành. `isFullRelease` đúng khi có 1 bộ không nháp, sai khi không có.
+  mẫu đúng 5 % vẫn đạt; chưa lấy mẫu đợt 1 → Đề 1–5 không phát hành. `isFullRelease` (đầu vào: danh sách đã lọc qua `releasableSets`, mục 3) đúng khi danh sách có 1 bộ không nháp, sai khi rỗng.
   Build: dựng trong bộ nhớ với 0 bộ → không trang bộ đề, còn Thi giờ thật ngân hàng; với 2 bộ → 2 trang bộ đề, bỏ Thi giờ thật ngân hàng.
   Dữ liệu thật: mọi bộ phát hành đạt AC-7-3. Test: schema + content + build.
-- **AC-7-5** Trang chọn với 30 và 50 bộ: lọc Chưa làm/Đã làm, gợi ý và trạng thái đúng như SPEC-5 AC-5-8; HTML trang chọn ≤ 100 KB;
+- **AC-7-5** Trang chọn với 30 và 50 bộ: lọc Chưa làm/Đã làm, gợi ý và trạng thái đúng như SPEC-5 AC-5-8; HTML trang chọn ≤ 100 KB thô (không nén; khác trang bộ đề đo sau gzip);
   trang bộ đề có Bộ trước/Bộ sau đúng và HTML vẫn ≤ 120 KB sau gzip (SPEC-9 v4: gzip mức 9, KB = 1024); CSS+JS < 61 440 byte; 9 cỡ màn hình của SPEC-1 AC-1-17 không tràn ngang.
   Test: build (dữ liệu giả 50 bộ) + trình duyệt.
 - **AC-7-6** Ảnh mới WebP 1024×640 ≤ 220 KB (mục tiêu ~40 KB), manifest có đuôi tệp và `model`; SPEC-6 AC-6-5 sửa v5. Phần
@@ -216,11 +222,12 @@ tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết 
     trên; mỗi `scene.art` của bộ là một khoá trong `MOCK_SCENES` có `cast` ≥ 1 nhân vật hợp lệ, `extras` hợp lệ và ≤ 4 ảnh tham chiếu
     (kiểm từng khoá, không dựa vào cờ chung `SCENE_CAST_OK`); bộ qua `validateMockSet` ở chế độ draft.
   - Hàm thuần `setStatus(set, ctx)` trả `writing | text-done | images | released`; `scripts/set-status.mjs` in bảng mọi bộ và số bộ `text-done`
-    so với mục tiêu `targetSets` trong `src/content/mock-sets/_plan.json` (hiện 10 theo v12, trước đó 30; bội của 5, người dùng đổi được).
-  - Script tạo hình của giai đoạn hình từ chối chạy khi `set-status` báo ít hơn `targetSets` bộ `text-done` hoặc có đợt chưa đạt lấy mẫu.
+    so với mục tiêu `targetSets` trong `src/content/mock-sets/_plan.json` (hiện 30 theo SPEC-11 AC-11-12; v12 từng là 10; bội của 5, người dùng đổi được).
+  - (v4–v17, bỏ ở v18 theo SPEC-11 AC-11-12) Script tạo hình từng từ chối chạy khi `set-status` báo ít hơn `targetSets` bộ `text-done` hoặc có đợt chưa đạt lấy mẫu.
+    Hiện (v18): giai đoạn hình chạy theo từng bộ ("xong đề nào cho dùng đề đó"), `imageGate` của `set-status` chỉ là thông tin; chặn phát hành vẫn do `releasableSets` (mục 3: đợt chưa đạt lấy mẫu thì bộ không phát hành).
   - Lấy mẫu đợt (mục 6) ghi trong `docs/content-review/samples.json` (định dạng thuộc 1a): mảng `{wave, seed, items: [id], fails: [id], date}`;
-    `fails` = lỗi mẫu đã được người sửa xác nhận; tỉ lệ lỗi = |fails| / |items|; `items` phải ≥ 10 % số câu của đợt (làm tròn lên); hàm thuần `imageGate(status, samples, plan)` trả lý do từ chối (thiếu bộ, đợt chưa lấy mẫu,
-    đợt lỗi mẫu > 5 %) hoặc rỗng; script hình gọi hàm này trước khi làm gì khác.
+    `fails` = lỗi mẫu đã được người sửa xác nhận; tỉ lệ lỗi = |fails| / |items|; `items` phải ≥ 10 % số câu của đợt (làm tròn lên); hàm thuần `imageGate(status, samples, plan)` trả lý do chưa đủ (thiếu bộ, đợt chưa lấy mẫu,
+    đợt lỗi mẫu > 5 %) hoặc rỗng; `set-status` in kết quả này (v18: thông tin, script hình không bắt buộc gọi).
   - Test: lib — `setStatus` cho bộ thiếu pre-pass, pre-pass lệch hash sau khi sửa prompt, 2 dòng cùng một reviewer, khoá cảnh thiếu/cast sai, bộ đủ;
     `imageGate` cho thiếu bộ, đợt chưa lấy mẫu, đợt lỗi 6 %, mọi thứ đủ; content — mọi bộ mà
     `set-status` báo `text-done` thoả các điều trên (không đòi đủ 30 bộ trong lúc đang soạn).
@@ -240,9 +247,9 @@ tình huống/cách hỏi là việc khó nhất. Hình làm sau cùng (quyết 
 | 0 | Đề 1–3 soạn xong, 50 câu chữ/bộ verified (2026-12-13) | — |
 | 1a | Công cụ soạn (cần trước khi soạn Đề 4): AC-7-1, 7-2, 7-9, 7-10, 7-12 | 1 code gate + 1 test gate |
 | 1b | Phát hành và giao diện (cần trước giai đoạn hình/phát hành): AC-7-3, 7-4, 7-5, 7-7, 7-8, 7-11 | 1 code gate + 1 test gate |
-| 1 (tổng) | Hạ tầng quy mô (không gồm hình): `_topics.json` (bảng `assign` cho Đề 1–3), duyệt lại 90 câu có hình của Đề 1–3 theo hash pre-pass, `plan-set`, trùng gần, phát hành theo đợt, trang chọn nhiều bộ, lấy mẫu, `set-status` | 2 code gate + 2 test gate (1a, 1b) |
-| 2 | (v12) Đề 4–10 xong chữ (Đề 11–30 bổ sung sau, cùng quy trình) + prompt cảnh, 5 bộ một lô (soạn song song, review song song); lấy mẫu reviewer 3 mỗi đợt (đợt 1 = Đề 1–5) | giả thuyết: mỗi bộ 1–2 ngày chữ + review; đo lại sau lô đầu |
-| 3 | Giai đoạn hình cho `targetSets` bộ (v12: 10 bộ) + 25 câu luyện: spec riêng (cách tạo, model qua so sánh thử, chi phí), tạo, pick, duyệt chính thức câu có hình, phát hành | theo spec giai đoạn hình |
+| 1 (tổng) | Hạ tầng quy mô (không gồm hình): `_topics.json` (bảng `assign` cho Đề 1–3), duyệt lại 90 câu có hình của Đề 1–3 theo hash pre-pass, `plan-set`, trùng gần, phát hành từng bộ (v13; v9–v12 theo đợt), trang chọn nhiều bộ, lấy mẫu, `set-status` | 2 code gate + 2 test gate (1a, 1b) |
+| 2 | (v12, đã thay ở v17: Đề 11–30 đang làm) Đề 4–10 xong chữ (Đề 11–30 bổ sung sau, cùng quy trình) + prompt cảnh, 5 bộ một lô (soạn song song, review song song); lấy mẫu reviewer 3 mỗi đợt (đợt 1 = Đề 1–5) | giả thuyết: mỗi bộ 1–2 ngày chữ + review; đo lại sau lô đầu |
+| 3 | Giai đoạn hình theo từng bộ (v19; v4–v18 từng làm một lần cho `targetSets` bộ; Đề 1–10 đã có hình) + 25 câu luyện: spec riêng (cách tạo, model qua so sánh thử, chi phí), tạo, pick, duyệt chính thức câu có hình, phát hành | theo spec giai đoạn hình |
 | 4 | Đánh giá sau Đề 10 (v12), rồi sau Đề 30 khi bổ sung: tỉ lệ lỗi theo đợt, độ đa dạng tình huống; người dùng quyết có lên 50 không | — |
 
 Ước tổng thời gian (giả thuyết, đo lại sau đợt 1 và 2): khoảng 6–9 tuần cho 30 bộ. Đề 1 vòng 1 cần 2 vòng duyệt (fail: trùng chéo
@@ -260,11 +267,10 @@ flowchart TD
   V -- đạt --> R[2 reviewer: 50 câu chữ chính thức, 30 câu hình duyệt trước]
   R -- fail --> F[Sửa] --> R
   R -- pass --> X[Bộ xong chữ, vẫn draft]
-  X --> L{Đợt 5 bộ xong chữ: reviewer 3 lấy mẫu 10% chữ + prompt, lỗi ≤ 5%?}
+  X --> L{Đợt đã có mẫu reviewer 3 ≥ 10% câu của đợt, chữ + prompt, lỗi ≤ 5%?}
   L -- không --> RR[2 reviewer mới duyệt lại cả đợt, sửa] --> L
-  L -- có --> E{Đủ targetSets bộ xong chữ?}
-  E -- chưa --> P
-  E -- rồi --> H[Giai đoạn hình: spec riêng, so sánh model, tạo targetSets bộ + 25 câu luyện]
+  L -- có --> H[Giai đoạn hình của bộ đó: tạo hình theo từng bộ]
+  X --> P
   H --> I[Pick ảnh, duyệt chính thức 30 câu có hình mỗi bộ]
   I -- ảnh sai --> H
   I --> D[Bộ verified, bỏ draft]
@@ -279,7 +285,8 @@ flowchart TD
 - **Chất lượng ở quy mô lớn (cao, người dùng chấp nhận):** 2 400 câu (30 bộ) chỉ qua reviewer AI, không có người bản xứ; lỗi tự nhiên của
   tiếng Nhật có thể lọt. Giảm bằng lấy mẫu reviewer thứ 3 và ghi rõ trên trang.
 - **Lặp tình huống/cách hỏi (trung bình):** càng nhiều bộ càng dễ lặp; ma trận tình huống + trùng gần giảm nhưng không loại hết.
-- **Phát hành muộn (thấp từ v13):** hình vẫn chỉ tạo sau khi `targetSets` bộ xong chữ (v4), nhưng từ v13 mỗi bộ lên web ngay khi xong hình, không chờ cả đợt.
+- **Phát hành muộn (thấp từ v13):** từ v19 hình làm theo từng bộ (v4–v18 từng chờ `targetSets` bộ xong chữ), và từ v13 mỗi bộ lên web ngay khi xong hình, không chờ cả đợt.
+- **Gỡ bộ đã phát hành (thấp, v19):** `waveSample` chỉ dùng mẫu mới nhất của đợt; lấy mẫu lại khi bộ sau của đợt phát hành mà mẫu < 10 % đợt hoặc lỗi > 5 % thì các bộ đã phát hành của đợt bị gỡ ở build kế tiếp (SPEC-11 AC-11-12 đã chấp nhận).
 - **Ít bộ lúc đầu (thấp, v13):** khi mới có 1–2 bộ, `/thi-thu/` đã bỏ Thi giờ thật dùng ngân hàng; Thi nhanh vẫn còn, người học làm hết bộ thì chờ bộ kế tiếp.
 - **Lỗi nội dung phát hiện sau khi có ảnh (trung bình):** lấy mẫu chạy trước giai đoạn hình, nhưng duyệt chính thức câu có hình vẫn có thể bắt
   lỗi chữ; khi đó sửa chữ cho khớp ảnh nếu được, chỉ tạo lại ảnh khi bắt buộc.

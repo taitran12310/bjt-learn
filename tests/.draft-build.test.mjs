@@ -29,6 +29,8 @@ function build(siteUrl) {
 const read = (d, p) => readFileSync(join(d, p), 'utf8');
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+/** Bỏ thẻ <span lang="ja"> mà tagJa gắn quanh chữ Nhật (SPEC-21), giữ nguyên chữ, để so chuỗi như trước. */
+const noJa = (html) => html.replace(/<span lang="ja">([^<]*)<\/span>/g, '$1');
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<rt>[\s\S]*?<\/rt>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&');
 
 before(() => {
@@ -101,7 +103,7 @@ test('JSON-LD đúng loại cho từng trang, FAQ trùng nội dung hiển thị
   for (const p of ['bjt-la-gi/index.html', 'index.html']) {
     const html = read(dir, p);
     const faq = jsonLd(html).find((d) => d['@type'] === 'FAQPage');
-    const visible = text(html);
+    const visible = text(noJa(html));
     assert.ok(faq.mainEntity.length > 0, p);
     for (const e of faq.mainEntity) {
       assert.ok(visible.includes(e.name), `${p}: ${e.name}`);
@@ -159,6 +161,7 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
   assert.ok(app.includes("import('./home.mjs')"), 'home.mjs (SPEC-16) tải lười ở trang chủ: cập nhật test nếu đổi tên');
   assert.ok(app.includes("import('./study.mjs')"), 'study.mjs (luyện tập, thi thử, lịch sử) tải lười, trang chủ không tải (AC-1-35 v18): cập nhật test nếu đổi tên');
   const study = readFileSync(join(dir, 'assets/js/study.mjs'), 'utf8');
+  assert.ok(study.includes("import('./quiz.mjs')"), 'quiz.mjs (luyện tập trang level, SPEC-17) tải lười: cập nhật test nếu đổi tên');
   assert.ok(study.includes("import('./sets.mjs')"), 'sets.mjs (SPEC-5) tải lười ở trang thi thử và lịch sử: cập nhật test nếu đổi tên');
   assert.ok(study.includes("import('./sets-ui.mjs')") && study.includes("import('./history.mjs')"), 'sets-ui.mjs (trang chọn bộ đề) và history.mjs (lịch sử) tải lười: cập nhật test nếu đổi tên');
   assert.ok(!existsSync(join(dir, 'assets/js/infographic.mjs')), 'v16 bỏ infographic.mjs');
@@ -179,8 +182,14 @@ test('không tải tài nguyên ngoài, CSS+JS < 60 KB (AC-1-18)', () => {
     if (html.includes('assets/mock.css"')) files.push('assets/mock.css');
     // SPEC-13: trang level tải level.css (lớp chỉ trang level dùng)
     if (html.includes('assets/level.css"')) files.push('assets/level.css');
+    // BL-25: trang lịch sử, /chien-luoc/, 404 tải extra.css (luật chỉ các trang đó dùng)
+    if (html.includes('assets/extra.css"')) files.push('assets/extra.css');
     if (html.includes('data-speak=')) { files.push('assets/js/player.mjs', 'assets/player.css'); seenSpeak = true; }
     if (/class="(?:[^"]* )?quiz[ "]| data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/study.mjs');
+    // SPEC-17: luyện tập trang level tách ra quiz.mjs (study.mjs tải lười khi có .quiz)
+    if (/class="(?:[^"]* )?quiz[ "]/.test(html)) files.push('assets/js/quiz.mjs');
+    // SPEC-20: sao và kết quả tốt nhất ở stars.mjs (trang level và trang chủ)
+    if (/class="(?:[^"]* )?quiz[ "]| data-home[ >]/.test(html)) files.push('assets/js/stars.mjs');
     if (/ data-(?:mock|history)[ >]/.test(html)) files.push('assets/js/sets.mjs');
     // SPEC-7: trang chọn bộ đề (có thẻ bộ đề) tải thêm sets-ui.mjs, trang lịch sử tải history.mjs
     if (/ data-set-card=/.test(html)) files.push('assets/js/sets-ui.mjs');
@@ -418,7 +427,7 @@ test('trang chủ theo ảnh mẫu (SPEC-16; thay bố cục AC-1-33, giữ ki�
     if (released) assert.match(body, new RegExp(`href="/bjt-learn/thi-thu/de-${n}/">Bắt đầu Đề ${n}</a>`));
     else { assert.equal(cls, ' is-soon'); assert.doesNotMatch(body, /href=/); assert.ok(body.includes('<span class="set-soon">Sắp phát hành</span>')); }
   }
-  assert.match(tiles[3][2], /href="\/bjt-learn\/thi-thu\/">Vào thi thử<\/a>/);
+  assert.match(tiles[3][2], /href="\/bjt-learn\/thi-thu\/#m-quick">Chọn thi nhanh<\/a>/);
   assert.match(mock, /href="\/bjt-learn\/lich-su\/">Xem lịch sử<\/a>/);
   assert.match(mock, /<div class="recent" data-recent hidden>.*href="\/bjt-learn\/lich-su\/">Xem chi tiết<\/a>.*<ol class="recent-list" data-recent-list><\/ol><\/div>/);
   assert.ok(mock.includes('data-streak'));
@@ -430,7 +439,7 @@ test('trang chủ theo ảnh mẫu (SPEC-16; thay bố cục AC-1-33, giữ ki�
   for (const id of ['j4', 'j3', 'j2', 'j1', 'j1-plus']) {
     const lv = JSON.parse(readFileSync(join(root, `src/content/levels/${id}.json`), 'utf8'));
     const card = levelsSec.slice(levelsSec.indexOf(`data-level="${id}"`), levelsSec.indexOf('</a>', levelsSec.indexOf(`data-level="${id}"`)));
-    assert.ok(card.includes(`<span class="level-line">${lv.cardLine.replace(/&/g, '&amp;')}</span>`), `${id} cardLine`);
+    assert.ok(noJa(card).includes(`<span class="level-line">${lv.cardLine.replace(/&/g, '&amp;')}</span>`), `${id} cardLine`);
     assert.ok(card.includes(`<span>${lv.questions.length} câu hỏi</span> <span>${lv.vocab.length} từ vựng</span>`), `${id} số câu/từ`);
   }
   // FAQ 4 câu, câu đầu mở sẵn; liên kết xem tất cả
@@ -461,10 +470,12 @@ test('trang chủ theo ảnh mẫu (SPEC-16; thay bố cục AC-1-33, giữ ki�
   // AC-16-11: ≤ 560 px dải level thành lưới 2 cột; ≤ 760 px hai thẻ xếp chồng
   assert.match(css, /@media screen and \(max-width: 560px\) \{[\s\S]*?\.lv-track \{ height: auto; display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
   assert.match(css, /@media \(max-width: 760px\) \{ \.home-cards, \.sec-head \{ grid-template-columns: 1fr; \} \}/);
-  // in: app.mjs mở rồi đóng lại details; bản in ẩn dải chấm và nút kiểm tra âm thanh
+  // in: home.mjs mở rồi đóng lại details; bản in ẩn dải chấm và nút kiểm tra âm thanh
   const app = readFileSync(join(root, 'src/assets/js/app.mjs'), 'utf8');
-  assert.match(app, /addEventListener\('beforeprint'/);
-  assert.match(app, /addEventListener\('afterprint'/);
+  // SPEC-20 AC-20-20: phần chỉ trang chủ dùng nằm ở home.mjs
+  const homeJs = readFileSync(join(root, 'src/assets/js/home.mjs'), 'utf8');
+  assert.match(homeJs, /addEventListener\('beforeprint'/);
+  assert.match(homeJs, /addEventListener\('afterprint'/);
   assert.match(css, /@media print \{\n {2}\.sec-dots, \.audio-check \{ display: none; \}/);
   // bản in: chữ tối trên nền trắng (thay kiểm .mock-sec cũ) — banner, kicker, điểm nổi bật dùng --ink, bỏ dải nền
   assert.match(css, /@media print \{\n {2}\.hero-banner \{ color: var\(--ink\); min-height: 0; background: none; \}/);
@@ -495,7 +506,8 @@ test('màn thi thử: thanh trạng thái, vạch tiến độ, đồng hồ, gh
   }
   const grids = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{[^{}]*grid-template-columns:/g)].map((m) => m[1].trim());
   // SPEC-14 AC-14-6: hàng 4 nút số của câu chỉ nghe là lưới của danh sách phương án, không phải lưới thẻ câu
-  assert.deepEqual(grids.filter((g) => !/ \.options$/.test(g)), ['.q-card[data-mode="mock"]:not([hidden]):has(> .scene)'], 'chỉ câu có hình cảnh mới xếp lưới 2 cột');
+  // SPEC-20 AC-20-10: lưới số câu của danh sách câu phần 3 cũng không phải thẻ câu
+  assert.deepEqual(grids.filter((g) => !/ \.options$/.test(g) && g !== '.q-list div'), ['.q-card[data-mode="mock"]:not([hidden]):has(> .scene)'], 'chỉ câu có hình cảnh mới xếp lưới 2 cột');
   assert.deepEqual(grids.filter((g) => / \.options$/.test(g)), ['.mock-js .q-card[data-listen-only]:not(.is-correct, .is-wrong) .options']);
   assert.match(css, /\.q-card\[data-mode="mock"\]:has\(> \.scene\) > :is\(\.document, \.passage\) \{ grid-column: 1;/);
   assert.doesNotMatch(css, /> :is\([^)]*\.transcript/, 'lời thoại nằm trong phần đáp án, không có ô lưới riêng (SPEC-9 AC-9-5)');
@@ -505,7 +517,7 @@ test('màn thi thử: thanh trạng thái, vạch tiến độ, đồng hồ, gh
   assert.match(css, /\.opt \{[^}]*min-height: 56px/);
   const app = readFileSync(join(root, 'src/assets/js/study.mjs'), 'utf8'); // v18: màn thi thử ở study.mjs (tải lười)
   assert.match(app, /partTicks\(cur\.ids\.length, state\.q\)/);
-  assert.match(app, /prevBtn\.hidden = cur\.part !== 3;/);
+  assert.match(app, /const back = cur\.part === 3;\n {4}prevBtn\.hidden = !back;/);
   assert.match(app, /không quay lại câu trước/);
 });
 
@@ -516,7 +528,7 @@ test('dist không có emoji, ký tự biểu tượng hay ©; mã giao diện kh
     assert.ok(!s.includes('©'), `${relative(dir, f)}: có ©`);
   }
   const src = [...walk(join(root, 'src/lib/render')), join(root, 'src/lib/art.mjs'), join(root, 'src/lib/level-art.mjs'),
-    ...['app.mjs', 'study.mjs', 'core.mjs', 'icons.mjs', 'player.mjs', 'sets.mjs'].map((f) => join(root, 'src/assets/js', f)), join(root, 'src/assets/player.css'), join(root, 'src/assets/mock.css'), join(root, 'src/assets/home.css'), join(root, 'src/assets/level.css')];
+    ...['app.mjs', 'study.mjs', 'quiz.mjs', 'core.mjs', 'icons.mjs', 'player.mjs', 'sets.mjs', 'stars.mjs'].map((f) => join(root, 'src/assets/js', f)), join(root, 'src/assets/player.css'), join(root, 'src/assets/mock.css'), join(root, 'src/assets/home.css'), join(root, 'src/assets/level.css')];
   for (const f of src) assert.doesNotMatch(readFileSync(f, 'utf8'), /[★☆✓✔✗✕✖⚠☎⏱⏭⏮⏯⏸⏹←→▶▷◀◁‖□■\p{Extended_Pictographic}]/u, relative(root, f));
 });
 
@@ -569,7 +581,7 @@ test('trang quyền riêng tư đủ ý (a)–(e), link ở chân trang, liệt 
   assert.match(html, /docs\.github\.com\/en\/site-policy\/privacy-policies/);
   for (const p of ALL_HTML()) assert.ok(read(dir, p).includes('href="/bjt-learn/quyen-rieng-tu/"'), p);
   // Mọi khoá app.mjs và study.mjs dùng (store.get/set/remove) phải có trong trang.
-  const app = ['app.mjs', 'study.mjs'].map((f) => readFileSync(join(root, 'src/assets/js', f), 'utf8')).join('\n');
+  const app = ['app.mjs', 'study.mjs', 'quiz.mjs'].map((f) => readFileSync(join(root, 'src/assets/js', f), 'utf8')).join('\n');
   const keys = new Set([...app.matchAll(/store\.(?:get|set|remove)\((?:'([^']+)'|`([^`:]+:)|HISTORY_KEY)/g)].map((m) => m[1] || m[2] || 'mock-history'));
   assert.ok(keys.size >= 4, [...keys].join());
   for (const k of keys) assert.ok(t.includes(`bjt-learn:${k}`), k);
@@ -797,7 +809,7 @@ test('AC-3-5: chat-ui.mjs chỉ tải ở trang có [data-chat]; chat.mjs chỉ 
 
 test('AC-3-6: markup giao diện, khoá bjt-learn:chat ở Quyền riêng tư, miễn trừ AI nhắc hội thoại', () => {
   const ui = readFileSync(join(root, 'src/assets/js/chat-ui.mjs'), 'utf8');
-  for (const s of ['Chọn câu', 'Tự gõ', 'Gợi ý mẫu câu', 'Bỏ qua', 'Lượt tiếp', 'Làm lại', 'Nghĩa: ', 'live.textContent = ', '<label for="chat-input">',
+  for (const s of ['Chọn câu', 'Tự gõ', 'Gợi ý mẫu câu', 'Bỏ qua', 'Lượt tiếp', 'Làm lại', 'Nghĩa: ', 'live.innerHTML = ', '<label for="chat-input">',
     "icon('check')", "icon('cross')", 'data-speak=', "const STORE_KEY = 'chat'", 'role="tablist"']) assert.ok(ui.includes(s), s);
   // vùng aria-live cố định nằm trong HTML tĩnh của trang (gate #312), không bị khung vẽ lại thay thế
   assert.match(read(dir, 'hoi-thoai/index.html'), /data-chat-box hidden><\/div>\s*<p data-live aria-live="polite"/);
@@ -943,7 +955,7 @@ test('chế độ thi: không có chú thích hình tiếng Việt và lời tho
       if (c.includes('<figure class="scene">')) {
         withScene += 1;
         const ans = c.slice(c.indexOf('<details class="answer">'));
-        assert.match(ans, /<summary>Đáp án &amp; giải thích<\/summary>\s*<p class="scene-note"><b>Hình minh hoạ \(mô phỏng\):<\/b> [^<]+<\/p>/);
+        assert.match(noJa(ans), /<summary>Đáp án &amp; giải thích<\/summary>\s*<p class="scene-note"><b>Hình minh hoạ \(mô phỏng\):<\/b> [^<]+<\/p>/);
         assert.ok(ans.indexOf('scene-note') < ans.indexOf('Đáp án đúng'), 'chú thích trước dòng Đáp án đúng');
         const img = c.match(/<img class="scene-img"[^>]*>/);
         if (img) assert.ok(img[0].includes(`alt="${MOCK_SCENE_ALT}"`), 'alt cố định');

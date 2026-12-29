@@ -291,6 +291,10 @@ test('phát hành từng bộ (SPEC-7 AC-7-4 v13, SPEC-5 AC-5-5 v5): bộ xong l
   assert.deepEqual(ids(ok, { samples: [{ ...sample(1), items: Array(40).fill('d1-q01') }, sample(2), sample(3)] }), pick(...range(6, 15)), 'mẫu lặp một id không đủ 10 %');
   // mẫu mới nhất của đợt thắng mẫu cũ
   assert.deepEqual(ids(ok.slice(0, 5), { samples: [sample(1, 10), sample(1)] }), pick(...range(1, 5)));
+  // SPEC-7 v19: lấy mẫu lại mà không đạt thì gỡ cả bộ đã phát hành của đợt (mẫu cũ đạt không cứu)
+  assert.deepEqual(ids(ok.slice(0, 5), { samples: [sample(1), sample(1, 10)] }), [], 'mẫu mới nhất lỗi > 5 % gỡ bộ');
+  assert.deepEqual(ids(ok.slice(0, 5), { samples: [sample(1), { ...sample(1), items: waveIds(1).slice(0, 16) }] }), [], 'mẫu mới nhất < 10 % gỡ bộ');
+  assert.match(reasons(ok.slice(0, 5), { samples: [sample(1), sample(1, 10)] }), /đợt 1 \(de-1…de-5\): tỉ lệ lỗi mẫu/);
   // có ≥ 1 bộ phát hành (không nháp) thì bỏ Thi giờ thật dùng ngân hàng
   assert.ok(isFullRelease(ok.slice(0, 1)));
   assert.ok(isFullRelease(ok.slice(0, 2)));

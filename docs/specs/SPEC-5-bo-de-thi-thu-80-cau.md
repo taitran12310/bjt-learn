@@ -1,6 +1,6 @@
 # SPEC-5: Bộ đề thi thử 80 câu như đề thật (Đề 1–3, mở rộng theo SPEC-7)
 
-- Trạng thái: Draft (v7 — ngân sách HTML trang bộ đề đổi thành ≤ 120 KB sau gzip theo SPEC-9 v4: gzip mức 9, KB = 1024 (người dùng chọn "Đo theo gzip"); v6 — sửa chữ còn sót của v5 theo spec gate #318: dữ liệu `de-<n>.json`, khối lượng 80 câu/bộ, luồng chạy có nhánh dừng ở đợt chưa đạt lấy mẫu và nói rõ "đủ 80 câu verified kèm hình"; v5 — số bộ và quy tắc phát hành theo SPEC-7 (30 bộ, 6 đợt × 5, phát hành dãy liên tiếp từ Đề 1, bội của 5,
+- Trạng thái: Draft (v9 — theo spec gate #467: Kế hoạch bước 2 bỏ "Đề 1 không phát hành riêng" (Đề 1 phát hành ngay khi đạt SPEC-7 mục 3), AC-5-1 bỏ cụm "ít nhất Đề 1–3 hiện có", Thiết kế/Kiểm định ghi ngưỡng lấy mẫu ≥ 10 %, lỗi ≤ 5 %; v8 — theo spec gate #465: Thiết kế/Kiểm định, mục Thi giờ thật dùng ngân hàng, sơ đồ mermaid và Kế hoạch bước 3 đọc theo quy tắc phát hành từng bộ của SPEC-7 v13 mục 3 (bỏ "dãy liên tiếp, bội của 5, dưới 5 bộ không dựng"); ghi bù: v7 cũng đổi dòng Rủi ro/Khối lượng sang "bộ nào xong thì phát hành bộ đó"; v7 — ngân sách HTML trang bộ đề đổi thành ≤ 120 KB sau gzip theo SPEC-9 v4: gzip mức 9, KB = 1024 (người dùng chọn "Đo theo gzip"); v6 — sửa chữ còn sót của v5 theo spec gate #318: dữ liệu `de-<n>.json`, khối lượng 80 câu/bộ, luồng chạy có nhánh dừng ở đợt chưa đạt lấy mẫu và nói rõ "đủ 80 câu verified kèm hình"; v5 — số bộ và quy tắc phát hành theo SPEC-7 (30 bộ, 6 đợt × 5, phát hành dãy liên tiếp từ Đề 1, bội của 5,
   đợt phải đạt lấy mẫu): bỏ "chờ đủ 3 bộ", AC-5-1/5-3/5-5/5-6/5-11 đọc "mọi bộ phát hành", luồng chạy sửa nhánh phát hành; v4 — ghi rõ thay đổi validator cho khoá chờ ảnh, theo spec gate #258)
 - Task: BL-5
 - Liên quan: SPEC-1 (AC-1-9 thi nhanh, AC-1-22 thi giờ thật, AC-1-18 ngân sách, AC-1-24 hình, AC-1-32 trình phát)
@@ -15,7 +15,7 @@ Số bộ đề người dùng chốt (2026-12-13): **"3 sets"**.
 Trả lời câu hỏi mở (2026-12-13, review #382):
 1. Thay "Thi giờ thật" dùng cả ngân hàng 55 câu bằng 3 bộ đề: **"Thay bằng 3 bộ đề"** (Thi nhanh giữ nguyên).
 2. Phát hành: **"Chờ đủ 3 bộ"** — không phát hành từng bộ. (v5: thay bằng quyết định ở SPEC-7: 6 đợt × 5 bộ, lần phát hành đầu cần
-   Đề 1–5; Đề 1–3 không phát hành riêng.)
+   Đề 1–5; Đề 1–3 không phát hành riêng. v8: thay tiếp bằng SPEC-7 v13 — bộ nào xong thì phát hành bộ đó.)
 3. Phân bố độ khó: **"Hãy phân tích cấu trúc đề thi thực tế hoặc đề thi thử trên tài liệu chính thống."** → đã nghiên cứu
    (`docs/research/04-do-kho-de-thi.md`): nguồn chính thức không công bố phân bố độ khó trong đề; khung ở mục Thiết kế dựa trên phân bố
    level thí sinh chính thức 2023–2025 và mô tả chính thức của từng dạng câu, ghi rõ là thiết kế của trang.
@@ -101,9 +101,10 @@ Không làm:
   không được `verified` (canonical không ném lỗi mà bỏ qua câu đó khi xuất review), nên mỗi câu có hình chỉ duyệt một lần cùng hình thật. Mỗi hình mới được 2 reviewer AI xem ảnh và đối chiếu `scene.vi` + đáp án.
 - **Kiểm định**: như câu luyện — `scripts/review-export.mjs` xuất theo lô (≤ 20 câu), 2 reviewer độc lập ghi `pass/fail` đúng hash,
   `scripts/review-apply.mjs` ghi `review`. Build thường (`node build.mjs`) **chỉ dựng các trang bộ đề đã phát hành theo SPEC-7 mục 3** (v5, thay "chờ đủ 3 bộ"):
-  dãy bộ liên tiếp từ Đề 1, mỗi bộ không phải draft và đủ 80 câu verified (câu có hình được duyệt cùng hình thật); số bộ phát hành là bội của 5 lớn nhất không vượt dãy đó, và
-  dừng ở đợt đầu tiên chưa đạt lấy mẫu. Dưới 5 bộ thì không dựng bộ nào: bộ đề chỉ có trong bản nháp (`--draft`) và `/thi-thu/` giữ nguyên
-  như hiện nay (Thi nhanh + Thi giờ thật dùng ngân hàng). Khi có bộ phát hành thì chế độ Thi giờ thật dùng ngân hàng được bỏ.
+  (v8, theo SPEC-7 v13 mục 3) mọi bộ đánh số không phải draft, đủ 80 câu verified đúng hash (câu có hình được duyệt cùng hình thật) và có đợt
+  (5 bộ) đạt lấy mẫu reviewer 3 (mẫu mới nhất ≥ 10 % số câu của đợt, lỗi ≤ 5 % — SPEC-7 mục 3, AC-7-7) thì phát hành, theo số bộ tăng dần; không cần dãy liên tiếp, không cần bội của 5. Bộ chưa đạt chỉ có trong
+  bản nháp (`--draft`), không làm hỏng build. Chưa có bộ nào phát hành thì `/thi-thu/` giữ nguyên như cũ (Thi nhanh + Thi giờ thật dùng
+  ngân hàng). Có ≥ 1 bộ phát hành thì chế độ Thi giờ thật dùng ngân hàng được bỏ.
 - **Trang bộ đề**: dùng lại máy thi thử hiện có (`app.mjs` phần mock, `core.mjs` `mock*`): chế độ giờ thật với `plan` = 3 phần của bộ,
   đồng hồ 45/30/30 phút (bằng thời gian chính thức vì số câu đúng 25/25/30; phần 1–2 đề thật chạy theo âm thanh nên đồng hồ ở hai phần
   này là ước lượng — ghi rõ trên trang). Luật như AC-1-9: phần 1–2 tuần tự không quay lại, phần 3 quay lại sửa được, hết giờ phần thì
@@ -113,7 +114,7 @@ Không làm:
   x/80"); bộ chưa làm đầu tiên có nhãn "Gợi ý làm tiếp"; làm hết rồi thì gợi ý bộ lâu chưa làm nhất. Trạng thái đọc từ lịch sử (JS);
   không JS thì thẻ chỉ có liên kết.
 - **Chế độ "Thi giờ thật" dùng cả ngân hàng (AC-1-22) được thay bằng các bộ đề** (người dùng đồng ý, câu hỏi mở 1), có hiệu lực khi
-  có bộ phát hành trong build thường (v5: từ đợt đầu, Đề 1–5); SPEC-1 AC-1-22 sửa thành tham chiếu SPEC-5.
+  có ≥ 1 bộ phát hành trong build thường (v8, SPEC-7 v13; v5 từng cần đợt đầu Đề 1–5); SPEC-1 AC-1-22 sửa thành tham chiếu SPEC-5.
 - **Lịch sử**: bản ghi thêm `set` (`"quick"` | `"de-<n>"`) và `byType` (đúng/tổng theo 9 dạng).
   Bản ghi cũ không có `set` hiện là "Thi nhanh" hoặc "Thi giờ thật (ngân hàng cũ)" theo `mode`. Xoá từng bản ghi / xoá hết như hiện tại.
 - **Kết quả**: bảng theo phần (đúng / đã trả lời / tổng) + bảng 9 dạng (đúng/tổng), câu "Đây không phải điểm BJT", rồi xem lại từng câu
@@ -125,7 +126,7 @@ Không làm:
 
 ## Tiêu chí chấp nhận
 
-- **AC-5-1** Mỗi bộ phát hành (v5; ít nhất Đề 1–3 hiện có) là file `src/content/mock-sets/de-<n>.json`, đúng 80 câu, số câu từng dạng đúng bảng ở Phạm vi, thứ tự
+- **AC-5-1** Mỗi bộ phát hành (v9: mọi bộ đạt SPEC-7 mục 3) là file `src/content/mock-sets/de-<n>.json`, đúng 80 câu, số câu từng dạng đúng bảng ở Phạm vi, thứ tự
   phần 1 → 3 và thứ tự dạng trong phần đúng bảng; id `d<n>-q01…q80` liên tục. Test: `tests/content.test.mjs`.
 - **AC-5-2** Mọi câu qua schema câu hỏi hiện có (`src/lib/schema.mjs`) + `level` ∈ {J5, J4, J3, J2, J1, J1+}; furigana đúng cú pháp cho
   mọi chữ Hán ở `stem`, `options`, `audio[].text`, `passage.lines`; `explanation.options` đủ 4 dòng; đúng 1 đáp án. Test: schema + content.
@@ -171,9 +172,9 @@ flowchart TD
   S -->|không cần hình, hoặc đã có hình| X[review-export lô] --> RA[reviewer A] & RB[reviewer B]
   RA & RB --> AP[review-apply: ghi verified theo hash, gồm sha256 ảnh]
   AP -->|có fail| W
-  AP --> B{Có đợt phát hành theo SPEC-7: dãy liên tiếp từ Đề 1, mỗi bộ đủ 80 câu verified kèm hình, bội của 5, đợt đạt lấy mẫu?}
-  B -->|chưa, dưới 5 bộ| D[Bộ đề chỉ có trong bản nháp --draft; /thi-thu/ giữ Thi nhanh + Thi giờ thật cũ]
-  B -->|có| SW[Dừng ở bộ đầu tiên thiếu, nháp hoặc chưa verified, và ở đợt đầu tiên chưa đạt lấy mẫu; giữ các đợt đủ 5 bộ trước đó]
+  AP --> B{Có bộ phát hành theo SPEC-7 mục 3: không nháp, đủ 80 câu verified kèm hình, đợt đạt lấy mẫu?}
+  B -->|chưa có bộ nào| D[Bộ đề chỉ có trong bản nháp --draft; /thi-thu/ giữ Thi nhanh + Thi giờ thật cũ]
+  B -->|có ≥ 1 bộ| SW[Chọn mọi bộ đạt, không cần liên tiếp; bộ chưa đạt ghi lý do, không làm hỏng build]
   SW --> P[Dựng /thi-thu/de-n/ của các bộ phát hành + thẻ ở /thi-thu/, bỏ Thi giờ thật cũ, sitemap, llms.txt]
   P --> U[Người học chọn bộ ở /thi-thu/]
   U --> T[Thi giờ thật 45/30/30: phần 1–2 tuần tự, phần 3 quay lại được]
@@ -186,8 +187,8 @@ flowchart TD
 
 1. Sửa schema/validate/test cho `mock-sets` (AC-5-1…5-4) và máy thi theo bộ, trang chọn, lịch sử, kết quả theo dạng (AC-5-7…5-11) —
    dùng một bộ nháp ngắn để thử.
-2. Soạn Đề 1 (80 câu) theo lô, 2 reviewer; tạo hình theo hạn mức rồi duyệt lại câu có hình. Đề 1 chỉ có trong `--draft` (không phát hành riêng).
-3. Đề 2, rồi Đề 3, cùng quy trình. (v5) Phát hành theo đợt của SPEC-7, lần đầu khi Đề 1–5 đạt (CHANGELOG).
+2. Soạn Đề 1 (80 câu) theo lô, 2 reviewer; tạo hình theo hạn mức rồi duyệt lại câu có hình. Đề 1 có trong `--draft` cho tới khi đạt đủ điều kiện SPEC-7 v13 mục 3, rồi phát hành ngay (v9; v5 từng ghi "không phát hành riêng").
+3. Đề 2, rồi Đề 3, cùng quy trình. (v5) Phát hành từng bộ theo SPEC-7 v13 mục 3: bộ nào đạt thì phát hành (v8; v5 từng chờ Đề 1–5) (CHANGELOG).
 
 ## Rủi ro
 
