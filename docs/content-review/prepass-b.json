@@ -5926,5 +5926,261 @@
     "result": "pass",
     "notes": "Pass. Ghi chú: bối cảnh 'nhà cung cấp dừng nhà máy → chia hai nhà cung cấp' đã có ở d23-q39 và d24-q68; điểm kiểm câu này (tra chi phí thay linh kiện trước khi quyết) khác, nên đạt. Bộ sau nên tránh bối cảnh này.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q01",
+    "hash": "511b135a97b222cbd83cb64e9066c8d17462104a0cdcb1adcce980e6cb086776",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q02",
+    "hash": "eedc96af7f36859a1fd82ad21a81bf237fa5764b6d05f9369e70dd6d7c2171c6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q03",
+    "hash": "1e6ff431ec46fb6f6f31c304df5a92a02291b09542f48dff37e82c524c17745a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q04",
+    "hash": "b33d56402f2b621fe130fc33ed29974af16d15f0191d7c243f1277aebabb60eb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q05",
+    "hash": "49df9b94fd884ebc2614c1f437a5ed3ad567d8862fed6a5c37a5624942adfab8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q06",
+    "hash": "2626fe0fb71d2214ddd2ab4c1d1c45f4e90102123cbec8c29d5a3f393d08ad0e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q07",
+    "hash": "b69e8e5fb97240e13f2b85dcac0a86fd12974a0e334031fbd330518968d95e8f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn. Góp ý nhỏ: nói với một đồng nghiệp bàn bên mà dùng 「皆さんも読んでください」 hơi lệch người nghe; có thể đổi thành 「課の皆さんにも共有しておきますね」.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q08",
+    "hash": "700b7393250f8c890a93ca43282ec63b427a31a73ccc1f44b143f1b1d4ac6fd4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q09",
+    "hash": "1fbe6b2d27ea3cf4857fc875972b6184825e46be8d13563c554c1faed4183931",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q10",
+    "hash": "55144de27144d7b5e459c0d2a99307885184645ca77558fd9aac9ad0c50f7fa7",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL: quá giống d20-q06 — cùng khung (đồng nghiệp hỏi cách đặt một tài nguyên dùng chung, mình trả lời) và cùng điểm kiểm chính (đặt qua trang nội bộ, không gọi điện cho 総務部); nhiễu 1 「総務部に電話をかけて予約」 chép đúng điểm kiểm của d20-q06, chỉ thêm ý mang thẻ nhân viên. Sửa: đổi điểm kiểm sang quy tắc khác của văn phòng vệ tinh (vd. giới hạn số lần/giờ dùng, chỉ dùng khi có ca sáng ở ngoài, phải báo trước cho cấp trên trên chat...) và bỏ nhiễu 'gọi điện 総務部'.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q11",
+    "hash": "04f25b887bb10b97cd0f7c0b7ad18a978b652540626d7e9a2da6773c6cce9b9a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q12",
+    "hash": "c9bf35aaa450c036b74629fe4df3f9d4ec81e5d099946b127447eec05d0d5ff6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q13",
+    "hash": "992f056023ec162f11a8f586eaf3e96b78f434554ce95daf837436b6399b34f4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q14",
+    "hash": "21b0d6ffdfc06e9965d0e4c8375acd7227890f254793afb84ff3c651b7d65be7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q15",
+    "hash": "2d4546a639e7f88d9f28178d19612c317e27baae6b4b9473e8c92424986fa883",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q16",
+    "hash": "ba137bd7fb8e821c3a233b8fd7fd6731de9070482d79e7234de3ce4ee30f3a72",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q17",
+    "hash": "6153b9ebc44d9596880f5b7829506ca118eee76a21747322d8de2c6a6fb4de33",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q18",
+    "hash": "b5890af97390939062579d04e9d5663e18c9c140e918ca71a82304071b5d3840",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q19",
+    "hash": "01db2f74821e2c708a2282da6c3390a7bb470c1facf5e626332f2295027a033e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q20",
+    "hash": "a5431fb217ad6ea0962e4a5315aee72d00225f386b31520d0cc7473c496bb075",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q21",
+    "hash": "acd76575f85ddbaf9dc51567a63ac4ca9df2d7eabbcc107bf4eaf251569618f0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q22",
+    "hash": "b19d7534aa3992497f7aa5bd9713f4a6807d9f9ead018b32bd63b61eda368337",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q23",
+    "hash": "754784bc40425affa120aae428fd7e0fb2f68c16f8a16d0d3457c695eb793cdd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q24",
+    "hash": "f923536675b1d6968b0038f7e691423fb93fa6407e14c4ec20f527eb9015a0e2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q25",
+    "hash": "d35876630346632d31d0aafcb55528152ecab10317a76a11a42060f5dd6bb4fd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q26",
+    "hash": "2119106567e9741092231c8b5a60112e675b752c336790ef87c0e56cea714b1a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q27",
+    "hash": "2ae65e3ee2f831c358f3f23a4c4bfc377ce0d1603808f1ce80777768a8f2e625",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q28",
+    "hash": "46d19ee4bd84f8fca970596496285c5eff67aefc2db60aa57ec33ec3565cd810",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q29",
+    "hash": "46267163fe7ccf67aaa3d0ba97494b45da10bf5df29f79946aea4512acf63365",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn. Góp ý: câu đầu của người nam nối hai lần 〜まして hơi lủng củng; 「はい、私は何ともありません、これから」 nên chấm câu thành 「…ありません。これから…」.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q30",
+    "hash": "d7388324ee94a3642e3de8c58edcce4bcdd19acb392c9cd61b01d3ac45526e34",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ổn: tiếng Nhật tự nhiên, một đáp án đúng rõ, giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q07",
+    "hash": "06c03618daa0a3a914eb0fff92d1ac2684de445243d9aaaab89837a05786dc69",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã sửa lỗi vai vòng 1: đáp án nói với một đồng nghiệp, 'メールで知らせますね' về cả ban — khớp stem. Kính ngữ 伺った đúng; nhiễu sai rõ (giữ kín / mai mới đi / không ghi chép). Khác d10-q13 (báo số liệu trong họp); d26-q53, d14-q52 là câu từ vựng cùng chủ đề nhưng khác dạng và điểm kiểm. scene.vi khớp p2, 1 người.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q10",
+    "hash": "9ecef5a8125d4f00b0fb7c669f54f1f23c92b0d5367c234bd6823f566e8f6e5e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã đổi điểm kiểm sang điều kiện dùng (chỉ ngày có 外回り) + xin phép 課長 qua email trước một ngày; bỏ ý gọi 総務部 — không còn trùng điểm kiểm d20-q06 (khung hỏi-đáp quy tắc vẫn giống nhưng điểm kiểm khác). d25-q40 khác dạng. Nhiễu sai rõ (tuỳ ý, báo sau, ngược điều kiện). scene.vi khớp p2, 2 người đứng. Góp ý nhỏ: quy tắc 'chỉ ngày có 外回り' hơi lạ nhưng chấp nhận được.",
+    "date": "2026-12-29"
   }
 ]

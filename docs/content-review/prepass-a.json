@@ -5926,5 +5926,261 @@
     "result": "pass",
     "notes": "Giữ lý do (khác d7-q30) hợp lệ.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q01",
+    "hash": "511b135a97b222cbd83cb64e9066c8d17462104a0cdcb1adcce980e6cb086776",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q02",
+    "hash": "eedc96af7f36859a1fd82ad21a81bf237fa5764b6d05f9369e70dd6d7c2171c6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q03",
+    "hash": "1e6ff431ec46fb6f6f31c304df5a92a02291b09542f48dff37e82c524c17745a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q04",
+    "hash": "b33d56402f2b621fe130fc33ed29974af16d15f0191d7c243f1277aebabb60eb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q05",
+    "hash": "49df9b94fd884ebc2614c1f437a5ed3ad567d8862fed6a5c37a5624942adfab8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q06",
+    "hash": "2626fe0fb71d2214ddd2ab4c1d1c45f4e90102123cbec8c29d5a3f393d08ad0e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q07",
+    "hash": "b69e8e5fb97240e13f2b85dcac0a86fd12974a0e334031fbd330518968d95e8f",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Lỗi: stem bảo nói với một người (隣の席の同僚に) nhưng đáp án 3 lại gọi 「皆さんも読んでください」 — người nghe chỉ có một đồng nghiệp, câu không khớp vai. Sửa: đổi stem thành nói với cả ban (vd: 朝礼で課の皆さんに、どう伝えますか) hoặc đổi đáp án thành 「…メモにまとめて共有フォルダに入れました。課の皆さんにも読んでもらえるよう、メールで知らせますね。」; giữ nhiễu như cũ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q08",
+    "hash": "700b7393250f8c890a93ca43282ec63b427a31a73ccc1f44b143f1b1d4ac6fd4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q09",
+    "hash": "1fbe6b2d27ea3cf4857fc875972b6184825e46be8d13563c554c1faed4183931",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass. Góp ý: người nam trong audio nên rõ là 木下さん (vd 「情報システム部の木下です。今月から企画部ですよね…」) để khớp stem.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q10",
+    "hash": "55144de27144d7b5e459c0d2a99307885184645ca77558fd9aac9ad0c50f7fa7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q11",
+    "hash": "04f25b887bb10b97cd0f7c0b7ad18a978b652540626d7e9a2da6773c6cce9b9a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q12",
+    "hash": "c9bf35aaa450c036b74629fe4df3f9d4ec81e5d099946b127447eec05d0d5ff6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q13",
+    "hash": "992f056023ec162f11a8f586eaf3e96b78f434554ce95daf837436b6399b34f4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q14",
+    "hash": "21b0d6ffdfc06e9965d0e4c8375acd7227890f254793afb84ff3c651b7d65be7",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q15",
+    "hash": "2d4546a639e7f88d9f28178d19612c317e27baae6b4b9473e8c92424986fa883",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass. Ghi chú: お待ちになってください ở phương án 0 tự nó vẫn đúng kính ngữ; lỗi của 0 chỉ là いらっしゃいます cho taxi — giải thích đã nêu đúng điểm này.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q16",
+    "hash": "ba137bd7fb8e821c3a233b8fd7fd6731de9070482d79e7234de3ce4ee30f3a72",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q17",
+    "hash": "6153b9ebc44d9596880f5b7829506ca118eee76a21747322d8de2c6a6fb4de33",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q18",
+    "hash": "b5890af97390939062579d04e9d5663e18c9c140e918ca71a82304071b5d3840",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q19",
+    "hash": "01db2f74821e2c708a2282da6c3390a7bb470c1facf5e626332f2295027a033e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q20",
+    "hash": "a5431fb217ad6ea0962e4a5315aee72d00225f386b31520d0cc7473c496bb075",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q21",
+    "hash": "acd76575f85ddbaf9dc51567a63ac4ca9df2d7eabbcc107bf4eaf251569618f0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q22",
+    "hash": "b19d7534aa3992497f7aa5bd9713f4a6807d9f9ead018b32bd63b61eda368337",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q23",
+    "hash": "754784bc40425affa120aae428fd7e0fb2f68c16f8a16d0d3457c695eb793cdd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q24",
+    "hash": "f923536675b1d6968b0038f7e691423fb93fa6407e14c4ec20f527eb9015a0e2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q25",
+    "hash": "d35876630346632d31d0aafcb55528152ecab10317a76a11a42060f5dd6bb4fd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q26",
+    "hash": "2119106567e9741092231c8b5a60112e675b752c336790ef87c0e56cea714b1a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q27",
+    "hash": "2ae65e3ee2f831c358f3f23a4c4bfc377ce0d1603808f1ce80777768a8f2e625",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q28",
+    "hash": "46d19ee4bd84f8fca970596496285c5eff67aefc2db60aa57ec33ec3565cd810",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q29",
+    "hash": "46267163fe7ccf67aaa3d0ba97494b45da10bf5df29f79946aea4512acf63365",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q30",
+    "hash": "d7388324ee94a3642e3de8c58edcce4bcdd19acb392c9cd61b01d3ac45526e34",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass: tiếng Nhật tự nhiên, đúng một đáp án, giải thích khớp dữ kiện; khác khung/điểm kiểm với các câu compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q07",
+    "hash": "06c03618daa0a3a914eb0fff92d1ac2684de445243d9aaaab89837a05786dc69",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đã sửa lỗi vòng 1: đáp án nói với đồng nghiệp bên cạnh rằng sẽ báo cả ban qua email, giờ đã khớp vai người nghe. 伺った dùng đúng kính ngữ khiêm nhường. Ba phương án nhiễu sai rõ (giữ kín / nói mai mới đi / không ghi chép). Khác d10-q13 (báo số liệu); d26-q53, d14-q52 là câu từ vựng nên điểm kiểm khác. Prompt và scene.vi khớp nhau (1 người, sổ + laptop trơn). Góp ý: đáp án dài hơn hẳn các phương án khác, nên cân nhắc cho dài đều hơn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d23-q10",
+    "hash": "9ecef5a8125d4f00b0fb7c669f54f1f23c92b0d5367c234bd6823f566e8f6e5e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Điểm kiểm mới là điều kiện dùng (chỉ ngày có 外回り) và xin phép trưởng ban qua email trước một ngày. Không còn ý đặt chỗ hay gọi 総務部 nên khác d20-q06 và d14-q13 (chỉ giống khung chung 'đồng nghiệp hỏi quy định'). Đúng một phương án đúng; các nhiễu sai rõ (dùng tuỳ ý / báo sau khi dùng / ngược điều kiện). Tiếng Nhật tự nhiên, đúng J3. scene.vi và p2 khớp: 2 người đều đứng, nữ bên trái cầm cốc giấy, Exactly 2.",
+    "date": "2026-12-29"
   }
 ]

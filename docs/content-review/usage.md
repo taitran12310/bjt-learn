@@ -462,3 +462,35 @@ Tổng ~2,25M (soạn 737k + kiểm 716k + duyệt 571k + sửa 259k). Vòng 1 f
 
 Tổng ~2,30M. Vòng 1 fail 1/80; trùng khung bộ cũ ở vòng duyệt 1/80 (q53 ≈ d14-q61).
 
+## Đề 23 (SPEC-11 v9, nhóm 22–26)
+
+| Bước | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn 3 phần (song song cùng cả nhóm) | 3 | 789 817 | p1 282 350, p2 283 108, p3 224 359 |
+| Kiểm khung nhóm (lượt chung 22–26, chia đều 5 bộ) | 5/5 | ~154 000 | nghi 23 câu Đề 23 |
+| Đổi mã 23 ô + viết lại + sửa khung | 1 | 206 149 | lỗi planner (mã cùng dạng Đề 21), `reassign-codes` rồi viết lại 23 câu |
+| Kiểm lại khung `pre` (23 câu, 2 mảnh) | 2 | 259 236 | nghi 7 |
+| Sửa khung lần 2 | 1 | 120 762 | viết lại q17/q22/q50/q80, giữ q14/q42/q45 |
+| Duyệt vòng 1 (80 mục) | 2 | 528 791 | a 264 374, b 264 417: fail q07, q10 |
+| Sửa q07/q10 | 1 | 72 691 | |
+| Kiểm lại khung `r1` | 2 | 246 840 | 0 nghi |
+| Duyệt vòng 2 | 2 | 128 858 | pass |
+
+Tổng ~2,51M. Vòng 1 fail 2/80.
+
+## Đề 24 (SPEC-11 v9, nhóm 22–26)
+
+| Bước | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn 3 phần (song song cùng cả nhóm) | 3 | 727 372 | p1 235 587, p2 256 738, p3 235 047 |
+| Kiểm khung nhóm (lượt chung 22–26, chia đều 5 bộ) | 5/5 | ~154 000 | nghi 21 câu Đề 24 |
+| Sửa khung | 1 | 144 113 | viết lại 5 (q13/q30/q33/q45/q68), giữ 16 |
+| Kiểm lại khung `pre` (2 mảnh) | 2 | 276 767 | nghi q13, q33 |
+| Sửa khung lần 2 | 1 | 87 501 | viết lại q13, giữ q33 |
+| Duyệt vòng 1 (80 mục) | 2 | 466 365 | a 211 927 fail q47, b 254 438 fail q65 |
+| Sửa q47/q65 | 1 | 72 002 | |
+| Kiểm lại khung `r1` | 2 | 275 386 | nghi q47 ≈ d9-q41 |
+| Sửa khung `r1` | 1 | 66 695 | giữ q47 |
+| Duyệt vòng 2 | 2 | 128 297 | pass |
+
+Tổng ~2,40M. Vòng 1 fail 2/80.
