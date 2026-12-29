@@ -5686,5 +5686,245 @@
     "result": "pass",
     "notes": "Một đáp án đúng (2): お足元の悪い中 + お預かりいたしましょうか tự nhiên, đúng khiêm nhường; nhiễu sai rõ (お預けしましょうか ngược chiều, ご苦労さま với khách, お預かりになりますか tôn kính sai chủ thể). scene.vi và p2 khớp, Exactly 2 khớp, hình ô/áo ướt ủng hộ đáp án. Khác d2-q09 (mời chờ) và d4-q12 (ご案内いたします): việc khác (giữ đồ), điểm kiểm thêm 預かる/預ける. Góp ý: phương án 1 và 2 cùng dài, không lộ đáp án.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q01",
+    "hash": "09d32a371580f8e92721ce5a217497e7930e9bb26bb72a5cf3e3f2cc395233e3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q02",
+    "hash": "a60bd308ff134ec5dc699ff90e5e7fe0bf78c4d4bf27b47503fcbf9704aeb39d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q03",
+    "hash": "af3a3a3ad0db01c0adefb12fd76b411d4e29b6e054877984cc863adbe91c5092",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q04",
+    "hash": "d13e14b99331490107e03bbd01fc4a80cfdc5ea6108b169467dd9db81058499d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q05",
+    "hash": "0e11cacaffb7d662a033ac6dd0d5c72a1d07d8e8201ad191a80ef1b60af34f67",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật, đáp án ổn. Khi có ảnh cần kiểm hướng đặt thùng VÀO xe (積む) phân biệt rõ với 降ろす.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q06",
+    "hash": "32b5266ff56eec31f081d2b837160f15b739a8d081c755d66c72f8d4444b3620",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q07",
+    "hash": "f091042edde0b52318c6f79f02236f2d7b018d5e79e5bbf948115344e539f286",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q08",
+    "hash": "81a3797d496bb64024c9666ba3f458ac9f832934624e5c5162cc48fd08047719",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q09",
+    "hash": "bf58d2cd5fc93a8f4de1644c82087b0a8484ef94cc41fd5665971ee48ec78d99",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q10",
+    "hash": "e9cfd6824489c5b2ca45d391bf4b691dbd991202e0e3ddbec47e51bbb25e5019",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Giữ lý do frameSuspect d12-q24 hợp lệ (khác dạng/điểm kiểm). Lưu ý cùng kiểu 'đề xuất làm thử trước một cách khéo' với d10-q14, d8-q11 nhưng khác tình huống nên pass.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q11",
+    "hash": "7eae1da98f99e1e3f1eb7cf3b1c58aeb7b9f87ba90115b632d405205e9e48e61",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q12",
+    "hash": "2f3c4eba4fed0405fbd5d4bdd8044c48399f48c33fcc2742461dbb38299d671d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Giữ lý do frameSuspect d11-q38 hợp lệ; điểm kiểm uchi/soto 申し伝えます khác d2-q09.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q13",
+    "hash": "fef14bedf361fabd3df662e1f55aeea6296e7b6585bba0e1ca8c0b372b170799",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q14",
+    "hash": "2b8c0a57a5172d01e99e3dcf793ad81b46d7b9f988688d2116deb003e7f97188",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q15",
+    "hash": "b55fbea926bd3098d0a53550e8a11d4bacb6202374893523ac9210e3daf3c2dd",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q16",
+    "hash": "14ebdc66f037c5718a9ae3eab32e915429c8adb25483826e703ca7a1d98631b9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q17",
+    "hash": "5782392742b248380920d036250175545c93b30c9adb869b21aa86a9958db820",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Bản viết lại ổn: suy luận loại trừ rõ, nhiễu bị bác bằng lời thoại.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q18",
+    "hash": "6e93ea984089bab0b84a9d36e03bf149461a38e73be0d278df54f7a808112f9b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Bối cảnh gần d23-q47 (ノー残業デー thứ Tư, khách họp sáng mai) nhưng điểm kiểm khác (chọn việc theo hạn vs xin làm thêm). Pass.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q19",
+    "hash": "22dd490865730257f619a6fdbc6b3996f8e129e4d8750648fc071a14ebda06b4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q20",
+    "hash": "d8ba1a90840a6e17003c9ed6f29d11c25486bbb7ca633c139d397e2cbcb6a386",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q21",
+    "hash": "3980dcf4314d6d5aaf80d29ba8098b51dc1202ff2956d552c8b995e06ae3ef8c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q22",
+    "hash": "d0c459ac7bf6663f848bfbbe45f1a1c5690cecb57b106435f525b2eb4de44bb9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q23",
+    "hash": "aa9a6ec47957eb573837b1f1f5cde891fc60a7a699f92525b3eae51f6f7baf7f",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q24",
+    "hash": "c0facb655475529665acf49f83d0c026308fcaa4d0c1a3c8dfbbdb8c3ae8cb3b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q25",
+    "hash": "a67a7a84de62ce5cfeec1398e1b6f0fd80a4ee376984320e259bad8d0dcb853d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q26",
+    "hash": "e5bd0243e8a736cfb0480790700e8a978f8d0dfc7b831b34fb6cbbd2bbc91a99",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q27",
+    "hash": "71d62f0962e353d41cf9fad1a6e4ba7f5d62c7112b452858bfc436962b0d9055",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q28",
+    "hash": "ca8424d4c13da923262c471f8c3dfca1469765eb3192b74286b408128525d352",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn. Góp ý nhỏ: cảnh cho cô đang gõ laptop khi còn nghe điện thoại, có thể làm người xem nghĩ đã nhập xong; không đổi đáp án.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q29",
+    "hash": "b6dab4f860b9008841f11636736826516fabc807e780950768a265b95bb545a0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Tiếng Nhật tự nhiên, đúng level; một đáp án đúng, nhiễu sai rõ; giải thích khớp dữ kiện; không trùng khung với compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q30",
+    "hash": "d3f3d037e296bd08ba612b0d24453cebc840d6a02a941838ad7a0fa0baee2dec",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Giữ lý do (khác d7-q30) hợp lệ.",
+    "date": "2026-12-29"
   }
 ]

@@ -160,7 +160,14 @@ const COMPARE_CHARS = 400;
 if (cmd === 'start') {
   // v9 AC-11-26: `start <n> --group a-b` (start-batch gọi) — plan-set chọn mã theo cap của nhóm.
   const gi = process.argv.indexOf('--group');
-  const md = execFileSync('node', [join(root, 'scripts/plan-set.mjs'), '--set', `de-${n}`, '--write', ...(gi > 0 ? ['--group', process.argv[gi + 1]] : [])], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  let md;
+  try {
+    md = execFileSync('node', [join(root, 'scripts/plan-set.mjs'), '--set', `de-${n}`, '--write', ...(gi > 0 ? ['--group', process.argv[gi + 1]] : [])], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (e) {
+    // lỗi của plan-set (cạn mã, mã tránh…) phải hiện ra cho start-batch, không phải vết ngăn xếp của execFileSync
+    console.error(`✗ plan-set de-${n}: ${`${e.stderr || ''}`.trim() || e.message}`);
+    process.exit(1);
+  }
   writeFileSync(join(W, 'plan.md'), md);
   const answers = makeAnswers(n);
   wr(join(W, 'answers.json'), answers);

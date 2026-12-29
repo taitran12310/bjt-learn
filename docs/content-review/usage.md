@@ -443,3 +443,22 @@ Tổng ~2,25M (soạn 737k + kiểm 716k + duyệt 571k + sửa 259k). Vòng 1 f
 - **Kiểm khung chia mảnh đạt ≤ 160k/agent** (147k/108k), nhưng tổng lượt cả bộ 255k (> ước 210k) vì mảnh 1 dài 1 110 dòng phải đọc 2 lần Read.
 - **Lượt kiểm lại lọc theo FRAME_REL** vẫn ~230k cho 2–3 câu (2 mảnh × đọc lại câu mới); lọc chỉ giảm mảnh 2.
 - **Agent kiểm khung bỏ sót q12 ≈ d3-q10** (lý do giữ chỉ so với d2-q09); reviewer bắt ở vòng 1.
+
+## Đề 22 (SPEC-11 v9, nhóm 22–26)
+
+| Bước | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn 3 phần (song song cùng cả nhóm) | 3 | 738 752 | p1 273 694, p2 232 784, p3 232 274 |
+| Kiểm khung nhóm (lượt chung 22–26, chia đều 5 bộ) | 5/5 | ~154 000 | cả lượt 770 377 (câu mới + 4 mảnh câu cũ); nghi 6 câu Đề 22 |
+| Sửa khung | 1 | 109 135 | viết lại 4, giữ 2 |
+| Kiểm lại khung `pre` (4 câu, 2 mảnh) | 2 | 259 411 | nghi 3 |
+| Sửa khung lần 2 | 1 | 89 457 | viết lại q17 (mã `projector-setup`), giữ q30/q32 |
+| Duyệt vòng 1 (80 mục) | 2 | 538 548 | a 265 695, b 272 853: cả hai fail q53 |
+| Sửa q53 | 1 | 67 762 | đổi điểm kiểm sang cụm 気 |
+| Kiểm lại khung `r1` (q53) | 1 | 101 494 | 0 nghi |
+| Duyệt vòng 2 (q53) | 2 | 123 912 | cả hai fail lời giải phương án 0 |
+| Sửa lời giải q53 | — | 0 | sửa tay một câu lời giải theo đúng góp ý hai reviewer; thẻ khung không đổi nên `frames-r2.json` = `frames-r1.json` |
+| Duyệt vòng 3 (q53) | 2 | 120 261 | pass |
+
+Tổng ~2,30M. Vòng 1 fail 1/80; trùng khung bộ cũ ở vòng duyệt 1/80 (q53 ≈ d14-q61).
+

@@ -127,7 +127,7 @@ test('AC-11-26: start-batch chạy thật ghi đủ phiếu/gói mọi bộ + ba
   bad(tmp, ['start-batch', `${NEW}-${NEW + 2}`], /đã có thư mục|đã có/);
 });
 
-test('AC-11-26: lỗi ở bộ thứ 2 (SET_PIPE_PACK_MAX nhỏ) hoặc kế hoạch vi phạm luật mã → hoàn tác: _topics.json như trước, không còn tools/work/de-<n>/, không batch.json', () => {
+test('AC-11-26: lỗi ở bộ thứ 2 (cạn mã sau bộ đầu) hoặc kế hoạch vi phạm luật mã → hoàn tác: _topics.json như trước, không còn tools/work/de-<n>/, không batch.json', () => {
   const tmp = tmpRoot();
   const tp = join(tmp, 'src/content/mock-sets/_topics.json');
   const before = readFileSync(tp, 'utf8');
@@ -136,21 +136,21 @@ test('AC-11-26: lỗi ở bộ thứ 2 (SET_PIPE_PACK_MAX nhỏ) hoặc kế ho�
     for (const n of [NEW, NEW + 1]) assert.ok(!existsSync(join(tmp, `tools/work/de-${n}`)), `còn de-${n}/`);
     assert.ok(!existsSync(join(tmp, `tools/work/batch-${NEW}-${NEW + 1}`, 'batch.json')));
   };
-  // tìm ngưỡng gói mà bộ đầu qua, bộ thứ 2 không
-  let hit = null;
-  for (let max = 36000; max <= 60000 && !hit; max += 1500) {
-    const r = run(tmp, ['start-batch', `${NEW}-${NEW + 1}`], { SET_PIPE_PACK_MAX: String(max) });
-    if (r.status !== 0 && r.out.includes(`start ${NEW + 1}:`)) hit = r.out;
-    else if (r.status === 0) { rmSync(join(tmp, 'tools/work'), { recursive: true }); writeFileSync(tp, before); }
-    else clean();
-  }
-  assert.ok(hit, 'không tìm được ngưỡng làm lỗi ở bộ thứ 2');
-  assert.match(hit, /đã hoàn tác/);
-  clean();
-  // danh mục chỉ còn mã tránh → luật mã lỗi → hoàn tác
+  // bộ đầu lập được, bộ thứ 2 cạn mã: chỉ để lại đúng các mã bộ đầu nhận ở lần chạy thử (không phụ thuộc cỡ gói)
   const pp = join(tmp, 'src/content/mock-sets/_plan.json');
   const plan = rd(pp);
-  writeFileSync(pp, JSON.stringify({ ...plan, avoidSituations: rd(tp).situations.map((s) => s.id), avoidSince: {} }, null, 2));
+  run(tmp, ['start-batch', `${NEW}-${NEW + 1}`]);
+  const keep = new Set(Object.entries(rd(tp).assign || {}).filter(([k]) => k.startsWith(`d${NEW}-`)).map(([, v]) => v));
+  assert.ok(keep.size > 0, 'lần chạy thử không lập được bộ đầu');
+  rmSync(join(tmp, 'tools/work'), { recursive: true, force: true });
+  writeFileSync(tp, before);
+  writeFileSync(pp, JSON.stringify({ ...plan, avoidSituations: rd(tp).situations.map((s) => s.id).filter((id) => !keep.has(id)), avoidSince: {} }, null, 2));
+  const hit = bad(tmp, ['start-batch', `${NEW}-${NEW + 1}`], /đã hoàn tác/);
+  assert.match(hit, new RegExp(`start ${NEW + 1}:`));
+  clean();
+  writeFileSync(pp, JSON.stringify(plan, null, 2));
+  // danh mục chỉ còn mã tránh → luật mã lỗi → hoàn tác (tắt distinctTypeSince để lỗi là luật mã tránh, không phải cạn mã khác dạng)
+  writeFileSync(pp, JSON.stringify({ ...plan, avoidSituations: rd(tp).situations.map((s) => s.id), avoidSince: {}, distinctTypeSince: undefined }, null, 2));
   const out = bad(tmp, ['start-batch', `${NEW}-${NEW + 1}`], /đã hoàn tác/);
   assert.match(out, /avoidSituations|luật mã/);
   clean();

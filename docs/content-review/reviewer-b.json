@@ -16344,5 +16344,421 @@
     "result": "pass",
     "notes": "Số liệu bảng đúng (50,000+32,000+10,000+1,000=93,000). Đáp án 0 khớp lời 「トナーを2本分に直した請求書を、本日中にお送りいたします」; nhiễu sai rõ (phí giao hàng khách đã chấp nhận, 2 hộp còn lại giao tuần sau, thông báo không cần gửi lại). Khác d12-q46/d9-q48/d20-q15 về khung và điểm kiểm. Góp ý nhỏ: explanation dịch トナー 4本 là '4 hộp mực', có thể ghi '4 ống mực'.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q31",
+    "hash": "89963fa38e256b7a5984ff2e18a81573ede195aaff674eb419fd69096c5ed118",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q32",
+    "hash": "608e41f996d15832210643019dfb98ec5e68ff38c25db0f99ea8c9fa888112e3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. frameSuspect d1-q44 (bảng mã lỗi) khác; đã bỏ số sản xuất ở đáy máy nên không trùng q07.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q33",
+    "hash": "1338241d2de98d7a712da2b0ac5e1da0db295c2a859b04f6cce11e30973c79cd",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q34",
+    "hash": "52dc569fd09f9a8cc274a0170c8ae6fdb48b2645fd688da496aca0fb184cbe0c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q35",
+    "hash": "04c38ee010caca62b7cfd2d4f64a638141084e6269f17d45efde3faaabaeb305",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Ghi chú: gần d20-q41 (mượn thẻ ở lễ tân, trả trong ngày) nhưng d20 kiểm việc phải mượn thẻ, câu này kiểm mượn mỗi sáng/trả mỗi tối thay vì giữ nhiều ngày; khác đủ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q36",
+    "hash": "1b354c6f0a951468245d97a2b7d2e71b0df5f6e407e87bd224affc6df95ce5e5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q37",
+    "hash": "dcba17e4654f160666b1350e111c77d1c095a6eeb9cd9df97bd3f28f206c5194",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q38",
+    "hash": "6b11fee2c3007a8592debc479fb7be063cec4ecd93d784687a93cdfa794c0b58",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Đã kiểm: Thái UTC+7, Nhật UTC+9 → trưa giờ Thái = 14:00 giờ Nhật; 6/4/2026 là thứ Hai.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q39",
+    "hash": "45288a4a765cec7b935fd3cf57f21e464d69012bf2f550ef1b7fac99f73e4f9c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q40",
+    "hash": "6fcd80dd2a5f5e4740b540c1dcc7b0b8021794f5d8984f60934603cd7e4a455e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q41",
+    "hash": "22514598632430f91645a6da1767f13e1f28451f488359eb6a13da62399d3063",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q42",
+    "hash": "188c67230b929b76e52e30becdc916c2df81ded4c3e097927e4d5c69c562cd00",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q43",
+    "hash": "e0c8abeb64879e40210da664ad023fd99b7e835aae2d0b5a1db31e7c98d767bc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q44",
+    "hash": "484ca1c9b59963441445efaef5d490dc7b7a15783c3f9776cf2b77dd2e2c43d8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q45",
+    "hash": "90855215f928afd69111e7ea307128167711576bc2e0634612a593b3a58edc1b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Ghi chú: duyệt mẫu chậm đã có ở d23-q22, d24-q07 nhưng điểm kiểm (tách phần đã duyệt để đặt nguyên liệu) khác.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q46",
+    "hash": "2eb5f3bda9a79cd420efee49a9b3f7b8a514056c8e66f6bed0c32c6e4490369d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q47",
+    "hash": "50f569af06b3b5f5204d9b302644ccfcec8baab4c33d1cdbc1d744f2a540dc71",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q48",
+    "hash": "cbfd1d866170efe6a0813c26196cb8eabf2888e6ed0627fc5f933274335053c0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q49",
+    "hash": "723981066478ab89f3b30bb3d0dcf04511dba77b231da78e364a17b433943b77",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q50",
+    "hash": "91d53d67d6543768dcdbee310cba41f348b81244326ec29aebbfd1566f8ddaf6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q51",
+    "hash": "80a925292c9598c6eb985750af72b2c5c5769319b195f909291f8ed7055c5002",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q52",
+    "hash": "60e120d6511288b7244ea8e0fe635c2de237a6bcd07500972c72e544761a76a6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q53",
+    "hash": "e84eec2b7500989231db2defe38b3a77388507c715e00042b6ade0f7ae1e2d42",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Fail. Trùng điểm kiểm và trùng nguyên bộ 4 phương án với d14-q61 (いらっしゃいません/おりません/まいりません/ございません, đáp án ございます cho sự vật); chỉ đổi câu dẫn. Lời khai nearest chỉ nêu d16-q52, bỏ sót d14-q61. Sửa: đổi điểm kiểm (vd. 誤りがございましたことをお詫び申し上げます → kiểm cụm xin lỗi, hoặc kiểm ～ておりました/～てしまいました) hoặc ít nhất dùng bộ nhiễu khác hẳn d14-q61.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q54",
+    "hash": "64d93e618bbc0168a9180bbec9f6c0945795dc4fdc3fc398e8a3499216b3fc88",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q55",
+    "hash": "3e8d785691bd70d146a00ba1dbb5e19f84f702e851e81481490c33c5031c1c16",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q56",
+    "hash": "bb8b1818ee7783276d6a96c88616ea8f85e2ac8b434fda29dcf7560411cdb542",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q57",
+    "hash": "66e1647f574e2f91a6b17710f1d455df33fa4091696c1ab3d09f986a5370312f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q58",
+    "hash": "238da3ec6def75908b04ab20dba7c0bea614c3a9ff0a573c41f41bc59ff2aaaa",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q59",
+    "hash": "cd2ac3b2d2bc35fd663632a8caeffcd2d5a8cad4dda426158a4d5cc0ab16b244",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q60",
+    "hash": "896bb1782b85b2f9f84c9933f2d3de7a798f0cb932c4965cc72ebc021756a6b2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q61",
+    "hash": "ab815e933239406239b9e18ceedfc47138b3e2276e5345468016df0786a9c115",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q62",
+    "hash": "fcf75f0a97d3076fc84df15e53678418d478cbb5c240685b912d49ce956e2f80",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q63",
+    "hash": "b7f9780f935069590bc73232b90a34e960a4764691eec94d54915dc69bd4a056",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q64",
+    "hash": "5ff6f6cdde893601f42f9b81692cc0372f7e39c11848b5a28efa5699e8a33c0e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q65",
+    "hash": "503886fec2eb7cee9a8e986724977fcd8db109d8117f2e43076d602a0d978666",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q66",
+    "hash": "790752cd52ea5bd3c0f5ebf40463c2dcd1631d00c4b084f4337d410cd88da109",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q67",
+    "hash": "5d0a3b3fb3bbb3e115d72389b3f27a44769d9a98660b84685f7407e9840a0438",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q68",
+    "hash": "8fdb2098d53279f13d66b7546b1d7e624058bc1f41866caba25547807074f085",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q69",
+    "hash": "0dec621161220e3d41a1110f8bb7b68141183515c6b331e36cf4d9f1ebaa5fd9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q70",
+    "hash": "f029c76a57fca8ff23a131609dc31f43adfd26f14d703e042536f376a094e1cc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q71",
+    "hash": "4f5396b9c4a9247de23fd4f68a528e18797113f7e79af124a030cf8bda365bb3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q72",
+    "hash": "9e55ecdb8ccb9f12d8a54240df57817fc16dee382e98bfbf95fee51b39ea73e8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q73",
+    "hash": "68d11c97c647cf7f031ee75a2bf4e7e782a1e1c8c028de11f0f0e1107ea1c424",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q74",
+    "hash": "d76379eb8c75154ec43462b40e9a1e1a5894ba3b0ebffa42e50789d13c05ac9c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q75",
+    "hash": "d0eb00c17c7d41f78a0aa3f17cc58429e8c18801dce4166011098faf9789f045",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q76",
+    "hash": "60ba85d559353b8b5b8a5992d0377ba67f4e9be7ff02b6f4ef5249d976224922",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Ghi chú: d25-q33 cũng kiểm hiểu FOB (chọn điều kiện), câu này kiểm ai chịu chi phí nào; khác điểm kiểm.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q77",
+    "hash": "9452e0846e5e838653b6c3c1d45500b41c6b081e48b71d94cf45e3f996bbf74f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q78",
+    "hash": "df7e95cfebe638e5e8570025b682e091e2d8d32f6e80c927f2a81f4c072c572b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q79",
+    "hash": "ec27fdfbe2bb71efcfd781c41d5498f7f74633d97f5897a831e6872c4f87c826",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Tiếng Nhật tự nhiên, đáp án và giải thích đúng, khác compare.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q80",
+    "hash": "c7a5686f165e960fd67b1314e4c258cf9a25c32c0713824dcedf6ec3a095f16d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Ghi chú: cùng bộ có q68 (kiểm tra nhà máy, đừng làm đẹp bề ngoài) — cùng chủ đề audit nhưng khác dữ kiện và dạng câu, không tính trùng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q53",
+    "hash": "e4ca95333407b821327d142ce9553a7ebcad97a6a6c7f9639e7f6d8a245783d4",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "Câu mới ổn: điểm kiểm cụm 気 khác hẳn d14-q61 (bộ ござる), khác d25-q10 (phát ngôn xin lỗi), không trùng trong bộ; đáp án 3 気がつきました đúng duy nhất, tiếng Nhật tự nhiên, furigana đúng. Lỗi ở explanation.options[0]: nói 気をつける 'đi với trợ từ を chứ không phải 〜ことに' là sai — を nằm trong cụm 気を, còn đối tượng của 気をつける đi với に (体に気をつける, 〜ことに気をつける vẫn đúng ngữ pháp); nó sai vì nghĩa (= cẩn thận, đề phòng việc sắp tới), không phải vì trợ từ. Sửa: 'Sai: 気をつける = cẩn thận, chú ý đề phòng (〜に気をつける, 〜ように気をつける); nói về việc đề phòng trước, không mang nghĩa phát hiện ra một lỗi đã có.'",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d22-q53",
+    "hash": "1c6a30339ccc97534edbaf98176c99be10a9ec70a68eba47bf6b82fb19e7611f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã sửa lỗi vòng 2: explanation.options[0] giờ nói đúng 気をつける nhận đối tượng bằng に (〜に気をつける) và sai vì nghĩa (đề phòng trước), không phải vì trợ từ. Stem tự nhiên, kính ngữ đúng (お出しした/お送りします), furigana đúng; đáp án 3 気がつきました duy nhất đúng với 〜ことに; nhiễu sai rõ, giải thích đúng. Điểm kiểm cụm 気 khác d14-q61 (ござる), d25-q10 (phát ngôn xin lỗi), d15-q54 (効果); không trùng dữ kiện trong bộ (気をつけて ở bài nghe khác ngữ cảnh).",
+    "date": "2026-12-29"
   }
 ]
