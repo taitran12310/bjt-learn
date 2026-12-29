@@ -665,7 +665,7 @@ test('AC-11-24: situationErrors — mã tránh từ avoidSince, lần dùng vư�
   assert.throws(() => pipe(tmp, 'check', String(NEW), 'frag.json'), (e) => new RegExp(`d${NEW}-q01: mã tình huống "phone-absent-colleague" nằm trong avoidSituations`).test(e.stdout) && !new RegExp(`d${NEW}-q02: mã tình huống`).test(e.stdout));
 });
 
-test('AC-11-25 (a): thẻ gọn — 場面把握 không có đề chung, bỏ phần mở; ≤ 96 % độ dài thẻ v7 trên kho thật, không thẻ nào mất nội dung so với v7', async () => {
+test('AC-11-25 (a): thẻ gọn — 場面把握 không có đề chung, bỏ phần mở; ≤ 96 % độ dài thẻ v7 trên kho cố định Đề 1–21 + level, không thẻ nào mất nội dung so với v7 (cả kho)', async () => {
   const { plain } = await import('../src/lib/html.mjs');
   const { loadContent } = await import('../scripts/lib/load.mjs');
   const pic = frameCard({ id: 'd1-q01', type: '場面把握', stem: '写真の様子を最もよく表しているものはどれですか。', options: ['男の人が箱を運んでいます。'], answer: 0 });
@@ -688,8 +688,12 @@ test('AC-11-25 (a): thẻ gọn — 場面把握 không có đề chung, bỏ ph
   const old = [...c.sets.flatMap((s) => s.questions), ...c.levels.flatMap((l) => l.questions)];
   const p = (x) => plain(String(x ?? '')).replace(/\s+/g, ' ').trim();
   const cut = (s, n) => (s.length > n ? `${s.slice(0, n)}…` : s);
-  const v7 = old.map((q) => `- ${frameLine(q, 70)} ⟶ ${cut(p(q.options?.[q.answer]), 28)}`).join('\n').length;
-  const v8 = old.map((q) => `- ${frameCard(q)}`).join('\n').length;
+  // tỉ lệ đo trên kho lúc chốt v8 (SPEC-11 v10, người dùng chọn A 2026-12-29): danh sách bộ cố định, không suy ra từ kho hiện tại
+  const V8_SETS = new Set(Array.from({ length: 21 }, (_, i) => `de-${i + 1}`));
+  const base = [...c.sets.filter((s) => V8_SETS.has(s.id)).flatMap((s) => s.questions), ...c.levels.flatMap((l) => l.questions)];
+  assert.equal(c.sets.filter((s) => V8_SETS.has(s.id)).length, 21, 'kho phải còn đủ Đề 1–21');
+  const v7 = base.map((q) => `- ${frameLine(q, 70)} ⟶ ${cut(p(q.options?.[q.answer]), 28)}`).join('\n').length;
+  const v8 = base.map((q) => `- ${frameCard(q)}`).join('\n').length;
   assert.ok(v8 <= v7 * 0.96, `${v8} / ${v7}`);
   // không mất nội dung: phần thẻ v7 sau phần mở (vị trí o) phải là đầu của thẻ v8
   for (const q of old.filter((x) => x.type !== '場面把握')) {
