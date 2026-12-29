@@ -418,3 +418,28 @@ Tổng ~2,61M (soạn 796k + kiểm 563k + duyệt 610k + sửa 639k). Vòng 1 f
 - **Kho mã tình huống bão hoà rõ hơn:** khi viết lại q61, mã duy nhất ≤ 6 lần mà chủ đề trong đề còn chỗ là `lunch-phone-duty-swap`,
   dù mã này đang trong `avoidSituations`. Cả 2 reviewer cho pass vì điểm kiểm khác (liên từ, không phải nhờ hoặc từ chối đổi ca). Trước
   Đề 21 cần thêm mã tình huống mới.
+
+## Đề 21 (SPEC-11 v8, lần 1)
+
+Ngày 2026-12-29. Gói người soạn p1/p2/p3 = 43 083 / 49 191 / 52 319 ký tự. Kiểm khung 2 mảnh: `frames-old-s1/s2.md` = 80 029 / 42 888 ký tự.
+
+| Pha | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn phần 1 / 2 / 3 | 3 | 257 531 / 261 333 / 218 125 | mã lớp 21, check sạch |
+| **Kiểm trùng khung** (2 mảnh) | 2 | **146 940 / 108 043** | nghi 10 câu / 11 cặp; mỗi agent ≤ 160k (đạt) |
+| Sửa 10 câu | 1 | 108 731 | viết lại q14, q18, q39 (q39 → `meeting-absent-catchup`), giữ 7 |
+| Kiểm lại khung `pre` (3 câu, lọc FRAME_REL, 2 mảnh) | 2 | 142 956 / 87 446 | 0 nghi |
+| Duyệt vòng 1 (80 mục) | 2 | 440 142 | a 244 326 (fail q12, q44), b 195 816 (fail q44) |
+| Sửa q12, q44 | 1 | 72 498 | q12 đổi điểm kiểm; q44 sửa trích dẫn |
+| Kiểm lại khung `r1` (2 câu, 2 mảnh) | 2 | 142 985 / 88 062 | q12 ≈ d2-q09 |
+| Sửa khung q12 | 1 | 77 952 | viết lại hẳn: khách ngày mưa, nhận ô/áo; mã → `visitor-umbrella-coat`, cảnh mới |
+| Duyệt vòng 2 (q12, q44) | 2 | 130 552 | a 66 286, b 64 266: pass |
+
+Tổng ~2,25M (soạn 737k + kiểm 716k + duyệt 571k + sửa 259k). Vòng 1 fail 2/80, **trùng khung bộ cũ 1/80** (q12 ≈ d3-q10, đạt ≤ 2).
+
+### Đánh giá Đề 21
+
+- **Mã lớp 21 có tác dụng:** người sửa đổi mã không còn phải dùng mã tránh; `check` không báo lỗi luật mã lần nào.
+- **Kiểm khung chia mảnh đạt ≤ 160k/agent** (147k/108k), nhưng tổng lượt cả bộ 255k (> ước 210k) vì mảnh 1 dài 1 110 dòng phải đọc 2 lần Read.
+- **Lượt kiểm lại lọc theo FRAME_REL** vẫn ~230k cho 2–3 câu (2 mảnh × đọc lại câu mới); lọc chỉ giảm mảnh 2.
+- **Agent kiểm khung bỏ sót q12 ≈ d3-q10** (lý do giữ chỉ so với d2-q09); reviewer bắt ở vòng 1.

@@ -109,6 +109,7 @@ test('AC-11-9: recordErrors từ chối thiếu mục, hash sai, reviewer sai, r
 });
 
 // v8: `legacy` bỏ các mã tình huống lớp mới (since ≥ 21) để test gói người soạn vẫn có câu cũ cùng tình huống (mã cũ).
+// Mã lớp mới đã có câu dùng (Đề ≥ 21 đã commit) được giữ, vì `assign` trỏ tới chúng; mã chưa dùng vẫn bỏ.
 const tmpRoot = ({ legacy = false } = {}) => {
   const tmp = mkdtempSync(join(tmpdir(), 'pipe-'));
   for (const d of ['scripts', 'src', 'tools/art', 'docs/content-review', 'package.json']) {
@@ -119,7 +120,10 @@ const tmpRoot = ({ legacy = false } = {}) => {
   const t = JSON.parse(readFileSync(tp, 'utf8'));
   const sets = new Set(readdirSync(join(tmp, 'src/content/mock-sets')).filter((f) => /^de-\d+\.json$/.test(f)).map((f) => `d${f.slice(3, -5)}-`));
   t.assign = Object.fromEntries(Object.entries(t.assign).filter(([k]) => sets.has(k.replace(/q\d+$/, ''))));
-  if (legacy) t.situations = t.situations.filter((x) => !(x.since >= 21));
+  if (legacy) {
+    const used = new Set(Object.values(t.assign));
+    t.situations = t.situations.filter((x) => !(x.since >= 21) || used.has(x.id));
+  }
   writeFileSync(tp, JSON.stringify(t, null, 2));
   return tmp;
 };
