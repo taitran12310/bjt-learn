@@ -511,3 +511,24 @@ Tổng ~2,40M. Vòng 1 fail 2/80.
 | Duyệt vòng 2 | 2 | 126 705 | pass |
 
 Tổng ~2,37M. Vòng 1 fail 1/80.
+
+## Đề 26 (SPEC-11 v9, nhóm 22–26)
+
+| Bước | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn 3 phần lần đầu (bỏ: lỗi planner) | 3 | 683 843 | p1 254 003, p2 241 574, p3 188 266 |
+| Kiểm khung nhóm lượt chung (phần của Đề 26) | 5/5 | ~154 000 | nghi 48 câu, 54/80 ô trùng mã + dạng Đề 21 |
+| Soạn lại 3 phần (kế hoạch mới) | 3 | 708 711 | p1 258 411, p2 247 832, p3 202 468 |
+| Kiểm khung nhóm T = {26} | 4 | 522 229 | in 94 543 + 3 mảnh; nghi 29 câu |
+| Sửa khung | 1 | 189 705 | viết lại 13, giữ 16 |
+| Kiểm lại khung `pre` (13 câu, 2 mảnh) | 2 | 280 301 | nghi 8 |
+| Sửa khung lần 2 | 1 | 158 552 | viết lại 6, giữ 2 |
+| Duyệt vòng 1 (80 mục) | 2 | 510 121 | a 266 745 pass hết, b 243 376 fail q15/q24/q72 |
+| Sửa 3 câu | 1 | 105 313 | |
+| Kiểm lại khung `r1` | 2 | 258 118 | 0 nghi |
+| Duyệt vòng 2 (3 câu) | 2 | 145 151 | cả hai fail q15 (lặp dữ kiện q50) |
+| Sửa q15 | 1 | 75 604 | |
+| Kiểm lại khung `r2` | 2 | 246 833 | 0 nghi |
+| Duyệt vòng 3 | 2 | 127 860 | pass |
+
+Tổng ~4,17M (gồm ~0,84M bản đầu bị bỏ). Vòng 1 fail 3/80.
