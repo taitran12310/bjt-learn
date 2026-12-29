@@ -8,10 +8,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { planSet, planAhead } from '../src/lib/scale.mjs';
 import * as S from '../src/lib/schema.mjs';
-import { slotTypes, batchCap, groupUses, groupFor, situationErrors, sharedPairs, distributeFrames, frameCard } from '../scripts/lib/pipe.mjs';
+import { slotTypes, batchCap, groupUses, groupFor, situationErrors, sharedPairs, distributeFrames, frameCard, typeUses } from '../scripts/lib/pipe.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
-const NEW = (() => { let n = 1; while (existsSync(join(root, `src/content/mock-sets/de-${n}.json`))) n++; return n; })();
+// Bộ đang soạn dở (de-n.json chưa commit) không thuộc kho của test: bản sao chỉ giữ bộ đã có trong git (khi chạy trong repo git).
+const TRACKED = (() => {
+  try { return new Set(execFileSync('git', ['ls-files', 'src/content/mock-sets'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter((f) => /de-\d+\.json$/.test(f)).map((f) => f.split('/').pop())); } catch { return null; }
+})();
+const NEW = (() => { let n = 1; while (TRACKED ? TRACKED.has(`de-${n}.json`) : existsSync(join(root, `src/content/mock-sets/de-${n}.json`))) n++; return n; })();
 const TYPES = slotTypes(S.QUESTION_TYPES, S.SET_FRAME, S.SET_BANDS);
 const rd = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
@@ -20,6 +24,7 @@ const tmpRoot = () => {
   for (const d of ['scripts', 'src', 'tools/art', 'docs/content-review', 'docs/pipeline', 'package.json']) {
     if (existsSync(join(root, d))) cpSync(join(root, d), join(tmp, d), { recursive: true, filter: (p) => !p.includes('/out/') && !p.includes('/_parts') && !p.includes('/vast') });
   }
+  if (TRACKED) for (const f of readdirSync(join(tmp, 'src/content/mock-sets'))) if (/^de-\d+\.json$/.test(f) && !TRACKED.has(f)) rmSync(join(tmp, 'src/content/mock-sets', f));
   const tp = join(tmp, 'src/content/mock-sets/_topics.json');
   const t = rd(tp);
   const sets = new Set(readdirSync(join(tmp, 'src/content/mock-sets')).filter((f) => /^de-\d+\.json$/.test(f)).map((f) => `d${f.slice(3, -5)}-`));
@@ -74,7 +79,7 @@ const tree = (dir, skip) => {
 test('AC-11-26: mô phỏng kho thật nhóm 22–26 (cap 3) rồi 27–30 (cap 2) — mã ≤ cap, khác dạng, không mã tránh, ≤ maxSituationUses, planAhead xanh', () => {
   const t = rd(join(root, 'src/content/mock-sets/_topics.json'));
   const plan = rd(join(root, 'src/content/mock-sets/_plan.json'));
-  const have = new Set(readdirSync(join(root, 'src/content/mock-sets')).filter((f) => /^de-\d+\.json$/.test(f)).map((f) => Number(f.slice(3, -5))));
+  const have = new Set([...(TRACKED ?? readdirSync(join(root, 'src/content/mock-sets')))].filter((f) => /^de-\d+\.json$/.test(f)).map((f) => Number(f.slice(3, -5))));
   const sim = { ...t, assign: Object.fromEntries(Object.entries(t.assign).filter(([k]) => have.has(Number(/^d(\d+)-/.exec(k)[1])))) };
   const groups = [[22, 23, 24, 25, 26], [27, 28, 29, 30]].map((g) => g.filter((n) => !have.has(n))).filter((g) => g.length >= 2);
   assert.ok(groups.length >= 1);
@@ -84,10 +89,11 @@ test('AC-11-26: mô phỏng kho thật nhóm 22–26 (cap 3) rồi 27–30 (cap 
     for (const n of g) {
       const slots = TYPES.map((type, i) => ({ type, id: `d${n}-q${String(i + 1).padStart(2, '0')}` }));
       const avoid = plan.avoidSituations.filter((c) => (plan.avoidSince?.[c] ?? 0) <= n);
-      const res = planSet(slots, sim, { avoid, maxUses: plan.maxSituationUses, group: { cap, uses: groupUses(g, n, sim.assign, TYPES) } });
+      const typeUsed = n >= (plan.distinctTypeSince ?? Infinity) ? typeUses(sim.assign, n, TYPES) : null;
+      const res = planSet(slots, sim, { avoid, maxUses: plan.maxSituationUses, group: { cap, uses: groupUses(g, n, sim.assign, TYPES) }, typeUsed });
       assert.equal(res.filter((p) => !p.situation).length, 0, `de-${n} thiếu mã`);
       for (const p of res) sim.assign[p.id] = p.situation.id;
-      const errs = situationErrors(res.map((p) => p.id), { assign: sim.assign, situations: sim.situations, avoid, avoidSince: plan.avoidSince, maxUses: plan.maxSituationUses, exceptions: plan.situationExceptions, group: groupFor(g, cap, sim.assign, TYPES) });
+      const errs = situationErrors(res.map((p) => p.id), { assign: sim.assign, situations: sim.situations, avoid, avoidSince: plan.avoidSince, maxUses: plan.maxSituationUses, exceptions: plan.situationExceptions, group: groupFor(g, cap, sim.assign, TYPES), distinct: { since: plan.distinctTypeSince, typeOf: (x) => TYPES[Number(x.split('-q')[1]) - 1] } });
       assert.deepEqual(errs, [], `de-${n}`);
       assert.deepEqual(planAhead(sim, { from: n + 1, to: 30 }), [], `planAhead sau de-${n}`);
     }
@@ -450,4 +456,89 @@ test('AC-11-29: hạ nhóm — --active chỉ giao bộ active + dòng "đã h�
   assert.doesNotMatch(b, /\[de-18\]/);
   assert.match(b, /frames-batch 18-20 --active 19-20/);
   assert.match(ok(tmp, ['frames-batch', '18-20', '--active', '19-20']), /T = Đề 20;/);
+});
+
+// ---- BL-18 sau Đề 26: luật khác dạng với bộ khác (distinctTypeSince) ----
+test('BL-18: tái hiện Đề 21/26 — planner cũ gán lại mã Đề 21 cùng ô; planner mới (typeUsed) không ô nào cùng mã cùng dạng với bộ khác', async () => {
+  const { typeUses } = await import('../scripts/lib/pipe.mjs');
+  const t = rd(join(root, 'src/content/mock-sets/_topics.json'));
+  const plan = rd(join(root, 'src/content/mock-sets/_plan.json'));
+  assert.equal(plan.distinctTypeSince, 22);
+  const { assign } = rd(join(root, 'tests/fixtures/assign-d26-bug.json'));
+  const topics = { ...t, assign };
+  const g = [22, 23, 24, 25, 26];
+  const slots = TYPES.map((type, i) => ({ type, id: `d26-q${String(i + 1).padStart(2, '0')}` }));
+  const avoid = plan.avoidSituations.filter((c) => (plan.avoidSince?.[c] ?? 0) <= 26);
+  const opt = { avoid, maxUses: plan.maxSituationUses, group: { cap: 3, uses: groupUses(g, 26, assign, TYPES) } };
+  const sameSlot21 = (res) => res.filter((p) => p.situation && assign[p.id.replace('d26-', 'd21-')] === p.situation.id).length;
+  const before = planSet(slots, topics, opt);
+  assert.ok(sameSlot21(before) >= 50, `planner cũ: ${sameSlot21(before)} ô trùng Đề 21`);
+  const used = typeUses(assign, 26, TYPES);
+  const after = planSet(slots, topics, { ...opt, typeUsed: used });
+  assert.equal(after.filter((p) => !p.situation).length, 0);
+  assert.equal(sameSlot21(after), 0);
+  assert.deepEqual(after.filter((p) => used.get(p.situation.id)?.has(p.type)).map((p) => p.id), []);
+  const next = { ...assign, ...Object.fromEntries(after.map((p) => [p.id, p.situation.id])) };
+  const errs = situationErrors(after.map((p) => p.id), { assign: next, situations: t.situations, avoid, avoidSince: plan.avoidSince, maxUses: plan.maxSituationUses, exceptions: plan.situationExceptions, group: groupFor(g, 3, next, TYPES), distinct: { since: 22, typeOf: (x) => TYPES[Number(x.split('-q')[1]) - 1] } });
+  assert.deepEqual(errs, []);
+  // check báo lỗi khi cùng mã cùng dạng với bộ khác (bộ ≥ since), không báo cho bộ < since
+  const bad = { ...next, 'd26-q01': assign['d21-q01'] };
+  const e = situationErrors(['d26-q01'], { assign: bad, situations: t.situations, distinct: { since: 22, typeOf: (x) => TYPES[Number(x.split('-q')[1]) - 1] } });
+  assert.match(e.join(), /đã dùng cùng dạng ở d21-q01 \(bộ khác\)/);
+  assert.deepEqual(situationErrors(['d21-q01'], { assign: bad, situations: t.situations, distinct: { since: 22, typeOf: (x) => TYPES[Number(x.split('-q')[1]) - 1] } }), []);
+});
+
+test('BL-18: reassign-codes đổi mã ô cùng dạng với bộ khác (--same-type) → check hết lỗi; frames-batch T hẹp không dùng lại file lượt trước', () => {
+  const tmp = tmpRoot();
+  const tp = join(tmp, 'src/content/mock-sets/_topics.json');
+  const t = rd(tp);
+  const ty = (id) => TYPES[Number(id.split('-q')[1]) - 1];
+  // ép một bộ ≥ 22 giả: đổi số bộ 20 → kiểm qua reassign trên chính 20 với distinctTypeSince = 20
+  const pp = join(tmp, 'src/content/mock-sets/_plan.json');
+  writeFileSync(pp, JSON.stringify({ ...rd(pp), distinctTypeSince: 20 }, null, 2));
+  const n20 = Object.keys(t.assign).filter((k) => k.startsWith('d20-'));
+  const before = n20.filter((k) => Object.entries(t.assign).some(([x, v]) => !x.startsWith('d20-') && v === t.assign[k] && ty(x) === ty(k)));
+  assert.ok(before.length > 0, 'Đề 20 phải có ô cùng mã cùng dạng với bộ khác');
+  assert.match(run(tmp, ['check', 20]).out, /\(bộ khác\)/);
+  const dry = execFileSync('node', [join(tmp, 'scripts/reassign-codes.mjs'), '20', '--same-type'], { env: { ...process.env, SET_PIPE_ROOT: tmp }, encoding: 'utf8' });
+  assert.match(dry, /chưa ghi/);
+  assert.equal(readFileSync(tp, 'utf8'), `${JSON.stringify(t, null, 2)}\n`);
+  execFileSync('node', [join(tmp, 'scripts/reassign-codes.mjs'), '20', '--same-type', '--write'], { env: { ...process.env, SET_PIPE_ROOT: tmp }, encoding: 'utf8' });
+  const after = rd(tp).assign;
+  assert.equal(Object.keys(after).filter((k) => k.startsWith('d20-') && after[k] !== t.assign[k]).length, before.length);
+  assert.doesNotMatch(run(tmp, ['check', 20]).out, /\(bộ khác\)|trong nhóm|avoidSituations|lần dùng thứ/);
+  // frames-batch: 19 đã qua lượt, không --active → T = {20}, file -20-20 (không đọc frames-in.json cũ)
+  fixGroup(tmp, [19, 20], 3);
+  const dir = writeBatch(tmp, [19, 20], 3);
+  writeFileSync(join(dir, 'frames-in.json'), JSON.stringify([{ id: 'd19-q01', old: 'd3-q01', why: 'cũ' }]));
+  writeFileSync(join(W(tmp, 19), 'group-frames.txt'), 'x');
+  const o = ok(tmp, ['frames-batch', '19-20']);
+  assert.match(o, /T = Đề 20;/);
+  assert.match(o, /frames-in-20-20\.json/);
+  assert.ok(existsSync(join(dir, 'frames-new-20-20.md')));
+});
+
+test('BL-18: cạn mã khác dạng — planSet vẫn chọn (xếp sau cùng) nên plan-set phải chặn; ngoại lệ theo id câu thì cho qua', () => {
+  const sits = [{ id: 'a', topic: 't1' }, { id: 'b', topic: 't2' }];
+  const slots = [{ id: 'd30-q01', type: 'X' }, { id: 'd30-q02', type: 'X' }];
+  const typeUsed = new Map([['a', new Set(['X'])], ['b', new Set(['Y'])]]);
+  const res = planSet(slots, { situations: sits, assign: {} }, { typeUsed });
+  assert.equal(res[0].situation.id, 'b');
+  assert.equal(res[1].situation.id, 'a');
+  // plan-set thật: 80 mã, mỗi mã đã dùng ở mọi dạng (80 bộ giả xoay vòng) → cạn mã khác dạng → exit 1, không ghi.
+  const tmp = tmpRoot();
+  const tp = join(tmp, 'src/content/mock-sets/_topics.json');
+  const t = rd(tp);
+  const codes = t.situations.slice(0, 80).map((x) => ({ ...x, topic: `t-${x.id}` })); // mỗi mã một chủ đề: tránh trần ≤ 3 câu/chủ đề
+  const assign = {};
+  for (let k = 1; k <= 80; k++) for (let i = 0; i < 80; i++) assign[`d${k}-q${String(i + 1).padStart(2, '0')}`] = codes[(i + k) % 80].id;
+  writeFileSync(tp, JSON.stringify({ ...t, topics: [...t.topics, ...codes.map((x) => ({ id: x.topic, name: x.topic }))], situations: codes, assign }, null, 2));
+  const pp = join(tmp, 'src/content/mock-sets/_plan.json');
+  writeFileSync(pp, JSON.stringify({ ...rd(pp), distinctTypeSince: 1, avoidSituations: [], situationExceptions: {} }, null, 2));
+  let err = '';
+  try { execFileSync('node', [join(tmp, 'scripts/plan-set.mjs'), '--set', 'de-81'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { err = String(e.stderr); }
+  assert.match(err, /Cạn mã khác dạng cho 80 ô/);
+  // ngoại lệ theo id câu cho mọi ô → qua
+  writeFileSync(pp, JSON.stringify({ ...rd(pp), situationExceptions: Object.fromEntries(Array.from({ length: 80 }, (_, i) => [`d81-q${String(i + 1).padStart(2, '0')}`, 'test: cạn mã khác dạng, ghi ngoại lệ'])) }, null, 2));
+  execFileSync('node', [join(tmp, 'scripts/plan-set.mjs'), '--set', 'de-81'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 });

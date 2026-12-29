@@ -264,7 +264,7 @@ if (cmd === 'start') {
   const plan = c.scale.plan ?? {};
   // v9 AC-11-26: bộ thuộc nhóm (kể cả đã land) — mã chung ≤ cap, khác dạng; đếm assign của mọi bộ trong batch.json.
   const group = batch ? groupFor(batch.sets, batch.cap, c.scale.topics?.assign ?? {}, slotTypes(S.QUESTION_TYPES, S.SET_FRAME, S.SET_BANDS)) : null;
-  errs.push(...situationErrors(qs.map((q) => q.id), { assign: c.scale.topics?.assign ?? {}, situations: c.scale.topics?.situations ?? [], avoid: plan.avoidSituations ?? [], avoidSince: plan.avoidSince ?? {}, maxUses: plan.maxSituationUses ?? Infinity, exceptions: plan.situationExceptions ?? {}, group }));
+  errs.push(...situationErrors(qs.map((q) => q.id), { assign: c.scale.topics?.assign ?? {}, situations: c.scale.topics?.situations ?? [], avoid: plan.avoidSituations ?? [], avoidSince: plan.avoidSince ?? {}, maxUses: plan.maxSituationUses ?? Infinity, exceptions: plan.situationExceptions ?? {}, group, distinct: plan.distinctTypeSince ? { since: plan.distinctTypeSince, typeOf: (x) => slotTypes(S.QUESTION_TYPES, S.SET_FRAME, S.SET_BANDS)[Number(x.split('-q')[1]) - 1] } : null }));
   const longest = qs.filter((q) => X.isUniqueLongest(q)).length;
   const uniq = [...new Set(errs)];
   console.log(uniq.length ? uniq.map((e) => `✗ ${e}`).join('\n') : '✓ không lỗi');

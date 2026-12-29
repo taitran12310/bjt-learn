@@ -76,7 +76,7 @@ export async function runBatch(root, argv) {
       out.push(r.stdout.trim());
       const t = JSON.parse(readFileSync(topicsPath, 'utf8'));
       const ids = Object.keys(t.assign || {}).filter((k) => k.startsWith(`d${m}-`));
-      const errs = situationErrors(ids, { assign: t.assign, situations: t.situations, avoid: planCfg.avoidSituations ?? [], avoidSince: planCfg.avoidSince ?? {}, maxUses: planCfg.maxSituationUses ?? Infinity, exceptions: planCfg.situationExceptions ?? {}, group: groupFor(sets, cap, t.assign, types()) });
+      const errs = situationErrors(ids, { assign: t.assign, situations: t.situations, avoid: planCfg.avoidSituations ?? [], avoidSince: planCfg.avoidSince ?? {}, maxUses: planCfg.maxSituationUses ?? Infinity, exceptions: planCfg.situationExceptions ?? {}, group: groupFor(sets, cap, t.assign, types()), distinct: planCfg.distinctTypeSince ? { since: planCfg.distinctTypeSince, typeOf: (x) => types()[Number(x.split('-q')[1]) - 1] } : null });
       if (errs.length) return undo(`✗ kế hoạch de-${m} vi phạm luật mã (${errs.length}): ${errs.slice(0, 3).join(' | ')}`);
     }
     mkdirSync(dir, { recursive: true });
@@ -101,7 +101,8 @@ export async function runBatch(root, argv) {
     if (unmerged.length) return fail(`✗ bộ trong tập lượt chưa merge: ${unmerged.join(', ')}`);
     for (const m of T) { const r = pipe('check', m); if (r.status !== 0) return fail(`✗ check ${m} chưa ✓ — sửa trước khi kiểm khung nhóm`); }
     const c = loadContent(root);
-    const sfx = flag('--active') ? `-${act[0]}-${act.at(-1)}` : '';
+    // Tên file theo --active; không --active mà T hẹp hơn nhóm (vd soạn lại một bộ sau lượt đầu) thì theo T — không dùng lại kết quả lượt trước.
+    const sfx = flag('--active') ? `-${act[0]}-${act.at(-1)}` : T.length !== b.sets.length ? `-${T[0]}-${T.at(-1)}` : '';
     const rel = (f) => `tools/work/${b.name}/${f}`;
     const tset = new Set(T.map((m) => `de-${m}`));
     const newQs = c.sets.filter((s) => tset.has(s.id)).flatMap((s) => s.questions);

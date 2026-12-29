@@ -653,7 +653,12 @@ test('AC-11-24: situationErrors — mã tránh từ avoidSince, lần dùng vư�
   const tp = join(tmp, 'src/content/mock-sets/_topics.json');
   const tt = JSON.parse(readFileSync(tp, 'utf8'));
   tt.assign[`d${NEW}-q01`] = 'phone-absent-colleague';
-  tt.assign[`d${NEW}-q02`] = tt.situations.find((s) => s.since === 21).id;
+  // mã lớp 21 hợp lệ cho q02: chưa dùng ở cùng dạng (theo vị trí ô) trong bộ khác — BL-18 distinctTypeSince báo lỗi khi trùng
+  const { slotTypes } = await import('../scripts/lib/pipe.mjs');
+  const S = await import('../src/lib/schema.mjs');
+  const ty = slotTypes(S.QUESTION_TYPES, S.SET_FRAME, S.SET_BANDS);
+  const at02 = new Set(Object.entries(tt.assign).filter(([k]) => ty[Number(k.split('-q')[1]) - 1] === ty[1]).map(([, v]) => v));
+  tt.assign[`d${NEW}-q02`] = tt.situations.find((s) => s.since === 21 && !at02.has(s.id)).id;
   writeFileSync(tp, JSON.stringify(tt));
   mkdirSync(join(tmp, `tools/work/de-${NEW}`), { recursive: true });
   writeFileSync(join(tmp, 'frag.json'), JSON.stringify(frag));

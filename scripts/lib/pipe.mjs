@@ -205,7 +205,7 @@ export function shardLines(groups, max) {
  * hoặc trỏ tới mã không có — trừ câu trong exceptions (lý do ≥ 10 ký tự).
  */
 // v9 AC-11-26: group = { cap, ids: [mọi câu của các bộ trong batch.json, kể cả bộ đã land], typeOf(id) } — vượt cap lần trong nhóm hoặc cùng mã cùng dạng → lỗi.
-export function situationErrors(ids, { assign = {}, situations = [], avoid = [], avoidSince = {}, maxUses = Infinity, exceptions = {}, group = null } = {}) {
+export function situationErrors(ids, { assign = {}, situations = [], avoid = [], avoidSince = {}, maxUses = Infinity, exceptions = {}, group = null, distinct = null } = {}) {
   const known = new Set(situations.map((s) => s.id));
   const num = (id) => { const m = /^d(\d+)-q(\d+)/.exec(id); return m ? [Number(m[1]), Number(m[2])] : [0, 0]; };
   const order = Object.keys(assign).sort((a, b) => { const [x1, y1] = num(a); const [x2, y2] = num(b); return x1 - x2 || y1 - y2 || a.localeCompare(b); });
@@ -225,6 +225,11 @@ export function situationErrors(ids, { assign = {}, situations = [], avoid = [],
       if (same.length > group.cap) errs.push(`${id}: mã tình huống "${c}" dùng ${same.length} lần trong nhóm (> ${group.cap}) — đổi sang mã khác`);
       const twin = same.find((x) => x !== id && group.typeOf(x) === group.typeOf(id));
       if (twin) errs.push(`${id}: mã tình huống "${c}" cùng dạng với ${twin} trong nhóm — đổi sang mã khác`);
+    }
+    // BL-18: bộ từ distinct.since trở đi không dùng mã đã có ở cùng dạng trong bộ khác (ngoài nhóm; trong nhóm đã báo ở trên).
+    if (distinct && num(id)[0] >= distinct.since) {
+      const old = order.find((x) => assign[x] === c && num(x)[0] !== num(id)[0] && !(group && group.ids.includes(x)) && distinct.typeOf(x) === distinct.typeOf(id));
+      if (old) errs.push(`${id}: mã tình huống "${c}" đã dùng cùng dạng ở ${old} (bộ khác) — đổi sang mã khác`);
     }
   }
   return errs;
@@ -268,6 +273,15 @@ const setNum = (id) => Number(/^d(\d+)-q/.exec(id)?.[1]);
 export function groupFor(sets, cap, assign, types) {
   const ids = Object.keys(assign).filter((k) => sets.includes(setNum(k)));
   return { cap, ids, typeOf: (id) => types[Number(id.split('-q')[1]) - 1] };
+}
+/** typeUsed cho planSet: Map(mã → Set(dạng)) từ assign của mọi bộ khác `self` (BL-18, luật khác dạng với bộ cũ). */
+export function typeUses(assign, self, types) {
+  const out = new Map();
+  for (const [k, v] of Object.entries(assign)) {
+    if (setNum(k) === self) continue;
+    out.set(v, (out.get(v) || new Set()).add(types[Number(k.split('-q')[1]) - 1]));
+  }
+  return out;
 }
 /** group cho planSet: Map(mã → [dạng, …]) từ assign của các bộ trong nhóm trừ bộ đang lập. */
 export function groupUses(sets, self, assign, types) {

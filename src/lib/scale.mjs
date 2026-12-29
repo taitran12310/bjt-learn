@@ -397,7 +397,7 @@ export function imageGate(statuses, samples, plan) {
  * trên toàn ngân hàng; hoà thì theo thứ tự trong danh mục (xác định, chạy lại ra cùng kết quả).
  */
 // v9 AC-11-26: group = { cap, uses: Map(mã → [dạng, …]) } của các bộ khác cùng nhóm — chỉ chọn mã dùng < cap lần trong nhóm và chưa có ô cùng dạng.
-export function planSet(slots, topics, { exclude = [], avoid = [], maxUses = Infinity, group = null } = {}) {
+export function planSet(slots, topics, { exclude = [], avoid = [], maxUses = Infinity, group = null, typeUsed = null, seedTopics = null } = {}) {
   const sits = isArr(topics?.situations) ? topics.situations : [];
   const uses = new Map(sits.map((s) => [s.id, 0]));
   const skip = new Set(exclude);
@@ -406,13 +406,16 @@ export function planSet(slots, topics, { exclude = [], avoid = [], maxUses = Inf
   for (const [qid, sid] of Object.entries(topics?.assign || {})) if (!skip.has(qid) && uses.has(sid)) uses.set(sid, uses.get(sid) + 1);
   const order = sits.map((s, i) => ({ s, i }));
   const usedSit = new Set();
-  const perTopic = new Map();
+  // seedTopics: số câu/chủ đề của các ô giữ nguyên trong bộ (scripts/reassign-codes.mjs đổi mã một phần bộ).
+  const perTopic = new Map(seedTopics || []);
   return slots.map((slot) => {
     const pick = order
       .filter(({ s }) => !usedSit.has(s.id) && (perTopic.get(s.topic) || 0) < TOPIC_CAP)
       .filter(({ s }) => !group || ((group.uses.get(s.id) || []).length < group.cap && !(group.uses.get(s.id) || []).includes(slot.type)))
       // v8 AC-11-24: mã đã đủ maxUses lần cũng xếp sau cùng như mã tránh.
-      .sort((a, b) => (shun.has(a.s.id) || uses.get(a.s.id) >= maxUses) - (shun.has(b.s.id) || uses.get(b.s.id) >= maxUses) || uses.get(a.s.id) - uses.get(b.s.id) || (perTopic.get(a.s.topic) || 0) - (perTopic.get(b.s.topic) || 0) || a.i - b.i)[0];
+      // BL-18 (sau Đề 26): typeUsed = Map(mã → Set(dạng)) của các bộ khác — mã đã dùng cùng dạng ở bộ khác xếp sau cùng (chỉ chọn khi cạn mã;
+      // set-pipe check báo lỗi khi đó). Thiếu luật này, bộ cuối nhóm nhận lại đúng mã của Đề 21 theo cùng thứ tự ô (54/80 ô Đề 26).
+      .sort((a, b) => (shun.has(a.s.id) || uses.get(a.s.id) >= maxUses || Boolean(typeUsed?.get(a.s.id)?.has(slot.type))) - (shun.has(b.s.id) || uses.get(b.s.id) >= maxUses || Boolean(typeUsed?.get(b.s.id)?.has(slot.type))) || uses.get(a.s.id) - uses.get(b.s.id) || (perTopic.get(a.s.topic) || 0) - (perTopic.get(b.s.topic) || 0) || a.i - b.i)[0];
     if (!pick) return { ...slot, situation: null };
     usedSit.add(pick.s.id);
     perTopic.set(pick.s.topic, (perTopic.get(pick.s.topic) || 0) + 1);

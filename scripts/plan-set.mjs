@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { QUESTION_TYPES, SET_FRAME, SET_BANDS, setQuestionPrefix } from '../src/lib/schema.mjs';
 import { planSet, planAhead } from '../src/lib/scale.mjs';
-import { parseRange, batchCap, groupUses, slotTypes } from './lib/pipe.mjs';
+import { parseRange, batchCap, groupUses, slotTypes, typeUses } from './lib/pipe.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -27,9 +27,14 @@ const planCfg = JSON.parse(readFileSync(join(root, 'src/content/mock-sets/_plan.
 const groupSets = at('--group') ? parseRange(at('--group')) : null;
 if (at('--group') && (!groupSets || !groupSets.includes(Number(id.slice(3))))) { console.error('--group a-b phải chứa bộ đang lập'); process.exit(1); }
 const group = groupSets ? { cap: batchCap(groupSets.length, topics.situations || []).cap, uses: groupUses(groupSets, Number(id.slice(3)), topics.assign || {}, slotTypes(QUESTION_TYPES, SET_FRAME, SET_BANDS)) } : null;
-const plan = planSet(slots, topics, { exclude: own, avoid: (planCfg.avoidSituations || []).filter((c) => (planCfg.avoidSince?.[c] ?? 0) <= Number(id.slice(3))), maxUses: planCfg.maxSituationUses ?? Infinity, group });
+// BL-18: từ bộ distinctTypeSince (_plan.json) — mã đã dùng cùng dạng ở bộ khác xếp sau cùng.
+const typeUsed = Number(id.slice(3)) >= (planCfg.distinctTypeSince ?? Infinity) ? typeUses(topics.assign || {}, Number(id.slice(3)), slotTypes(QUESTION_TYPES, SET_FRAME, SET_BANDS)) : null;
+const plan = planSet(slots, topics, { exclude: own, avoid: (planCfg.avoidSituations || []).filter((c) => (planCfg.avoidSince?.[c] ?? 0) <= Number(id.slice(3))), maxUses: planCfg.maxSituationUses ?? Infinity, group, typeUsed });
 const missing = plan.filter((p) => !p.situation);
 if (missing.length) { console.error(`Không đủ tình huống cho ${missing.length} ô: thêm tình huống vào _topics.json`); process.exit(1); }
+// BL-18: cạn mã khác dạng → mã cùng dạng với bộ khác chỉ được chọn khi ô đó có ngoại lệ (situationExceptions, theo id câu).
+const sameType = typeUsed ? plan.filter((p) => typeUsed.get(p.situation.id)?.has(p.type) && !planCfg.situationExceptions?.[p.id]) : [];
+if (sameType.length) { console.error(`Cạn mã khác dạng cho ${sameType.length} ô (${sameType.slice(0, 5).map((p) => `${p.id}=${p.situation.id}`).join(', ')}): thêm tình huống vào _topics.json hoặc ghi ngoại lệ situationExceptions`); process.exit(1); }
 // Danh mục phải đủ cho tới bộ mục tiêu sau khi thêm bộ này (AC-7-1): nếu không, không in/ghi phiếu.
 const target = Number(planCfg.targetSets);
 if (!Number.isInteger(target) || target < 1) { console.error('_plan.json: targetSets phải là số nguyên dương (SPEC-7 AC-7-1)'); process.exit(1); }
