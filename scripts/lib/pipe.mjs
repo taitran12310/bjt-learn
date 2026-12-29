@@ -204,7 +204,8 @@ export function shardLines(groups, max) {
  * v8 AC-11-24: câu dùng mã tránh (từ bộ avoidSince), là lần dùng thứ > maxUses của mã (đếm theo số bộ rồi số câu, mọi dòng assign),
  * hoặc trỏ tới mã không có — trừ câu trong exceptions (lý do ≥ 10 ký tự).
  */
-export function situationErrors(ids, { assign = {}, situations = [], avoid = [], avoidSince = {}, maxUses = Infinity, exceptions = {} } = {}) {
+// v9 AC-11-26: group = { cap, ids: [mọi câu của các bộ trong batch.json, kể cả bộ đã land], typeOf(id) } — vượt cap lần trong nhóm hoặc cùng mã cùng dạng → lỗi.
+export function situationErrors(ids, { assign = {}, situations = [], avoid = [], avoidSince = {}, maxUses = Infinity, exceptions = {}, group = null } = {}) {
   const known = new Set(situations.map((s) => s.id));
   const num = (id) => { const m = /^d(\d+)-q(\d+)/.exec(id); return m ? [Number(m[1]), Number(m[2])] : [0, 0]; };
   const order = Object.keys(assign).sort((a, b) => { const [x1, y1] = num(a); const [x2, y2] = num(b); return x1 - x2 || y1 - y2 || a.localeCompare(b); });
@@ -219,6 +220,12 @@ export function situationErrors(ids, { assign = {}, situations = [], avoid = [],
     if (!known.has(c)) { errs.push(`${id}: mã tình huống "${c}" không có trong _topics.json`); continue; }
     if (avoid.includes(c) && num(id)[0] >= (avoidSince[c] ?? 0)) errs.push(`${id}: mã tình huống "${c}" nằm trong avoidSituations (_plan.json) — đổi sang mã khác cùng chủ đề`);
     if (nth.get(id) > maxUses) errs.push(`${id}: mã tình huống "${c}" là lần dùng thứ ${nth.get(id)} (> ${maxUses}) — đổi sang mã ít dùng hơn`);
+    if (group && group.ids.includes(id)) {
+      const same = group.ids.filter((x) => assign[x] === c);
+      if (same.length > group.cap) errs.push(`${id}: mã tình huống "${c}" dùng ${same.length} lần trong nhóm (> ${group.cap}) — đổi sang mã khác`);
+      const twin = same.find((x) => x !== id && group.typeOf(x) === group.typeOf(id));
+      if (twin) errs.push(`${id}: mã tình huống "${c}" cùng dạng với ${twin} trong nhóm — đổi sang mã khác`);
+    }
   }
   return errs;
 }
@@ -235,4 +242,76 @@ export function framesErrors(list, newIds, oldIds) {
     if (!String(x?.why ?? '').trim()) errs.push(`frames: ${x?.id} thiếu why`);
   }
   return errs;
+}
+
+/* ---------------- v9: chạy theo nhóm (SPEC-11 AC-11-26 … AC-11-29) ---------------- */
+
+/** Dạng của ô thứ i (q01…q80) — cùng thứ tự ô với plan-set (QUESTION_TYPES × SET_BANDS × SET_FRAME). */
+export function slotTypes(QUESTION_TYPES, SET_FRAME, SET_BANDS) {
+  return Object.keys(QUESTION_TYPES).flatMap((type) => SET_BANDS.flatMap((_, j) => Array(SET_FRAME[type][j]).fill(type)));
+}
+/** cap = ⌈80 × số bộ / classSize⌉; classSize = số mã của lớp `since` lớn nhất. */
+export function batchCap(count, situations, size = 80) {
+  const top = Math.max(...situations.map((s) => s.since ?? 1));
+  const classSize = situations.filter((s) => (s.since ?? 1) === top).length;
+  return { cap: Math.ceil((size * count) / classSize), classSize };
+}
+/** "22-26" → [22..26] hoặc null. */
+export function parseRange(x) {
+  const m = /^(\d+)-(\d+)$/.exec(String(x ?? ''));
+  if (!m) return null;
+  const [a, b] = [Number(m[1]), Number(m[2])];
+  return a <= b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : null;
+}
+const setNum = (id) => Number(/^d(\d+)-q/.exec(id)?.[1]);
+/** group cho situationErrors: mọi dòng assign của các bộ trong nhóm. */
+export function groupFor(sets, cap, assign, types) {
+  const ids = Object.keys(assign).filter((k) => sets.includes(setNum(k)));
+  return { cap, ids, typeOf: (id) => types[Number(id.split('-q')[1]) - 1] };
+}
+/** group cho planSet: Map(mã → [dạng, …]) từ assign của các bộ trong nhóm trừ bộ đang lập. */
+export function groupUses(sets, self, assign, types) {
+  const uses = new Map();
+  for (const [k, v] of Object.entries(assign)) {
+    const n = setNum(k);
+    if (n === self || !sets.includes(n)) continue;
+    uses.set(v, [...(uses.get(v) || []), types[Number(k.split('-q')[1]) - 1]]);
+  }
+  return uses;
+}
+/** Mọi cặp câu khác bộ cùng mã trong nhóm có ít nhất một câu thuộc T (AC-11-27). */
+export function sharedPairs(assign, groupSets, T) {
+  const by = new Map();
+  for (const [k, v] of Object.entries(assign)) if (groupSets.includes(setNum(k))) by.set(v, [...(by.get(v) || []), k]);
+  const out = [];
+  for (const [code, ids] of by) {
+    const s = [...ids].sort();
+    for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) {
+      if (setNum(s[i]) === setNum(s[j])) continue;
+      if (T.includes(setNum(s[i])) || T.includes(setNum(s[j]))) out.push([s[i], s[j], code]);
+    }
+  }
+  return out;
+}
+/** Phân kết quả lượt nhóm về từng bộ của T: cặp hai bộ cùng T → bộ số lớn hơn (đổi chiều); cặp với bộ ngoài T → bộ thuộc T. */
+export function distributeFrames(rows, T) {
+  const out = Object.fromEntries(T.map((n) => [n, []]));
+  for (const r of rows) {
+    let { id, old } = r;
+    const [a, b] = [setNum(id), setNum(old)];
+    if (T.includes(b) && (!T.includes(a) || b > a)) [id, old] = [old, id];
+    const n = setNum(id);
+    if (out[n]) out[n].push({ ...r, id, old });
+  }
+  return out;
+}
+/** Bản lọc _topics.json: bỏ dòng assign của các bộ trong `drop` (AC-11-28 bước 3). */
+export function filterTopics(text, drop) {
+  const t = JSON.parse(text);
+  t.assign = Object.fromEntries(Object.entries(t.assign || {}).filter(([k]) => !drop.includes(setNum(k))));
+  return `${JSON.stringify(t, null, 2)}\n`;
+}
+/** Bản lọc art-prompts.mjs: bỏ dòng mốc và khối cảnh của các bộ trong `drop`. */
+export function filterScenes(src, drop) {
+  return src.split('\n').filter((l) => !drop.some((m) => l === `  // Đề ${m} (SPEC-7): 30 cảnh.` || l.startsWith(`  "d${m}-`))).join('\n');
 }

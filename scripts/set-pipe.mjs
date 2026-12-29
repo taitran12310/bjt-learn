@@ -6,13 +6,19 @@
 //   node scripts/set-pipe.mjs record <n> <k>       ghi r<k>-a.json, r<k>-b.json vào hồ sơ duyệt (từ chối cả lượt nếu sai)
 //   node scripts/set-pipe.mjs status <n>           dòng set-status của bộ
 //   node scripts/set-pipe.mjs next <n>             bước kế tiếp của bộ (AC-11-15; xem docs/pipeline/runbook.md)
+//   v9 (chạy theo nhóm, AC-11-26…29; lệnh ở scripts/lib/batch-cmd.mjs):
+//   node scripts/set-pipe.mjs start-batch <a>-<b>                          lập kế hoạch + gói cho 2–5 bộ, mã chung ≤ cap
+//   node scripts/set-pipe.mjs frames-batch <a>-<b> [--active x-y]          lượt kiểm khung chéo cả nhóm, phân frames.json về từng bộ
+//   node scripts/set-pipe.mjs next-batch <a>-<b> [--agents k] [--active x-y] bước kế tiếp cả nhóm (≤ k agent, ≤ 1 agent sửa)
+//   node scripts/set-pipe.mjs land <n>                                     ghi kết quả duyệt staged + chỉ mục lọc + npm test trên chỉ mục
 // Không đọc .env, không gọi Workers AI (tạo hình vẫn là gen-art.mjs).
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadContent } from './lib/load.mjs';
-import { makeAnswers, compactQ, frameLine, frameCard, framesErrors, similarLines, nearestErrors, parsePlan, compareFor, mergeFragments, insertScenes, passedBoth, recordErrors, frameRel, relTypes, shardLines, situationErrors } from './lib/pipe.mjs';
+import { makeAnswers, compactQ, frameLine, frameCard, framesErrors, similarLines, nearestErrors, parsePlan, compareFor, mergeFragments, insertScenes, passedBoth, recordErrors, frameRel, relTypes, shardLines, situationErrors, groupFor, slotTypes } from './lib/pipe.mjs';
+import { batchOf, isLanded, BATCH_CMDS } from './lib/batch-cmd.mjs';
 import { lintQuestion, sceneTextRiskErrors } from './lib/lint.mjs';
 import { itemHash, pendingScene } from '../src/lib/canonical.mjs';
 import { sceneShas, CHARACTERS, EXTRAS } from '../src/lib/art.mjs';
@@ -21,6 +27,11 @@ import * as X from '../src/lib/scale.mjs';
 
 const root = process.env.SET_PIPE_ROOT || join(dirname(fileURLToPath(import.meta.url)), '..');
 const [cmd, nArg, kArg] = process.argv.slice(2);
+if (BATCH_CMDS.includes(cmd)) {
+  const { runBatch } = await import('./lib/batch-cmd.mjs');
+  await runBatch(root, process.argv.slice(2));
+  process.exit(process.exitCode ?? 0);
+}
 const n = Number(nArg);
 if (!cmd || !Number.isInteger(n) || n < 1) { console.error('Dùng: set-pipe <start|check|merge|review|record|status> <n> [...]'); process.exit(1); }
 const W = join(root, 'tools', 'work', `de-${n}`);
@@ -30,6 +41,10 @@ const wr = (p, o) => writeFileSync(p, `${JSON.stringify(o, null, 2)}\n`);
 const setFile = join(root, 'src/content/mock-sets', `de-${n}.json`);
 const fail = (msg) => { console.error(msg); process.exit(1); };
 const art = async () => import(join(root, 'scripts/art-prompts.mjs'));
+// v9: bộ thuộc nhóm (tools/work/batch-<a>-<b>/batch.json) chưa land → kết quả duyệt ghi staged trong W, kiểm khung bằng lượt nhóm.
+const batch = batchOf(root, n);
+const inGroup = Boolean(batch) && !isLanded(root, n);
+const STAGED = (f) => join(W, `staged-${f}`);
 
 // Câu của bộ chưa có 2 pass (dòng mới nhất của từng reviewer) đúng hash hiện tại; câu chờ ảnh là prepass (AC-11-8, AC-11-13).
 function pendingItems(c) {
@@ -37,7 +52,8 @@ function pendingItems(c) {
   const set = c.sets.find((s) => s.id === `de-${n}`);
   if (!set) fail(`Không có de-${n}.json`);
   const R = (f) => (existsSync(join(root, 'docs/content-review', f)) ? rd(join(root, 'docs/content-review', f)) : []);
-  const [ra, rb, pa, pb] = ['reviewer-a.json', 'reviewer-b.json', 'prepass-a.json', 'prepass-b.json'].map(R);
+  // v9 AC-11-28: + dòng staged của bộ (chưa land).
+  const [ra, rb, pa, pb] = ['reviewer-a.json', 'reviewer-b.json', 'prepass-a.json', 'prepass-b.json'].map((f) => [...R(f), ...(existsSync(STAGED(f)) ? rd(STAGED(f)) : [])]);
   const assign = c.scale.topics?.assign ?? {};
   const bank = [...c.sets.flatMap((s) => (s.id === set.id ? [] : s.questions)), ...c.levels.flatMap((l) => l.questions)];
   const nearest = existsSync(join(W, 'nearest.json')) ? rd(join(W, 'nearest.json')) : {};
@@ -93,13 +109,14 @@ function rewrittenAfter(file) {
 }
 // AC-11-17/19: một lượt kiểm khung (tag '' = cả bộ trước vòng 1; 'pre' / 'r<k>' = kiểm lại câu vừa viết lại, một lần).
 // v8 AC-11-25: file câu cũ > FRAMES_MAX ký tự chia k mảnh → k agent song song, mỗi agent ghi frames[-tag]-s<i>.json; đủ k file mới xong lượt.
-function frameStage(tag, items, cmdline, w, ids = null) {
+function frameStage(tag, items, cmdline, w, ids = null, { group = false } = {}) {
   const sfx = tag ? `-${tag}` : '';
   const fixed = `frames${sfx}-fixed.md`;
   const newf = tag ? `frames-new-${tag}.md` : 'frames-new.md';
   const fr = tag ? `frames ${n} ${tag} ${ids.join(',')}` : `frames ${n}`;
   const c = loadContent(root);
-  const k = frameFiles(c, tag, ids).olds.length;
+  // v9 AC-11-27: sau lượt nhóm, kết quả đã phân về đúng một file frames.json của bộ.
+  const k = group ? 1 : frameFiles(c, tag, ids).olds.length;
   const outs = k === 1 ? [`frames${sfx}.json`] : Array.from({ length: k }, (_, i) => `frames${sfx}-s${i + 1}.json`);
   const olds = k === 1 ? [tag ? `frames-old-${tag}.md` : 'frames-old.md'] : Array.from({ length: k }, (_, i) => `frames-old${sfx}-s${i + 1}.md`);
   const miss = outs.map((o, i) => [o, olds[i]]).filter(([o]) => !existsSync(join(W, o)));
@@ -141,7 +158,9 @@ const PACK_MAX = Number(process.env.SET_PIPE_PACK_MAX ?? 100000);
 const COMPARE_CHARS = 400;
 
 if (cmd === 'start') {
-  const md = execFileSync('node', [join(root, 'scripts/plan-set.mjs'), '--set', `de-${n}`, '--write'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  // v9 AC-11-26: `start <n> --group a-b` (start-batch gọi) — plan-set chọn mã theo cap của nhóm.
+  const gi = process.argv.indexOf('--group');
+  const md = execFileSync('node', [join(root, 'scripts/plan-set.mjs'), '--set', `de-${n}`, '--write', ...(gi > 0 ? ['--group', process.argv[gi + 1]] : [])], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   writeFileSync(join(W, 'plan.md'), md);
   const answers = makeAnswers(n);
   wr(join(W, 'answers.json'), answers);
@@ -243,7 +262,9 @@ if (cmd === 'start') {
   }
   // v8 AC-11-24: mã tránh / mã vượt số lần cho phép (đọc assign hiện tại — người sửa có thể đổi mã).
   const plan = c.scale.plan ?? {};
-  errs.push(...situationErrors(qs.map((q) => q.id), { assign: c.scale.topics?.assign ?? {}, situations: c.scale.topics?.situations ?? [], avoid: plan.avoidSituations ?? [], avoidSince: plan.avoidSince ?? {}, maxUses: plan.maxSituationUses ?? Infinity, exceptions: plan.situationExceptions ?? {} }));
+  // v9 AC-11-26: bộ thuộc nhóm (kể cả đã land) — mã chung ≤ cap, khác dạng; đếm assign của mọi bộ trong batch.json.
+  const group = batch ? groupFor(batch.sets, batch.cap, c.scale.topics?.assign ?? {}, slotTypes(S.QUESTION_TYPES, S.SET_FRAME, S.SET_BANDS)) : null;
+  errs.push(...situationErrors(qs.map((q) => q.id), { assign: c.scale.topics?.assign ?? {}, situations: c.scale.topics?.situations ?? [], avoid: plan.avoidSituations ?? [], avoidSince: plan.avoidSince ?? {}, maxUses: plan.maxSituationUses ?? Infinity, exceptions: plan.situationExceptions ?? {}, group }));
   const longest = qs.filter((q) => X.isUniqueLongest(q)).length;
   const uniq = [...new Set(errs)];
   console.log(uniq.length ? uniq.map((e) => `✗ ${e}`).join('\n') : '✓ không lỗi');
@@ -251,6 +272,8 @@ if (cmd === 'start') {
   console.log(`câu: ${qs.length}; đáp án đúng dài nhất duy nhất: ${longest}; cảnh báo: ${warns.length}`);
   if (uniq.length) process.exitCode = 1; // không process.exit: stdout qua pipe sẽ bị cắt
 } else if (cmd === 'merge') {
+  // v9: merge ghi art-prompts.mjs — không chạy khi agent sửa của nhóm đang ghi file chung.
+  if (batch && existsSync(join(batch.dir, 'fixer.json'))) fail(`✗ đang có agent sửa (${join('tools/work', batch.name, 'fixer.json')}): chờ xong rồi merge`);
   const frags = [1, 2, 3].map((p) => rd(join(W, `frag-p${p}.json`)));
   const head = existsSync(setFile) ? Object.fromEntries(Object.entries(rd(setFile)).filter(([k]) => k !== 'questions')) : {
     id: `de-${n}`, name: `Đề ${n}`, title: `Đề thi thử BJT số ${n}: 80 câu có giải thích`,
@@ -288,7 +311,8 @@ if (cmd === 'start') {
     for (const [kind, file] of [['question', `reviewer-${r}.json`], ['prepass', `prepass-${r}.json`]]) {
       const rows = res[r].filter((x) => kindOf.get(x.itemId) === kind).map(pick);
       if (!rows.length) continue;
-      const p = join(root, 'docs/content-review', file);
+      // v9 AC-11-28: bộ trong nhóm chưa land → staged trong W, file chung chỉ ghi ở `land`.
+      const p = inGroup ? STAGED(file) : join(root, 'docs/content-review', file);
       wr(p, [...(existsSync(p) ? rd(p) : []), ...rows]);
     }
   }
@@ -341,7 +365,9 @@ function nextStep() {
   while (existsSync(join(W, `review-r${k + 1}.json`))) k += 1;
   const { items, pending } = pendingItems(loadContent(root));
   if (k === 0 && items.length && n >= 13) {
-    const st = frameStage('', items, cmdline, w);
+    // v9 AC-11-27: bộ trong nhóm chờ lượt kiểm khung nhóm, không có lượt riêng.
+    if (batch && !existsSync(join(W, 'group-frames.txt'))) return [`Chờ lượt kiểm khung nhóm (${batch.name}): node scripts/set-pipe.mjs next-batch ${batch.sets[0]}-${batch.sets.at(-1)}`];
+    const st = frameStage('', items, cmdline, w, null, { group: Boolean(batch) });
     if (st) return st;
     // AC-11-19: câu viết lại sau kiểm khung → kiểm lại một lần (tag pre).
     const re = rewrittenAfter('frames-fixed.md');
@@ -365,6 +391,7 @@ function nextStep() {
     if (re.length) { const st = frameStage(`r${k}`, items, cmdline, w, re); if (st) return st; }
   }
   if (items.length) return [`Chạy: ${cmdline(`check ${n}`)} rồi ${cmdline(`review ${n} ${k + 1}`)}`];
+  if (inGroup) return [`Chữ xong (nhóm ${batch.name}): thêm dòng README/usage của de-${n} rồi ${cmdline(`land ${n}`)} theo thứ tự số bộ`];
   if (pending) return [`Chữ xong. Tạo hình: node scripts/gen-art.mjs queue init && node scripts/gen-art.mjs queue run (hết hạn mức → chạy lại sau 7h VN)`, `Rồi pick từng ảnh "generated" (gen-art pick <file> scene-<khoá>) và ${cmdline(`review ${n} ${k + 1}`)}.`];
   return ['Chữ + hình đủ 2 pass. Còn: mẫu reviewer 3 của đợt (samples.json, ≥ 10 % câu đợt, lỗi ≤ 5 %), bỏ draft, README, npm test + build nháp + build, commit.'];
 }

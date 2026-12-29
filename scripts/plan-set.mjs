@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { QUESTION_TYPES, SET_FRAME, SET_BANDS, setQuestionPrefix } from '../src/lib/schema.mjs';
 import { planSet, planAhead } from '../src/lib/scale.mjs';
+import { parseRange, batchCap, groupUses, slotTypes } from './lib/pipe.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -22,7 +23,11 @@ const slots = Object.keys(QUESTION_TYPES).flatMap((type) => SET_BANDS.flatMap((b
   .map((s, i) => ({ ...s, id: `${prefix}${String(i + 1).padStart(2, '0')}` }));
 const own = slots.map((s) => s.id);
 const planCfg = JSON.parse(readFileSync(join(root, 'src/content/mock-sets/_plan.json'), 'utf8'));
-const plan = planSet(slots, topics, { exclude: own, avoid: (planCfg.avoidSituations || []).filter((c) => (planCfg.avoidSince?.[c] ?? 0) <= Number(id.slice(3))), maxUses: planCfg.maxSituationUses ?? Infinity });
+// v9 AC-11-26: --group a-b — mã chung trong nhóm ≤ cap lần, khác dạng (đếm assign của các bộ khác trong nhóm).
+const groupSets = at('--group') ? parseRange(at('--group')) : null;
+if (at('--group') && (!groupSets || !groupSets.includes(Number(id.slice(3))))) { console.error('--group a-b phải chứa bộ đang lập'); process.exit(1); }
+const group = groupSets ? { cap: batchCap(groupSets.length, topics.situations || []).cap, uses: groupUses(groupSets, Number(id.slice(3)), topics.assign || {}, slotTypes(QUESTION_TYPES, SET_FRAME, SET_BANDS)) } : null;
+const plan = planSet(slots, topics, { exclude: own, avoid: (planCfg.avoidSituations || []).filter((c) => (planCfg.avoidSince?.[c] ?? 0) <= Number(id.slice(3))), maxUses: planCfg.maxSituationUses ?? Infinity, group });
 const missing = plan.filter((p) => !p.situation);
 if (missing.length) { console.error(`Không đủ tình huống cho ${missing.length} ô: thêm tình huống vào _topics.json`); process.exit(1); }
 // Danh mục phải đủ cho tới bộ mục tiêu sau khi thêm bộ này (AC-7-1): nếu không, không in/ghi phiếu.

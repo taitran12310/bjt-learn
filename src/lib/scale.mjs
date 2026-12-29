@@ -396,7 +396,8 @@ export function imageGate(statuses, samples, plan) {
  * Gán tình huống cho các ô (dạng × level) của một bộ mới: mỗi tình huống ≤ 1 lần, mỗi chủ đề ≤ 3 câu, ưu tiên tình huống ít dùng nhất
  * trên toàn ngân hàng; hoà thì theo thứ tự trong danh mục (xác định, chạy lại ra cùng kết quả).
  */
-export function planSet(slots, topics, { exclude = [], avoid = [], maxUses = Infinity } = {}) {
+// v9 AC-11-26: group = { cap, uses: Map(mã → [dạng, …]) } của các bộ khác cùng nhóm — chỉ chọn mã dùng < cap lần trong nhóm và chưa có ô cùng dạng.
+export function planSet(slots, topics, { exclude = [], avoid = [], maxUses = Infinity, group = null } = {}) {
   const sits = isArr(topics?.situations) ? topics.situations : [];
   const uses = new Map(sits.map((s) => [s.id, 0]));
   const skip = new Set(exclude);
@@ -409,6 +410,7 @@ export function planSet(slots, topics, { exclude = [], avoid = [], maxUses = Inf
   return slots.map((slot) => {
     const pick = order
       .filter(({ s }) => !usedSit.has(s.id) && (perTopic.get(s.topic) || 0) < TOPIC_CAP)
+      .filter(({ s }) => !group || ((group.uses.get(s.id) || []).length < group.cap && !(group.uses.get(s.id) || []).includes(slot.type)))
       // v8 AC-11-24: mã đã đủ maxUses lần cũng xếp sau cùng như mã tránh.
       .sort((a, b) => (shun.has(a.s.id) || uses.get(a.s.id) >= maxUses) - (shun.has(b.s.id) || uses.get(b.s.id) >= maxUses) || uses.get(a.s.id) - uses.get(b.s.id) || (perTopic.get(a.s.topic) || 0) - (perTopic.get(b.s.topic) || 0) || a.i - b.i)[0];
     if (!pick) return { ...slot, situation: null };

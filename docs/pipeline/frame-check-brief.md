@@ -20,3 +20,11 @@ khi đó `old` là id câu kia của bộ.
 File kết quả đúng tên trong prompt (`frames.json` / `frames-s<i>.json`, hoặc `frames-pre[-s<i>].json` / `frames-r<k>[-s<i>].json` khi kiểm lại câu vừa viết lại — khi
 đó chỉ xét các câu ở đầu file mới, so với câu cũ và với "Các câu khác của bộ") = `[{"id": "d<n>-qNN", "old": "<id cũ hoặc id cùng bộ>", "why": "<≤ 15 chữ>"}]`, chỉ các cặp bạn khá chắc; không có thì
 `[]`. Trả lời ≤ 4 dòng: số cặp, các id.
+
+## Lượt nhóm (v9, AC-11-27)
+Khi chạy theo nhóm 2–5 bộ, file nằm trong `tools/work/batch-<a>-<b>/`. File câu mới `frames-new[-x-y].md` có thẻ mọi câu mới của các bộ trong
+lượt (theo bộ) và mục **"Cặp chung mã trong nhóm"** (hai câu khác bộ cùng mã tình huống, kèm thẻ cả hai).
+- **File câu mới** (`frames-in*.json`): so các câu mới với NHAU (cùng bộ và khác bộ), xem TỪNG cặp chung mã. Ghi `frames-in*.json` (chỉ cặp
+  khá chắc trùng khung/dữ kiện; `old` = id câu kia) và `frames-in*-pairs.md`: mỗi cặp chung mã một dòng `- <id> ↔ <id>: giữ` hoặc `: nghi`.
+- **Mảnh câu cũ** (`frames-s<i>.json`): so câu mới với câu cũ trong mảnh của bạn, như lượt một bộ.
+- File dài hơn một lần Read (giới hạn ~2 000 dòng) thì đọc tiếp bằng `offset`, vẫn đọc hết mỗi file đúng một lượt, không đọc lại.

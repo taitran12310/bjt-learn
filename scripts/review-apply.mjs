@@ -16,7 +16,10 @@ const shas = sceneShas(images, sceneFiles);
 const reviewers = Object.keys(reports).sort();
 const levelDir = join(root, 'src', 'content', 'levels');
 const setDir = join(root, 'src', 'content', 'mock-sets');
-const files = [
+// SPEC-11 v9 AC-11-28: `--only de-<n>` — chỉ ghi review cho câu của bộ đó; không chạm bộ khác, câu luyện hay chat/bjt-kg.json.
+const onlyArg = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
+if (process.argv.includes('--only') && !/^de-\d+$/.test(onlyArg ?? '')) { console.error('Cần --only de-<n>'); process.exit(1); }
+const files = onlyArg ? [join(setDir, `${onlyArg}.json`)] : [
   ...readdirSync(levelDir).filter((f) => f.endsWith('.json')).map((f) => join(levelDir, f)),
   ...(existsSync(setDir) ? readdirSync(setDir).filter((f) => f.endsWith('.json')).map((f) => join(setDir, f)) : []),
 ];
@@ -30,7 +33,7 @@ const targets = files.map((path) => {
   const doc = JSON.parse(readFileSync(path, 'utf8'));
   return { path, doc, items: [...(doc.vocab || []), ...(doc.questions || [])], hashOf: (it) => itemHash(it, shas) };
 });
-if (chat && existsSync(chatPath)) {
+if (!onlyArg && chat && existsSync(chatPath)) {
   const doc = JSON.parse(readFileSync(chatPath, 'utf8'));
   targets.push({ path: chatPath, doc, items: chatReviewNodes(doc), hashOf: (it) => chatItemHash(doc, it) });
 }

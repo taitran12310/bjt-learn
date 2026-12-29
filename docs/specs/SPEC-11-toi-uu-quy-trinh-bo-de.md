@@ -1,6 +1,7 @@
 # SPEC-11: Tối ưu quy trình soạn bộ đề (giảm token, tăng chất lượng)
 
-- Trạng thái: Draft (v8 — sau Đề 16–20, trước Đề 21 (sửa sau cổng test lần 1: ghi AC-7-1 ≤ 8/chủ đề theo lớp, thêm test thứ tự đếm và planSet maxUses; sửa lý do luật ≤ 8 ở AC-11-23 theo cổng spec #422): AC-11-23 thêm mã tình huống mới theo lớp `since`, AC-11-24 `check` chặn mã tránh / mã vượt số lần, AC-11-25 thẻ khung gọn + lọc frames-old theo họ dạng cho lượt kiểm lại + chia mảnh cho lượt cả bộ; v7 — 5 cải tiến sau đo Đề 12–15, người dùng "Làm ở đây" 2026-12-18: AC-11-18 thu gọn thẻ khung + agent kiểm đọc mỗi file một lần, AC-11-19 kiểm lại khung câu vừa viết lại, AC-11-20 người sửa cập nhật nearest + mã tình huống và check cả bộ kiểm nearest, AC-11-21 kiểm trùng dữ kiện trong cùng bộ, AC-11-22 thêm 2 bậc rút gói người soạn; v6 — AC-11-14 thêm bậc rút trích câu cũ cùng tình huống 600 → 400 ký tự, vì kho chạm ngưỡng 100 000 ở Đề 15 (gói p3 110k), sớm hơn ước tính Đề 20–30; v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
+- Trạng thái: Draft (v9 — chạy theo nhóm 2–5 bộ (sửa sau cổng spec #442: người ghi file chung chạy từng người một, land không khôi phục file mà review-apply --only, kiểm chỉ mục trước commit, hạ nhóm 5 → 3 và báo, start-batch lỗi thì hoàn tác; sau cổng spec #443: `frames-batch --active` chạy theo tập
+lượt để hạ nhóm không kẹt, merge từ chối khi có fixer.json, start-batch chạy luật mã, rủi ro hạ nhóm; người dùng duyệt #403 kèm cách sửa: `x` của `--active` = bộ nhỏ nhất chưa land; sau cổng spec #445: `frames-batch --active` chỉ đòi mọi bộ nhỏ hơn `x` đã có lượt nhóm, test cap đếm bộ đã land): AC-11-26 lập kế hoạch nhóm, AC-11-27 kiểm khung chéo cả nhóm, AC-11-28 duyệt song song + commit lần lượt chỉ giữ thay đổi của bộ, AC-11-29 bước kế tiếp cả nhóm + giới hạn agent + chạy tiếp; v8 — sau Đề 16–20, trước Đề 21 (sửa sau cổng test lần 1: ghi AC-7-1 ≤ 8/chủ đề theo lớp, thêm test thứ tự đếm và planSet maxUses; sửa lý do luật ≤ 8 ở AC-11-23 theo cổng spec #422): AC-11-23 thêm mã tình huống mới theo lớp `since`, AC-11-24 `check` chặn mã tránh / mã vượt số lần, AC-11-25 thẻ khung gọn + lọc frames-old theo họ dạng cho lượt kiểm lại + chia mảnh cho lượt cả bộ; v7 — 5 cải tiến sau đo Đề 12–15, người dùng "Làm ở đây" 2026-12-18: AC-11-18 thu gọn thẻ khung + agent kiểm đọc mỗi file một lần, AC-11-19 kiểm lại khung câu vừa viết lại, AC-11-20 người sửa cập nhật nearest + mã tình huống và check cả bộ kiểm nearest, AC-11-21 kiểm trùng dữ kiện trong cùng bộ, AC-11-22 thêm 2 bậc rút gói người soạn; v6 — AC-11-14 thêm bậc rút trích câu cũ cùng tình huống 600 → 400 ký tự, vì kho chạm ngưỡng 100 000 ở Đề 15 (gói p3 110k), sớm hơn ước tính Đề 20–30; v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
 - Task: BL-18 (tiếp BL-8, BL-12)
 - Dựa trên: SPEC-5 (khung 80 câu), SPEC-7 (phiếu giao việc, pre-pass, kiểm trùng), SPEC-8 (giai đoạn hình, prompt `p2` kiểu B, AC-8-12)
 
@@ -20,6 +21,16 @@
 > (v8, quyết định) Cổng spec lần 2 escalate (cách hiểu "≤ 160k" và tổng token); người dùng chọn: "A: Không lọt (Recommended)" — thẻ gọn,
 > lượt kiểm lại lọc theo dạng liên quan, chia mảnh frames-old khi > 80k ký tự, mỗi agent ≤ 160k, chấp nhận tổng lượt cả bộ ~210k, không lọc
 > thêm theo chủ đề/từ vựng; cặp lọt khi đo tách dữ liệu phải ghi rõ và sửa nếu được — 2026-12-23.
+>
+> (v9) "Sửa theo nhóm" — người dùng muốn soạn nhanh hơn bằng cách chạy nhiều bộ song song, 2026-12-29 (phiên điều phối giao): lập kế hoạch
+> cả nhóm (`start-batch`, ghi `_topics.json` sau mỗi bộ), soạn song song + kiểm trong từng bộ, một lượt kiểm khung chéo cho cả nhóm (câu mới
+> với nhau + với câu cũ của bộ đã commit, chia mảnh, không bộ nào vào review trước khi xong, đo bằng cặp đã biết kể cả cặp giữa hai bộ cùng
+> nhóm), review song song từng bộ và commit lần lượt (file chung `reviewer-*.json`, README, usage, `_topics.json` chỉ ghi ở bước commit,
+> `review-apply` chỉ giữ thay đổi của bộ đang commit), nhóm 2–5 bộ, chạm giới hạn sử dụng thì chạy tiếp từ trạng thái trong `tools/work/`.
+>
+> (v9, quyết định) Không chung mã trong nhóm 5 bộ là không làm được (5 × 80 = 400 ô > 190 mã lớp 21). Người dùng chọn:
+> "A: Nhóm 5, chung có hạn (Recommended)" — nhóm 2–5 bộ; một mã dùng tối đa ⌈số ô của nhóm / 190⌉ lần trong nhóm; hai câu chung mã
+> trong nhóm phải khác dạng; lượt kiểm khung chéo so cả 400 câu mới với nhau và đưa sẵn mọi cặp chung mã cho agent kiểm; có test — 2026-12-29.
 >
 > (v7) Hỏi "có muốn làm 5 cải tiến này ngay tại đây trước khi soạn Đề 16 không?" (5 đề xuất của phiên Đề 15 trong
 > `docs/content-review/usage.md`) — người dùng: "Làm ở đây" — 2026-12-18
@@ -251,8 +262,7 @@ Số đo (2026-12-23, kho Đề 1–20 + câu luyện, 1 584 câu cũ khi kiểm
   (`frames <n> <tag> <ids>`) ghi `frames-old-<tag>.md` chỉ gồm câu cũ thuộc các dạng trong `FRAME_REL` của dạng các câu kiểm lại; "Các câu khác
   của bộ" giữ đủ (để bắt trùng dữ kiện trong bộ, AC-11-21). `FRAME_REL` = với mỗi dạng, mọi dạng có cặp đã biết với nó (tính cả hai chiều),
   dạng không có dữ liệu thì không lọc. (c) Lượt cả bộ (`frames <n>`) không lọc (bộ có đủ 9 dạng; hợp `FRAME_REL` của 9 dạng là cả kho). File câu cũ
-  của mỗi lượt (cả bộ hoặc kiểm lại) chia thành k = ⌈độ dài / 80 000⌉ mảnh liền nhau theo dạng (`SET_PIPE_FRAMES_MAX` chỉ để test): k = 1 giữ tên cũ (`frames-old.md` → `frames.json`; kiểm lại `frames-old-<tag>.md` →
-  `frames-<tag>.json`); k > 1 ghi `frames-old[-<tag>]-s<i>.md`, mỗi agent đọc file câu mới + một mảnh và ghi `frames[-<tag>]-s<i>.json`. `next` in lệnh + k prompt (giao song song);
+  của mỗi lượt (cả bộ hoặc kiểm lại) chia thành k = ⌈độ dài / 80 000⌉ mảnh liền nhau theo dạng (`SET_PIPE_FRAMES_MAX` chỉ để test): k = 1 giữ tên cũ (`frames-old.md` → `frames.json`; kiểm lại `frames-old-<tag>.md` → `frames-<tag>.json`); k > 1 ghi `frames-old[-<tag>]-s<i>.md`, mỗi agent đọc file câu mới + một mảnh và ghi `frames[-<tag>]-s<i>.json`. `next` in lệnh + k prompt (giao song song);
   lượt xong khi đủ k file hợp lệ; `frameSuspect` và bước sửa gộp mọi mảnh. Mỗi câu cũ nằm trong đúng một mảnh (không mất cặp nào).
   Đạt (đo bằng máy, trước Đề 21): (i) đo tách dữ liệu — `FRAME_REL` dựng từ cặp tới Đề 18 bắt ≥ 98 % cặp Đề 19–20 (hiện 65/66), và bảng
   dùng thật (dựng từ cả 194 cặp, thêm cặp mới khi phát hiện) có câu cũ của mọi cặp đã biết trong file kiểm lại câu mới tương ứng; (ii) độ dài
@@ -278,10 +288,121 @@ Rủi ro v8:
   `check` chặn mã tránh/vượt lần. (thấp)
 - (v8) Đổi luật lệch lần dùng sang theo lớp: lớp cũ có thể bị bỏ quên. Chấp nhận: mã cũ đã 6–8 lần là mục tiêu cần nghỉ. (thấp)
 
+### v9 — chạy theo nhóm 2–5 bộ (sau Đề 21)
+
+Số đo trước v9 (Đề 21, chạy một bộ): 3 người soạn song song ~11–19 phút, 2 agent kiểm khung song song (147k + 108k token, mảnh 1 dài 1 110
+dòng nên agent phải đọc 2 lần Read), rồi sửa, duyệt 2–3 vòng — mỗi bước chờ bước trước, nên 10 bộ tuần tự mất nhiều phiên. Chạy song song
+nhiều bộ cần giải 4 việc: tình huống không đụng nhau, trùng khung giữa các bộ cùng nhóm (chưa bộ nào commit nên không có trong kho), file dùng
+chung bị ghi đè, và chạy tiếp được khi ngắt giữa chừng.
+
+Thư mục nhóm `tools/work/batch-<a>-<b>/` (gitignore như `tools/work/`), `batch.json` = `{ sets: [a..b], cap, classSize }`. Một bộ thuộc nhóm
+khi có `batch.json` liệt kê nó; bộ không thuộc nhóm chạy như v8, không đổi.
+
+**Ai ghi file nào (v9, cổng spec #442).** Trong cây làm việc chung chỉ có hai kiểu ghi file dùng chung (`_topics.json`, `scripts/art-prompts.mjs`,
+`docs/content-review/*`, README, usage): (1) lệnh của phiên điều phối (`start-batch`, `merge`, `record`, `land`) — chạy tuần tự trong một shell nên
+không chồng nhau; (2) agent sửa câu (người sửa sau kiểm khung / sau vòng k, có thể đổi mã trong `_topics.json` hoặc cảnh trong `art-prompts.mjs`).
+Người soạn chỉ ghi `frag-p<k>.json`, agent kiểm khung chỉ ghi `frames*.json`, reviewer chỉ ghi `r<k>-<x>.json` — đều trong `tools/work/`. Vì
+vậy **mỗi lúc trong cả nhóm chỉ một agent sửa câu chạy** (AC-11-29): `next-batch` in prompt sửa của một bộ thì ghi `tools/work/batch-<a>-<b>/fixer.json`
+= `{set, step}`; khi bước kế tiếp của bộ đó không còn là bước sửa thì xoá; còn file mà bước vẫn là sửa (bị ngắt) thì in lại đúng prompt đó.
+Lệnh điều phối ghi file chung mà có thể chồng với agent sửa — `merge` và `land` của bộ trong nhóm — từ chối (exit 1, không ghi gì) khi có `fixer.json`.
+
+- **AC-11-26 (lập kế hoạch nhóm, mã chung có hạn)** `set-pipe start-batch <a>-<b>` (2 ≤ số bộ ≤ 5, mọi `de-<n>.json` của nhóm chưa có,
+  `a` = bộ kế tiếp sau bộ lớn nhất đang có) chạy `start` lần lượt a → b; `plan-set` ghi `_topics.json` sau mỗi bộ nên bộ sau thấy mã bộ trước
+  đã nhận. `classSize` = số mã của lớp `since` lớn nhất (190), `cap` = ⌈80 × số bộ / classSize⌉ (nhóm 5 → 3, nhóm 4 → 2, nhóm 2 → 1).
+  `planSet` nhận thêm `group = { cap, uses: Map(mã → [dạng, …]) }` của các bộ trước trong nhóm và chỉ chọn mã có lần dùng trong nhóm < `cap`
+  và chưa có ô cùng dạng trong nhóm; vẫn giữ mọi luật cũ (mỗi mã ≤ 1 lần/bộ, ≤ 3 câu/chủ đề, mã tránh và mã đủ `maxSituationUses` xếp cuối).
+  Không đủ mã thì lỗi. Sau khi `plan-set` ghi mỗi bộ, `start-batch` chạy `situationErrors` (có `group`) trên `assign` mới của bộ đó — `planSet` chỉ
+  xếp cuối mã tránh/mã đủ lần, nên kế hoạch có lỗi luật mã cũng là lỗi của `start-batch`. `start-batch` chép `_topics.json` trước khi chạy; lỗi ở bộ nào (thiếu mã, gói vượt ngưỡng, luật mã) thì trả `_topics.json` về bản
+  chép, xoá `tools/work/de-<n>/` của các bộ đã tạo trong lần chạy và không ghi `batch.json` (không để nhóm dở). `plan-set` nhận `--group <a>-<b>`
+  và tự dựng `group` từ dòng `assign` của các bộ khác trong nhóm (cùng `cap`); `set-pipe check` của bộ trong nhóm cũng dựng `group` từ `batch.json`
+  + `assign` hiện tại. `group`/`cap` đếm `assign` của **mọi** bộ trong `batch.json`, kể cả bộ đã land (land không làm bộ ra khỏi phép đếm mã chung). `situationErrors` nhận `group` tương tự: câu thuộc nhóm dùng mã quá `cap` lần trong nhóm, hoặc cùng mã
+  cùng dạng với câu khác trong nhóm → lỗi (người sửa đổi mã cũng bị chặn ở `check`). Test: mô phỏng trên kho thật nhóm 22–26 rồi 27–30 —
+  mỗi mã ≤ `cap` lần trong nhóm, hai câu chung mã khác dạng, không mã tránh, không vượt `maxSituationUses`, `planAhead` tới 30 xanh;
+  `start-batch` chạy thật trên bản sao (tmpRoot) ghi đủ phiếu/gói mọi bộ; nhóm 1 hoặc 6 bộ, bộ đã có → lỗi; lỗi ở bộ thứ 2 (ép bằng
+  `SET_PIPE_PACK_MAX` nhỏ) → `_topics.json` y như trước, không còn `tools/work/de-<n>/` mới, không có `batch.json`; `situationErrors` bắt vượt
+  `cap` và cùng mã cùng dạng; bộ đã land (có `landed.txt`) vẫn được đếm: sau khi land bộ đầu, đổi mã một câu của bộ sau sang mã đã dùng `cap` lần trong nhóm (tính cả bộ đã land) → `check` của bộ sau báo lỗi; kế hoạch vi phạm luật mã (ép bằng danh mục chỉ còn mã tránh) → `start-batch` lỗi và hoàn tác.
+- **AC-11-27 (kiểm khung chéo cả nhóm)** Lượt cả bộ của bộ trong nhóm (AC-11-17/25) thay bằng một lượt nhóm: `set-pipe frames-batch <a>-<b>`
+  `[--active <x>-<y>]`. **Tập lượt** T = các bộ trong nhóm (hoặc trong `x..y` khi có `--active`) chưa có `frames.json` từ lượt nhóm; mọi bộ của nhóm **nhỏ hơn `x`**
+  phải đã có lượt nhóm (vd lượt 2 `--active 20-20` sau lượt 1 `--active 18-19`; bộ trong `x..y` đã có lượt thì không thuộc T, nên `--active 23-26` khi 23–24 đã qua lượt cho T = {25, 26} — cùng `--active` của `next-batch`, AC-11-29); lệnh chỉ chạy khi mọi bộ của T đã merge + `check` ✓ (bộ ngoài T không cần merge — nên hạ nhóm không làm kẹt bộ active). Ghi trong thư mục nhóm
+  `frames-new[-<x>-<y>].md` = thẻ mọi câu của T (theo bộ) và mục **"Cặp chung mã trong nhóm"** = mọi cặp câu khác bộ cùng mã tình huống có ít nhất một
+  câu thuộc T, kèm thẻ cả hai câu (id ↔ id, mã; câu kia có thể thuộc bộ cùng nhóm đã qua lượt trước); câu cũ = câu của mọi bộ **ngoài T** đã có
+  `de-<n>.json` (bộ ngoài nhóm, và bộ cùng nhóm đã qua lượt trước) + câu luyện, chia mảnh như
+  AC-11-25 với ngưỡng `100 000 − độ dài frames-new.md` (tối thiểu 40 000) để mỗi agent đọc câu mới + một mảnh ≤ 100k ký tự.
+  Agent: một agent so câu mới với nhau (`frames-new.md` + mọi cặp chung mã) ghi `frames-in.json`; mỗi mảnh một agent ghi `frames-s<i>.json`;
+  giao song song. `framesErrors` nhận `old` là câu cũ hoặc câu khác trong nhóm. Đủ file hợp lệ thì `frames-batch` phân về từng bộ: dòng có
+  `id` thuộc bộ n vào `tools/work/de-n/frames.json`; cặp giữa hai bộ trong nhóm giao cho bộ số lớn hơn (đổi chiều `id`/`old`) để chỉ một
+  người sửa (cặp với bộ đã qua lượt trước giao cho bộ thuộc T). Bộ tạm dừng chạy tiếp sau bằng `frames-batch <a>-<b> --active <khác>`: T mới so
+  với nhau và với bộ cùng nhóm đã qua lượt (nằm trong mảnh câu cũ) nên không cặp nào trong nhóm bị bỏ. Từ đó bước sửa, kiểm lại `pre`/`r<k>` (câu cũ = mọi bộ khác, gồm bộ cùng nhóm) chạy như v7/v8 trong từng bộ. Không bộ nào được
+  `review` trước khi lượt nhóm phân xong (`next` của bộ in "chờ lượt kiểm khung nhóm"). `frame-check-brief.md`: file dài hơn một lần Read thì
+  đọc tiếp bằng offset, vẫn đọc hết mỗi file đúng một lượt; nêu mọi cặp chung mã đã xem (giữ hay nghi).
+  Đạt (đo bằng máy): giả Đề 19–20 là một nhóm trên bản sao — mọi cặp đã biết trong `frame-pairs.json` có một câu thuộc Đề 19/20 thì câu kia nằm
+  trong `frames-new.md` (cặp trong nhóm) hoặc trong đúng một mảnh câu cũ (0 cặp lọt); mảnh câu cũ không chứa câu của Đề 19/20; mục cặp chung
+  mã đúng bằng tập cặp tính từ `assign`. Hạ nhóm: giả nhóm 18–20, lượt 1 `--active 18-19` (Đề 20 chưa merge — xoá `de-20.json` trên bản sao), rồi
+  khôi phục Đề 20 và lượt 2 `--active 20-20` — hợp hai lượt vẫn 0 cặp lọt với các cặp có câu thuộc 18–20 (cặp 18/19 ↔ 20 nằm trong mảnh câu cũ của
+  lượt 2 hoặc mục chung mã). Test: điều vừa nêu; ngưỡng mảnh; `frames-batch --active` chạy khi bộ ngoài T chưa merge, từ chối khi bộ trong T chưa merge hoặc khi có bộ nhỏ hơn `x` chưa có lượt nhóm; `--active 23-26` khi 23–24 đã có lượt → T = {25, 26}; phân về bộ (cặp trong nhóm vào bộ số lớn hơn); bộ trong nhóm chưa có
+  lượt nhóm thì `next` không cho review; bộ không thuộc nhóm vẫn chạy lượt riêng như v8.
+- **AC-11-28 (duyệt song song, commit lần lượt)** Bộ trong nhóm: `record` ghi kết quả vào `tools/work/de-n/staged-{reviewer,prepass}-{a,b}.json`
+  (không ghi `docs/content-review/`); `pendingItems`/"đủ 2 pass" đọc file chung + file staged của bộ. `set-pipe land <n>` (chỉ khi bộ n "Chữ
+  xong", mọi bộ nhỏ hơn trong nhóm đã land, và không có agent sửa đang chạy — `fixer.json` không có): (1) nối dòng staged vào
+  `reviewer-*.json`/`prepass-*.json` rồi xoá file staged (ghi dấu `landed.txt` trong `tools/work/de-n/`); (2) chạy `review-apply --only de-n` — chỉ
+  ghi `review` cho câu của `de-n.json`, không chạm file bộ khác, câu luyện hay `chat/bjt-kg.json` (không chụp/khôi phục file); (3) đưa vào chỉ mục
+  git (`git add`) đúng `de-n.json`, `reviewer-*.json`, `prepass-*.json`, README, usage; với `_topics.json` và `scripts/art-prompts.mjs` chỉ mục nhận
+  bản lọc (`git hash-object -w` + `git update-index --cacheinfo`): bỏ dòng `assign` và khối cảnh của các bộ khác trong nhóm chưa land (cây làm
+  việc giữ đủ để các bộ còn lại chạy tiếp); (4) **kiểm chỉ mục trước commit**: `git write-tree` → checkout cây đó vào git worktree tạm trong
+  scratch (`git worktree add --detach` + `read-tree` + `checkout-index`), chạy `npm test` ở đó, xoá worktree; chỉ khi xanh mới in lệnh commit,
+  đỏ thì in lỗi và không in lệnh commit (chỉ mục giữ nguyên để sửa). README/usage: người điều phối thêm dòng của bộ n trước `land` (land từ chối
+  nếu README chưa có dòng `| de-<n> |`). Bộ đã land coi như ngoài nhóm khi ghi kết quả duyệt (vẫn tính trong `group`/`cap`, AC-11-26): `record` sau đó (giai đoạn hình) ghi thẳng file chung như v8 — vẫn là
+  lệnh tuần tự của phiên điều phối. `samples.json` (mẫu reviewer 3) không đổi: chỉ dùng ở bước phát hành, sau khi mọi bộ của nhóm đã land.
+  Test: hai bộ giả cùng nhóm, record bộ sau không đổi `docs/content-review/`; land bộ trước → chỉ mục có dòng của bộ trước, không có
+  assign/cảnh/dòng duyệt của bộ sau, cây làm việc vẫn có assign/cảnh bộ sau; `review-apply --only` không đổi byte nào của file bộ khác/câu luyện/
+  chat; land sai thứ tự hoặc khi có `fixer.json` → lỗi; chỉ mục làm test đỏ (ép bằng một file hỏng) → không in lệnh commit.
+- **AC-11-29 (bước kế tiếp cả nhóm, giới hạn agent, chạy tiếp)** `set-pipe next-batch <a>-<b> [--agents k]` (k mặc định 6) đọc trạng thái file
+  của từng bộ và của nhóm, in: bước nhóm khi tới (merge lần lượt, `frames-batch`, land lần lượt) và các bước của từng bộ, nhưng chỉ tối đa k
+  prompt agent một lần (ưu tiên bộ số nhỏ, mỗi bộ ≤ 3); phần còn lại in "còn x agent chờ". Không có trạng thái nào chỉ nằm trong ngữ cảnh phiên:
+  chạy lại `next-batch` sau khi bị ngắt in đúng việc còn lại (agent đang chạy dở thì file kết quả chưa có → giao lại phần đó). Agent sửa câu:
+  tối đa 1 trong cả nhóm (xem "Ai ghi file nào"); các agent khác (người soạn, kiểm khung, reviewer) tính vào k.
+  **Hạ nhóm (yêu cầu người dùng: nhóm 5 chạm giới hạn sử dụng thì giảm còn 3 và báo).** `next-batch <a>-<b> --active <x>-<y>` chỉ giao việc cho
+  các bộ trong `x..y` (bộ còn lại tạm dừng, giữ nguyên trạng thái file); `batch.json` và `cap` không đổi (mã đã gán theo cap cũ vẫn hợp lệ, không
+  phải sửa assign); bước nhóm của tập active chạy với cùng `--active` (`frames-batch <a>-<b> --active x-y`, AC-11-27), nên bộ active đi tới land
+  mà không chờ bộ tạm dừng; land theo thứ tự số bộ chỉ đòi các bộ nhỏ hơn đã land, nên `x` phải là **bộ nhỏ nhất chưa land** của nhóm (lần hạ đầu
+  x = a, vd 22–24 của 22–26); bộ tạm dừng chạy tiếp sau khi các bộ trước đã land bằng `--active` mới (vd `--active 25-26` khi 22–24 đã land), vẫn thuộc nhóm. Nhóm chưa start thì chỉ cần
+  `start-batch` nhóm nhỏ hơn. Khi phiên điều phối hạ nhóm (thêm `--active` hoặc chia nhóm mới nhỏ hơn) thì **báo người dùng ngay** (bộ nào chạy,
+  bộ nào tạm dừng, lý do) — ghi ở `runbook.md` và mỗi lần chạy `next-batch` có `--active` hẹp hơn nhóm thì dòng đầu in "Đang chạy x–y của nhóm
+  a–b (đã hạ nhóm: báo người dùng)". `runbook.md` thêm mục chạy theo nhóm (chạm giới hạn sử dụng: dừng, chạy lại `next-batch` ở phiên mới).
+  Test: `next-batch` ở các trạng thái: chưa start → `start-batch`; thiếu mảnh soạn của vài bộ → đúng prompt, ≤ k; đủ mảnh → merge theo thứ tự;
+  đủ merge → `frames-batch`; lượt nhóm xong → bước từng bộ; mọi bộ xong chữ → land theo thứ tự; k = 2 → in đúng 2 prompt + "còn"; hai bộ cùng
+  cần sửa → chỉ in 1 prompt sửa và ghi `fixer.json`, chạy lại (chưa sửa) in lại đúng prompt đó, sửa xong → xoá `fixer.json` và in prompt sửa của
+  bộ kia; `--active 22-24` không in việc của 25–26, in dòng "đã hạ nhóm", và khi 22–24 đã merge còn 25–26 chưa thì in `frames-batch 22-26 --active
+  22-24` (không kẹt); `--active` mà `x` không phải bộ nhỏ nhất chưa land → lỗi (`--active 25-26` khi Đề 22 chưa land → lỗi; khi 22–24 đã land → chạy, in việc của 25–26); `--active 23-26` khi 22 đã land, 23–24 đã qua lượt nhóm, 25–26 đã merge → in `frames-batch 22-26 --active 23-26` và lệnh đó chạy với T = {25, 26} (không kẹt); `merge` của bộ trong nhóm khi có `fixer.json` → từ chối (exit 1, không ghi).
+
+Rủi ro v9:
+- (v9) Chung mã trong nhóm (≤ 3 lần, khác dạng): người soạn không thấy câu cùng mã của bộ cùng nhóm → dễ trùng khung hơn. Giảm: mục cặp chung
+  mã đưa sẵn cho agent so câu mới, bước sửa như v7. Đo số cặp trùng chéo trong nhóm mà lượt nhóm bắt, báo người dùng. (trung bình)
+- (v9) Chỉ mục git nhận bản lọc khác cây làm việc → commit có thể hỏng mà `npm test` trên cây làm việc không thấy. Giảm: `land` chạy
+  `npm test` trên cây của chỉ mục (worktree tạm) **trước** khi in lệnh commit (AC-11-28 bước 4). (trung bình)
+- (v9) Agent so câu mới đọc 400 thẻ + danh sách cặp (~40–45k ký tự) một mình; không chia được vì phải thấy mọi câu mới cùng lúc. (thấp)
+- (v9) Chạm giới hạn sử dụng giữa chừng: agent chạy dở mất kết quả, phải giao lại. (thấp)
+- (v9) Ghi đồng thời file chung: chỉ agent sửa câu ghi `_topics.json`/`art-prompts.mjs`, và chỉ một agent sửa mỗi lúc trong nhóm; lệnh điều phối
+  chạy tuần tự. Còn hở nếu phiên điều phối tự chạy `merge`/`record` trong lúc agent sửa đang ghi — `merge`/`land` từ chối khi có `fixer.json`;
+  `record` chỉ ghi file staged trong `tools/work/`. (trung bình)
+- (v9) Hạ nhóm 5 → 3 (`--active`): bộ tạm dừng giữ assign theo cap của nhóm 5 nên mã của chúng đã cố định; lượt kiểm khung chia hai lượt đọc
+  lại câu cũ thêm một lần (thêm ~2–3 agent token); bộ tạm dừng có thể nằm lâu ở trạng thái dở. Giảm: `frames-batch --active` không kẹt bộ active,
+  lượt sau so với bộ đã qua lượt trước; dòng "đã hạ nhóm" nhắc báo người dùng; runbook ghi cách chạy tiếp. (trung bình)
+- (v9) Một bộ sửa xong mới tới bộ kế (một agent sửa mỗi lúc) → chậm hơn khi nhiều bộ cùng cần sửa; bước sửa ngắn (~3 phút, đo Đề 21), chấp nhận. (thấp)
+- (v9) Kiểm chỉ mục trước commit chạy `npm test` thêm một lần trên worktree tạm (~1–2 phút/bộ). Chấp nhận để commit nào cũng tự đứng được. (thấp)
+- (v9) `start-batch` lỗi giữa nhóm: hoàn tác `_topics.json` và thư mục bộ đã tạo; nếu bị ngắt giữa chừng (không kịp hoàn tác) thì `git diff
+  _topics.json` thấy assign dở — runbook ghi: chạy lại `start-batch` sẽ báo "bộ đã có thư mục", xoá `tools/work/de-<n>/` và `git checkout
+  _topics.json` rồi chạy lại. (thấp)
+
 ## Luồng chạy
 
 ```mermaid
 flowchart TD
+  NB[v9: next-batch a-b --agents k --active x-y: đọc file, in ≤ k prompt, ≤ 1 agent sửa cả nhóm, chạy lại sau khi ngắt] -.-> B0
+  B0[v9: start-batch a-b: start từng bộ, mã chung ≤ cap, khác dạng; lỗi thì hoàn tác] --> P
+  M -.->|v9: bộ trong nhóm, thay FR| BF[đủ merge tập lượt T: cả nhóm hoặc --active → frames-batch: 1 agent câu mới với nhau + cặp chung mã, k agent câu cũ → phân frames.json về từng bộ] --> FX
+  RC -.->|v9: record ghi staged; bộ trong nhóm, chữ xong| LD[land n lần lượt: staged → file chung, review-apply --only, chỉ mục lọc, npm test trên cây chỉ mục, rồi commit]
+  NB -.->|hạ nhóm 5 → 3| RU[báo người dùng: bộ chạy / tạm dừng]
   S0[v8: plan-set chọn mã lớp mới, tránh mã cấm/vượt lần] --> S
   S[set-pipe start n] --> P[3 gói ngữ cảnh + đáp án + phiếu]
   P --> A[3 người soạn Opus, mỗi người 1 gói, tự chạy set-pipe check tới ✓]
