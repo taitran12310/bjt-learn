@@ -494,3 +494,20 @@ Tổng ~2,51M. Vòng 1 fail 2/80.
 | Duyệt vòng 2 | 2 | 128 297 | pass |
 
 Tổng ~2,40M. Vòng 1 fail 2/80.
+
+## Đề 25 (SPEC-11 v9, nhóm 22–26)
+
+| Bước | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn 3 phần (song song cùng cả nhóm) | 3 | 824 610 | p1 264 321, p2 288 820, p3 271 469 |
+| Kiểm khung nhóm (lượt chung 22–26, chia đều 5 bộ) | 5/5 | ~154 000 | nghi 27 câu Đề 25 |
+| Sửa khung | 1 | 129 466 | viết lại q10, giữ 26 |
+| Kiểm lại khung `pre` (q10, 2 mảnh) | 2 | 247 009 | q10 vẫn ≈ d8-q10 |
+| Sửa khung lần 2 | 1 | 80 426 | viết lại hẳn q10 |
+| Duyệt vòng 1 (80 mục) | 2 | 510 967 | a 265 226, b 245 741: cả hai fail q43 (thiếu năm) |
+| Sửa q43 | 1 | 62 135 | thêm hạn hợp đồng vào lời thoại |
+| Kiểm lại khung `r1` (q43) | 2 | 170 724 | nghi q43 ≈ d19-q28 |
+| Sửa khung `r1` | 1 | 64 993 | giữ q43 |
+| Duyệt vòng 2 | 2 | 126 705 | pass |
+
+Tổng ~2,37M. Vòng 1 fail 1/80.
