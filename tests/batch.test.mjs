@@ -63,6 +63,14 @@ const fixGroup = (tmp, sets, cap) => {
     const errs = situationErrors(g.ids, { assign: t.assign, situations: t.situations, group: g }).filter((e) => /trong nhóm/.test(e));
     if (!errs.length) break;
     const id = /^(d\d+-q\d+)/.exec(errs[0])[1];
+    // danh mục có thể đã dùng hết mã (các bộ mới lấy hết lớp 21): khi đó nhân bản mã hiện tại của ô
+    // thành mã mới cùng chủ đề — số câu/chủ đề không đổi, mã chưa ai dùng
+    if (!free.length) {
+      const orig = t.situations.find((s) => s.id === t.assign[id]);
+      const fresh = { ...orig, id: `${orig.id}-fx${i}` };
+      t.situations.push(fresh);
+      free.push(fresh.id);
+    }
     t.assign[id] = free.shift();
   }
   writeFileSync(tp, `${JSON.stringify(t, null, 2)}\n`);
