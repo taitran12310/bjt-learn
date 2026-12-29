@@ -18392,5 +18392,445 @@
     "result": "pass",
     "notes": "Thông báo rõ, J3 phù hợp; đáp án 0 đúng theo 「10月28日（水）までに森田に相談」, nhiễu 1 (hạn báo tên), 2 (trái 「森田から業者に」), 3 sai rõ. Khác d19-q43 (phân công khi dừng dây chuyền) và d22-q38. Giải thích đúng dữ kiện.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q31",
+    "hash": "af2a48788774c53c9f84cab98c5c76ec395415a3f06a208b3bc69d719ff1512a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lý do giữ chấp nhận được: hai biến cùng lúc (15:20+1h và đến công ty trước), khác d8-q31 (lùi giờ họp). Lưới 2x2 nhiễu tốt.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q32",
+    "hash": "5df1c1be5ed172f0c1215b38697f88d9d2d7afba25213055da955f9b06993a3c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Cam nhấp nháy → cắm sạc, cập nhật lại từ đầu; bảng và hội thoại khớp, nhiễu là các dòng khác.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q33",
+    "hash": "eadfa26badeee76ba55e5ddbb7e494475c404b2194fed95240ece0755358ca37",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Xin ID mới hôm nay; điều 4 bị ngoại lệ tuần này. Ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q34",
+    "hash": "14067022ff01b632bb05cea5f61f962180285880fc01beb99975924672ce0594",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Sửa 2,5→2,4 mm; các mục khác xác nhận giữ. Ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q35",
+    "hash": "4ed42d4008bb3167ef27fcc307cc16d5cf280726eb14999bf763dc7ad3639670",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tắt nguồn, rút phích máy chiếu trước khi chuyển đồ; đúng theo thông báo. Góp ý nhỏ: máy chiếu gắn trần khó rút phích, có thể cho máy chiếu đặt trên bàn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q36",
+    "hash": "d14b094322f6496621bac73deca35670554e65deaf11caee55fe086ace5a540b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Gọi 2-3 phút → khu chung (≤5 phút), để buồng cho người gọi lâu; ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q37",
+    "hash": "fe577aa579411b816e5eda7b8b09c8af6b3d495994f2f3f73c508dc58aca8c71",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tên trưởng phòng + 2万円 mừng khai trương; nhiễu lưới tên/số tiền rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q38",
+    "hash": "d2c5e69289df78a82c080fd7b4d47b43e541c3318454433f45688d82ac2de336",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Phương án ngoài điều 1-2 → mang về pháp chế; đúng. Góp ý văn phong: câu đầu của người nam 「拝見しましたが、…なっていますが」 lặp が, nên sửa 「拝見しました。準拠法が日本法になっていますが」.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q39",
+    "hash": "324f0fe500462dc8a0f4c0e380e769013f413cd6efea7b286a7ed958524699df",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nhận từ ngày 12 (15−3), không nhận 着払い, 4 thùng/2 người được; đúng. Cùng mã tình huống với d29-q77 nhưng khác điều kiện kiểm.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q40",
+    "hash": "eaef0b2a86b224eb556be43f4b1b8793865e607b479412a8fde9f2e27fef3cd7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tỷ lệ giữ 35%, nghỉ trong 3 tháng hoàn 80%; đọc bảng đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q41",
+    "hash": "da657d2759e093688ae0931c1f2e25618f7202a122ba334353b21fba4febe321",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Excel 38 cao nhất, hỏi trưởng ban các phòng; ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q42",
+    "hash": "f2805feae25aec85a30c4cc14a0dd42078c4e0a8bfa4e7e8bf3b07cd23b33fba",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Điều 4: tài khoản mới dùng từ tháng sau tháng duyệt → cuối tháng này vẫn tài khoản cũ; suy luận đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q43",
+    "hash": "803048ee7a96898d5b1663f5ba93ef5a39009df6d9760e2c9355806a654cc386",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Sau khi gửi không sửa được → huỷ rồi nhập lại, huỷ tự báo; ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q44",
+    "hash": "78c9becd39c876e10caecd28c732726063d99e8f6d432fd1b0e7e9d633ac18cb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Không số đơn, không bào chữa, xin lỗi + hướng dẫn form; ổn. Khác d30-q06 về điểm kiểm.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q45",
+    "hash": "d1f42dc19165c30a03e107beee859eddd56a1adb8600d10b6cf17cd163c1142a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Thêm việc bán nắp cũ đến tháng 3; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q46",
+    "hash": "6cc9ae39c15580166eb01fc0e84664ac4f31efb0ae0b5aaa63415a4661d0ea56",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tính mức tăng: 組立B +5 cao nhất; số liệu đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q47",
+    "hash": "ffe9e1bb988ad22aff1a801f1ce506309786189eb9a57090b7f43fd72a43cf94",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "5万円 = Bronze + trà hiện vật; đúng theo bảng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q48",
+    "hash": "78bec2c452acb037e7607a634d0af182b4d673dc9ab70782c33f28369ac9bcb9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Việc đầu tiên: từng người nêu phương án; báo cáo/giải thích bị bỏ. Ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q49",
+    "hash": "918129cc705eae6ffb35f2386708844b5a4e14987dc043e222026e46532fcf24",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Gửi dữ liệu đề xuất trong hôm nay; nhiễu theo hội thoại rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q50",
+    "hash": "ccadb534553a5e2e07310248db8d5627d1e3cd45b0f9a0e7c18edc139f61c21c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Giải thích tài liệu cho 西村, giá bàn sau với 大川; các điều 1, 2, 4 dùng đúng. Góp ý nhỏ: 「お決めすることはいたしかねまして」 có thể đổi thành 「この場で決めることはいたしかねまして」.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q51",
+    "hash": "89f3b45b361b31201fa9a6cc4406331d51b55b9a7f77e7d6c83c902e9f3dc0df",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "お休みのところ đúng; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q52",
+    "hash": "ca5550ee6e40324c8ec63bf4ccd3b3d85dade31a1fa8a3628931f478af7249e1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "までに vs まで đúng; ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q53",
+    "hash": "4ee8f8da00eed53eca4cd113be411661d880a706f2d30001e3b661598e8c02e6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "目盛り đúng ngữ cảnh trục tung.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q54",
+    "hash": "e3904689ed94d5e9c4a4b6cb84ce278db57badd820119e51e4eddf5788c2780e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "〜に絞る đúng. Góp ý trình bày: 「A4{1枚}」 hiển thị dính thành A41枚, nên viết 「A4用紙1枚」 hoặc 「A4・1枚」.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q55",
+    "hash": "4deb03717e5da52c1b65a0284b6178f6048e2cf4b482a8dde18035cb7367f659",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "以降 đúng; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q56",
+    "hash": "7ad0d622ad26d6a046be51e226685ace013f1854ac89ea01ccf9d9566442a8ed",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "動詞+にあたって đúng; nhiễu sai cấu trúc/nghĩa.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q57",
+    "hash": "d63c47a4d9f6d2bfb3e4a940ee35dff616ab84b670fd2c02e7da9a5c96af0a6f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "お送りいただけないでしょうか đúng chiều cho/nhận.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q58",
+    "hash": "49fea5fc3677d9d4b0b92c5fe20816c6ab20ebe8ec3c0194d9557ae4b2470215",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "に比べて đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q59",
+    "hash": "48ea5ea353d50124e7d4b4b6916fba7418b35f6e0ac435a2f0cd3fe08335910f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "〜てでも đúng; các nhiễu không thành câu.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q60",
+    "hash": "561ced6a6445a9e74912fe900425d9286df1ed0b5297f86516e0bdc667642ffc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "〜もやむなし đúng sắc thái báo cáo J1+.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q61",
+    "hash": "9312ff5ca10e4f56cbbf5906655ca82b2925d5185708d3a2b9f712ad0b52c99c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "選んでいいですよ đúng; nhiễu sai chủ thể/nghĩa.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q62",
+    "hash": "57609b63e74b9cad160cd165fd6597eaf4f3eb63954852d534f71c1d2febd895",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lý do giữ hợp lý: 表現読解 điền あいにく, khác d1-q13 (せっかくですが) và d30-q24 (nội dung). Đáp án duy nhất.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q63",
+    "hash": "b2179a3d187b92d69c5e9c77f13881106e77fc2acd0bd1e7dc49a848b27b788a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "いただけないことになっております đúng; nhiễu kính ngữ rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q64",
+    "hash": "1ab6aca6806a37cfe271f585d90ece68b099a5995b2589500f01a06746554369",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "そこで đúng quan hệ vấn đề→đề xuất.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q65",
+    "hash": "58b4d489804f168027f7cd100c4aaacb40cc2272104a65c456b47c0be815e267",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "お知らせいただければ đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q66",
+    "hash": "ef1b8a18426c857898bd876b9dfbb14d07b51ee9af916f38fe197a8cf34b1dc4",
+    "reviewer": "reviewer-b",
+    "result": "fail",
+    "notes": "FAIL: trùng khung và điểm kiểm với d13-q07 (mời khách đi ngang nhận/thử một thứ, đáp án là câu mời 「よろしければ、どうぞ」, nhiễu là câu thô/ra lệnh). Sửa: đổi điểm kiểm, ví dụ chỗ trống kiểm kính ngữ mời dùng thử 「召し上がってみてください」/「ご試食ください」 đối với 「いただいてみてください」「お試食してください」, hoặc kiểm câu không ép mua khác, tránh công thức よろしければどうぞ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q67",
+    "hash": "0362fa26f680106ee985c1b1188b5f9967f7c59b7485415f45b7244802e34da5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "時期尚早 đúng; nhiễu trái nghĩa rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q68",
+    "hash": "3667e4b2ec355d7e14f65e87b64e1cdd2eb93425825e4ea5f1d88471a6aa3570",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "ご足労いただき đúng vai chủ nhà; nhiễu kính ngữ rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q69",
+    "hash": "c66e2e97c9944056da36272221baaaaa22b6bb34e27781da6516f439e8c2bca5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "ご一緒いただけませんか đúng; khác d27-q62 về dữ kiện (mời, không từ chối).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q70",
+    "hash": "ebde0c640d563eb943042e41a2e8cdd5c8aa3f2222127f91cacaa4bcde4d0b82",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "〜にしても đúng; các thành ngữ nhiễu sai nghĩa. Khác d21-q15 (kiểm phát ngôn).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q71",
+    "hash": "b0c9067abbb4e8db3ffdf885e153ea69d7432016737460384aed9fb47af45e0d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lý do đề cử: bảng câu hỏi giúp trả lời nhanh; nhiễu từ chi tiết trong bài.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q72",
+    "hash": "824e6d057b9357024b952aef7a11fe373c493774c1c71af787e4d9d2f71c9bb4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Phân biệt đổi/giữ/chưa quyết/lùi lịch rõ; đáp án 2 duy nhất.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q73",
+    "hash": "5e93d2242247e3dd5714c395a4daae94994d91d31303e9a61d44490edb5b965b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Điện thoại giữ, FAX đổi, ngày 16 bắt đầu, thư chuyển 3 tháng; ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q74",
+    "hash": "93320d6c09eb1f3a9b2afb099ace5fd24e489cfbf3030ba74db3e3c94560b496",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Mua cùng cửa hàng, đưa sáng mai; ổn. Cùng mã tình huống với d30-q36 nhưng khác điểm kiểm (d30 là đổi ca trực).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q75",
+    "hash": "aa3a4f026dc142d71e98f234bfb707b4b3b69ba11555521f3cf217dab0466e18",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lệ phí trả tại quầy khi nộp; nhiễu ngược từng dòng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q76",
+    "hash": "f048a78020708203679f06d11caa1be59b12be33295a079ce44b05c4d2fd44a9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đọc chương 1, 2 và báo chỗ khó hiểu; ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q77",
+    "hash": "d4a11a63dc5f065f15676f9aac11c21452d9170b92368d76663ac99ae321440e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Trừ tiền hoàn vé khi quyết toán; nhiễu ngược từng dòng. Cùng mã với d29-q39, khác điểm kiểm.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q78",
+    "hash": "52c9cf0cf495c1a07187e07a2fdf57f5870d0f6346c276411c65357063c1848a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lý do: cần quan hệ lâu dài với đối tác; nhiễu không có trong bài.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q79",
+    "hash": "a42760569a19f1db6cca19241ea7c9d0ee197dd52d10b39c7178f54778607af7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ý chính: đổi sang hỏi hành vi đã xảy ra; nhiễu rõ, đúng level J1+.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q80",
+    "hash": "2a211557697854a254f5facb2953848307429e1f65b1dab79c638deb7c64825a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "3.000 quên ghi + 500 chưa rõ = 3.500; đáp án 3 đúng, nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q39",
+    "hash": "aa972f856b8ae11f86dacde593c23b9be2351bfbc9d47931ddd23cbcfdf5bf3f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Hội thoại tự nhiên, khớp tài liệu: máy cũ không còn → quầy, mang 社員証, quầy đến 17h, bây giờ 4h30, mai làm ở nhà nên phải xong hôm nay. Chỉ phương án 1 đúng; nhiễu 2 sai vì từ ngoài công ty cần mã 6 số, nhiễu 3 sai vì đi hôm nay. Khác d28-q55 (từ vựng 無効), d26-q48/d28-q14 (gửi tệp lớn), d19-q46 (ứng dụng điện thoại trực, xin duyệt trưởng nhóm).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q66",
+    "hash": "e05f5c1ad099151fe24b8283f58dc4fa3210818b053fb45e8394db1a85985370",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. お試しになりませんか là tôn kính ngữ + lời mời đúng; nhiễu: お試しする (khiêm nhường dùng sai), 試してもらえませんか (nhờ, thiếu kính ngữ), お試しいただきませんか (sai ngữ pháp). Khác d30-q28 (cách tiếp cận khách khi mời thử) và d13-q07 (よろしければどうぞ). Góp ý nhỏ: お試しいただけませんか hoặc いかがですか cũng hay dùng nhưng không có trong phương án nên không gây hai đáp án.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q74",
+    "hash": "9114c7c44f80d3e6e2c78fb30298e144ac12d04cfd6b7cc9595e6aca0854cd11",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Đáp án 2 khớp 「表はファイルにして、メールに付けるといいですよ」; nhiễu 0 (bảng lên đầu), 1 (không cho xem lại), 3 (hạn thứ Tư là hạn duyệt) đều sai rõ. Khác d25-q36 (sửa mail gửi khách: bỏ lý do nghỉ) và d29-q52 (từ vựng 用件). Kính ngữ 読まれる đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q77",
+    "hash": "a752460d10df572248182087f381bc241ae5783016917bbcbd3444be6d65bcd5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Pass. Logic quy tắc rõ: toàn bộ cho người có tên trong hợp đồng, 3割 chỉ cho người giới thiệu khách mới và không trừ người phụ trách; khách cũ của 小林 nên không áp dụng → 0,1,2 sai; 3 khớp câu cuối. Giải thích đúng. Cùng chủ đề chia thành tích với d28-q53 nhưng khác dạng (ngữ pháp 分ければ) và khác điểm kiểm; khác d29-q39 (huỷ công tác).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q39",
+    "hash": "68e89519aa4d740570fd1973719dd4a07ba1ad9711c204e01ab9656108bdfde0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Khung mới (kiểm kê thiết bị cuối năm, ngoại lệ đồ ở nhà không còn dùng phải trả) không trùng d29-q18 (phân công kiểm thiết bị), d26-q48/d28-q14 (tệp lớn), d17-q35 (thay PC); grep không thấy câu nào khác về thiết bị để ở nhà. Một đáp án đúng rõ: 1 (không dùng nữa -> trả quầy trước 18日); 0 là bẫy hợp lý (chỉ cho đồ đang dùng làm từ xa), 2 bị loại bởi 「番号は合っていました」, 3 trái với 'không còn ngày làm ở nhà'. 14(月)/18(金) khớp lịch 2026; 金曜日までですね khớp 18日. Giải thích đúng, trích dẫn có trong tài liệu. Góp ý văn phong: 「あれも」 có thể đổi 「それも」; 「じゃあ、話が違うね」 tự nhiên hơn là 「それなら話は別だね」; tiếng Việt 'trước ngày 18' nên là 'chậm nhất ngày 18' (18日までに gồm cả ngày 18).",
+    "date": "2026-12-29"
   }
 ]

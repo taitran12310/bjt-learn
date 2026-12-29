@@ -6926,5 +6926,245 @@
     "result": "pass",
     "notes": "Đã sửa trùng dữ kiện với d26-q50: công ty もみじ製作所 (khác hẳn みなと精工), lý do 協力工場で作業が遅れ (khác 材料の入荷 ở q50 và 機械の故障 ở d21-q43), 「予定の来週月曜日ではなく、木曜日に」 rõ nghĩa. Đáp án 3 đúng đủ 3 điều kiện (lý do + ngày chốt + văn bản hôm nay); nhiễu 0 (bỏ lý do, điện thoại), 1 (huỷ đơn), 2 (từ chối lý do) sai rõ; độ dài phương án cân. Khác d24-q30 (hỏi việc làm trước tiên), d21-q68 (điền từ), d22-q49 (xin quyết định). Scene.vi khớp p2, Exactly 1 person, sổ trang trơn. Góp ý nhỏ: 「いただけますでしょうか」 sẽ mềm hơn với đối tác.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q01",
+    "hash": "225b634cfa6e07977c4468100cda94da8c7bfe25fd53b39d42cb7301b9cf707a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đáp án đứng+cúi đầu khi gọi khớp scene/p2; nhiễu rõ. Khác d13-q01/d16-q01.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q02",
+    "hash": "96e4b7ba06dd31e3e1fb05a4ed39339bdcebe3243d97fc9f8ae16f5fca4b50b7",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ai chỉ giấy/ai ghi sổ rõ trong p2; nhiễu đảo vai, ngồi trong phòng, mở cửa đều trái hình.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q03",
+    "hash": "7baa5adecf6feb5f06e97fae74eb8dbb45a0b8446285ab9f9c29c4558e8955d8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Người xách cặp ở cửa cúi chào giảng viên; p2 khớp, đủ 3 người. Khác d26-q03 (ai ghi chép).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q04",
+    "hash": "57cbe286ceafefa845bb080734c029b5d4027f4fe2262fee132ecec93a913dad",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã viết lại: kế toán chìa giấy, nam nhận; nhiễu đảo vai rõ. scene/p2 khớp.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q05",
+    "hash": "b2c625c39ab1d6086be2c0acfd453d08eb1c3af67d0aa586afd5372fcca3d9a4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ống nghe đặt trên máy + gõ phím nhìn ghi chú; khác d16-q04 (đang nghe và sửa giấy).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q06",
+    "hash": "4512f573fc4d98a793e26715c41a8d1d572d1d3ac4d8a99f60560be39e243e6f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Giữ được: d1-q39 là đọc quy định, đây là phát ngôn できかねます tại quầy. Đáp án 0 đúng, nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q07",
+    "hash": "83e5f84119cd3baf35a3fa3130b8023fe2dc573ce3a1a45a5e3ee70a0aa50dea",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Báo tạm dừng xuất hàng vì kết quả kiểm bất thường; tự nhiên, nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q08",
+    "hash": "df660c8c30d7043e60de04d9b1ca9109786772e08fd3cd147c55275367224248",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nhờ ở lại mềm mỏng 帰るところ悪いんだけど…もらえないかな; nhiễu ra lệnh/đổi sang mai rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q09",
+    "hash": "68000d6b044443249a3317426361f557ed4ab20a9b3f44243a0383457769c8eb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nhận đổi người + hỏi số tiếp nhận của 山下様; khớp đủ 3 dữ kiện trong stem.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q10",
+    "hash": "d4fc519766e09d2deee6bd8dfc91155c04d69caf52101bd0c2a864ccb1e49a3a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nhờ nghe thử và góp ý; nhiễu ngược vai rõ. Hình đồng nghiệp vươn vai khớp 一段落.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q11",
+    "hash": "3124677a4137dffdd992ee9ec3947bf2dcb482ba7ba037d35b23e2f44c574926",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lý do giữ hợp lý: điểm kiểm là tính sức chứa (8 vs phòng 6, nhóm kia 4), khác d6-q06. Đáp án 1 duy nhất đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q12",
+    "hash": "daae1b1b2ff2801073fe685be3364cb2008bf201f871e353155f92240a39d8d4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lý do giữ hợp lý (khách quen bị quên tên, không はじめまして/どちら様でしたっけ), khác d20-q08. Góp ý: đáp án 3 dài nhất rõ rệt, cân nhắc kéo dài 1 nhiễu.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q13",
+    "hash": "64d70eb10837416214a13c5f331c105cca4465a95dbbbef6435d4a2a42817aaa",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Uchi/soto (佐藤 không さん, していただく sai) đúng; 存じ上げる giải thích đúng. Trùng chủ đề d29-q51 nhưng khác bộ, khác điểm kiểm.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q14",
+    "hash": "66176a7efcf7607822ae66ed59841d03ab5699b867484083067b7caff36be191",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã viết lại: điểm kiểm reply-all còn người ngoài, gửi mail mới chỉ nội bộ; nhiễu CC rất tốt. Khác d13-q11 (tiêu đề) và d21-q14.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q15",
+    "hash": "4822cea4cec5c54153b9579ae75f516d1becd045e6bc6c19904d40c62619dc11",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Báo đủ điều kiện chưa chốt; nhiễu nói đã chốt/giấu điều kiện rõ. Góp ý: đáp án 3 dài hẳn các phương án khác.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q16",
+    "hash": "5d279ef26340a1f64636e0ed03fe34ad6d4ae96bd131cd01acad68e4b2c6bfed",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ô không đủ 200 người → chờ tầng 2; nhiễu từ hội thoại. Ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q17",
+    "hash": "d5b939e99547a4da84d05e08fdb13ece356cf3efba51aa592e9a90ac6ef8a9b2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Việc đầu tiên gửi ảnh + giờ lỗi; nhiễu tính tay/thử lại rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q18",
+    "hash": "95c4d845ccecc953d055ae054b869870797d3339bc856beb35ebcfbe0d49495b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chỉ một điểm là vấn đề (người mới khó hỏi); các nhiễu ngược số liệu.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q19",
+    "hash": "52f2dc54f108e2ce5b578b7d24b35e13bc9edcfb11667a255627449190c12f95",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Quy trình AED đúng (mở nắp → bật nguồn, hướng dẫn giọng nói); hình đang ép tim, AED đóng nắp khớp.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q20",
+    "hash": "c6f01d7f73af9b10e3cc1add182ead1fbcaf9978e2d77d34844a5b5b3dcc4e1f",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nhiều thùng in đủ nhãn, dán chỗ phẳng mặt trên; nhiễu dán lên băng keo/1 tờ rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q21",
+    "hash": "63e763ec98ff47896f134c2e8ed2098b8b4236ccd012dab0b234c036740907d2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Từ chối 900, xem 950 kèm HĐ 1 năm, trưởng phòng hỏi trưởng khối; đáp án 1 duy nhất.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q22",
+    "hash": "07f39d8c5717bd18d18e1c76196023ee6be42fa007ffafbff0b5bc3c73b55c19",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ghi PR + lời của mình; nội dung luật quảng cáo trá hình (ステマ規制) chính xác.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q23",
+    "hash": "9a4c827b9885047675efa33bfd929aded9e200d70fa3df7b66a6059e61f7b452",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Thứ Năm→thứ Tư = 7 ngày tính cả T7/CN; gửi ảnh trước, bản gốc sau. Đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q24",
+    "hash": "856a7b6035ef569bbc57b0074e9829b0a4f7c4f0c8d30f69ab582776058413e5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Hôm nay gửi phần ngoài Kansai; nhiễu đảo phần rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q25",
+    "hash": "52bccdc554ac368fb02734f95b04a54ef9af1c82e3b3d7e3773e627927418d55",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Thứ tự giới thiệu người phía mình trước + 部長の中村 đúng phép tắc; danh thiếp sau. Đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q26",
+    "hash": "25e560d8459e8d93915f83142d49052e62e6b4a846e60957507ee31c9832c6a2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Giá giữ, mực gộp vào giá; nhiễu rõ. Cùng mã tình huống với d29-q64 (khác bộ, khác điểm kiểm).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q27",
+    "hash": "290439a49acdc7fdb496510108db01c4228173871ee2d586516a53bc685122dc",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ghi việc được 森部長 giới thiệu ở đầu mail; khác d11-q26 (câu mở đầu).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q28",
+    "hash": "72a3564866b19025b3182fd57403b54f05e74669fcf6e3a668ba214c06a64f11",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tự chia theo tháng, tổng không đổi, nhập hệ thống trước thứ Sáu; ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q29",
+    "hash": "a7f69a35c2ca33d84ee0bf9f9f1be75f2528f51efc4a0f613082b40367c74c47",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Bỏ thông tin chưa công bố từ người cũ của đối thủ; điểm tuân thủ rõ, khác d18-q28.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d27-q30",
+    "hash": "e6bdd4a9fde8456d85d4b1761547cb9e352db015be46a7216f656f6771aa3377",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Lý do giữ hợp lý: khác d30-q30 (gửi 10 mẫu) và d27-q68; điểm là chuyển sang giấy gói quà tặng → gửi bảng giá. Đáp án 3 duy nhất.",
+    "date": "2026-12-29"
   }
 ]

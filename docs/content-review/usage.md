@@ -532,3 +532,24 @@ Tổng ~2,37M. Vòng 1 fail 1/80.
 | Duyệt vòng 3 | 2 | 127 860 | pass |
 
 Tổng ~4,17M (gồm ~0,84M bản đầu bị bỏ). Vòng 1 fail 3/80.
+
+## Đề 27 (SPEC-11 v11, nhóm 27–30)
+
+| Bước | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn 3 phần (song song cùng cả nhóm) | 3 | 817 268 | p1 280 644, p2 343 835, p3 192 789 |
+| Kiểm khung nhóm (lượt chung 27–30, chia đều 4 bộ) | 5/4 | ~176 000 | nghi 8 câu Đề 27 |
+| Sửa khung | 1 | 130 027 | viết lại q04/q14/q30/q62, giữ 4 |
+| Kiểm lại khung `pre` (3 mảnh) | 3 | 372 997 | nghi q30/q62 |
+| Sửa khung lần 2 | 1 | 75 189 | giữ cả hai |
+| Duyệt vòng 1 (80 mục) | 2 | 567 480 | a 282 320 fail q39/q74/q77 (trùng chéo Đề 29/30), b 285 160 fail q66 |
+| Sửa 4 câu (chỉ phía Đề 27, câu đối ứng giữ) | 1 | 141 620 | |
+| Kiểm lại khung `r1` | 3 | 365 602 | nghi q39/q66/q77 |
+| Sửa khung `r1` | 1 | 105 853 | viết lại q39/q77, giữ q66 |
+| Duyệt vòng 2 (4 câu) | 2 | 154 521 | pass |
+| Kiểm lại khung q39/q77 (thêm) | 2 | 256 468 | q39 ≈ d9-q30 |
+| Viết lại q39 (chung agent với d28-q18) | ½ | ~62 700 | kiểm kê thiết bị cuối năm |
+| Kiểm lại khung q39 | 2 | 255 222 | 0 nghi |
+| Duyệt vòng 3 | 2 | 129 034 | pass |
+
+Tổng ~3,61M. Vòng 1 fail 4/80.
