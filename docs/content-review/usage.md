@@ -553,3 +553,26 @@ Tổng ~4,17M (gồm ~0,84M bản đầu bị bỏ). Vòng 1 fail 3/80.
 | Duyệt vòng 3 | 2 | 129 034 | pass |
 
 Tổng ~3,61M. Vòng 1 fail 4/80.
+
+## Đề 28 (SPEC-11 v11, nhóm 27–30)
+
+| Bước | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn 3 phần (song song cùng cả nhóm) | 3 | 725 976 | p1 270 631, p2 258 366, p3 196 979 |
+| Sửa câu trùng nguyên văn chéo trường (check) | 1 | 61 545 | q29/q37/q64 |
+| Kiểm khung nhóm (lượt chung 27–30, chia đều 4 bộ) | 5/4 | ~176 000 | nghi 4 câu Đề 28 |
+| Sửa khung | 1 | 98 251 | viết lại q18/q45/q77, giữ q27 |
+| Kiểm lại khung `pre` (2 mảnh) | 2 | 279 215 | nghi q18/q77 |
+| Sửa khung lần 2 | 1 | 88 243 | viết lại q18/q77 (q77 → `seminar-postpone-notice`) |
+| Duyệt vòng 1 (80 mục) | 2 | 536 543 | a 261 958 fail q15/q23, b 274 585 fail q15/q66; hợp 3 câu |
+| Sửa 3 câu | 1 | 85 928 | |
+| Kiểm lại khung `r1` | 3 | 363 664 | nghi q23 |
+| Sửa khung `r1` | 1 | 63 446 | giữ q23 |
+| Duyệt vòng 2 (3 câu) | 2 | 146 860 | pass |
+| Kiểm lại khung q18/q77 (bản lần 2 chưa kiểm) | 2 | 279 540 | q18 ≈ d14-q48/d17-q39/d2-q44 |
+| Viết lại q18 (chung agent với d27-q39) | ½ | ~62 700 | đăng ký câu lạc bộ (→ `club-activity-invite`) |
+| Kiểm lại khung q18 | 2 | 279 253 | 0 nghi |
+| Duyệt vòng 3 | 2 | 127 498 | pass |
+
+Tổng ~3,37M. Vòng 1 fail 3/80.
+
