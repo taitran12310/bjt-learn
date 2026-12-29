@@ -1,6 +1,6 @@
 # SPEC-11: Tối ưu quy trình soạn bộ đề (giảm token, tăng chất lượng)
 
-- Trạng thái: Draft (v10 — AC-11-25 (a)(iii): tỉ lệ thẻ gọn ≤ 96 % đo trên kho cố định Đề 1–21 + level, kiểm mất nội dung vẫn trên cả kho (người dùng chọn A 2026-12-29); v9 — chạy theo nhóm 2–5 bộ (sửa sau cổng spec #442: người ghi file chung chạy từng người một, land không khôi phục file mà review-apply --only, kiểm chỉ mục trước commit, hạ nhóm 5 → 3 và báo, start-batch lỗi thì hoàn tác; sau cổng spec #443: `frames-batch --active` chạy theo tập
+- Trạng thái: Draft (v11 — AC-11-30 thêm ≥ 190 mã lớp since 27 trước nhóm 27–30, người dùng chọn "Bổ sung trước" 2026-12-29 sau khi thấy số liệu đã sửa; v10 — AC-11-25 (a)(iii): tỉ lệ thẻ gọn ≤ 96 % đo trên kho cố định Đề 1–21 + level, kiểm mất nội dung vẫn trên cả kho (người dùng chọn A 2026-12-29); v9 — chạy theo nhóm 2–5 bộ (sửa sau cổng spec #442: người ghi file chung chạy từng người một, land không khôi phục file mà review-apply --only, kiểm chỉ mục trước commit, hạ nhóm 5 → 3 và báo, start-batch lỗi thì hoàn tác; sau cổng spec #443: `frames-batch --active` chạy theo tập
 lượt để hạ nhóm không kẹt, merge từ chối khi có fixer.json, start-batch chạy luật mã, rủi ro hạ nhóm; người dùng duyệt #403 kèm cách sửa: `x` của `--active` = bộ nhỏ nhất chưa land; sau cổng spec #445: `frames-batch --active` chỉ đòi mọi bộ nhỏ hơn `x` đã có lượt nhóm, test cap đếm bộ đã land): AC-11-26 lập kế hoạch nhóm, AC-11-27 kiểm khung chéo cả nhóm, AC-11-28 duyệt song song + commit lần lượt chỉ giữ thay đổi của bộ, AC-11-29 bước kế tiếp cả nhóm + giới hạn agent + chạy tiếp; v8 — sau Đề 16–20, trước Đề 21 (sửa sau cổng test lần 1: ghi AC-7-1 ≤ 8/chủ đề theo lớp, thêm test thứ tự đếm và planSet maxUses; sửa lý do luật ≤ 8 ở AC-11-23 theo cổng spec #422): AC-11-23 thêm mã tình huống mới theo lớp `since`, AC-11-24 `check` chặn mã tránh / mã vượt số lần, AC-11-25 thẻ khung gọn + lọc frames-old theo họ dạng cho lượt kiểm lại + chia mảnh cho lượt cả bộ; v7 — 5 cải tiến sau đo Đề 12–15, người dùng "Làm ở đây" 2026-12-18: AC-11-18 thu gọn thẻ khung + agent kiểm đọc mỗi file một lần, AC-11-19 kiểm lại khung câu vừa viết lại, AC-11-20 người sửa cập nhật nearest + mã tình huống và check cả bộ kiểm nearest, AC-11-21 kiểm trùng dữ kiện trong cùng bộ, AC-11-22 thêm 2 bậc rút gói người soạn; v6 — AC-11-14 thêm bậc rút trích câu cũ cùng tình huống 600 → 400 ký tự, vì kho chạm ngưỡng 100 000 ở Đề 15 (gói p3 110k), sớm hơn ước tính Đề 20–30; v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
 - Task: BL-18 (tiếp BL-8, BL-12)
 - Dựa trên: SPEC-5 (khung 80 câu), SPEC-7 (phiếu giao việc, pre-pass, kiểm trùng), SPEC-8 (giai đoạn hình, prompt `p2` kiểu B, AC-8-12)
@@ -394,6 +394,27 @@ Rủi ro v9:
   _topics.json` thấy assign dở — runbook ghi: chạy lại `start-batch` sẽ báo "bộ đã có thư mục", xoá `tools/work/de-<n>/` và `git checkout
   _topics.json` rồi chạy lại. (thấp)
 
+### v11 — bổ sung mã lớp `since` 27 (trước Đề 27)
+
+Người dùng chọn 2026-12-29: "Bổ sung trước". Người dùng chọn sau khi đã thấy số liệu đã sửa. Lần chạy thử `start-batch 27-30` trên danh mục cũ cho 0/320 ô trùng dạng: luật khác dạng (`distinctTypeSince` 22) giữ được. Nhưng cả 320 ô phải dùng lại mã đã có ở dạng khác, vì danh mục 404 mã không còn mã nào chưa dùng. Sau Đề 30, mã dùng nhiều nhất sẽ chạm đúng `maxSituationUses` = 8. (Lần báo trước, "~118 ô trùng dạng", là sai: số đó ước dạng theo số thứ tự câu, không theo `slotTypes`.)
+
+- **AC-11-30 (mã lớp `since` 27)** `_topics.json` có thêm ≥ 190 mã mới `since: 27`, ≥ 5 mã cho mỗi chủ đề trong 38 chủ đề. Mỗi mã theo đúng
+  luật của AC-11-23: id và tên không trùng mã cũ (tên so sau khi bỏ dấu cách và hạ chữ hoa); `field`, `task`, `role` thuộc bộ giá trị đang dùng; mỗi mã là
+  việc công sở có thật trong môi trường thi BJT (tên nói rõ ai làm gì). Mã mới phải **khác hẳn tình huống** của mọi mã cũ cùng chủ đề, không được
+  chỉ đổi tên. Người soạn grep danh mục (tên mã cũ) và nội dung đã có (`src/content/mock-sets/de-*.json`, `src/content/levels`) trước khi thêm.
+  Một reviewer độc lập đọc từng chủ đề, đặt 5 mã mới cạnh mã cũ, và báo mã nào trùng ý.
+  **Cách tính số mã cần thêm:** nhóm 27–30 có 4 × 80 = 320 ô. Mỗi bộ ≤ 3 câu mỗi chủ đề (SPEC-7), nên mỗi chủ đề cần trung bình 320 / 38 ≈ 8,4 ô
+  trong cả nhóm. Với 5 mã mỗi chủ đề, cap nhóm là ⌈80 × 4 / 190⌉ = 2 lần mỗi mã (`batchCap`, lấy cỡ lớp `since` lớn nhất). Như vậy mỗi
+  chủ đề có tới 5 × 2 = 10 ô ≥ 8,4 (trung bình). Trường hợp xấu nhất một chủ đề có thể cần tới 3 × 4 = 12 ô > 10, nên câu "không ô nào phải lấy mã lớp cũ" phải được mô phỏng và chạy thử dưới đây xác nhận, không suy ra từ phép tính. Nếu mô phỏng cần mã lớp cũ thì thêm mã cho đúng chủ đề thiếu (lên 6 mã), không nới luật. Mã lớp 27 chưa dùng ở bộ nào, nên luật khác dạng với bộ đã land luôn thoả. Luật
+  trong nhóm (cùng mã thì khác dạng) do `start-batch` giữ như v9. Lớp 27 dùng chung luật theo lớp của AC-11-23: lệch lần dùng ≤ 3 trong lớp, ≤ 8 mã
+  mỗi chủ đề trong lớp.
+  Đạt: mô phỏng `planSet` từ bộ kế tiếp tới Đề 30 chỉ dùng mã lớp 27 cho Đề ≥ 27, mỗi mã ≤ 2 lần, không dùng mã tránh. Chạy thử
+  `start-batch 27-30` (trên bản sao, không ghi repo) cho 0 ô dùng lại mã ở cùng dạng với bộ đã land, 0 ô dùng mã lớp 1 hoặc lớp 21. Số lần dùng nhiều nhất
+  của một mã sau Đề 30 không tăng so với trước nhóm 27–30. Chạy thử xanh thì mới chạy thật `start-batch 27-30`; báo cáo nhóm 27–30 ghi con số lần dùng nhiều nhất của một mã sau Đề 30 (tính cả danh mục). Test AC-11-23 đổi điều kiện "chỉ dùng mã lớp 21" thành "lớp 21 cho Đề 21–26, lớp 27
+  cho Đề ≥ 27"; các phần khác của AC-11-23 giữ nguyên.
+  Test: danh mục thật có ≥ 190 mã `since: 27`, ≥ 5 mã mỗi chủ đề, id và tên không trùng, `field`/`task`/`role` hợp lệ; mô phỏng 27–30 như trên;
+  `validateTopics` xanh trên kho thật.
+
 ## Luồng chạy
 
 ```mermaid
@@ -403,6 +424,7 @@ flowchart TD
   M -.->|v9: bộ trong nhóm, thay FR| BF[đủ merge tập lượt T: cả nhóm hoặc --active → frames-batch: 1 agent câu mới với nhau + cặp chung mã, k agent câu cũ → phân frames.json về từng bộ] --> FX
   RC -.->|v9: record ghi staged; bộ trong nhóm, chữ xong| LD[land n lần lượt: staged → file chung, review-apply --only, chỉ mục lọc, npm test trên cây chỉ mục, rồi commit]
   NB -.->|hạ nhóm 5 → 3| RU[báo người dùng: bộ chạy / tạm dừng]
+  C27[v11: thêm ≥ 190 mã lớp since 27, 5/chủ đề, reviewer so với mã cũ] -.->|trước Đề 27| S0
   S0[v8: plan-set chọn mã lớp mới, tránh mã cấm/vượt lần] --> S
   S[set-pipe start n] --> P[3 gói ngữ cảnh + đáp án + phiếu]
   P --> A[3 người soạn Opus, mỗi người 1 gói, tự chạy set-pipe check tới ✓]
@@ -442,6 +464,9 @@ flowchart TD
   cùng mã tình huống + Jaccard trên toàn kho; brief cho phép reviewer grep kho khi nghi ngờ; reviewer 3 lấy mẫu đợt. (trung bình)
 - Hạn mức Workers AI ngày: ảnh Đề 11 có thể phải chờ reset 7h sáng VN. (thấp)
 - Đo token chỉ chính xác ở phần agent (thông báo `subagent_tokens`); phần phiên chính ước theo % hạn mức (bước 1 %). (thấp)
+
+- (v11) Mã mới đặt tên khác nhưng ý vẫn gần mã cũ, nên khung câu vẫn mòn. Giảm: reviewer so từng chủ đề, có agent kiểm khung như cũ. (trung bình)
+- (v11) Lớp 27 chỉ đủ cho nhóm 27–30 (≤ 2 lần mỗi mã). Sau Đề 30 cần thêm lớp mới nếu còn làm bộ. (thấp)
 
 ## Câu hỏi mở
 

@@ -567,6 +567,41 @@ test('AC-11-20: check cả bộ (Đề ≥ 13) báo câu thiếu dòng trong nea
 });
 
 // ---- SPEC-11 v8 ----
+test('AC-11-30: ≥ 190 mã lớp since 27, ≥ 5/chủ đề, id/tên không trùng, field/task/role hợp lệ; mô phỏng tới Đề 30 chỉ dùng lớp 27 cho Đề ≥ 27, ≤ 2 lần, không mã tránh, không tăng số lần dùng nhiều nhất', async () => {
+  const { planSet, validateTopics } = await import('../src/lib/scale.mjs');
+  const { QUESTION_TYPES, SET_FRAME, SET_BANDS } = await import('../src/lib/schema.mjs');
+  const t = JSON.parse(readFileSync(join(root, 'src/content/mock-sets/_topics.json'), 'utf8'));
+  const plan = JSON.parse(readFileSync(join(root, 'src/content/mock-sets/_plan.json'), 'utf8'));
+  const c27 = t.situations.filter((s) => s.since === 27);
+  const prior = t.situations.filter((s) => (s.since ?? 1) < 27);
+  assert.ok(c27.length >= 190, `${c27.length}`);
+  for (const tp of t.topics) assert.ok(c27.filter((s) => s.topic === tp.id).length >= 5, tp.id);
+  const norm = (x) => x.toLowerCase().replace(/\s+/g, '');
+  assert.equal(new Set(t.situations.map((s) => s.id)).size, t.situations.length);
+  assert.equal(new Set(t.situations.map((s) => norm(s.name))).size, t.situations.length);
+  for (const k of ['field', 'task', 'role']) { const ok = new Set(prior.map((s) => s[k])); for (const s of c27) assert.ok(ok.has(s[k]), `${s.id}.${k}=${s[k]}`); }
+  const topicIds = new Set(t.topics.map((x) => x.id));
+  for (const s of c27) assert.ok(topicIds.has(s.topic), `${s.id}.topic`);
+  const sets = readdirSync(join(root, 'src/content/mock-sets')).filter((f) => /^de-\d+\.json$/.test(f));
+  const last = Math.max(...sets.map((f) => Number(f.slice(3, -5))));
+  const count = (a) => { const u = {}; for (const v of Object.values(a)) u[v] = (u[v] || 0) + 1; return u; };
+  const maxBefore = Math.max(...Object.values(count(t.assign)));
+  const sim = { ...t, assign: { ...t.assign } };
+  const since = new Map(t.situations.map((s) => [s.id, s.since ?? 1]));
+  for (let n = last + 1; n <= 30; n++) {
+    const slots = Object.keys(QUESTION_TYPES).flatMap((type) => SET_BANDS.flatMap((_, j) => Array(SET_FRAME[type][j]).fill({ type }))).map((s, i) => ({ ...s, id: `d${n}-q${String(i + 1).padStart(2, '0')}` }));
+    const avoid = plan.avoidSituations.filter((c) => (plan.avoidSince?.[c] ?? 0) <= n);
+    for (const p of planSet(slots, sim, { avoid, maxUses: plan.maxSituationUses })) {
+      assert.ok(p.situation, `${p.id} thiếu mã`);
+      if (n >= 27) assert.equal(since.get(p.situation.id), 27, `${p.id}: ${p.situation.id}`);
+      assert.ok(!avoid.includes(p.situation.id));
+      sim.assign[p.id] = p.situation.id;
+    }
+  }
+  const uses = count(sim.assign);
+  assert.ok(c27.every((s) => (uses[s.id] || 0) <= 2), 'mỗi mã lớp 27 ≤ 2 lần tới Đề 30');
+  assert.ok(Math.max(...Object.values(uses)) <= maxBefore, 'số lần dùng nhiều nhất không tăng');
+});
 test('AC-11-23: ≥ 190 mã lớp since 21, ≥ 5/chủ đề, không trùng id/tên; mô phỏng Đề 21–30 chỉ dùng mã lớp 21, ≤ 5 lần, không mã tránh', async () => {
   const { planSet, validateTopics } = await import('../src/lib/scale.mjs');
   const { QUESTION_TYPES, SET_FRAME, SET_BANDS } = await import('../src/lib/schema.mjs');
@@ -590,7 +625,8 @@ test('AC-11-23: ≥ 190 mã lớp since 21, ≥ 5/chủ đề, không trùng id/
     const avoid = plan.avoidSituations.filter((c) => (plan.avoidSince?.[c] ?? 0) <= n);
     for (const p of planSet(slots, sim, { avoid, maxUses: plan.maxSituationUses })) {
       assert.ok(p.situation, `${p.id} thiếu mã`);
-      assert.ok(n < 21 || since.get(p.situation.id) === 21, `${p.id}: ${p.situation.id} không thuộc lớp 21`);
+      // v11 AC-11-30: lớp 21 cho Đề 21–26, lớp 27 cho Đề ≥ 27
+      assert.ok(n < 21 || since.get(p.situation.id) === (n >= 27 ? 27 : 21), `${p.id}: ${p.situation.id} không thuộc lớp ${n >= 27 ? 27 : 21}`);
       assert.ok(!avoid.includes(p.situation.id));
       sim.assign[p.id] = p.situation.id;
     }

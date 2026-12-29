@@ -151,11 +151,18 @@ test('AC-11-26: lỗi ở bộ thứ 2 (cạn mã sau bộ đầu) hoặc kế h
   const keep = new Set(Object.entries(rd(tp).assign || {}).filter(([k]) => k.startsWith(`d${NEW}-`)).map(([, v]) => v));
   assert.ok(keep.size > 0, 'lần chạy thử không lập được bộ đầu');
   rmSync(join(tmp, 'tools/work'), { recursive: true, force: true });
-  writeFileSync(tp, before);
+  // cạn mã thật: bỏ khỏi bản sao các mã chưa bộ nào dùng (vd lớp mới since 27) trừ keep, còn mã đã dùng thì đưa vào avoid
+  const t0 = JSON.parse(before);
+  const used = new Set(Object.values(t0.assign || {}));
+  const drained = `${JSON.stringify({ ...t0, situations: t0.situations.filter((s) => keep.has(s.id) || used.has(s.id)) }, null, 2)}\n`;
+  writeFileSync(tp, drained);
   writeFileSync(pp, JSON.stringify({ ...plan, avoidSituations: rd(tp).situations.map((s) => s.id).filter((id) => !keep.has(id)), avoidSince: {} }, null, 2));
   const hit = bad(tmp, ['start-batch', `${NEW}-${NEW + 1}`], /đã hoàn tác/);
   assert.match(hit, new RegExp(`start ${NEW + 1}:`));
-  clean();
+  assert.equal(readFileSync(tp, 'utf8'), drained);
+  for (const n of [NEW, NEW + 1]) assert.ok(!existsSync(join(tmp, `tools/work/de-${n}`)), `còn de-${n}/`);
+  assert.ok(!existsSync(join(tmp, `tools/work/batch-${NEW}-${NEW + 1}`, 'batch.json')));
+  writeFileSync(tp, before);
   writeFileSync(pp, JSON.stringify(plan, null, 2));
   // danh mục chỉ còn mã tránh → luật mã lỗi → hoàn tác (tắt distinctTypeSince để lỗi là luật mã tránh, không phải cạn mã khác dạng)
   writeFileSync(pp, JSON.stringify({ ...plan, avoidSituations: rd(tp).situations.map((s) => s.id), avoidSince: {}, distinctTypeSince: undefined }, null, 2));

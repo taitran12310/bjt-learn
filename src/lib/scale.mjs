@@ -408,6 +408,9 @@ export function planSet(slots, topics, { exclude = [], avoid = [], maxUses = Inf
   const usedSit = new Set();
   // seedTopics: số câu/chủ đề của các ô giữ nguyên trong bộ (scripts/reassign-codes.mjs đổi mã một phần bộ).
   const perTopic = new Map(seedTopics || []);
+  // v11 AC-11-30: ưu tiên lớp `since` mới nhất mà bộ đã tới (since ≤ số bộ), rồi mới tới số lần dùng — không thì mã lớp cũ ít dùng
+  // (vd lớp 21 mới 1 lần) chen vào khi mã lớp mới đã có 1 lần. Mã lớp chưa tới (since > số bộ) xếp sau mọi lớp đã tới.
+  const rank = (s, slot) => { const n = Number(QID_RE.exec(slot.id ?? '')?.[1]); const c = Number(s.since ?? 1); return Number.isFinite(n) && c > n ? 1 : -c; };
   return slots.map((slot) => {
     const pick = order
       .filter(({ s }) => !usedSit.has(s.id) && (perTopic.get(s.topic) || 0) < TOPIC_CAP)
@@ -415,7 +418,7 @@ export function planSet(slots, topics, { exclude = [], avoid = [], maxUses = Inf
       // v8 AC-11-24: mã đã đủ maxUses lần cũng xếp sau cùng như mã tránh.
       // BL-18 (sau Đề 26): typeUsed = Map(mã → Set(dạng)) của các bộ khác — mã đã dùng cùng dạng ở bộ khác xếp sau cùng (chỉ chọn khi cạn mã;
       // set-pipe check báo lỗi khi đó). Thiếu luật này, bộ cuối nhóm nhận lại đúng mã của Đề 21 theo cùng thứ tự ô (54/80 ô Đề 26).
-      .sort((a, b) => (shun.has(a.s.id) || uses.get(a.s.id) >= maxUses || Boolean(typeUsed?.get(a.s.id)?.has(slot.type))) - (shun.has(b.s.id) || uses.get(b.s.id) >= maxUses || Boolean(typeUsed?.get(b.s.id)?.has(slot.type))) || uses.get(a.s.id) - uses.get(b.s.id) || (perTopic.get(a.s.topic) || 0) - (perTopic.get(b.s.topic) || 0) || a.i - b.i)[0];
+      .sort((a, b) => (shun.has(a.s.id) || uses.get(a.s.id) >= maxUses || Boolean(typeUsed?.get(a.s.id)?.has(slot.type))) - (shun.has(b.s.id) || uses.get(b.s.id) >= maxUses || Boolean(typeUsed?.get(b.s.id)?.has(slot.type))) || rank(a.s, slot) - rank(b.s, slot) || uses.get(a.s.id) - uses.get(b.s.id) || (perTopic.get(a.s.topic) || 0) - (perTopic.get(b.s.topic) || 0) || a.i - b.i)[0];
     if (!pick) return { ...slot, situation: null };
     usedSit.add(pick.s.id);
     perTopic.set(pick.s.topic, (perTopic.get(pick.s.topic) || 0) + 1);
