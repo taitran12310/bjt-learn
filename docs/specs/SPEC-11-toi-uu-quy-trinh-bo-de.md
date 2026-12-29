@@ -1,6 +1,6 @@
 # SPEC-11: Tối ưu quy trình soạn bộ đề (giảm token, tăng chất lượng)
 
-- Trạng thái: Draft (v11 — AC-11-30 thêm ≥ 190 mã lớp since 27 trước nhóm 27–30, người dùng chọn "Bổ sung trước" 2026-12-29 sau khi thấy số liệu đã sửa; v10 — AC-11-25 (a)(iii): tỉ lệ thẻ gọn ≤ 96 % đo trên kho cố định Đề 1–21 + level, kiểm mất nội dung vẫn trên cả kho (người dùng chọn A 2026-12-29); v9 — chạy theo nhóm 2–5 bộ (sửa sau cổng spec #442: người ghi file chung chạy từng người một, land không khôi phục file mà review-apply --only, kiểm chỉ mục trước commit, hạ nhóm 5 → 3 và báo, start-batch lỗi thì hoàn tác; sau cổng spec #443: `frames-batch --active` chạy theo tập
+- Trạng thái: Draft (v12 — AC-11-31 chia phần thi vượt 100 000 ký tự thành 2 gói người soạn (thường 4 gói), giữ ngưỡng, người dùng chọn "Chọn A: chia 4 phần" 2026-12-30; v11 — AC-11-30 thêm ≥ 190 mã lớp since 27 trước nhóm 27–30, người dùng chọn "Bổ sung trước" 2026-12-29 sau khi thấy số liệu đã sửa; v10 — AC-11-25 (a)(iii): tỉ lệ thẻ gọn ≤ 96 % đo trên kho cố định Đề 1–21 + level, kiểm mất nội dung vẫn trên cả kho (người dùng chọn A 2026-12-29); v9 — chạy theo nhóm 2–5 bộ (sửa sau cổng spec #442: người ghi file chung chạy từng người một, land không khôi phục file mà review-apply --only, kiểm chỉ mục trước commit, hạ nhóm 5 → 3 và báo, start-batch lỗi thì hoàn tác; sau cổng spec #443: `frames-batch --active` chạy theo tập
 lượt để hạ nhóm không kẹt, merge từ chối khi có fixer.json, start-batch chạy luật mã, rủi ro hạ nhóm; người dùng duyệt #403 kèm cách sửa: `x` của `--active` = bộ nhỏ nhất chưa land; sau cổng spec #445: `frames-batch --active` chỉ đòi mọi bộ nhỏ hơn `x` đã có lượt nhóm, test cap đếm bộ đã land): AC-11-26 lập kế hoạch nhóm, AC-11-27 kiểm khung chéo cả nhóm, AC-11-28 duyệt song song + commit lần lượt chỉ giữ thay đổi của bộ, AC-11-29 bước kế tiếp cả nhóm + giới hạn agent + chạy tiếp; v8 — sau Đề 16–20, trước Đề 21 (sửa sau cổng test lần 1: ghi AC-7-1 ≤ 8/chủ đề theo lớp, thêm test thứ tự đếm và planSet maxUses; sửa lý do luật ≤ 8 ở AC-11-23 theo cổng spec #422): AC-11-23 thêm mã tình huống mới theo lớp `since`, AC-11-24 `check` chặn mã tránh / mã vượt số lần, AC-11-25 thẻ khung gọn + lọc frames-old theo họ dạng cho lượt kiểm lại + chia mảnh cho lượt cả bộ; v7 — 5 cải tiến sau đo Đề 12–15, người dùng "Làm ở đây" 2026-12-18: AC-11-18 thu gọn thẻ khung + agent kiểm đọc mỗi file một lần, AC-11-19 kiểm lại khung câu vừa viết lại, AC-11-20 người sửa cập nhật nearest + mã tình huống và check cả bộ kiểm nearest, AC-11-21 kiểm trùng dữ kiện trong cùng bộ, AC-11-22 thêm 2 bậc rút gói người soạn; v6 — AC-11-14 thêm bậc rút trích câu cũ cùng tình huống 600 → 400 ký tự, vì kho chạm ngưỡng 100 000 ở Đề 15 (gói p3 110k), sớm hơn ước tính Đề 20–30; v5 — thêm agent kiểm trùng khung, AC-11-17, người dùng chọn "Thêm agent kiểm" 2026-12-18; v4 — người soạn khai câu gần khung nhất, AC-11-16, sau đo Đề 12; trước đó v3 — 3 cách giảm sau đo Đề 11, người dùng "Làm 3 cách giảm" 2026-12-18: gói duyệt gọn (AC-11-13), danh mục khung cho người soạn (AC-11-14), mỗi bộ một phiên ngắn với `set-pipe next` + runbook (AC-11-15); v2 — sửa theo spec gate lần 1; v1 — spec đầu)
 - Task: BL-18 (tiếp BL-8, BL-12)
 - Dựa trên: SPEC-5 (khung 80 câu), SPEC-7 (phiếu giao việc, pre-pass, kiểm trùng), SPEC-8 (giai đoạn hình, prompt `p2` kiểu B, AC-8-12)
@@ -415,6 +415,26 @@ Người dùng chọn 2026-12-29: "Bổ sung trước". Người dùng chọn sa
   Test: danh mục thật có ≥ 190 mã `since: 27`, ≥ 5 mã mỗi chủ đề, id và tên không trùng, `field`/`task`/`role` hợp lệ; mô phỏng 27–30 như trên;
   `validateTopics` xanh trên kho thật.
 
+### v12 — chia gói người soạn thành 4 phần (sau Đề 27)
+
+Người dùng chọn 2026-12-30: "Chọn A: chia 4 phần". Lý do: mục "Khung đã dùng" (AC-11-14) liệt kê mọi câu cùng dạng của toàn kho, nên gói lớn dần
+theo kho. Đo `start 11` trên kho tạm của test AC-11-5 ở bậc rút cuối (AC-11-22), gói p3: 97 295 ký tự (kho tới Đề 26) → 98 705 (Đề 27) →
+100 142 (Đề 28) → 103 002 (Đề 30). Từ Đề 28 `start` báo lỗi "chia phần — để sau" (AC-11-22). Bộ thật từ Đề 31 cũng sẽ chạm, vì gói nào cũng
+mang danh mục khung của cả kho.
+
+- **AC-11-31 (chia phần thi vượt ngưỡng thành 2 gói)** `start`: phần thi k (1–3) nào vẫn vượt 100 000 ký tự ở bậc rút cuối thì ô của phần
+  đó chia thành 2 gói người soạn tại một ranh giới dạng câu. Ô cùng dạng nằm cùng gói, nên mỗi gói chỉ mang "Khung đã dùng" của dạng trong gói.
+  Chọn ranh giới làm gói lớn hơn nhỏ nhất; mỗi gói con chạy lại bậc rút từ bậc 1. Ngưỡng 100 000 giữ nguyên. Phần chỉ có 1 dạng, hoặc gói con
+  vẫn vượt ở bậc cuối, thì `start` báo lỗi như cũ. Gói đánh số liên tục p1…pK theo thứ tự id (K = 3 + số phần bị chia, thường 4), nên mảnh
+  ghép lại vẫn đúng thứ tự câu; phiếu, đáp án và thứ tự câu không đổi. `start` ghi `tools/work/de-<n>/parts.json` = `{"parts": K}` và xoá
+  `pack-p<i>.md` cũ với i > K. Dòng in đổi thành "gói p1/…/pK = …". `merge` đọc `frag-p1…pK.json` (K từ `parts.json`; không có file thì
+  K = 3 như trước v12). `next` và `next-batch` đòi đủ K người soạn ("phần 1, 2, 3, 4").
+  Test: AC-11-5 đọc mọi gói p1…pK (K từ `parts.json`), mỗi gói ≤ 100 000, đủ 80 id, có mọi câu cũ cùng tình huống (test cũ chỉ đọc p1–p3:
+  đổi theo v12, không nới ngưỡng). Test mới hạ ngưỡng (`SET_PIPE_PACK_MAX`) để đúng một phần vượt ở bậc cuối → 4 gói, mỗi gói ≤ ngưỡng, ô
+  cùng dạng cùng gói, các gói ghép lại đúng 80 id theo thứ tự, "Khung đã dùng" mỗi gói chỉ có dạng trong gói, `parts.json` = 4, `next` in
+  "phần 1, 2, 3, 4", `merge` ghép 4 mảnh; ngưỡng nhỏ tới mức gói con vẫn vượt → `start` báo lỗi; thư mục không có `parts.json` → `merge`
+  đọc 3 mảnh.
+
 ## Luồng chạy
 
 ```mermaid
@@ -427,6 +447,7 @@ flowchart TD
   C27[v11: thêm ≥ 190 mã lớp since 27, 5/chủ đề, reviewer so với mã cũ] -.->|trước Đề 27| S0
   S0[v8: plan-set chọn mã lớp mới, tránh mã cấm/vượt lần] --> S
   S[set-pipe start n] --> P[3 gói ngữ cảnh + đáp án + phiếu]
+  P -.->|v12: phần vượt 100 000 ở bậc cuối| SP[chia phần đó tại ranh giới dạng → 2 gói, K = 4, parts.json; vẫn vượt thì báo lỗi] -.-> A
   P --> A[3 người soạn Opus, mỗi người 1 gói, tự chạy set-pipe check tới ✓]
   A --> M[set-pipe merge n → de-n.json draft + cảnh p2]
   M --> V[validate --set + set-pipe check n cả bộ, v8: + mã tránh/vượt lần]
@@ -466,6 +487,8 @@ flowchart TD
 - Đo token chỉ chính xác ở phần agent (thông báo `subagent_tokens`); phần phiên chính ước theo % hạn mức (bước 1 %). (thấp)
 
 - (v11) Mã mới đặt tên khác nhưng ý vẫn gần mã cũ, nên khung câu vẫn mòn. Giảm: reviewer so từng chủ đề, có agent kiểm khung như cũ. (trung bình)
+- (v12) Thêm 1 người soạn mỗi bộ (≈ +250k token) khi một phần bị chia. Gói con vẫn lớn dần theo kho; khi gói con cũng vượt, `start` lại báo lỗi và cần cách khác (lọc danh mục khung). (trung bình)
+- (v12) Ô cùng phần thi chia cho 2 người soạn nên ít thấy câu của nhau hơn → trùng dữ kiện trong bộ. Giảm: kiểm khung vẫn so câu mới với nhau. (thấp)
 - (v11) Lớp 27 chỉ đủ cho nhóm 27–30 (≤ 2 lần mỗi mã). Sau Đề 30 cần thêm lớp mới nếu còn làm bộ. (thấp)
 
 ## Câu hỏi mở

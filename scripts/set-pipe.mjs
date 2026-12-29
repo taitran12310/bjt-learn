@@ -1,7 +1,7 @@
 // SPEC-11: điều phối một bộ đề bằng một lệnh, in ngắn (≤ 15 dòng). Thư mục làm việc tools/work/de-<n>/ (gitignore).
-//   node scripts/set-pipe.mjs start <n>            phiếu giao việc + answers.json + 3 gói người soạn pack-p{1,2,3}.md
+//   node scripts/set-pipe.mjs start <n>            phiếu giao việc + answers.json + 3 gói người soạn pack-p{1,2,3}.md (v12: phần vượt ngưỡng chia đôi → pack-p1…pK, parts.json)
 //   node scripts/set-pipe.mjs check <n> [mảnh.json] máy kiểm một mảnh (người soạn tự chạy) hoặc cả de-<n>.json
-//   node scripts/set-pipe.mjs merge <n>            frag-p{1,2,3}.json → src/content/mock-sets/de-<n>.json (draft) + cảnh vào art-prompts.mjs
+//   node scripts/set-pipe.mjs merge <n>            frag-p1…pK.json (K từ parts.json, mặc định 3) → src/content/mock-sets/de-<n>.json (draft) + cảnh vào art-prompts.mjs
 //   node scripts/set-pipe.mjs review <n> <k>       gói duyệt vòng k: review-r<k>.json (câu chưa đủ 2 pass đúng hash)
 //   node scripts/set-pipe.mjs record <n> <k>       ghi r<k>-a.json, r<k>-b.json vào hồ sơ duyệt (từ chối cả lượt nếu sai)
 //   node scripts/set-pipe.mjs status <n>           dòng set-status của bộ
@@ -183,40 +183,66 @@ if (cmd === 'start') {
   // AC-11-14 (v6): bậc rút gọn khi gói vượt ngưỡng — dòng khung 90 → 60 ký tự, rồi trích câu cũ cùng tình huống 600 → 400 ký tự.
   // AC-11-14 (v6/v7): bậc rút dần; v7 thêm [60, 300] và [45, 300] trước khi báo lỗi chia phần.
   const TIERS = [[90, 600], [60, 600], [60, 400], [60, 300], [45, 300]];
-  for (const part of [1, 2, 3]) for (const [tier, [frameWidth, prevChars]] of TIERS.entries()) {
+  // Gói người soạn cho một nhóm ô (một phần thi, hoặc một nửa phần thi theo v12), bậc rút từ bậc 1.
+  const build = (rows, k) => {
+    let text = '';
+    for (const [frameWidth, prevChars] of TIERS) {
+      const L = [`# Gói người soạn Đề ${n}, phần ${k} (SPEC-11)`, '',
+        `Đọc kèm docs/pipeline/author-brief.md. Ghi kết quả vào tools/work/de-${n}/frag-p${k}.json, tự chạy`,
+        `\`node scripts/set-pipe.mjs check ${n} tools/work/de-${n}/frag-p${k}.json\` tới khi in "✓ không lỗi".`, '',
+        '## Ô được giao (đáp án đúng phải ở đúng vị trí `answer`)', '', '| Câu | Dạng | Level | Chủ đề | Tình huống | Lĩnh vực | Việc | Vai | answer |', '|---|---|---|---|---|---|---|---|---|',
+        ...rows.map((r) => `| ${r.id} | ${r.type} | ${r.level} | ${r.topic} | ${r.situation} | ${r.field} | ${r.task} | ${r.role} | ${answers[Number(r.id.split('-q')[1]) - 1]} |`), '',
+        '## Câu cũ cùng tình huống (phải khác: việc xảy ra, điểm kiểm, bố cục hình)', ''];
+      for (const r of rows) {
+        const prev = Object.entries(assign).filter(([key, v]) => v === r.situationId && !key.startsWith(`d${n}-`)).map(([key]) => byId.get(key)).filter(Boolean);
+        L.push(`### ${r.id} \`${r.situationId}\``, ...(prev.length ? prev.map((q) => `- ${compactQ(q, prevChars)}`) : ['- (chưa có)']), '');
+      }
+      // AC-11-14: mọi câu cùng dạng ở bộ khác và câu luyện, mỗi câu một dòng ý chính — tránh trùng khung khác mã tình huống.
+      L.push('## Khung đã dùng (mọi câu cùng dạng ở bộ khác; câu mới phải khác khung và điểm kiểm)', '');
+      for (const t of [...new Set(rows.map((r) => r.type))]) {
+        L.push(`### ${t}`, ...bank.filter((q) => q.type === t).map((q) => `- ${frameLine(q, frameWidth)}`), '');
+      }
+      L.push('## Câu mẫu định dạng (một câu đã phát hành cho mỗi dạng)', '');
+      for (const t of [...new Set(rows.map((r) => r.type))]) {
+        const q = example(t);
+        if (q) { const { review, ...rest } = q; L.push(`### ${t}`, '```json', JSON.stringify(rest), '```', ''); }
+      }
+      if (rows.some((r) => S.SCENE_TYPES.includes(r.type))) {
+        L.push('## Nhân vật và người phụ (cast / extras)', '', '```json', JSON.stringify({ CHARACTERS, EXTRAS }), '```', '',
+          '## Prompt cảnh mẫu (kiểu B, trường p2)', '', ...p2Samples.map(([key, v]) => `- \`${key}\`: ${JSON.stringify(v)}`), '');
+      }
+      text = L.join('\n');
+      if (text.length <= PACK_MAX) break; // AC-11-14: vượt thì rút bậc kế tiếp
+    }
+    return text;
+  };
+  // v12 AC-11-31: phần thi vẫn vượt ở bậc cuối → chia 2 gói tại ranh giới dạng (ô cùng dạng cùng gói), chọn ranh giới làm gói lớn hơn nhỏ nhất.
+  // Số gói tạm (chưa đánh số lại) không ảnh hưởng độ dài quá vài ký tự; độ dài cuối được đo lại sau khi đánh số.
+  const groups = [];
+  for (const part of [1, 2, 3]) {
     const rows = plan.filter((r) => r.part === part);
-    const L = [`# Gói người soạn Đề ${n}, phần ${part} (SPEC-11)`, '',
-      `Đọc kèm docs/pipeline/author-brief.md. Ghi kết quả vào tools/work/de-${n}/frag-p${part}.json, tự chạy`,
-      `\`node scripts/set-pipe.mjs check ${n} tools/work/de-${n}/frag-p${part}.json\` tới khi in "✓ không lỗi".`, '',
-      '## Ô được giao (đáp án đúng phải ở đúng vị trí `answer`)', '', '| Câu | Dạng | Level | Chủ đề | Tình huống | Lĩnh vực | Việc | Vai | answer |', '|---|---|---|---|---|---|---|---|---|',
-      ...rows.map((r) => `| ${r.id} | ${r.type} | ${r.level} | ${r.topic} | ${r.situation} | ${r.field} | ${r.task} | ${r.role} | ${answers[Number(r.id.split('-q')[1]) - 1]} |`), '',
-      '## Câu cũ cùng tình huống (phải khác: việc xảy ra, điểm kiểm, bố cục hình)', ''];
-    for (const r of rows) {
-      const prev = Object.entries(assign).filter(([k, v]) => v === r.situationId && !k.startsWith(`d${n}-`)).map(([k]) => byId.get(k)).filter(Boolean);
-      L.push(`### ${r.id} \`${r.situationId}\``, ...(prev.length ? prev.map((q) => `- ${compactQ(q, prevChars)}`) : ['- (chưa có)']), '');
+    if (build(rows, part).length <= PACK_MAX) { groups.push(rows); continue; }
+    const types = [...new Set(rows.map((r) => r.type))];
+    let best = null;
+    for (let i = 1; i < types.length; i += 1) {
+      const a = rows.filter((r) => types.indexOf(r.type) < i);
+      const b = rows.filter((r) => types.indexOf(r.type) >= i);
+      const size = Math.max(build(a, part).length, build(b, part).length);
+      if (!best || size < best.size) best = { size, a, b };
     }
-    // AC-11-14: mọi câu cùng dạng ở bộ khác và câu luyện, mỗi câu một dòng ý chính — tránh trùng khung khác mã tình huống.
-    L.push('## Khung đã dùng (mọi câu cùng dạng ở bộ khác; câu mới phải khác khung và điểm kiểm)', '');
-    for (const t of [...new Set(rows.map((r) => r.type))]) {
-      L.push(`### ${t}`, ...bank.filter((q) => q.type === t).map((q) => `- ${frameLine(q, frameWidth)}`), '');
-    }
-    L.push('## Câu mẫu định dạng (một câu đã phát hành cho mỗi dạng)', '');
-    for (const t of [...new Set(rows.map((r) => r.type))]) {
-      const q = example(t);
-      if (q) { const { review, ...rest } = q; L.push(`### ${t}`, '```json', JSON.stringify(rest), '```', ''); }
-    }
-    if (rows.some((r) => S.SCENE_TYPES.includes(r.type))) {
-      L.push('## Nhân vật và người phụ (cast / extras)', '', '```json', JSON.stringify({ CHARACTERS, EXTRAS }), '```', '',
-        '## Prompt cảnh mẫu (kiểu B, trường p2)', '', ...p2Samples.map(([k, v]) => `- \`${k}\`: ${JSON.stringify(v)}`), '');
-    }
-    const text = L.join('\n');
-    if (text.length > PACK_MAX && tier < TIERS.length - 1) continue; // AC-11-14: rút bậc kế tiếp
-    writeFileSync(join(W, `pack-p${part}.md`), text);
-    sizes.push(text.length);
-    break;
+    if (best) groups.push(best.a, best.b); else groups.push(rows);
   }
-  console.log(`de-${n}: phiếu ${plan.length} ô, answers 0..3 = ${[0, 1, 2, 3].map((i) => answers.filter((a) => a === i).length).join('/')}, gói p1/p2/p3 = ${sizes.join('/')} ký tự → tools/work/de-${n}/`);
-  if (sizes.some((x) => x > PACK_MAX)) fail(`Gói vượt ${PACK_MAX} ký tự (AC-11-14): chia phần cho nhiều người soạn hơn`);
+  const ids = groups.flat().map((r) => r.id);
+  if (ids.join() !== plan.map((r) => r.id).join()) fail('✗ chia gói làm đổi thứ tự câu (AC-11-31)');
+  for (const [i, rows] of groups.entries()) {
+    const text = build(rows, i + 1);
+    writeFileSync(join(W, `pack-p${i + 1}.md`), text);
+    sizes.push(text.length);
+  }
+  for (let i = groups.length + 1; i <= 9; i += 1) rmSync(join(W, `pack-p${i}.md`), { force: true });
+  wr(join(W, 'parts.json'), { parts: groups.length });
+  console.log(`de-${n}: phiếu ${plan.length} ô, answers 0..3 = ${[0, 1, 2, 3].map((i) => answers.filter((a) => a === i).length).join('/')}, gói ${sizes.map((_, i) => `p${i + 1}`).join('/')} = ${sizes.join('/')} ký tự → tools/work/de-${n}/`);
+  if (sizes.some((x) => x > PACK_MAX)) fail(`Gói vượt ${PACK_MAX} ký tự (AC-11-14/31): chia đôi phần thi vẫn vượt, cần cách khác`);
 } else if (cmd === 'check') {
   const c = loadContent(root);
   const { MOCK_SCENES, p2Errors, scenePrompt } = await art();
@@ -281,7 +307,7 @@ if (cmd === 'start') {
 } else if (cmd === 'merge') {
   // v9: merge ghi art-prompts.mjs — không chạy khi agent sửa của nhóm đang ghi file chung.
   if (batch && existsSync(join(batch.dir, 'fixer.json'))) fail(`✗ đang có agent sửa (${join('tools/work', batch.name, 'fixer.json')}): chờ xong rồi merge`);
-  const frags = [1, 2, 3].map((p) => rd(join(W, `frag-p${p}.json`)));
+  const frags = packParts().map((p) => rd(join(W, `frag-p${p}.json`)));
   const head = existsSync(setFile) ? Object.fromEntries(Object.entries(rd(setFile)).filter(([k]) => k !== 'questions')) : {
     id: `de-${n}`, name: `Đề ${n}`, title: `Đề thi thử BJT số ${n}: 80 câu có giải thích`,
     metaDescription: `Đề thi thử BJT số ${n} của BJT-Learn: 80 câu tự soạn theo đúng cấu trúc đề thật (nghe, nghe-đọc, đọc), đồng hồ từng phần, giải thích bằng tiếng Việt.`,
@@ -358,13 +384,20 @@ if (cmd === 'start') {
   console.log(out.split('\n').find((l) => l.startsWith(`de-${n} `)) ?? `de-${n}: chưa có`);
 } else fail(`Lệnh lạ: ${cmd}`);
 
+// v12 AC-11-31: số gói người soạn của bộ (parts.json do start ghi; thư mục cũ không có file → 3).
+function packParts() {
+  const f = join(W, 'parts.json');
+  const k = existsSync(f) ? Number(rd(f).parts) : 3;
+  return Array.from({ length: k }, (_, i) => i + 1);
+}
+
 // AC-11-15: bước kế tiếp suy từ trạng thái file (đọc lại được ở phiên mới, không cần ngữ cảnh cũ).
 function nextStep() {
   const cmdline = (x) => `node scripts/set-pipe.mjs ${x}`;
   const w = (f) => `tools/work/de-${n}/${f}`;
   if (!existsSync(setFile) && !existsSync(join(W, 'plan.md'))) return [`Chạy: ${cmdline(`start ${n}`)}`];
   if (!existsSync(setFile)) {
-    const miss = [1, 2, 3].filter((p) => !existsSync(join(W, `frag-p${p}.json`)));
+    const miss = packParts().filter((p) => !existsSync(join(W, `frag-p${p}.json`)));
     if (miss.length) return [`Giao người soạn (Opus, agent riêng, song song) phần ${miss.join(', ')}:`, `  prompt: "Bạn là người soạn phần <k> của Đề ${n}. Repo: ${root}. Làm đúng docs/pipeline/author-brief.md với gói ${w('pack-p<k>.md')}; kết quả ${w('frag-p<k>.json')}."`];
     return [`Chạy: ${cmdline(`merge ${n}`)} rồi ${cmdline(`check ${n}`)}`];
   }

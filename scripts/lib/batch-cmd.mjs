@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdtempSync, mkdirSync } from 'node:fs';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { loadContent } from './load.mjs';
 import { parseRange, batchCap, groupFor, slotTypes, situationErrors, sharedPairs, distributeFrames, framesErrors, frameCard, shardLines, filterTopics, filterScenes } from './pipe.mjs';
 import * as S from '../../src/lib/schema.mjs';
@@ -279,7 +279,11 @@ export async function runBatch(root, argv) {
     git(['add', '--', ...files]);
     const drop = b.sets.filter((m) => m !== n && !isLanded(root, m));
     for (const [p, f] of [['src/content/mock-sets/_topics.json', filterTopics], ['scripts/art-prompts.mjs', filterScenes]]) {
-      const sha = git(['hash-object', '-w', '--stdin'], { input: f(readFileSync(join(root, p), 'utf8'), drop) }).trim();
+      // Băm qua file tạm, không qua stdin: `git hash-object --stdin` dưới execFileSync({ input }) có lúc treo vĩnh viễn (land 19/20/28, 2026-12-30).
+      const tf = join(mkdtempSync(join(tmpdir(), 'land-blob-')), 'blob');
+      writeFileSync(tf, f(readFileSync(join(root, p), 'utf8'), drop));
+      let sha;
+      try { sha = git(['hash-object', '-w', '--no-filters', '--', tf]).trim(); } finally { rmSync(dirname(tf), { recursive: true, force: true }); }
       git(['update-index', '--add', '--cacheinfo', `100644,${sha},${p}`]);
     }
     // (4) npm test trên cây của chỉ mục (worktree tạm), rồi mới in lệnh commit.

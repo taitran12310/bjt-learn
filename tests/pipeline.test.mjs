@@ -203,7 +203,10 @@ test('AC-11-5: set-pipe start — gói đủ ô, có mọi câu cũ cùng tình 
   assert.match(pipe(tmp, 'start', '11'), /phiếu 80 ô, answers 0..3 = 20\/20\/20\/20/);
   const assign = JSON.parse(readFileSync(join(tmp, 'src/content/mock-sets/_topics.json'), 'utf8')).assign;
   let all = '';
-  for (const p of [1, 2, 3]) {
+  // v12 AC-11-31: đọc mọi gói p1…pK (K từ parts.json), không chỉ p1–p3.
+  const K = JSON.parse(readFileSync(join(tmp, 'tools/work/de-11/parts.json'), 'utf8')).parts;
+  assert.ok(K >= 3 && K <= 6, `K = ${K}`);
+  for (let p = 1; p <= K; p += 1) {
     const t = readFileSync(join(tmp, `tools/work/de-11/pack-p${p}.md`), 'utf8');
     assert.ok(t.length <= 100000, `p${p} ${t.length}`);
     all += t;
@@ -317,6 +320,61 @@ test('AC-11-14: vượt ngưỡng thì rút dòng khung còn 60 ký tự; vẫn 
   assert.ok(p3.split('\n').filter((l) => /^- [a-z0-9]+-q\d+: /.test(l)).every((l) => l.length <= 62));
   const t3 = tmpRoot({ legacy: true });
   assert.throws(() => execFileSync('node', [join(t3, 'scripts/set-pipe.mjs'), 'start', String(NEW)], { cwd: t3, stdio: 'pipe', env: { ...process.env, SET_PIPE_ROOT: t3, SET_PIPE_PACK_MAX: '20000' } }), /vượt 20000/);
+});
+
+// v12 AC-11-31: hạ ngưỡng từng bước (mỗi lần dưới gói lớn nhất) tới khi đúng một phần thi bị chia → 4 gói.
+test('AC-11-31: phần thi vượt ngưỡng ở bậc cuối thì chia 2 gói tại ranh giới dạng; merge/next đọc K gói; gói con vẫn vượt thì báo lỗi', () => {
+  const run = (cap) => {
+    const t = tmpRoot({ legacy: true });
+    let out = '';
+    try { out = execFileSync('node', [join(t, 'scripts/set-pipe.mjs'), 'start', String(NEW)], { cwd: t, stdio: 'pipe', encoding: 'utf8', env: { ...process.env, SET_PIPE_ROOT: t, SET_PIPE_PACK_MAX: String(cap) } }); } catch (e) { out = `${e.stdout}${e.stderr}`; }
+    const W = join(t, `tools/work/de-${NEW}`);
+    const K = JSON.parse(readFileSync(join(W, 'parts.json'), 'utf8')).parts;
+    const packs = Array.from({ length: K }, (_, i) => readFileSync(join(W, `pack-p${i + 1}.md`), 'utf8'));
+    return { t, W, K, packs, out };
+  };
+  let r = run(10_000_000);
+  assert.equal(r.K, 3);
+  let guard = 0;
+  let cap = 10_000_000;
+  while (r.K === 3 && guard < 40) { cap = Math.max(...r.packs.map((x) => x.length)) - 1; r = run(cap); guard += 1; }
+  assert.equal(r.K, 4, `không chạm 4 gói sau ${guard} lượt`);
+  assert.ok(!/Gói vượt/.test(r.out), r.out);
+  assert.ok(r.packs.every((x) => x.length <= cap), 'mỗi gói ≤ ngưỡng');
+  assert.match(r.out, /gói p1\/p2\/p3\/p4 = /);
+  const plan = parsePlan(readFileSync(join(r.W, 'plan.md'), 'utf8'));
+  const idsOf = (txt) => [...txt.split('## Ô được giao')[1].split('## Câu cũ cùng tình huống')[0].matchAll(/^\| (d\d+-q\d+) \|/gm)].map((m) => m[1]);
+  const per = r.packs.map(idsOf);
+  assert.deepEqual(per.flat(), plan.map((x) => x.id), 'ghép lại đúng 80 id theo thứ tự');
+  const typeOf = new Map(plan.map((x) => [x.id, x.type]));
+  const typesOf = per.map((ids) => new Set(ids.map((id) => typeOf.get(id))));
+  for (let i = 0; i < typesOf.length; i += 1) for (let j = i + 1; j < typesOf.length; j += 1) {
+    for (const ty of typesOf[i]) assert.ok(!typesOf[j].has(ty), `dạng ${ty} nằm ở 2 gói`);
+  }
+  r.packs.forEach((txt, i) => {
+    const frame = txt.split('## Khung đã dùng')[1].split('## Câu mẫu định dạng')[0];
+    const heads = [...frame.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
+    assert.deepEqual(new Set(heads), typesOf[i], `khung gói p${i + 1} chỉ có dạng của gói`);
+    assert.match(txt, new RegExp(`frag-p${i + 1}\\.json`));
+  });
+  // next đòi 4 người soạn; đủ 3 mảnh vẫn đòi phần 4
+  assert.match(pipe(r.t, 'next', String(NEW)), /phần 1, 2, 3, 4:/);
+  for (const k of [1, 2, 3]) writeFileSync(join(r.W, `frag-p${k}.json`), '[]');
+  assert.match(pipe(r.t, 'next', String(NEW)), /phần 4:/);
+  // merge đọc đủ 4 mảnh: chỉ frag-p4 có 1 câu → "có 1/80" (merge chỉ đọc 3 mảnh sẽ in "có 0/80")
+  const out = (f) => { try { f(); return ''; } catch (e) { return `${e.stdout}${e.stderr}`; } };
+  writeFileSync(join(r.W, 'frag-p4.json'), JSON.stringify({ questions: [{ id: per[3][0] }] }));
+  assert.match(out(() => pipe(r.t, 'merge', String(NEW))), /có 1\/80/);
+  // gói con vẫn vượt → start báo lỗi
+  const tiny = run(20000);
+  assert.match(tiny.out, /Gói vượt 20000/);
+  // thư mục không có parts.json → merge đọc 3 mảnh (bỏ qua frag-p4 có 1 câu)
+  rmSync(join(r.W, 'parts.json'));
+  assert.match(out(() => pipe(r.t, 'merge', String(NEW))), /có 0\/80/);
+  // start lại với ngưỡng rộng → 3 gói, pack-p4.md cũ bị xoá
+  execFileSync('node', [join(r.t, 'scripts/set-pipe.mjs'), 'start', String(NEW)], { cwd: r.t, stdio: 'pipe', env: { ...process.env, SET_PIPE_ROOT: r.t, SET_PIPE_PACK_MAX: '10000000' } });
+  assert.equal(JSON.parse(readFileSync(join(r.W, 'parts.json'), 'utf8')).parts, 3);
+  assert.ok(!existsSync(join(r.W, 'pack-p4.md')), 'pack-p4.md thừa phải bị xoá');
 });
 
 test('AC-11-14 (v6): dòng khung 60 vẫn vượt thì trích câu cũ cùng tình huống còn ≤ 400 ký tự', () => {
