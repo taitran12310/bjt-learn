@@ -7430,5 +7430,253 @@
     "result": "pass",
     "notes": "Hội thoại tự nhiên, đúng J3, kính ngữ đúng (受け付けています/いただければ結構です), furigana đúng. Một đáp án đúng duy nhất (まず誘ってみます); nhiễu sai rõ: nộp danh sách 6 người phòng KD chưa đủ điều kiện 2 bộ phận, đặt nhà thi đấu chỉ sau khi đăng ký, thêm người phòng KD không giải quyết điều kiện. Giải thích đúng dữ kiện. Khác khung d22-q36 (xem thử CLB không cần đơn) và d24-q74 (phí hội); không còn khung nghỉ/về sớm của d17-q39, d13-q43; không trùng dữ kiện trong Đề 28. Prompt và scene.vi khớp (2 người, nam ngồi giơ ngón trỏ, nữ đứng ôm sổ trơn), hình không ủng hộ nhiễu. Góp ý nhỏ: scene.vi chưa nêu áo sơ mi trắng như p2, không ảnh hưởng.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q01",
+    "hash": "287a31d69e76d50371b6e5a7ee81a1300301ede42618cb56300263c76e1a1934",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Một người, hành động 重ねて片付ける rõ; nhiễu (ngồi đọc, bày giấy, kéo rèm) đều bị scene loại. Khác d6-q05/d25-q01.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q02",
+    "hash": "62d88f4298ec5ec486ad250172b6d93416cfee28bc75ab87b14e1406dd0143fe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ai cầm bút/ai giải thích rõ; scene và p2 khớp, 2 người.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q03",
+    "hash": "e4649e263ccc20f11a6db5296848366c36501e7a2d171ffb34ec76d6a100b728",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Cử chỉ hai ngón tay + ghi sổ; không điện thoại/màn hình nên nhiễu 2,3 sai rõ. Khác d26-q04.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q04",
+    "hash": "7df77ea82867066c00bd95cd3b8340a7fac429a76adfb92ce5bc8c4286efa5f9",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Cửa đóng, lòng bàn tay hướng khách; scene/p2 khớp vị trí trái/phải.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q05",
+    "hash": "27e426b68cb608383cdfa4092b8b5710990b6530c98241724789bd1854a3ebf6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ống nghe trên máy, nữ tay trái trống: nhiễu 0,2 sai rõ. Khác d24-q04, d25-q05.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q06",
+    "hash": "ab14bfe32adc33c3f5d9c11ccd94767c7d3fa012d290426fc2914a2d45facadf",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kính ngữ 確認させていただけますか đúng; nhiễu rõ. Khác d7-q09 (hỏi đã đến chưa).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q07",
+    "hash": "3fab07c5d57c2760fad17311de1772381e6d6c9dad7602492dfdd930a103b7c3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đúng vai người nhận giải; nhiễu ご苦労さま/kiêu ngạo/chúc người khác rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q08",
+    "hash": "ef01fcf1015e436d2f11b7560b04b1a6a6307f366e38bd4df89f73bce16c7310",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Giọng cấp trên tự nhiên (～てもらえないかな); nhiễu đảo vai rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q09",
+    "hash": "4091da3c9a23d1ee729940e33a225da967008433d60321a2b087458eecd30db3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Điểm kiểm ていただけると助かる vs てあげてください rõ; nhiễu ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q10",
+    "hash": "e069ac49ed0275bd08d525747db5110a0a303b4835472d938c495b92cafad338",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Giờ 10–16 và kênh email ngoài giờ; mỗi nhiễu sai một dữ kiện.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q11",
+    "hash": "46d9a47e14f0381eb28e594bd201201542fd85c17f87b69f7d4ad6b344e72732",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Thứ tự báo an toàn rồi báo không đến được; bẫy kính ngữ phương án 3 rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q12",
+    "hash": "76211efa4477c6efe87f7fe9dfb1b5b622fe7d5810e2b7ab5794c568ac09a73c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Nêu lô + hạn + nhờ ưu tiên xuất; nhiễu sai dữ kiện rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q13",
+    "hash": "39e2122c2dee69e85cbddcaeb5cebe1d7ddd5780dd6ad217b9ba04aaff26370b",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "20% × 60 vạn = 12 vạn, gồm thay linh kiện; nhiễu sai rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q14",
+    "hash": "5517005deb9e2509212e9af8373c8276ea9b394568c03afb8b5452742c7df196",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chọn B + đề nghị làm mềm lời; nhiễu mỗi cái lệch một ý. J1 hợp.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q15",
+    "hash": "3bb941e75b0e3cd26bda82c013aa1f1dd2bb6cb13248eab80bdebdbc9fda20d6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Không níu kéo, mời góp ý thật lòng; nhiễu rõ. Góp ý nhỏ: phương án đúng lặp gần nguyên câu 引き止めるつもりはない của stem, nhưng các nhiễu cũng mở đầu bằng こちらこそ nên không thành mẹo.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q16",
+    "hash": "aee6177a981a9743c398997507bd67575335473e533fb4841c2aaa21316a92d6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "まずそれを読んでおいて rõ; nhiễu đều đã xong/không ai nói.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q17",
+    "hash": "0bd606b32cf84b63ebe9faf4fdf2529b0244431e773ff5312433483530319fdb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Ono nhận lời báo nhà thầu; nhiễu rõ. Khác q27 cùng bộ (dữ kiện khác).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q18",
+    "hash": "74b2dd7c32902911e3c0c50f51a6e44f38b64123a829c06d0d5a6571ba76ab1a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Phân công rõ: Kato = máy chiếu + máy ảnh. Góp ý: giải thích phương án 0 viết \"phòng tổng vụ không kiểm\" nhưng hội thoại không nói phòng mình là tổng vụ; nên sửa thành \"phòng mình (うち) không kiểm máy tính\".",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q19",
+    "hash": "db64dfa4c2128263f54881218001617335ce3c1825dc03ca8d5c2b42ebbc1826",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "測れる温度の範囲から検討 → -40 độ; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q20",
+    "hash": "bbf2bd4b12c42dda014051dcdf2963d50d69d8038f3f36ac4157bc7740d8e7db",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Kết hợp hai quyết định (bộ với khăn + cạnh quầy); nhiễu mỗi cái sai một nửa. Ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q21",
+    "hash": "40690eb91f4963bccc0aa529104d76abad913c0a2ee76cce66de413fb8c6d496",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chủ đề \"công ty thế nào với khách/xã hội\"; nhiễu dùng chi tiết trong bài nhưng sai vai trò. Ổn.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q22",
+    "hash": "52f07ad0d598dc02fac0bdf1ff9f5c461b63e3533ecfff72ec1129db9a11b799",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Gặp trực tiếp bàn hạn giao trước khi quyết; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q23",
+    "hash": "cf67dc3232f058ff8ed3f43503bb4042914778d03e7a82ccbd7eea764efa0dbe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Suy từ ưu tiên của người gọi → 8 giờ rưỡi, phòng riêng, suất rút gọn; ma trận nhiễu tốt.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q24",
+    "hash": "5fda53cab59c77f53993a1c24d26cee68a24227a83ccc8d6827fa0aea04753ce",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Không xác minh được → cúp máy gọi lại số đăng ký; bác ý chuyển cấp trên. 下(しも)4桁 đọc đúng.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q25",
+    "hash": "111f512abe845ec49a5aedd4fef5efcfd62e8d7847931ef4440da1db29a867c6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Yêu cầu viết lại kế hoạch lấy kinh nghiệm làm trục; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q26",
+    "hash": "dfe1388e263f52419387914e82dc585b2e675204853b9fedb89bb8648c3ac724",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Việc đầu tiên chụp ảnh; liên lạc Kimura do cấp trên làm. Hình (cầm máy ảnh) hỗ trợ đáp án, không ủng hộ nhiễu.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q27",
+    "hash": "447e1e2fce502bdc897090e47f0d4534ba1d653482ba2459bf7bac6f6bfe64b4",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "frameSuspect q17: khác dữ kiện (q17 tiếng ồn/giữ yên; q27 vào cửa phụ, gọi di động để mở). Không trùng. Đáp án rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q28",
+    "hash": "bd7b01d6873d7e85095dbace73d35bee00defba76eccd6bac18ca9f7436cb89d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Thời gian (họp đến 12h, quán đông sau 12h) → mua cơm hộp ăn phòng nghỉ; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q29",
+    "hash": "4f391b6f7c62993661d22617084a4e8d7a05e16e4d15a122865766717723a0c6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Thứ tự thủ tục đổi họ rõ; nhiễu đều có căn cứ loại trong hội thoại.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q30",
+    "hash": "9c36aefcfe3e6802afbbac3cb6211ea537535d7175d7a33e5f2cf9f9c3a99b27",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Tiêu chí sửa chữa → チャオ; hỏi 1 năm + mục tiêu doanh số; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q26",
+    "hash": "17f1a6509ae7a20f9a485031bc42130bc9ff0513abff5d43d453a0835f7af8a6",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã sửa lỗi vòng 1: cảnh chuyển sang bàn trưởng ban, không có ghế/máy ảnh, khớp lời thoại (ghế vẫn ở phòng thử); scene.vi và p2 cùng một hình, Exactly 2 khớp, hình không gợi ý phương án nào. Hội thoại tự nhiên, J4 ổn; furigana 1万回/8千回目 đúng. Đáp án 2 duy nhất (まず写真を撮っておいて); nhiễu 0 (trưởng ban tự liên lạc), 1 (quyết sau khi bàn), 3 (không nhắc) sai rõ. Explanation đúng dữ kiện. Khác d25-q29 (bên nào làm lại mẫu) và d3-q38; không thấy câu cũ nào cùng khung ghế nứt + việc làm trước.",
+    "date": "2026-12-29"
   }
 ]

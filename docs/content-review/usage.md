@@ -576,3 +576,19 @@ Tổng ~3,61M. Vòng 1 fail 4/80.
 
 Tổng ~3,37M. Vòng 1 fail 3/80.
 
+## Đề 29 (SPEC-11 v11, nhóm 27–30)
+
+| Bước | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn 3 phần (song song cùng cả nhóm) | 3 | 740 504 | p1 242 257, p2 268 415, p3 229 832 |
+| Kiểm khung nhóm (lượt chung 27–30, chia đều 4 bộ) | 5/4 | ~176 000 | nghi 13 câu / 16 cặp |
+| Sửa khung | 1 | 131 422 | viết lại q01/q27/q33, giữ 10 (gồm q39/q77, đối ứng d27-q77/q39 do Đề 27 viết lại) |
+| Kiểm lại khung `pre` (2 mảnh) | 2 | 286 571 | nghi q27/q33 |
+| Sửa khung lần 2 | 1 | 92 580 | viết lại q27 (cửa phụ cho nhà thầu), giữ q33 |
+| Kiểm lại khung q27 (thêm) | 2 | 253 977 | 0 nghi |
+| Duyệt vòng 1 (80 mục) | 2 | 514 635 | a 265 624 fail q26 (hình mâu thuẫn lời thoại, máy ảnh lộ đáp án), b 249 011 pass hết |
+| Sửa q26 (chung agent với sửa khung Đề 30) | ½ | ~63 400 | chuyển cảnh sang bàn trưởng ban |
+| Kiểm lại khung `r1` (q26) | 2 | 253 929 | 0 nghi |
+| Duyệt vòng 2 | 2 | 124 317 | pass |
+
+Tổng ~2,64M. Vòng 1 fail 1/80.

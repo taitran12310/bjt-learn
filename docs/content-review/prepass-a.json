@@ -7430,5 +7430,253 @@
     "result": "pass",
     "notes": "Hội thoại tự nhiên, kính ngữ đúng mức J3 (でしたら/結構です), furigana đúng (一つ=ひと, 5人=ごにん, 学生時代=がくせいじだい). Đáp án 0 khớp 「まず誘ってみます」; nhiễu 1 (nộp ngay danh sách 6 người phòng KD), 2 (đặt nhà thi đấu trước khi đăng ký), 3 (thêm người cùng phòng KD) sai rõ theo audio. Giải thích đúng, trích dẫn có trong audio. Khác khung với d22-q36 (xem thử CLB không cần đơn) và d24-q74 (phí CLB); không còn khung xin nghỉ/về sớm như d17-q39, d13-q43. Không trùng dữ kiện trong bộ. scene.vi và p2 tả cùng hình, Exactly 2 khớp; hình trung tính, không ủng hộ nhiễu. Góp ý nhỏ: đáp án lặp động từ 誘う trong audio, chấp nhận được với dạng nghe.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q01",
+    "hash": "287a31d69e76d50371b6e5a7ee81a1300301ede42618cb56300263c76e1a1934",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đúng một đáp án (いすを重ねて片付けています); nhiễu bị hình loại rõ (bàn trống, rèm buộc gọn, đứng). scene.vi khớp p2, Exactly 1. Khác d6-q05 (dán áp phích).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q02",
+    "hash": "62d88f4298ec5ec486ad250172b6d93416cfee28bc75ab87b14e1406dd0143fe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ai cầm bút/ai giải thích rõ; 年配の男性 hợp với nam trung niên tóc muối tiêu. scene.vi = p2, Exactly two, cả hai ngồi.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q03",
+    "hash": "e4649e263ccc20f11a6db5296848366c36501e7a2d171ffb34ec76d6a100b728",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cử chỉ hai ngón tay + người đứng ghi sổ; nhiễu loại rõ (không màn hình, không điện thoại, không đưa sổ). Khác d26-q04/d6-q03.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q04",
+    "hash": "7df77ea82867066c00bd95cd3b8340a7fac429a76adfb92ce5bc8c4286efa5f9",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Cửa đóng, lễ tân giơ lòng bàn tay; nhiễu mở cửa/vào phòng bị hình loại. p2 khớp scene.vi.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q05",
+    "hash": "27e426b68cb608383cdfa4092b8b5710990b6530c98241724789bd1854a3ebf6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ống nghe còn trên máy, nữ tay trái trống nên các nhiễu bị loại; khác d24-q04 (cúi đầu) và d25-q05.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q06",
+    "hash": "ab14bfe32adc33c3f5d9c11ccd94767c7d3fa012d290426fc2914a2d45facadf",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kính ngữ đúng (確認させていただけますか); nhiễu rõ. Khác d7-q09 (hỏi email đã đến chưa).",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q07",
+    "hash": "3fab07c5d57c2760fad17311de1772381e6d6c9dad7602492dfdd930a103b7c3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Người nhận giải cảm ơn; bẫy ご苦労さま/kiêu ngạo/chúc mừng người khác rõ. Exactly four khớp mô tả.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q08",
+    "hash": "ef01fcf1015e436d2f11b7560b04b1a6a6307f366e38bd4df89f73bce16c7310",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Lời trưởng ban với cấp dưới thân mật tự nhiên (引き受けてもらえないかな); nhiễu đảo vai rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q09",
+    "hash": "4091da3c9a23d1ee729940e33a225da967008433d60321a2b087458eecd30db3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Chiều lợi ích ていただけると助かります vs てあげてください rõ; hình khớp.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q10",
+    "hash": "e069ac49ed0275bd08d525747db5110a0a303b4835472d938c495b92cafad338",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Giờ 10–16 và kênh email ngoài giờ; nhiễu sai dữ kiện rõ. Khác d25-q09.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q11",
+    "hash": "46d9a47e14f0381eb28e594bd201201542fd85c17f87b69f7d4ad6b344e72732",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Báo an toàn rồi báo không đến được; bẫy kính ngữ cho tàu/cho mình rõ. Hình khớp.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q12",
+    "hash": "76211efa4477c6efe87f7fe9dfb1b5b622fe7d5810e2b7ab5794c568ac09a73c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Pass. Góp ý văn phong: người nghe là 営業部, việc muốn nhờ là 'bán trước'; 出荷はこちらを優先 hơi thiên về việc của kho — có thể đổi thành こちらのロットから優先して販売していただけないでしょうか cho sát stem.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q13",
+    "hash": "39e2122c2dee69e85cbddcaeb5cebe1d7ddd5780dd6ad217b9ba04aaff26370b",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "60万×20%=12万 khớp audio; nhiễu 12%/thay đổi theo số lần/không gồm linh kiện rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q14",
+    "hash": "5517005deb9e2509212e9af8373c8276ea9b394568c03afb8b5452742c7df196",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Chọn B vì đúng điểm mạnh + đề nghị mềm lời; nhiễu rõ. Khác d8-q11/d25-q13.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q15",
+    "hash": "3bb941e75b0e3cd26bda82c013aa1f1dd2bb6cb13248eab80bdebdbc9fda20d6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Không níu kéo, mời góp ý thật lòng; nhiễu níu kéo/gạt ý kiến rõ. Hình khớp.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q16",
+    "hash": "aee6177a981a9743c398997507bd67575335473e533fb4841c2aaa21316a92d6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Việc làm trước tiên là đọc biên bản; nhiễu rõ. Khác d5-q22.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q17",
+    "hash": "0bd606b32cf84b63ebe9faf4fdf2529b0244431e773ff5312433483530319fdb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Báo nhà thầu giữ yên sáng ngày kia; nhiễu rõ. Khác d14-q16.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q18",
+    "hash": "74b2dd7c32902911e3c0c50f51a6e44f38b64123a829c06d0d5a6571ba76ab1a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Phân công máy chiếu + máy ảnh rõ. Nhỏ: ex0 nói 'phòng tổng vụ' nhưng audio không nêu tên phòng (chỉ うちは) — có thể sửa thành 'bộ phận của trưởng ban'.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q19",
+    "hash": "db64dfa4c2128263f54881218001617335ce3c1825dc03ca8d5c2b42ebbc1826",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Việc xem xét trước tiên = dải nhiệt độ −40 độ; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q20",
+    "hash": "bbf2bd4b12c42dda014051dcdf2963d50d69d8038f3f36ac4157bc7740d8e7db",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Kết hợp hai quyết định (bán theo bộ + chuyển cạnh quầy); nhiễu mỗi cái sai một vế.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q21",
+    "hash": "40690eb91f4963bccc0aa529104d76abad913c0a2ee76cce66de413fb8c6d496",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Chủ đề tập trung: công ty muốn là gì với khách hàng/xã hội; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q22",
+    "hash": "52f07ad0d598dc02fac0bdf1ff9f5c461b63e3533ecfff72ec1129db9a11b799",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Gặp trực tiếp bàn hạn giao trước khi quyết; nhiễu rõ. Khác d7-q24.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q23",
+    "hash": "cf67dc3232f058ff8ed3f43503bb4042914778d03e7a82ccbd7eea764efa0dbe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Suy luận ưu tiên của người gọi → 8 giờ rưỡi phòng riêng, suất rút gọn; đúng một đáp án. Ghi chú nhỏ: hình anh đứng ngay trước cửa nhà hàng lúc chập tối mà lại gọi điện cho nhà hàng hơi lạ, không ảnh hưởng đáp án.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q24",
+    "hash": "5fda53cab59c77f53993a1c24d26cee68a24227a83ccc8d6827fa0aea04753ce",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Không xác minh được → cúp máy gọi lại số đăng ký; {下|しも}4桁 đọc đúng. Exactly three khớp.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q25",
+    "hash": "111f512abe845ec49a5aedd4fef5efcfd62e8d7847931ef4440da1db29a867c6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Viết lại kế hoạch lấy kinh nghiệm công việc làm trục; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q26",
+    "hash": "dfe1388e263f52419387914e82dc585b2e675204853b9fedb89bb8648c3ac724",
+    "reviewer": "reviewer-a",
+    "result": "fail",
+    "notes": "Hình mâu thuẫn hội thoại: trưởng ban hỏi そのいすは、まだ試験室にありますか và cô đáp 試験の機械の上に置いたままです (tức hai người KHÔNG ở phòng thử), nhưng scene.vi/p2 vẽ cả hai đứng trong phòng thử cạnh chiếc ghế nứt, trưởng ban chỉ vào vết nứt; thêm nữa cô đã cầm sẵn máy ảnh nên hình gợi ý đáp án 'chụp ảnh'. Sửa: đặt cảnh ở văn phòng/bàn trưởng ban (cô đứng báo cáo, cầm bảng kẹp hoặc tờ giấy trơn, không có máy ảnh, không có ghế), cập nhật scene.vi, p2 và câu cuối explanation.correct ('Trong hình…').",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q27",
+    "hash": "447e1e2fce502bdc897090e47f0d4534ba1d653482ba2459bf7bac6f6bfe64b4",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Khác q17 cùng bộ (giữ yên vì ồn) — ở đây là vào cửa phụ, nhận điện thoại rồi ra mở. Khác d17-q14, d28-q73. Đúng một đáp án.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q28",
+    "hash": "bd7b01d6873d7e85095dbace73d35bee00defba76eccd6bac18ca9f7436cb89d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Mua cơm hộp ăn ở phòng nghỉ; nhiễu rõ. Khác d9-q75.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q29",
+    "hash": "4f391b6f7c62993661d22617084a4e8d7a05e16e4d15a122865766717723a0c6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Thứ tự thủ tục: nộp 氏名変更届 trước; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q30",
+    "hash": "9c36aefcfe3e6802afbbac3cb6211ea537535d7175d7a33e5f2cf9f9c3a99b27",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Chọn đại lý theo tiêu chí sửa chữa, hỏi hợp đồng 1 năm + mục tiêu; nhiễu rõ.",
+    "date": "2026-12-29"
+  },
+  {
+    "itemId": "d29-q26",
+    "hash": "17f1a6509ae7a20f9a485031bc42130bc9ff0513abff5d43d453a0835f7af8a6",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đã sửa đúng lỗi vòng 1: cảnh chuyển về bàn trưởng ban ở văn phòng, cô cầm bảng kẹp giấy trơn, không có máy ảnh/ghế nên hình không lộ đáp án và khớp lời 試験の機械の上に置いたままです. scene.vi và p2 tả cùng hình, Exactly 2 khớp. Đáp án 2 (chụp ảnh chỗ nứt, まず…撮っておいてください) duy nhất; liên lạc Kimura do trưởng ban làm, thử lại để sau khi bàn, làm mẫu mới không ai nói. Furigana (8千回目 はっせんかいめ, 試験室) đúng; explanation đúng dữ kiện. Khác d25-q29 (bình giữ nhiệt, bên nào làm lại) và d5-q16 (báo giá) về việc và điểm kiểm.",
+    "date": "2026-12-29"
   }
 ]

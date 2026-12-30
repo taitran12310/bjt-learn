@@ -88,9 +88,10 @@ test('AC-11-26: mô phỏng kho thật nhóm 22–26 (cap 3) rồi 27–30 (cap 
   const t = rd(join(root, 'src/content/mock-sets/_topics.json'));
   const plan = rd(join(root, 'src/content/mock-sets/_plan.json'));
   const have = new Set([...(TRACKED ?? readdirSync(join(root, 'src/content/mock-sets')))].filter((f) => /^de-\d+\.json$/.test(f)).map((f) => Number(f.slice(3, -5))));
-  const sim = { ...t, assign: Object.fromEntries(Object.entries(t.assign).filter(([k]) => have.has(Number(/^d(\d+)-/.exec(k)[1])))) };
-  const groups = [[22, 23, 24, 25, 26], [27, 28, 29, 30]].map((g) => g.filter((n) => !have.has(n))).filter((g) => g.length >= 2);
-  assert.ok(groups.length >= 1);
+  // mô phỏng luôn từ kho trước nhóm 22 (bỏ mọi mã của Đề ≥ 22, kể cả bộ đã land): test không phụ thuộc
+  // bộ nào đã có file, nên vẫn chạy khi cả hai nhóm đã land
+  const sim = { ...t, assign: Object.fromEntries(Object.entries(t.assign).filter(([k]) => { const n = Number(/^d(\d+)-/.exec(k)[1]); return have.has(n) && n < 22; })) };
+  const groups = [[22, 23, 24, 25, 26], [27, 28, 29, 30]];
   for (const g of groups) {
     const { cap } = batchCap(g.length, t.situations);
     assert.equal(cap, Math.ceil((80 * g.length) / 190));
