@@ -592,3 +592,17 @@ Tổng ~3,37M. Vòng 1 fail 3/80.
 | Duyệt vòng 2 | 2 | 124 317 | pass |
 
 Tổng ~2,64M. Vòng 1 fail 1/80.
+
+## Đề 30 (SPEC-11 v11, nhóm 27–30)
+
+| Bước | Agent | Token | Ghi chú |
+|---|---|---|---|
+| Soạn 3 phần (song song cùng cả nhóm) | 3 | 778 280 | p1 250 396, p2 280 810, p3 247 074 |
+| Kiểm khung nhóm (lượt chung 27–30, chia đều 4 bộ) | 5/4 | ~176 000 | nghi 19 câu / 19 cặp |
+| Sửa khung (chung agent với d29-q26) | ½ | ~63 400 | viết lại q22/q26/q60, giữ 16 (gồm q36: đối ứng d27-q74 do Đề 27 viết lại) |
+| Kiểm lại khung `pre` (3 mảnh) | 3 | 366 123 | nghi q22 ≈ d27-q60/d28-q21, q26 ≈ d27-q64 |
+| Sửa khung lần 2 (chỉ phía Đề 30) | 1 | 113 506 | q22 → khách định đổi nhà cung cấp máy cà phê, q26 → gặp khách ở sân ga |
+| Kiểm lại khung q22/q26 (thêm) | 2 | 279 126 | 0 nghi |
+| Duyệt vòng 1 (80 mục) | 2 | 534 345 | a 273 891, b 260 454: pass hết |
+
+Tổng ~2,31M. Vòng 1 fail 0/80.

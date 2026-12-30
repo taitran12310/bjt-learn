@@ -7678,5 +7678,245 @@
     "result": "pass",
     "notes": "Đã sửa đúng lỗi vòng 1: cảnh chuyển về bàn trưởng ban ở văn phòng, cô cầm bảng kẹp giấy trơn, không có máy ảnh/ghế nên hình không lộ đáp án và khớp lời 試験の機械の上に置いたままです. scene.vi và p2 tả cùng hình, Exactly 2 khớp. Đáp án 2 (chụp ảnh chỗ nứt, まず…撮っておいてください) duy nhất; liên lạc Kimura do trưởng ban làm, thử lại để sau khi bàn, làm mẫu mới không ai nói. Furigana (8千回目 はっせんかいめ, 試験室) đúng; explanation đúng dữ kiện. Khác d25-q29 (bình giữ nhiệt, bên nào làm lại) và d5-q16 (báo giá) về việc và điểm kiểm.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d30-q01",
+    "hash": "bcaf475c6c8fb74b217e982253e729de07f06f63c83f762071154400718f171c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: hai người đứng, nam đưa điện thoại cho nữ cầm vali; nhiễu sai rõ. Prompt và scene.vi khớp, Exactly 2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q02",
+    "hash": "7f50d56b0aaaecae30fad318e843d0c0c8ba5e5dc63047a987bc87fd2037ec91",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: chỉ ra cửa sổ + nữ nhìn theo; các nhiễu (ghi sổ, đưa đồ uống, đứng ngoài) đều bị hình loại. Khác d13-q02 (chỉ màn hình).",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q03",
+    "hash": "d00331af7d8f7da74b26b6884f4b5cf4838bf0f7e8b9f12c4bba23592bb6ad6c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: người đứng xếp ba bìa khác màu; nhiễu ngược chiều trao/cất giá/mở đọc bị loại. Khác d11-q02, d26-q04.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q04",
+    "hash": "52e35d202bf70bf89657eb9fa3df293d8efef4f3861c5a094e7c243a7f8db8ee",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn. Góp ý nhỏ: hai ngón trỏ 'đặt lên' tờ giấy hơn là 指さす, vẫn chấp nhận được; khi vẽ nên cho ngón tay chỉ/chạm rõ.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q05",
+    "hash": "c4d034aa33085bbca9a5f1590ee9b94b73e4bea326bcbf8477bcd0a6db11a54d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: tay nữ trên chuột của nam, nam cầm giấy; nhiễu đổi tay/đứng/mỗi người tự làm đều sai rõ.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q06",
+    "hash": "ae7e4ca86792f1e226ebffc417fb92f60d99f1f924b5f88ad881524b220bc7ba",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: xin lỗi giao chậm bằng kính ngữ; nhiễu cảm ơn chung, đổ lỗi, thể thân mật. Khác d27-q44 (quy tắc trả lời review).",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q07",
+    "hash": "25df3c586e17405d904e4a3b873c410cb080c028ca4d473b13a7eb8a5c84a327",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: báo có hạnh nhân + nhắc người dị ứng; nhiễu bỏ hạnh nhân/tăng giá/sản phẩm mới đều trái dữ kiện.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q08",
+    "hash": "f33b9e522b91b30871a4e6582ed29acbf4cb3ed3e61cb1815945f3e511d85fc3",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: nêu đúng lỗi và nhắc trả dụng cụ; nhiễu sai dữ kiện rõ. Khác d27-q46, d13-q06.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q09",
+    "hash": "24e5eb7f87f341bc5930d6a0f67f21ced573fd8f1b1add087a4fa653c768f622",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: ご提供いただけないでしょうか đúng chiều nhờ; nhiễu đảo chiều, thân mật, coi như đã nhận lời.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q10",
+    "hash": "83fc8e63e8b9d32b80654f98150c9106b2a73b3e465f2bcdc1032bed67d8c35e",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: nêu đúng mục đích + giờ kết thúc. Mức J3 hơi dễ nhưng chấp nhận.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q11",
+    "hash": "f5235875d76f2815ada4c88702ce17cbd27129908cc6823c1266f1bb9b9285bb",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: 伺う + 念のためお電話 đúng; 参られる sai kính ngữ rõ. frameSuspect d4-q10 là xin đổi lịch, điểm kiểm khác (chiều đi/đến + xác nhận). Đáp án gần lời mở đầu d27-q49 nhưng khác dạng và điểm kiểm.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q12",
+    "hash": "adddc578cd4f71366657d7e4ec4fb8c51d6c53deef2b01631ff42a0c7d33c9f5",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: uchi/soto + không lộ việc riêng + xin phép tiếp thay. frameSuspect d3-q10 (chờ 10 phút) và j3-q02 chỉ chung phần uchi/soto; điểm chính (riêng tư, tiếp thay) mới.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q13",
+    "hash": "1b09adef3bd7423856b24f1442c2341efa6c56920d9a80fb06521d09266487ed",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: nói rõ việc + hạn 5 giờ + xin quyết định; nhiễu chờ hết phép/bắt về/tự quyết sai tình huống.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q14",
+    "hash": "df2a2d442fbe651afb58736cf85a9e062563eef90f37f973d99c5941376e5e3d",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: 検収書を郵送いたしますので、ご署名のうえ…ご返送いただけますでしょうか đầy đủ, tự nhiên J1. Khác d27-q52 (までに).",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q15",
+    "hash": "4a90859522730b3217d9c77ff9720c3adc14f425090cc3a837dddfc49d9319ca",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: khen trước + làm nổi đường A; nhiễu chê không chỉ cách, khen sai, xoá A. p2 'a dozen lines' khớp 12 sản phẩm.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q16",
+    "hash": "47c795d93b1c3d510358606549464bd852b027a0bf849ad7c47e0f1d4259b108",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: ba mục nghe được, loại chi phí và tên người phụ trách. Khác d27-q54 (từ 絞って).",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q17",
+    "hash": "74abc51d45b3a960ecc19e02ba29d6ef4ed256dbebd9884ac509a12a6bf1767a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: tách hai mốc (khoá TK chiều 20, chuyển tiếp mail tới cuối tháng). Khác d27-q55.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q18",
+    "hash": "f63790ca856a1724b957bd2fada87f7d984882bd41c7473da080de8d680e020a",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: phương án trao đổi việc với Yamada được chốt; nhiễu rõ.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q19",
+    "hash": "142caa1534dbb95e3fb1386664fd834c0ca4acb40c7e72d719ea209d12d5cac8",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: bản tiếng Nhật đã tải, hỏi bản tiếng Việt/Anh. Khác d27-q57.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q20",
+    "hash": "fcf1fccdc29b5acf8290967e7d343da1f5038fe2b6b024de3911b14311b34b96",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: suy theo lịch tàu → hàng không. Số liệu khác d27-q58.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q21",
+    "hash": "489386ed291ec80dd6a72e2b580576f63ce2c68d44eac7a6d63acadebf4c50ff",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: 960−20=940; các nhiễu là số được nhắc trong bài, mỗi số có lý do loại.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q22",
+    "hash": "0a5d6e6d2ce822d6adbd7edebc17b888d9b368527b9fd927070f39afa865dd55",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: trước hết đi cùng người sửa chữa hỏi máy dừng lúc nào; hai ý bị gạt (xin báo giá đối thủ, hứa đổi máy) rõ. frameSuspect d28-q21/d27-q60 là xử lý giá in sai, khác khung.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q23",
+    "hash": "f5485e1fd493a75ffb1f685f16f1db6a66b177205e7c8d2349eb908c5cf77ac2",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn. Góp ý: stem 'どう考えていますか' mà đáp án D là hành động (自分が仕事を引き受ける); vẫn đúng duy nhất, có thể đổi stem thành 'どうすることにしましたか' cho sát hơn.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q24",
+    "hash": "d43a8ade685956cd341c3e9ce89510fd92af6306ac8d3b2f8b72ff0f7d72e564",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: từ chối tối nay, mai rủ Noguchi ăn trưa; nhiễu một ly/ghét nhậu/đến sau đều bị lời thoại loại.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q25",
+    "hash": "9393d90b2dfe175426d55e6aa4765384660fef3ce1f772d2372dac47451be9a0",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: chặn cả nhận cho nhóm, giấu cấp trên, nhận rồi khai báo; chỉ nhận tấm lòng. frameSuspect d13-q25 cùng chủ đề quà đối tác nhưng d13 kiểm quy định cho phép quà chia được, câu mới kiểm từ chối cả mức bộ phận → điểm kiểm khác.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q26",
+    "hash": "31a61dd2dad35ba19ffb8bd81141f39d2ec0aa8cde99aabce9eeef4f2b204c34",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: chỉ cúi chào nhẹ khi chạm mắt; nhiễu 'lại gần chào' bị chặn bởi こちらから近くまで行くのも控えたほうがいい. frameSuspect d27-q64/d24-q29 không liên quan.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q27",
+    "hash": "05d3cc1591f7373b47785254b3200fdef885a9915180e0b676d2a2b31ec220fe",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: bàn với trưởng ban rồi gọi điện đặt lịch. Khác d27-q65.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q28",
+    "hash": "ad6d039c1ecd4de3ee5ef6e36ad4b869b2615e300af7725d010d06d9934f04c1",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: chỉ mời khách dừng chân + nói về sản phẩm trước. Prompt không có câu cổ tay áo nhưng Kaito sơ mi xắn tay, chấp nhận.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q29",
+    "hash": "2ae6f1c35785615a8ab923b63f0dd4e48b5d8c85ee3ccd61f55ecd23ff3e3e2c",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: làm một mình, không hỏi phòng kinh doanh. Hình suỵt khớp.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q30",
+    "hash": "e7284e35aa10c15a4f1dc742e725c5cb8a617d730f45fee0ab0c4f65649d39ad",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Ổn: mai gửi 10 tấm mẫu; hình chỉ một tấm khớp lời thoại.",
+    "date": "2026-12-30"
   }
 ]

@@ -7678,5 +7678,245 @@
     "result": "pass",
     "notes": "Đã sửa lỗi vòng 1: cảnh chuyển sang bàn trưởng ban, không có ghế/máy ảnh, khớp lời thoại (ghế vẫn ở phòng thử); scene.vi và p2 cùng một hình, Exactly 2 khớp, hình không gợi ý phương án nào. Hội thoại tự nhiên, J4 ổn; furigana 1万回/8千回目 đúng. Đáp án 2 duy nhất (まず写真を撮っておいて); nhiễu 0 (trưởng ban tự liên lạc), 1 (quyết sau khi bàn), 3 (không nhắc) sai rõ. Explanation đúng dữ kiện. Khác d25-q29 (bên nào làm lại mẫu) và d3-q38; không thấy câu cũ nào cùng khung ghế nứt + việc làm trước.",
     "date": "2026-12-29"
+  },
+  {
+    "itemId": "d30-q01",
+    "hash": "bcaf475c6c8fb74b217e982253e729de07f06f63c83f762071154400718f171c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q02",
+    "hash": "7f50d56b0aaaecae30fad318e843d0c0c8ba5e5dc63047a987bc87fd2037ec91",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q03",
+    "hash": "d00331af7d8f7da74b26b6884f4b5cf4838bf0f7e8b9f12c4bba23592bb6ad6c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q04",
+    "hash": "52e35d202bf70bf89657eb9fa3df293d8efef4f3861c5a094e7c243a7f8db8ee",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q05",
+    "hash": "c4d034aa33085bbca9a5f1590ee9b94b73e4bea326bcbf8477bcd0a6db11a54d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q06",
+    "hash": "ae7e4ca86792f1e226ebffc417fb92f60d99f1f924b5f88ad881524b220bc7ba",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q07",
+    "hash": "25df3c586e17405d904e4a3b873c410cb080c028ca4d473b13a7eb8a5c84a327",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q08",
+    "hash": "f33b9e522b91b30871a4e6582ed29acbf4cb3ed3e61cb1815945f3e511d85fc3",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q09",
+    "hash": "24e5eb7f87f341bc5930d6a0f67f21ced573fd8f1b1add087a4fa653c768f622",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q10",
+    "hash": "83fc8e63e8b9d32b80654f98150c9106b2a73b3e465f2bcdc1032bed67d8c35e",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q11",
+    "hash": "f5235875d76f2815ada4c88702ce17cbd27129908cc6823c1266f1bb9b9285bb",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Khác d4-q10 (xin đổi lịch) và d28-q11 (báo đổi người dự): câu này chỉ xác nhận lịch, kiểm chiều 伺う/お越しいただく và 参られる. Câu đúng gần lời mở đầu audio d27-q49 nhưng khác dạng và điểm kiểm.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q12",
+    "hash": "adddc578cd4f71366657d7e4ec4fb8c51d6c53deef2b01631ff42a0c7d33c9f5",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Khác d3-q10 (nhờ khách chờ 10 phút) và j3-q02: điểm kiểm là không lộ việc riêng + xin phép tiếp thay.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q13",
+    "hash": "1b09adef3bd7423856b24f1442c2341efa6c56920d9a80fb06521d09266487ed",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q14",
+    "hash": "df2a2d442fbe651afb58736cf85a9e062563eef90f37f973d99c5941376e5e3d",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q15",
+    "hash": "4a90859522730b3217d9c77ff9720c3adc14f425090cc3a837dddfc49d9319ca",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q16",
+    "hash": "47c795d93b1c3d510358606549464bd852b027a0bf849ad7c47e0f1d4259b108",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q17",
+    "hash": "74abc51d45b3a960ecc19e02ba29d6ef4ed256dbebd9884ac509a12a6bf1767a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q18",
+    "hash": "f63790ca856a1724b957bd2fada87f7d984882bd41c7473da080de8d680e020a",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q19",
+    "hash": "142caa1534dbb95e3fb1386664fd834c0ca4acb40c7e72d719ea209d12d5cac8",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q20",
+    "hash": "fcf1fccdc29b5acf8290967e7d343da1f5038fe2b6b024de3911b14311b34b96",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q21",
+    "hash": "489386ed291ec80dd6a72e2b580576f63ce2c68d44eac7a6d63acadebf4c50ff",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q22",
+    "hash": "0a5d6e6d2ce822d6adbd7edebc17b888d9b368527b9fd927070f39afa865dd55",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Không trùng d28-q21/d27-q60 (xử lý giá sai); điểm kiểm là tìm nguyên nhân (máy hay dừng) trước khi bàn giá.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q23",
+    "hash": "f5485e1fd493a75ffb1f685f16f1db6a66b177205e7c8d2349eb908c5cf77ac2",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q24",
+    "hash": "d43a8ade685956cd341c3e9ce89510fd92af6306ac8d3b2f8b72ff0f7d72e564",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q25",
+    "hash": "9393d90b2dfe175426d55e6aa4765384660fef3ce1f772d2372dac47451be9a0",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Khác d13-q25 (quà chia cho phòng thì nhận được): ở đây chặn cả nhận cho nhóm lẫn nhận rồi khai báo.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q26",
+    "hash": "31a61dd2dad35ba19ffb8bd81141f39d2ec0aa8cde99aabce9eeef4f2b204c34",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "frameSuspect (d27-q64, d24-q29 về chi phí in) không liên quan khung câu này; hình mô tả đủ, không ủng hộ phương án nhiễu.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q27",
+    "hash": "05d3cc1591f7373b47785254b3200fdef885a9915180e0b676d2a2b31ec220fe",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q28",
+    "hash": "ad6d039c1ecd4de3ee5ef6e36ad4b869b2615e300af7725d010d06d9934f04c1",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q29",
+    "hash": "2ae6f1c35785615a8ab923b63f0dd4e48b5d8c85ee3ccd61f55ecd23ff3e3e2c",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
+  },
+  {
+    "itemId": "d30-q30",
+    "hash": "e7284e35aa10c15a4f1dc742e725c5cb8a617d730f45fee0ab0c4f65649d39ad",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
+    "date": "2026-12-30"
   }
 ]
