@@ -1,10 +1,9 @@
 // SPEC-11 v9 (AC-11-26 … AC-11-29): chạy bộ đề theo nhóm — start-batch, frames-batch, record staged + land, next-batch.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, cpSync, existsSync, readdirSync, rmSync, renameSync } from 'node:fs';
-import { spawnSync, execFileSync } from 'node:child_process';
+import { readFileSync, mkdirSync, writeFileSync, cpSync, existsSync, readdirSync, rmSync, renameSync } from 'node:fs';
+import { spawnSync, execFileSync, scratchDir } from './lib/scratch.mjs';
 import { createHash } from 'node:crypto';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { planSet, planAhead } from '../src/lib/scale.mjs';
 import * as S from '../src/lib/schema.mjs';
@@ -20,7 +19,7 @@ const TYPES = slotTypes(S.QUESTION_TYPES, S.SET_FRAME, S.SET_BANDS);
 const rd = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
 const tmpRoot = () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'batch-'));
+  const tmp = scratchDir('batch-');
   for (const d of ['scripts', 'src', 'tools/art', 'docs/content-review', 'docs/pipeline', 'package.json']) {
     if (existsSync(join(root, d))) cpSync(join(root, d), join(tmp, d), { recursive: true, filter: (p) => !p.includes('/out/') && !p.includes('/_parts') && !p.includes('/vast') });
   }

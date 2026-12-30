@@ -1,9 +1,8 @@
 // SPEC-11: máy kiểm (lint) và set-pipe.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, cpSync, existsSync, readdirSync, rmSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
+import { readFileSync, mkdirSync, writeFileSync, cpSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { execFileSync, scratchDir } from './lib/scratch.mjs';
 import { join } from 'node:path';
 import { counterRubyErrors, weekdayErrors, quoteWarnings, sceneTextRiskErrors } from '../scripts/lib/lint.mjs';
 import { makeAnswers, passedBoth, frameLine, similarLines, compareFor, mergeFragments, insertScenes, recordErrors, parsePlan, compactQ, nearestErrors, framesErrors, frameCard } from '../scripts/lib/pipe.mjs';
@@ -111,7 +110,7 @@ test('AC-11-9: recordErrors từ chối thiếu mục, hash sai, reviewer sai, r
 // v8: `legacy` bỏ các mã tình huống lớp mới (since ≥ 21) để test gói người soạn vẫn có câu cũ cùng tình huống (mã cũ).
 // Mã lớp mới đã có câu dùng (Đề ≥ 21 đã commit) được giữ, vì `assign` trỏ tới chúng; mã chưa dùng vẫn bỏ.
 const tmpRoot = ({ legacy = false } = {}) => {
-  const tmp = mkdtempSync(join(tmpdir(), 'pipe-'));
+  const tmp = scratchDir('pipe-');
   for (const d of ['scripts', 'src', 'tools/art', 'docs/content-review', 'package.json']) {
     if (existsSync(join(root, d))) cpSync(join(root, d), join(tmp, d), { recursive: true, filter: (p) => !p.includes('/out/') && !p.includes('/_parts') && !p.includes('/vast') });
   }
