@@ -20110,5 +20110,13 @@
     "result": "pass",
     "notes": "Ổn: xin duyệt chi phí mua dụng cụ mới.",
     "date": "2026-12-30"
+  },
+  {
+    "itemId": "d18-q41",
+    "hash": "16258c3602f7bf14574ed79bcfaa97cd9e8367449ae4a4b63948e274c895e032",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Bản viết lại không còn trùng d15-q31: d15 là ngày dự kiến không được nên dời sang hôm sau (đếm ngày); câu này giữ nguyên ngày tới 21/5 theo tài liệu, chỉ đổi khung giờ sang buổi sáng; điểm kiểm là phân biệt ngày gửi (20) với ngày tới (21) rồi ghép với buổi do cuộc gọi quyết định. Khác d5-q71/d13-q35 (đọc nội dung/xử lý hàng lỗi). Đáp án 1 duy nhất đúng, nhiễu rõ (chiều 21 bị loại, 20 là ngày gửi, 22 không ai nhắc). Giải thích đúng dữ kiện. Góp ý: lời khai nearest còn ghi 'dời sang hôm sau' là của bản cũ, nên cập nhật; câu 'すみませんでした' trong văn bản báo cáo hơi suồng sã nhưng chấp nhận ở J4.",
+    "date": "2027-01-01"
   }
 ]

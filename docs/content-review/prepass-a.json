@@ -7918,5 +7918,13 @@
     "result": "pass",
     "notes": "Ổn: mai gửi 10 tấm mẫu; hình chỉ một tấm khớp lời thoại.",
     "date": "2026-12-30"
+  },
+  {
+    "itemId": "d29-q15",
+    "hash": "f83c2cd3f642d925b7b23f629477f09ea61934b44d395deb97e98eed22cb5237",
+    "reviewer": "reviewer-a",
+    "result": "pass",
+    "notes": "Đáp án không còn chép lời dẫn: stem dùng 改善できること/本音, đáp án diễn lại bằng 足りないと感じていたこと/率直に; từ 職場 của stem lại nằm ở nhiễu 1 và 3, nên không lộ chữ. Đúng một phương án: 1 níu kéo, 2 đẩy sang giấy tờ + chỉ nói chuyện phiếm, 3 gạt ý kiến. Kính ngữ cấp trên-cấp dưới (かな/くれ) tự nhiên. Không trùng khung: d19-q11 (xin lỗi báo giá), d29-q08 (giao làm trưởng nhóm); không thấy câu phỏng vấn nghỉ việc nào khác trong src/content. scene.vi và p2 khớp (ngồi chéo góc, tay đan trên bàn / tay trên gối, 2 cốc giấy, Exactly 2). Góp ý nhỏ: phương án 0 hơi dài nhất, có thể rút 1 cụm để cân độ dài.",
+    "date": "2027-01-01"
   }
 ]

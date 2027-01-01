@@ -2079,11 +2079,11 @@
         },
         {
           "speaker": "男",
-          "text": "{新|あたら}しいマグカップですが、{21日|にじゅういちにち}の{木曜日|もくようび}は、{店|みせ}が{休|やす}みなんです。{次|つぎ}の{日|ひ}に{届|とど}けてもらえますか。"
+          "text": "{新|あたら}しいマグカップですが、{21日|にじゅういちにち}の{木曜日|もくようび}は、わたしが{午後|ごご}から{出|で}かけるんです。{午前|ごぜん}のうちにお{願|ねが}いできますか。"
         },
         {
           "speaker": "女",
-          "text": "わかりました。では、{次|つぎ}の{日|ひ}に{届|とど}くように{送|おく}ります。"
+          "text": "わかりました。では、その{日|ひ}の{午前中|ごぜんちゅう}に{届|とど}くように{送|おく}ります。"
         },
         {
           "speaker": "ナレーター",
@@ -2092,19 +2092,19 @@
       ],
       "stem": "{新|あたら}しいマグカップは、いつ{届|とど}きますか。",
       "options": [
-        "{5月|ごがつ}{20日|はつか}",
-        "{5月|ごがつ}{22日|にじゅうににち}",
-        "{5月|ごがつ}{21日|にじゅういちにち}",
-        "{5月|ごがつ}{23日|にじゅうさんにち}"
+        "{5月|ごがつ}{21日|にじゅういちにち}の{午後|ごご}",
+        "{5月|ごがつ}{21日|にじゅういちにち}の{午前|ごぜん}",
+        "{5月|ごがつ}{20日|はつか}の{午前|ごぜん}",
+        "{5月|ごがつ}{22日|にじゅうににち}の{午前|ごぜん}"
       ],
       "answer": 1,
       "explanation": {
-        "correct": "Theo báo cáo, cốc mới gửi ngày 20 (thứ Tư) và tới ngày 21 (thứ Năm). Anh Nishida nói ngày 21 cửa hàng nghỉ, nhờ giao vào hôm sau, và chị đồng ý. Vậy cốc tới ngày 22/5.",
+        "correct": "Theo báo cáo, cốc mới gửi ngày 20/5 (thứ Tư) và tới ngày 21/5 (thứ Năm). Anh Nishida nói chiều ngày 21 anh đi ra ngoài nên nhờ giao buổi sáng, và chị đồng ý. Vậy cốc tới sáng ngày 21/5.",
         "options": [
-          "Sai: 20/5 là ngày gửi.",
-          "Đúng: giao vào hôm sau ngày 21, tức 22/5.",
-          "Sai: ngày 21 cửa hàng nghỉ nên đã đổi ngày.",
-          "Sai: anh nhờ giao vào hôm sau ngày 21, tức ngày 22, không phải 23."
+          "Sai: chiều ngày 21 anh Nishida đi ra ngoài nên nhờ giao buổi sáng.",
+          "Đúng: ngày tới theo báo cáo là 21/5, giờ giao là buổi sáng theo lời nhờ của anh Nishida.",
+          "Sai: 20/5 là ngày gửi, không phải ngày tới.",
+          "Sai: ngày giao không đổi, vẫn là ngày 21 như báo cáo; chỉ đổi sang buổi sáng."
         ]
       },
       "author": "bjt-learn-author",
@@ -2114,8 +2114,8 @@
           "reviewer-a",
           "reviewer-b"
         ],
-        "date": "2026-12-23",
-        "hash": "e0e2e7b954180ad4e5359d746ff4eb830756092ace996e89272423fc3cf649f8"
+        "date": "2027-01-01",
+        "hash": "16258c3602f7bf14574ed79bcfaa97cd9e8367449ae4a4b63948e274c895e032"
       }
     },
     {

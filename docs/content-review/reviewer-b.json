@@ -20040,5 +20040,13 @@
     "result": "pass",
     "notes": "Đáp án duy nhất, giải thích đúng dữ kiện, không trùng khung compare.",
     "date": "2026-12-30"
+  },
+  {
+    "itemId": "d18-q41",
+    "hash": "16258c3602f7bf14574ed79bcfaa97cd9e8367449ae4a4b63948e274c895e032",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đã xét lại trùng với d15-q31: d15-q31 là bảng lịch thăm nhà máy, ngày hẹn bị huỷ nên phải tính ra ngày hôm sau (kiểm việc đổi ngày). Câu này giữ nguyên ngày tới trong báo cáo (21/5) và chỉ thêm buổi theo lời nhờ (kiểm việc ghép ngày trong tài liệu với buổi trong audio), có nhiễu 'ngày gửi 20/5' và 'dời sang 22'. Khác điểm kiểm nên không trùng. Không trùng dữ kiện trong Đề 18. Đáp án 1 đúng, nhiễu sai rõ, tiếng Nhật J4 tự nhiên, giải thích đúng theo tài liệu. Góp ý: lời khai nearest đã cũ (vẫn tả bản 'cửa hàng nghỉ, dời sang hôm sau'), nên cập nhật.",
+    "date": "2027-01-01"
   }
 ]

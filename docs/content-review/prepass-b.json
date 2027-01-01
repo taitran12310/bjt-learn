@@ -7918,5 +7918,13 @@
     "result": "pass",
     "notes": "Chữ + prompt ổn: đáp án duy nhất, nhiễu sai rõ, scene.vi khớp p2.",
     "date": "2026-12-30"
+  },
+  {
+    "itemId": "d29-q15",
+    "hash": "f83c2cd3f642d925b7b23f629477f09ea61934b44d395deb97e98eed22cb5237",
+    "reviewer": "reviewer-b",
+    "result": "pass",
+    "notes": "Đáp án không còn chép lời dẫn: stem dùng 改善/本音, đáp án diễn đạt riêng (応援している + 部署に足りないと感じていたこと + 率直に教えて). Đúng một phương án đúng: 1 níu kéo, 2 đẩy sang giấy tờ nhân sự, 3 gạt đi bất mãn. Giọng trưởng ban với cấp dưới tự nhiên. Giải thích đúng. scene.vi và p2 tả cùng một hình (2 người ngồi ở hai cạnh kề của bàn vuông, 2 cốc giấy, Exactly 2), hình không ủng hộ phương án nhiễu. Khác d19-q11 (sai báo giá) và không trùng câu nào trong Đề 29. Góp ý nhỏ: phương án 0 hơi dài hơn 2 và 3, nhưng phương án 1 cũng dài nên không lộ đáp án.",
+    "date": "2027-01-01"
   }
 ]
