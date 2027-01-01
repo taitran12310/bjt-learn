@@ -34,3 +34,14 @@ test('bộ đã phát hành có nút vào bộ, bộ khác vẫn "Sắp phát h�
   assert.equal(tiles[1].cls, '');
   for (const i of [0, 2]) assert.ok(tiles[i].body.includes('Sắp phát hành'));
 });
+
+test('BL-11: lưới 5 cột (≥ 1081 px) thu ô hình thẻ level còn 60 px, lề 16 px để nhãn chặng không tràn', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../src/assets/home.css', import.meta.url), 'utf8');
+  const m = /@media \(min-width: 1081px\) \{([^@]*?)\n\}/.exec(css);
+  assert.ok(m, 'có khối @media (min-width: 1081px)');
+  assert.match(m[1], /\.level-card \{[^}]*--pad: 16px;[^}]*grid-template-columns: 60px minmax\(0, 1fr\);[^}]*column-gap: 12px;/);
+  assert.match(m[1], /\.level-art \{[^}]*width: 60px; height: 60px;/);
+  assert.match(css, /\.level-stage \{[^}]*white-space: nowrap;/, 'nhãn chặng vẫn một dòng');
+  // Bề rộng thẻ 5 cột: (1040 − 4 × 16) / 5 = 195,2 px; nhãn dài nhất "TINH THÔNG" đo ~86 px ≤ 195 − 2 × 16 − 60 − 12 = 91 px (đo trình duyệt, BL-11).
+});

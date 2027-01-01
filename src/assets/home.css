@@ -49,6 +49,12 @@
 .level-foot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-height: 48px; }
 .level-progress { display: inline-flex; align-items: center; gap: 4px; font-size: .82rem; color: var(--muted); white-space: nowrap; }
 .level-go { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: var(--ct); white-space: nowrap; }
+/* BL-11: 5 cột (≥ 1081 px) thẻ chỉ ~195 px; ô hình 60 px + lề 16 px để "TINH THÔNG", "TRUNG CẤP" không tràn. */
+@media (min-width: 1081px) {
+  .level-card { --pad: 16px; grid-template-columns: 60px minmax(0, 1fr); column-gap: 12px; }
+  .level-art { width: 60px; height: 60px; border-radius: 16px; }
+  .level-icon { width: 52px; height: 52px; }
+}
 .score-table th[scope="row"] { font-weight: 800; }
 /* SPEC-19 AC-19-1: cột điểm (600–800) không ngắt ở dấu gạch nối */
 .score-table td:nth-child(2) { white-space: nowrap; }
