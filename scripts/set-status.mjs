@@ -1,6 +1,8 @@
-// Bảng trạng thái các bộ đề (SPEC-7 AC-7-12): đang soạn / xong chữ / có hình / phát hành, và điều kiện sang giai đoạn hình.
-//   node scripts/set-status.mjs          in bảng + lý do chưa được tạo hình
-//   node scripts/set-status.mjs --gate   như trên, thoát mã 1 nếu chưa được tạo hình (script giai đoạn hình gọi lệnh này trước)
+// Bảng trạng thái các bộ đề (SPEC-7 AC-7-12): đang soạn / xong chữ / có hình / phát hành, kèm thông tin lấy mẫu các đợt.
+// SPEC-7 v19 / SPEC-11 AC-11-12: hình làm theo từng bộ; imageGate chỉ là thông tin (đợt nào chưa lấy mẫu / lỗi > 5 %),
+// không chặn script hình. Chặn phát hành do releasableSets (SPEC-7 mục 3).
+//   node scripts/set-status.mjs          in bảng + thông tin lấy mẫu
+//   node scripts/set-status.mjs --gate   như trên, thoát mã 1 nếu còn đợt chưa lấy mẫu đủ (chỉ để kiểm tay; không script nào bắt buộc gọi)
 //   node scripts/set-status.mjs --why de-4   in mọi lý do bộ de-4 chưa xong chữ
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -44,7 +46,7 @@ const done = rows.filter((r) => r.status !== 'writing').length;
 console.log(`\nXong chữ trở lên: ${done}/${target ?? '?'} bộ mục tiêu (src/content/mock-sets/_plan.json).`);
 const gate = imageGate(rows, c.scale.samples, c.scale.plan);
 if (gate.length) {
-  console.log('Chưa được sang giai đoạn hình:');
+  console.log('Đợt chưa lấy mẫu đủ / lỗi > 5 % (thông tin, không chặn làm hình; bộ của đợt đó chưa phát hành):');
   for (const g of gate) console.log(`  - ${g}`);
   if (args.includes('--gate')) process.exit(1);
-} else console.log('Được sang giai đoạn hình.');
+} else console.log('Mọi đợt mục tiêu đã lấy mẫu đạt.');

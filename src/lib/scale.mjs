@@ -369,8 +369,9 @@ export function waveSample(samples, wave, questionCount) {
 }
 
 /**
- * Lý do chưa được sang giai đoạn hình (rỗng = được). statuses: [{id, status}] của các bộ đánh số; plan: {targetSets}.
- * Cần đủ targetSets bộ đầu tiên (Đề 1…n) ở trạng thái text-done trở lên, và mỗi đợt của chúng có mẫu đủ 10 % với tỉ lệ lỗi ≤ 5 %.
+ * Lý do chưa đủ (rỗng = đủ), chỉ là thông tin (SPEC-7 v19, SPEC-11 AC-11-12): hình làm theo từng bộ và không bị hàm này chặn;
+ * chặn phát hành do releasableSets. statuses: [{id, status}] của các bộ đánh số; plan: {targetSets}.
+ * Đủ khi targetSets bộ đầu tiên (Đề 1…n) ở trạng thái text-done trở lên, và mỗi đợt của chúng có mẫu đủ 10 % với tỉ lệ lỗi ≤ 5 %.
  */
 export function imageGate(statuses, samples, plan) {
   const target = Number(plan?.targetSets);

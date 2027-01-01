@@ -1,6 +1,7 @@
 # SPEC-1: Web tĩnh học & ôn luyện BJT theo level (J4–J1+)
 
-- Trạng thái: Draft (v22 — theo review #391 của người dùng: làm lại cả icon level và icon giao diện; giao diện tối thêm đĩa nền sáng mờ
+- Trạng thái: Draft (v23 — AC-1-22: điều kiện bỏ chế độ giờ thật dùng ngân hàng ghi theo luật phát hành từng bộ của SPEC-7 v19 mục 3
+  thay cho "3 bộ de-1..3, 240 câu"; v22 — theo review #391 của người dùng: làm lại cả icon level và icon giao diện; giao diện tối thêm đĩa nền sáng mờ
   sau icon; làm rõ test nét viền (mọi `stroke` khác `none` là `#2e1065`); mục phong cách v2 ghi là lịch sử; v21 — người dùng 2026-12-13: "các icon hiện tại vẫn chưa ổn, cần tạo lại các icons thành 2D hợp với chủ đề hiện tại của web hơn
   (phong cách anime, japanese)": bộ icon v3 "Tranh 2D anime – nét Nhật" thay v2 cho cả icon giao diện và icon level SVG; v20 — làm rõ câu "không chữ Nhật thiếu" của test schema `cardLine`; v19 — làm rõ theo spec gate #269: URL GitHub, cùng thẻ, nội dung hàng thẻ ≤ 760 px, minify, dự phòng gần như chắc dùng; v18 — sửa theo review #386: bỏ chữ v16 mâu thuẫn, định nghĩa khối đo độ lấp, cột màn nhỏ, ngân sách có ước lượng và
   phương án dự phòng, icon GitHub ở footer; v17 — trang chủ lấp đầy từng màn theo bản thiết kế đã duyệt)
@@ -468,8 +469,10 @@ Mỗi câu có `part` (1 聴解, 2 聴読解, 3 読解) và `type` thuộc 9 d�
   thời lượng thật, không phải quy định**, và phần 1–2 thật chạy theo âm thanh. Hết giờ một phần thì tự chuyển phần sau (câu chưa làm
   tính là chưa trả lời), hết phần 3 thì tự nộp. Luật quay lại như AC-1-9. Có thể bỏ qua câu. Trang cho biết số câu và tổng thời gian
   mỗi chế độ trước khi bắt đầu; có nút nộp sớm (hỏi xác nhận).
-  **Thay bằng SPEC-5 (v19, người dùng đồng ý 2026-12-13):** khi 3 bộ đề 80 câu (`/thi-thu/de-1..3/`) đã đủ 240 câu verified và được dựng
-  trong build thường, chế độ giờ thật dùng ngân hàng ở trên được bỏ (xem SPEC-5 AC-5-5, AC-5-7, AC-5-11); trước đó AC này vẫn áp dụng.
+  **Thay bằng SPEC-5 (v19, người dùng đồng ý 2026-12-13; điều kiện cập nhật v23 theo SPEC-7 v19 mục 3):** khi build thường có ít nhất
+  1 bộ đề 80 câu được phát hành (`releasableSets`: không `draft`, đủ 80 câu verified theo hash kể cả hình, và mẫu reviewer 3 mới nhất
+  của đợt đạt ≥ 10 % số câu với lỗi ≤ 5 %), chế độ giờ thật dùng ngân hàng ở trên được bỏ (xem SPEC-5 AC-5-5, AC-5-7, AC-5-11);
+  trước đó AC này vẫn áp dụng. (v19–v22 ghi "3 bộ `de-1..3` đủ 240 câu": đã thay ở v23, phát hành tính theo từng bộ.)
   Bản ghi lịch sử cũ của chế độ này vẫn hiện là "Thi giờ thật (ngân hàng cũ)".
 - **AC-1-23** Mỗi lần thi thử xong (cả 2 chế độ, kể cả hết giờ) lưu vào `localStorage` một bản ghi
   `{ id, mode, startedAt, finishedAt, durationSec, timedOut, parts: [{ part, correct, answered, total }], correct, total }`; giữ 100 bản
